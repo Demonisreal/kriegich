@@ -1,0 +1,9 @@
+{
+  "fall": "In Jellyfin ist noch nichts",
+  "call": "shelf",
+  "args": {
+    "titles": [],
+    "ask": {"search": "x"}
+  },
+  "expect": []
+}

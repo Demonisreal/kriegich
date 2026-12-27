@@ -1,0 +1,14 @@
+{
+  "fall": "Getrennt getippt, auch der zweite Teil allein",
+  "call": "shelf",
+  "args": {
+    "titles": [
+      {"id": "A", "name": "Spider-Man: Homecoming"},
+      {"id": "B", "name": "Ocean’s Eleven"},
+      {"id": "C", "name": "M*A*S*H"},
+      {"id": "D", "name": "Mission: Impossible"}
+    ],
+    "ask": {"search": "man, spider"}
+  },
+  "expect": ["A"]
+}

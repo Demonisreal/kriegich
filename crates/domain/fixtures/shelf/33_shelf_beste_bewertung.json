@@ -1,0 +1,15 @@
+{
+  "fall": "Gleichstand nach Titel, ohne Bewertung hinten",
+  "call": "shelf",
+  "args": {
+    "titles": [
+      {"id": "A", "name": "Zug", "year": 2001, "rating": 7.5, "minutes": 100, "added": "2026-12-01T10:00:00"},
+      {"id": "C", "name": "Öl", "year": 2020, "minutes": 80, "added": "2026-12-01T12:00:00"},
+      {"id": "B", "name": "öl", "year": 2020, "rating": 8.1, "added": "2026-12-01T10:00:00"},
+      {"id": "D", "name": "[Rec]", "rating": 7.5, "minutes": 80},
+      {"id": "E", "name": "Ofen", "year": 1990, "rating": 0.0, "minutes": 300, "added": "2025-01-01T00:00:00"}
+    ],
+    "ask": {"order": "rating"}
+  },
+  "expect": ["B", "D", "A", "E", "C"]
+}

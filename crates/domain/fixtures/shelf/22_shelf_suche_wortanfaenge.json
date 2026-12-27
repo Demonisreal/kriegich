@@ -1,0 +1,14 @@
+{
+  "fall": "her ri findet Herr der Ringe, am Titelanfang zuerst",
+  "call": "shelf",
+  "args": {
+    "titles": [
+      {"id": "A", "name": "Der Herr der Ringe"},
+      {"id": "B", "name": "Herr der Ringe"},
+      {"id": "C", "name": "Ring"},
+      {"id": "D", "name": "Arrival"}
+    ],
+    "ask": {"search": "her ri"}
+  },
+  "expect": ["B", "A"]
+}

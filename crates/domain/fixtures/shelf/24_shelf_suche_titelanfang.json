@@ -1,0 +1,13 @@
+{
+  "fall": "Der Titelanfang geht vor die Reihenfolge",
+  "call": "shelf",
+  "args": {
+    "titles": [
+      {"id": "A", "name": "Der Ring", "rating": 9.0},
+      {"id": "B", "name": "Ring", "rating": 5.0},
+      {"id": "C", "name": "Ringe", "rating": 6.0}
+    ],
+    "ask": {"search": "RING", "order": "rating"}
+  },
+  "expect": ["C", "B", "A"]
+}

@@ -1,0 +1,13 @@
+{
+  "fall": "Vier Serien, D hat keine Folgen",
+  "call": "progress",
+  "args": {
+    "titles": [
+      {"id": "A", "series": [10, 10]},
+      {"id": "B", "series": [10, 4]},
+      {"id": "C", "series": [10, 0]},
+      {"id": "D", "series": [0, 0]}
+    ]
+  },
+  "expect": ["unseen", "started", "seen", "unseen"]
+}

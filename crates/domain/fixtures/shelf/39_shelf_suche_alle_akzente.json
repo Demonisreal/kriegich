@@ -1,0 +1,12 @@
+{
+  "fall": "Jeder Buchstabe einmal, auch groß",
+  "call": "shelf",
+  "args": {
+    "titles": [
+      {"id": "A", "name": "ÉÈÊË ÁÀÂÃÅ ÍÌÎÏ ÓÒÔÕØ ÚÙÛ ÇÑÝ Œuvre Æon"},
+      {"id": "B", "name": "éèêë áàâãå íìîï óòôõø úùû çñý œuvre æon"}
+    ],
+    "ask": {"search": "eeee aaaaa iiii ooooo uuu cny oeuvre aeon"}
+  },
+  "expect": ["A", "B"]
+}

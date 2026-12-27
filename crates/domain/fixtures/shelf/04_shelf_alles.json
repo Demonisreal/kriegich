@@ -1,0 +1,14 @@
+{
+  "fall": "Ohne Zeitpunkt ordnet der Titel",
+  "call": "shelf",
+  "args": {
+    "titles": [
+      {"id": "E", "name": "Eureka", "series": [0, 0]},
+      {"id": "D", "name": "Dark", "series": [26, 20]},
+      {"id": "C", "name": "Contact", "played": true},
+      {"id": "B", "name": "Brazil", "resumed": true},
+      {"id": "A", "name": "Arrival"}
+    ]
+  },
+  "expect": ["A", "B", "C", "D", "E"]
+}

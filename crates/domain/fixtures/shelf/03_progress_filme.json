@@ -1,0 +1,13 @@
+{
+  "fall": "Gesehen geht vor angefangen",
+  "call": "progress",
+  "args": {
+    "titles": [
+      {"id": "A"},
+      {"id": "B", "resumed": true},
+      {"id": "C", "played": true},
+      {"id": "D", "played": true, "resumed": true}
+    ]
+  },
+  "expect": ["unseen", "started", "seen", "seen"]
+}

@@ -1,0 +1,14 @@
+{
+  "fall": "Morgen geht, übermorgen ist ein falscher Zeitpunkt",
+  "call": "shelf",
+  "args": {
+    "titles": [
+      {"id": "A", "name": "Morgen", "added": "2026-12-26T08:00:00"},
+      {"id": "B", "name": "Übermorgen", "added": "2026-12-27T08:00:00"},
+      {"id": "C", "name": "Falsch", "added": "2038-01-01T00:00:00"}
+    ],
+    "ask": {"show": "fresh"},
+    "today": "2026-12-25"
+  },
+  "expect": ["A"]
+}

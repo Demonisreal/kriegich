@@ -1,0 +1,14 @@
+{
+  "fall": "ocean’s findet Oceans und Ocean’s Eleven",
+  "call": "shelf",
+  "args": {
+    "titles": [
+      {"id": "A", "name": "D’Artagnan"},
+      {"id": "B", "name": "L'Avventura"},
+      {"id": "C", "name": "Oceans"},
+      {"id": "D", "name": "Ocean’s Eleven"}
+    ],
+    "ask": {"search": "ocean’s", "order": "name"}
+  },
+  "expect": ["D", "C"]
+}

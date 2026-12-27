@@ -1,0 +1,12 @@
+{
+  "fall": "Der App-Tag ist noch der 24.12., dazugekommen am 25.12. um 1 Uhr",
+  "call": "shelf",
+  "args": {
+    "titles": [
+      {"id": "A", "name": "Nachts", "added": "2026-12-25T01:00:00"}
+    ],
+    "ask": {"show": "fresh"},
+    "today": "2026-12-24"
+  },
+  "expect": ["A"]
+}

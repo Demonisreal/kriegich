@@ -1,0 +1,17 @@
+{
+  "fall": "5 vor 10, reine Zahlen vor gemischten Wörtern, die vor Buchstaben",
+  "call": "shelf",
+  "args": {
+    "titles": [
+      {"id": "A", "name": "Fast & Furious 10"},
+      {"id": "B", "name": "Fast & Furious 5"},
+      {"id": "C", "name": "Fast & Furious"},
+      {"id": "D", "name": "10 Dinge"},
+      {"id": "E", "name": "9"},
+      {"id": "F", "name": "5a"},
+      {"id": "G", "name": "Fast & Furious Hobbs"}
+    ],
+    "ask": {"order": "name"}
+  },
+  "expect": ["E", "D", "F", "C", "B", "A", "G"]
+}

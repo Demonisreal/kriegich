@@ -1,0 +1,16 @@
+{
+  "fall": "1980 gehört schon dazu",
+  "call": "shelf",
+  "args": {
+    "titles": [
+      {"id": "A", "name": "A", "year": 2020},
+      {"id": "B", "name": "B", "year": 2019},
+      {"id": "C", "name": "C", "year": 2010},
+      {"id": "D", "name": "D", "year": 1980},
+      {"id": "E", "name": "E", "year": 1979},
+      {"id": "F", "name": "F"}
+    ],
+    "ask": {"era": "1980"}
+  },
+  "expect": ["D"]
+}

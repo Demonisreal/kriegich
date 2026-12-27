@@ -1,0 +1,15 @@
+{
+  "fall": "Gleich häufige nach Alphabet, Schreibweisen zusammen",
+  "call": "genres",
+  "args": {
+    "titles": [
+      {"id": "A", "name": "A", "genres": ["Komödie", "Drama"]},
+      {"id": "B", "name": "B", "genres": ["Krimi"]},
+      {"id": "C", "name": "C", "genres": ["komödie"]},
+      {"id": "D", "name": "D", "genres": ["Drama"]},
+      {"id": "E", "name": "E"},
+      {"id": "F", "genres": ["Übernatürlich", "Western"]}
+    ]
+  },
+  "expect": ["Drama", "Komödie", "Krimi", "Übernatürlich", "Western"]
+}

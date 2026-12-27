@@ -1,0 +1,12 @@
+{
+  "fall": "shogun findet Shōgun",
+  "call": "shelf",
+  "args": {
+    "titles": [
+      {"id": "A", "name": "Shōgun"},
+      {"id": "B", "name": "Kieślowski"}
+    ],
+    "ask": {"search": "shogun"}
+  },
+  "expect": ["A"]
+}

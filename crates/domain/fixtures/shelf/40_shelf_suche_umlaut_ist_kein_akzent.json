@@ -1,0 +1,13 @@
+{
+  "fall": "bucher findet Bücher nicht, ü bleibt ue",
+  "call": "shelf",
+  "args": {
+    "titles": [
+      {"id": "A", "name": "Bücher"},
+      {"id": "B", "name": "Bucherer"},
+      {"id": "C", "name": "Buecher"}
+    ],
+    "ask": {"search": "bucher"}
+  },
+  "expect": ["B"]
+}

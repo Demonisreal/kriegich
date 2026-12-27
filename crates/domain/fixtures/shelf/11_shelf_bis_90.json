@@ -1,0 +1,17 @@
+{
+  "fall": "90 Minuten passen, 91 nicht, ohne Laufzeit auch nicht",
+  "call": "shelf",
+  "args": {
+    "titles": [
+      {"id": "A", "name": "A", "minutes": 90},
+      {"id": "B", "name": "B", "minutes": 91},
+      {"id": "C", "name": "C"},
+      {"id": "D", "name": "D", "minutes": 45, "series": [8, 8]},
+      {"id": "E", "name": "E", "minutes": 46},
+      {"id": "F", "name": "F", "minutes": 120},
+      {"id": "G", "name": "G", "minutes": 121}
+    ],
+    "ask": {"max_minutes": 90}
+  },
+  "expect": ["A", "D", "E"]
+}

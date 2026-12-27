@@ -1,0 +1,14 @@
+{
+  "fall": "Mit und ohne Apostroph gleich",
+  "call": "shelf",
+  "args": {
+    "titles": [
+      {"id": "A", "name": "Spider-Man: Homecoming"},
+      {"id": "B", "name": "Ocean’s Eleven"},
+      {"id": "C", "name": "M*A*S*H"},
+      {"id": "D", "name": "Mission: Impossible"}
+    ],
+    "ask": {"search": "ocean's"}
+  },
+  "expect": ["B"]
+}

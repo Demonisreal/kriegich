@@ -1,0 +1,11 @@
+{
+  "fall": "Ein Leerzeichen ist noch keine Suche",
+  "call": "shelf",
+  "args": {
+    "titles": [
+      {"id": "A", "name": "Arrival"}
+    ],
+    "ask": {"search": "  "}
+  },
+  "expect": ["A"]
+}

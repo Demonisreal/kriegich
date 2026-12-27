@@ -1,0 +1,13 @@
+{
+  "fall": "Ein Wort aus dem Titel, eines aus dem Originaltitel",
+  "call": "shelf",
+  "args": {
+    "titles": [
+      {"id": "A", "name": "Ankunft", "original": "Arrival"},
+      {"id": "B", "name": "Arrival"},
+      {"id": "C", "name": "Ankunft"}
+    ],
+    "ask": {"search": "ank arr"}
+  },
+  "expect": ["A"]
+}

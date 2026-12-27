@@ -1,0 +1,13 @@
+{
+  "fall": "amelie findet Amélie",
+  "call": "shelf",
+  "args": {
+    "titles": [
+      {"id": "A", "name": "Die fabelhafte Welt der Amélie"},
+      {"id": "B", "name": "Amelie rennt"},
+      {"id": "C", "name": "Arrival"}
+    ],
+    "ask": {"search": "amelie"}
+  },
+  "expect": ["B", "A"]
+}

@@ -1,0 +1,15 @@
+{
+  "fall": "ß und ss sind gleich",
+  "call": "shelf",
+  "args": {
+    "titles": [
+      {"id": "A", "name": "Über den Fluss"},
+      {"id": "B", "name": "Ueberfall"},
+      {"id": "C", "name": "Blue Velvet"},
+      {"id": "D", "name": "Die große Straße"},
+      {"id": "E", "name": "Grossstadt"}
+    ],
+    "ask": {"search": "groß"}
+  },
+  "expect": ["E", "D"]
+}

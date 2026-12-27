@@ -1,0 +1,15 @@
+{
+  "fall": "Filme und Serien",
+  "call": "shelf",
+  "args": {
+    "titles": [
+      {"id": "A", "name": "Arrival"},
+      {"id": "B", "name": "Brazil", "resumed": true},
+      {"id": "C", "name": "Contact", "played": true},
+      {"id": "D", "name": "Dark", "series": [26, 20]},
+      {"id": "E", "name": "Eureka", "series": [0, 0]}
+    ],
+    "ask": {"show": "started"}
+  },
+  "expect": ["B", "D"]
+}

@@ -1,0 +1,15 @@
+{
+  "fall": "Eines von beiden reicht",
+  "call": "shelf",
+  "args": {
+    "titles": [
+      {"id": "A", "name": "A", "genres": ["Komödie", "Drama"]},
+      {"id": "B", "name": "B", "genres": ["Krimi"]},
+      {"id": "C", "name": "C", "genres": ["komödie"]},
+      {"id": "D", "name": "D", "genres": ["Drama"]},
+      {"id": "E", "name": "E"}
+    ],
+    "ask": {"genres": ["Komödie", "Krimi"]}
+  },
+  "expect": ["A", "B", "C"]
+}

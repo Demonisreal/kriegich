@@ -1,0 +1,12 @@
+{
+  "fall": "Keine Folge fertig, aber eine unter Angefangenes",
+  "call": "progress",
+  "args": {
+    "titles": [
+      {"id": "A", "series": [10, 10], "resumed": true},
+      {"id": "B", "series": [10, 0], "resumed": true},
+      {"id": "C", "series": [0, 0], "resumed": true}
+    ]
+  },
+  "expect": ["started", "seen", "unseen"]
+}

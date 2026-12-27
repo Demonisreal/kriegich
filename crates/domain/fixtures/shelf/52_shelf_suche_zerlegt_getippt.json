@@ -1,0 +1,11 @@
+{
+  "fall": "Getippt zerlegt, im Titel nicht",
+  "call": "shelf",
+  "args": {
+    "titles": [
+      {"id": "A", "name": "\u00dcber Am\u00e9lie"}
+    ],
+    "ask": {"search": "u\u0308ber ame\u0301lie"}
+  },
+  "expect": ["A"]
+}

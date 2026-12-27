@@ -1,0 +1,16 @@
+{
+  "fall": "Vor 1980, ohne Jahr nicht",
+  "call": "shelf",
+  "args": {
+    "titles": [
+      {"id": "A", "name": "A", "year": 2020},
+      {"id": "B", "name": "B", "year": 2019},
+      {"id": "C", "name": "C", "year": 2010},
+      {"id": "D", "name": "D", "year": 1980},
+      {"id": "E", "name": "E", "year": 1979},
+      {"id": "F", "name": "F"}
+    ],
+    "ask": {"era": "older"}
+  },
+  "expect": ["E"]
+}

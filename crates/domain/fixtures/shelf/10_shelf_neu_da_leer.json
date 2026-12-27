@@ -1,0 +1,12 @@
+{
+  "fall": "Seit 31 Tagen nichts",
+  "call": "shelf",
+  "args": {
+    "titles": [
+      {"id": "A", "name": "Alt", "added": "2026-11-24T23:59:59"}
+    ],
+    "ask": {"show": "fresh"},
+    "today": "2026-12-25"
+  },
+  "expect": []
+}

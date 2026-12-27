@@ -1,0 +1,11 @@
+{
+  "fall": "U mit eigenem Umlautzeichen im Titel, ë bleibt e",
+  "call": "shelf",
+  "args": {
+    "titles": [
+      {"id": "A", "name": "U\u0308ber Noe\u0308l"}
+    ],
+    "ask": {"search": "\u00fcber noel"}
+  },
+  "expect": ["A"]
+}

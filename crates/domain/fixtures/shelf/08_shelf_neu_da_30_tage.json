@@ -1,0 +1,15 @@
+{
+  "fall": "Am 25.12. gehört der 25.11. dazu, der 24.11. nicht",
+  "call": "shelf",
+  "args": {
+    "titles": [
+      {"id": "A", "name": "Alt", "added": "2026-11-24T23:59:59"},
+      {"id": "B", "name": "Grenze", "added": "2026-11-25T00:00:00"},
+      {"id": "C", "name": "Heute", "added": "2026-12-25T09:00:00"},
+      {"id": "D", "name": "Ohne"}
+    ],
+    "ask": {"show": "fresh"},
+    "today": "2026-12-25"
+  },
+  "expect": ["C", "B"]
+}
