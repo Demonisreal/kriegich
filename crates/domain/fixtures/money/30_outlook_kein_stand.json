@@ -1,0 +1,21 @@
+{
+  "fall": "Keine Zahl, die Buchungen ab heute stehen trotzdem da",
+  "call": "outlook",
+  "args": {
+    "today": "2026-12-22",
+    "start_day": 31,
+    "balance": null,
+    "items": [
+      ["heute", "cost", 500, 1, "2026-11-22", null],
+      ["gestern", "cost", 500, 1, "2026-11-21", null],
+      ["strom", "cost", 7800, 1, "2026-10-28", null]
+    ],
+    "spends": [["a", "2026-12-21T12:00", 2340]]
+  },
+  "expect": {
+    "to": "2026-12-30",
+    "left": null,
+    "coming": [["2026-12-22", "heute"], ["2026-12-28", "strom"]],
+    "spent": 0
+  }
+}

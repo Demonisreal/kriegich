@@ -1,0 +1,12 @@
+{
+  "fall": "Im Februar 2027 der 28., danach wieder der 30.",
+  "call": "dues",
+  "args": {
+    "anchor": "2026-12-30",
+    "every_months": 1,
+    "end": null,
+    "from": "2027-01-01",
+    "to": "2027-03-31"
+  },
+  "expect": ["2027-01-30", "2027-02-28", "2027-03-30"]
+}

@@ -1,0 +1,13 @@
+{
+  "fall": "29.01. plus 1 Monat ist im Februar der 28.",
+  "call": "cancel",
+  "args": {
+    "today": "2027-01-29",
+    "term_end": "2027-02-28",
+    "notice": [1, "months"],
+    "renew_months": 0,
+    "end": null,
+    "keep_until": null
+  },
+  "expect": { "any_time": "2027-02-28" }
+}

@@ -1,0 +1,12 @@
+{
+  "fall": "from liegt nach to",
+  "call": "dues",
+  "args": {
+    "anchor": "2026-12-22",
+    "every_months": 1,
+    "end": null,
+    "from": "2026-12-31",
+    "to": "2026-12-22"
+  },
+  "expect": []
+}

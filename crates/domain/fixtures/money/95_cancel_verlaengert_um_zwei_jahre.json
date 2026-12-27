@@ -1,0 +1,18 @@
+{
+  "fall": "Alter Handyvertrag",
+  "call": "cancel",
+  "args": {
+    "today": "2027-01-05",
+    "term_end": "2027-01-31",
+    "notice": [3, "months"],
+    "renew_months": 24,
+    "end": null,
+    "keep_until": null
+  },
+  "expect": {
+    "by": "2028-10-31",
+    "ends": "2029-01-31",
+    "after": "2031-01-31",
+    "hint": false
+  }
+}

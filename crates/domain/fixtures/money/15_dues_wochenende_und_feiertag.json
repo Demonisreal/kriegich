@@ -1,0 +1,12 @@
+{
+  "fall": "26.12.2026 ist Samstag und Feiertag, der Tag bleibt",
+  "call": "dues",
+  "args": {
+    "anchor": "2026-11-26",
+    "every_months": 1,
+    "end": null,
+    "from": "2026-12-01",
+    "to": "2026-12-31"
+  },
+  "expect": ["2026-12-26"]
+}

@@ -1,0 +1,12 @@
+{
+  "fall": "endDay einen Tag vor der Buchung",
+  "call": "dues",
+  "args": {
+    "anchor": "2026-11-30",
+    "every_months": 1,
+    "end": "2027-01-29",
+    "from": "2026-12-01",
+    "to": "2027-06-30"
+  },
+  "expect": ["2026-12-30"]
+}

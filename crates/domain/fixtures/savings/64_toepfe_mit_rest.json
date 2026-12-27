@@ -1,0 +1,17 @@
+{
+  "fall": "Auch der Topf eines gelöschten Wunsches, leere nicht",
+  "call": "pots",
+  "args": {
+    "spends": [],
+    "steps": [
+      ["a", "buch", "2026-12-01T12:00", 4000, "account"],
+      ["b", "buch", "2026-12-05T12:00", -3000, "transfer:weg"],
+      ["c", "dose", "2026-12-06T12:00", 500, "other"],
+      ["d", "dose", "2026-12-07T12:00", -500, "other"]
+    ]
+  },
+  "expect": [
+    ["buch", 1000],
+    ["weg", 3000]
+  ]
+}

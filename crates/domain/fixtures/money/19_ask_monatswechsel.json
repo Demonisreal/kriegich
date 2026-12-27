@@ -1,0 +1,18 @@
+{
+  "fall": "Freitag, 29.01.: Das Gehalt vom Sonntag kann schon da sein",
+  "call": "ask",
+  "args": {
+    "day": "2027-01-29",
+    "items": [
+      ["gehalt", "income", 200000, 1, "2026-12-31", null],
+      ["miete", "cost", 60000, 1, "2026-12-01", null],
+      ["strom", "cost", 7800, 1, "2026-12-28", null]
+    ],
+    "spends": []
+  },
+  "expect": {
+    "recent": [["2027-01-28", "strom"]],
+    "early": [["2027-01-31", "gehalt"]],
+    "spends": []
+  }
+}

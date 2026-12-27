@@ -1,0 +1,20 @@
+{
+  "fall": "Stand um 23:55, Mitternacht trennt Buchungen, die Uhrzeit Ausgaben",
+  "call": "outlook",
+  "args": {
+    "today": "2026-12-22",
+    "start_day": 31,
+    "balance": { "at": "2026-12-20T23:55", "cents": 64000 },
+    "items": [
+      ["am_20", "cost", 100, 1, "2026-11-20", null],
+      ["am_21", "cost", 200, 1, "2026-11-21", null]
+    ],
+    "spends": [["gleichzeitig", "2026-12-20T23:55", 1000], ["nachts", "2026-12-21T00:10", 2000]]
+  },
+  "expect": {
+    "to": "2026-12-30",
+    "left": 61800,
+    "coming": [["2026-12-21", "am_21"]],
+    "spent": 2000
+  }
+}

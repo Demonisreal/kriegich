@@ -1,0 +1,20 @@
+{
+  "fall": "Derselbe Stand am 05.02., das Ende bleibt",
+  "call": "outlook",
+  "args": {
+    "today": "2027-02-05",
+    "start_day": 31,
+    "balance": { "at": "2027-01-29T12:00", "cents": 230000, "early": [["2027-01-31", "gehalt"]] },
+    "items": [
+      ["gehalt", "income", 200000, 1, "2026-10-31", null],
+      ["miete", "cost", 60000, 1, "2026-10-01", null]
+    ],
+    "spends": []
+  },
+  "expect": {
+    "to": "2027-02-27",
+    "left": 170000,
+    "coming": [["2027-02-01", "miete"]],
+    "spent": 0
+  }
+}

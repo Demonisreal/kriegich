@@ -1,0 +1,8 @@
+{
+  "fall": "Auch unter null abgerundet: -12,30 € wird zu 13 € fehlen",
+  "call": "whole_euros",
+  "args": {
+    "cents": [52361, 54701, -1230, -1300, -30, 99, 0, 100]
+  },
+  "expect": [523, 547, -13, -13, -1, 0, 0, 1]
+}

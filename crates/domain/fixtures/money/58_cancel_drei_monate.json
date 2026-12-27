@@ -1,0 +1,13 @@
+{
+  "fall": "Vom 31.03. drei Monate zurück",
+  "call": "cancel",
+  "args": {
+    "today": "2026-12-22",
+    "term_end": "2027-03-31",
+    "notice": [3, "months"],
+    "renew_months": 12,
+    "end": null,
+    "keep_until": null
+  },
+  "expect": { "by": "2026-12-31", "ends": "2027-03-31", "after": "2028-03-31", "hint": true }
+}

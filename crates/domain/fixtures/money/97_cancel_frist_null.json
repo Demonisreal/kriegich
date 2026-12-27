@@ -1,0 +1,13 @@
+{
+  "fall": "Bis zum letzten Tag der Laufzeit",
+  "call": "cancel",
+  "args": {
+    "today": "2026-12-22",
+    "term_end": "2026-12-22",
+    "notice": [0, "days"],
+    "renew_months": 12,
+    "end": null,
+    "keep_until": null
+  },
+  "expect": { "by": "2026-12-22", "ends": "2026-12-22", "after": "2027-12-22", "hint": true }
+}

@@ -1,0 +1,12 @@
+{
+  "fall": "0 Monate gibt es nicht, zählt wie monatlich",
+  "call": "dues",
+  "args": {
+    "anchor": "2026-12-22",
+    "every_months": 0,
+    "end": null,
+    "from": "2026-12-22",
+    "to": "2027-02-28"
+  },
+  "expect": ["2026-12-22", "2027-01-22", "2027-02-22"]
+}

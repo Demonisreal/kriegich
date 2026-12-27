@@ -1,0 +1,9 @@
+{
+  "fall": "Rückt auf den nächsten normalen Tag",
+  "call": "cancel_pings",
+  "args": {
+    "last_days": ["2026-12-31"],
+    "silent": ["2026-12-17", "2026-12-18"]
+  },
+  "expect": ["2026-12-19", "2026-12-28"]
+}

@@ -1,0 +1,21 @@
+{
+  "fall": "Dieselbe Buchung zählt nur einmal",
+  "call": "outlook",
+  "args": {
+    "today": "2026-12-22",
+    "start_day": 31,
+    "balance": {
+      "at": "2026-12-20T10:00",
+      "cents": 64000,
+      "open": [["2026-12-23", "handy"], ["2026-12-23", "handy"]]
+    },
+    "items": [["handy", "cost", 1499, 1, "2026-10-23", null]],
+    "spends": []
+  },
+  "expect": {
+    "to": "2026-12-30",
+    "left": 62501,
+    "coming": [["2026-12-23", "handy"]],
+    "spent": 0
+  }
+}

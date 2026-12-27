@@ -1,0 +1,28 @@
+{
+  "fall": "Beginn 28: der Strom gehört schon zum nächsten Monat",
+  "call": "buy_today",
+  "args": {
+    "today": "2026-12-22",
+    "start_day": 28,
+    "balance": { "at": "2026-12-20T12:00", "cents": 64000 },
+    "items": [
+      ["gehalt", "income", 200000, 1, "2026-10-31", null],
+      ["miete", "cost", 60000, 1, "2026-10-01", null],
+      ["garage", "cost", 12000, 1, "2026-10-01", null],
+      ["strom", "cost", 7800, 1, "2026-10-28", null],
+      ["handy", "cost", 1499, 1, "2026-10-23", null]
+    ],
+    "spends": [["gestern", "2026-12-21T12:00", 2340]],
+    "daily": 2500,
+    "keep": 10000,
+    "wishes": [["w", 15000, 0]],
+    "buy": "w"
+  },
+  "expect": {
+    "left": 60161,
+    "left_after": 45161,
+    "lowest": 14701,
+    "afterwards": "enough",
+    "moved": []
+  }
+}

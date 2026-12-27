@@ -1,0 +1,16 @@
+{
+  "fall": "Zwei Abschnitte mit 27 Tagen reichen nicht",
+  "call": "daily",
+  "args": {
+    "today": "2026-12-22",
+    "stands": [
+      { "at": "2026-11-01T12:00", "cents": 90000 },
+      { "at": "2026-11-15T12:00", "cents": 60000 },
+      { "at": "2026-11-28T12:00", "cents": 30000 }
+    ],
+    "items": [],
+    "spends": [],
+    "bought": []
+  },
+  "expect": null
+}

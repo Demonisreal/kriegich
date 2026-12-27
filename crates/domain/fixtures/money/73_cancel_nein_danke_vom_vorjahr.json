@@ -1,0 +1,13 @@
+{
+  "fall": "Zur nächsten Frist kommt der Hinweis wieder",
+  "call": "cancel",
+  "args": {
+    "today": "2027-12-10",
+    "term_end": "2027-01-31",
+    "notice": [1, "months"],
+    "renew_months": 12,
+    "end": null,
+    "keep_until": "2026-12-31"
+  },
+  "expect": { "by": "2027-12-31", "ends": "2028-01-31", "after": "2029-01-31", "hint": true }
+}

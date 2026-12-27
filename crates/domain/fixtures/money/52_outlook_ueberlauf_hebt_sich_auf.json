@@ -1,0 +1,20 @@
+{
+  "fall": "Die Zwischensumme darf größer sein als das Ergebnis",
+  "call": "outlook",
+  "args": {
+    "today": "2026-12-22",
+    "start_day": 31,
+    "balance": { "at": "2026-12-22T10:00", "cents": 9223372036854775807 },
+    "items": [
+      ["a", "income", 9223372036854775807, 1, "2026-12-23", null],
+      ["b", "cost", 9223372036854775807, 1, "2026-12-24", null]
+    ],
+    "spends": []
+  },
+  "expect": {
+    "to": "2026-12-30",
+    "left": 9223372036854775807,
+    "coming": [["2026-12-23", "a"], ["2026-12-24", "b"]],
+    "spent": 0
+  }
+}

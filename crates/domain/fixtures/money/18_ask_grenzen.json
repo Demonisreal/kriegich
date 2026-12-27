@@ -1,0 +1,28 @@
+{
+  "fall": "5 Tage zurück und heute, Eingänge 4 Tage voraus, Ausgaben 3 Tage",
+  "call": "ask",
+  "args": {
+    "day": "2026-12-22",
+    "items": [
+      ["vor_6", "cost", 100, 1, "2026-11-16", null],
+      ["vor_5", "cost", 100, 1, "2026-11-17", null],
+      ["heute", "cost", 100, 1, "2026-11-22", null],
+      ["eingang_heute", "income", 100, 1, "2026-11-22", null],
+      ["abgang_morgen", "cost", 100, 1, "2026-11-23", null],
+      ["eingang_morgen", "income", 100, 1, "2026-11-23", null],
+      ["eingang_in_4", "income", 100, 1, "2026-11-26", null],
+      ["eingang_in_5", "income", 100, 1, "2026-11-27", null]
+    ],
+    "spends": [
+      ["vor_4", "2026-12-18T23:59", 100],
+      ["vor_3", "2026-12-19T00:00", 100],
+      ["heute", "2026-12-22T09:15", 100],
+      ["morgen", "2026-12-23T00:00", 100]
+    ]
+  },
+  "expect": {
+    "recent": [["2026-12-17", "vor_5"], ["2026-12-22", "eingang_heute"], ["2026-12-22", "heute"]],
+    "early": [["2026-12-23", "eingang_morgen"], ["2026-12-26", "eingang_in_4"]],
+    "spends": ["vor_3", "heute"]
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "fall": "Nichts zu melden",
+  "call": "cancel_pings",
+  "args": {
+    "last_days": [],
+    "silent": []
+  },
+  "expect": []
+}

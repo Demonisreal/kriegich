@@ -1,0 +1,29 @@
+{
+  "fall": "Der letzte Stand bis 3 Tage nach dem Schritt, sonst der vom selben Tag",
+  "call": "stand_to_ask",
+  "args": {
+    "stands": [
+      { "at": "2026-12-10T09:00", "cents": 100 },
+      { "at": "2026-12-22T18:00", "cents": 100 },
+      { "at": "2026-12-22T08:00", "cents": 100 }
+    ],
+    "days": [
+      "2026-12-09",
+      "2026-12-10",
+      "2026-12-18",
+      "2026-12-19",
+      "2026-12-21",
+      "2026-12-22",
+      "2026-12-23"
+    ]
+  },
+  "expect": [
+    null,
+    0,
+    null,
+    1,
+    1,
+    1,
+    null
+  ]
+}

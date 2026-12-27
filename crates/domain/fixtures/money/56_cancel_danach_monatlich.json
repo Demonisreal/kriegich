@@ -1,0 +1,13 @@
+{
+  "fall": "Erste Laufzeit, danach monatlich kündbar",
+  "call": "cancel",
+  "args": {
+    "today": "2026-12-22",
+    "term_end": "2027-01-31",
+    "notice": [1, "months"],
+    "renew_months": 0,
+    "end": null,
+    "keep_until": null
+  },
+  "expect": { "by": "2026-12-31", "ends": "2027-01-31", "after": "monthly", "hint": true }
+}

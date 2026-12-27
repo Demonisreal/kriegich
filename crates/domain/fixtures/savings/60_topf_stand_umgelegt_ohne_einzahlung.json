@@ -1,0 +1,16 @@
+{
+  "fall": "Aus einem leeren Topf kommt auch im anderen nichts an",
+  "call": "pot",
+  "args": {
+    "spends": [["kauf", "2026-12-22T12:00", 4000]],
+    "steps": [
+      ["ein", "w", "2026-12-01T12:00", 1000, "account"],
+      ["um", "w", "2026-12-05T12:00", -4000, "transfer:x"]
+    ],
+    "wishes": ["w", "x"]
+  },
+  "expect": [
+    0,
+    1000
+  ]
+}

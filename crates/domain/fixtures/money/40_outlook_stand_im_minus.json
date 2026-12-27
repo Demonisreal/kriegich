@@ -1,0 +1,17 @@
+{
+  "fall": "Ein Minus auf dem Konto ist erlaubt",
+  "call": "outlook",
+  "args": {
+    "today": "2026-12-22",
+    "start_day": 31,
+    "balance": { "at": "2026-12-22T10:00", "cents": -5000 },
+    "items": [["handy", "cost", 1499, 1, "2026-10-23", null]],
+    "spends": []
+  },
+  "expect": {
+    "to": "2026-12-30",
+    "left": -6499,
+    "coming": [["2026-12-23", "handy"]],
+    "spent": 0
+  }
+}

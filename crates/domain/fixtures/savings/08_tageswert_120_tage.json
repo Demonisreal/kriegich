@@ -1,0 +1,17 @@
+{
+  "fall": "Ein Stand von vor 121 Tagen zählt nicht",
+  "call": "daily",
+  "args": {
+    "today": "2026-12-22",
+    "stands": [
+      { "at": "2026-08-23T12:00", "cents": 900000 },
+      { "at": "2026-08-24T12:00", "cents": 300000 },
+      { "at": "2026-09-13T12:00", "cents": 280000 },
+      { "at": "2026-10-03T12:00", "cents": 260000 }
+    ],
+    "items": [],
+    "spends": [],
+    "bought": []
+  },
+  "expect": 1000
+}

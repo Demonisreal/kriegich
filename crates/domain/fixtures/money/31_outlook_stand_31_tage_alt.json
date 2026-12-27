@@ -1,0 +1,25 @@
+{
+  "fall": "21.11. bis 22.12. sind 31 Tage",
+  "call": "outlook",
+  "args": {
+    "today": "2026-12-22",
+    "start_day": 31,
+    "balance": { "at": "2026-11-21T08:00", "cents": 100000 },
+    "items": [
+      ["handy", "cost", 1499, 1, "2026-10-23", null],
+      ["strom", "cost", 7800, 1, "2026-10-28", null]
+    ],
+    "spends": []
+  },
+  "expect": {
+    "to": "2026-12-30",
+    "left": 81402,
+    "coming": [
+      ["2026-11-23", "handy"],
+      ["2026-11-28", "strom"],
+      ["2026-12-23", "handy"],
+      ["2026-12-28", "strom"]
+    ],
+    "spent": 0
+  }
+}

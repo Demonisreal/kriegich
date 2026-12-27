@@ -1,0 +1,13 @@
+{
+  "fall": "Im Monat eingetragen, am Tag gerechnet",
+  "call": "per_day",
+  "args": {
+    "cents": [30000, 50000, 90000, 0]
+  },
+  "expect": [
+    986,
+    1643,
+    2957,
+    0
+  ]
+}

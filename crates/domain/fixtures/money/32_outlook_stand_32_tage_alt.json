@@ -1,0 +1,20 @@
+{
+  "fall": "Zu alt, keine Zahl",
+  "call": "outlook",
+  "args": {
+    "today": "2026-12-22",
+    "start_day": 31,
+    "balance": { "at": "2026-11-20T23:59", "cents": 100000 },
+    "items": [
+      ["handy", "cost", 1499, 1, "2026-10-23", null],
+      ["strom", "cost", 7800, 1, "2026-10-28", null]
+    ],
+    "spends": []
+  },
+  "expect": {
+    "to": "2026-12-30",
+    "left": null,
+    "coming": [["2026-12-23", "handy"], ["2026-12-28", "strom"]],
+    "spent": 0
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "fall": "Der Bon ist 5 € kleiner, die 5 € bleiben im Topf",
+  "call": "pot",
+  "args": {
+    "spends": [["kauf", "2026-12-22T12:00", 3500]],
+    "steps": [
+      ["ein", "w", "2026-12-01T12:00", 4000, "account"],
+      ["s", "w", "2026-12-22T12:00", -4000, "purchase:kauf"]
+    ],
+    "wishes": ["w"]
+  },
+  "expect": [
+    500
+  ]
+}

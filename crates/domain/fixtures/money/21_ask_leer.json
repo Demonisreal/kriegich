@@ -1,0 +1,14 @@
+{
+  "fall": "Weder Posten noch Ausgaben",
+  "call": "ask",
+  "args": {
+    "day": "2026-12-22",
+    "items": [],
+    "spends": []
+  },
+  "expect": {
+    "recent": [],
+    "early": [],
+    "spends": []
+  }
+}

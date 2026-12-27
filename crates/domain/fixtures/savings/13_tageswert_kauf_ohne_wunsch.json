@@ -1,0 +1,20 @@
+{
+  "fall": "Der Topf-Anteil weist die Zahlung als Kauf aus",
+  "call": "daily",
+  "args": {
+    "today": "2026-12-22",
+    "stands": [
+      { "at": "2026-10-02T12:00", "cents": 500000 },
+      { "at": "2026-10-26T12:00", "cents": 454400 },
+      { "at": "2026-11-27T12:00", "cents": 369400 }
+    ],
+    "items": [],
+    "spends": [["kauf", "2026-11-15T12:00", 9000]],
+    "bought": [],
+    "steps": [
+      ["a", "w", "2026-10-01T12:00", 4000, "account"],
+      ["c", "w", "2026-11-15T12:00", -4000, "purchase:kauf"]
+    ]
+  },
+  "expect": 2500
+}

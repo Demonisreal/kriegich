@@ -1,0 +1,12 @@
+{
+  "fall": "Alle 3 Monate über den Jahreswechsel",
+  "call": "dues",
+  "args": {
+    "anchor": "2026-11-15",
+    "every_months": 3,
+    "end": null,
+    "from": "2026-11-16",
+    "to": "2027-06-01"
+  },
+  "expect": ["2027-02-15", "2027-05-15"]
+}

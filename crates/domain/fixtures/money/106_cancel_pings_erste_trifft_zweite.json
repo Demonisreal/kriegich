@@ -1,0 +1,9 @@
+{
+  "fall": "3 Tage vor dem 31.12. sind 14 vor dem 11.01.",
+  "call": "cancel_pings",
+  "args": {
+    "last_days": ["2026-12-31", "2027-01-11"],
+    "silent": []
+  },
+  "expect": ["2026-12-17", "2026-12-28", "2027-01-08"]
+}

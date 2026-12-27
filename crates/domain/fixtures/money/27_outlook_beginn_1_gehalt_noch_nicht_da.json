@@ -1,0 +1,17 @@
+{
+  "fall": "Beginn 1, noch nicht da: kommt dazu",
+  "call": "outlook",
+  "args": {
+    "today": "2027-01-29",
+    "start_day": 1,
+    "balance": { "at": "2027-01-29T12:00", "cents": 30000 },
+    "items": [["gehalt", "income", 200000, 1, "2026-10-31", null]],
+    "spends": []
+  },
+  "expect": {
+    "to": "2027-01-31",
+    "left": 230000,
+    "coming": [["2027-01-31", "gehalt"]],
+    "spent": 0
+  }
+}

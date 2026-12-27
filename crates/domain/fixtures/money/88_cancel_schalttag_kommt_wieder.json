@@ -1,0 +1,18 @@
+{
+  "fall": "Vom ersten Ende aus gezählt ist es 2032 wieder der 29.",
+  "call": "cancel",
+  "args": {
+    "today": "2031-03-01",
+    "term_end": "2028-02-29",
+    "notice": [1, "months"],
+    "renew_months": 12,
+    "end": null,
+    "keep_until": null
+  },
+  "expect": {
+    "by": "2032-01-29",
+    "ends": "2032-02-29",
+    "after": "2033-02-28",
+    "hint": false
+  }
+}

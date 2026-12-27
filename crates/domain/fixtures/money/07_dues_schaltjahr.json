@@ -1,0 +1,12 @@
+{
+  "fall": "2028 hat der Februar 29 Tage",
+  "call": "dues",
+  "args": {
+    "anchor": "2028-01-31",
+    "every_months": 1,
+    "end": null,
+    "from": "2028-02-01",
+    "to": "2028-03-31"
+  },
+  "expect": ["2028-02-29", "2028-03-31"]
+}

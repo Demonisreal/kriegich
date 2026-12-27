@@ -1,0 +1,13 @@
+{
+  "fall": "02.01. plus 14 Tage ist einen Tag zu spät für den 15.",
+  "call": "cancel",
+  "args": {
+    "today": "2027-01-02",
+    "term_end": "2027-01-15",
+    "notice": [2, "weeks"],
+    "renew_months": 0,
+    "end": null,
+    "keep_until": null
+  },
+  "expect": { "any_time": "2027-02-15" }
+}
