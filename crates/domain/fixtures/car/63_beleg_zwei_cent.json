@@ -1,0 +1,12 @@
+{
+  "fall": "Zwei Cent daneben",
+  "call": "fuel_on",
+  "args": {
+    "lines": [["DIESEL 40,00 L 1,750", "goods", 7002]]
+  },
+  "expect": [
+    0,
+    7002,
+    null
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "fall": "Ein Eingang ist keine Zahlung",
+  "call": "same_spend",
+  "args": {
+    "cents": 14800,
+    "day": "2027-03-13",
+    "spends": [
+      ["bon", "2026-12-03T18:20", 7299],
+      ["bon", "2026-12-03T18:20", 7000],
+      ["hand", "2026-12-05T12:00", 7000]
+    ],
+    "items": [["steuer", "income", 14800, 12, "2026-03-15", null]],
+    "taken": []
+  },
+  "expect": null
+}

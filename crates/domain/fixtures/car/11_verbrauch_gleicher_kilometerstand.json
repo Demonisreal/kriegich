@@ -1,0 +1,18 @@
+{
+  "fall": "Nachgetankt ohne zu fahren",
+  "call": "usage",
+  "args": {
+    "today": "2026-12-22",
+    "fills": [
+      ["a", "2026-11-01", 1000, 30000, true, false, null],
+      ["b", "2026-11-10", 1400, 28000, true, false, null],
+      ["c", "2026-11-11", 1400, 2000, true, false, null],
+      ["d", "2026-11-20", 1800, 26000, true, false, null]
+    ]
+  },
+  "expect": {
+    "average": 70,
+    "last": 70,
+    "odd": []
+  }
+}

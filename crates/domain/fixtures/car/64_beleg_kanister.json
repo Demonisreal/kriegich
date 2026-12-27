@@ -1,0 +1,12 @@
+{
+  "fall": "Weniger als 5 Liter, drei Nachkommastellen",
+  "call": "fuel_on",
+  "args": {
+    "lines": [["BENZIN 1,799 EUR/L 4,500 L", "goods", 810]]
+  },
+  "expect": [
+    0,
+    810,
+    4500
+  ]
+}

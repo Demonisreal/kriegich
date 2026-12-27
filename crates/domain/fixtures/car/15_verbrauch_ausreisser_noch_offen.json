@@ -1,0 +1,18 @@
+{
+  "fall": "Ohne spätere Stände wird nach dem Ausreißer gefragt",
+  "call": "usage",
+  "args": {
+    "today": "2026-12-22",
+    "fills": [
+      ["a", "2026-10-03", 41000, 40000, true, false, 7196],
+      ["b", "2026-10-20", 41350, 15000, false, false, 2699],
+      ["c", "2026-11-08", 41700, 34000, true, false, 6117],
+      ["d", "2026-11-28", 424000, 38000, true, false, null]
+    ]
+  },
+  "expect": {
+    "average": 70,
+    "last": 70,
+    "odd": ["d"]
+  }
+}

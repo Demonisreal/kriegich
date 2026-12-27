@@ -1,0 +1,9 @@
+{
+  "fall": "Ohne Fristen keine Meldung",
+  "call": "car_pings",
+  "args": {
+    "last_days": [],
+    "silent": []
+  },
+  "expect": []
+}

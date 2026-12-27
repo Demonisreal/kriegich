@@ -1,0 +1,19 @@
+{
+  "fall": "Unter 2 und über 30 Liter zählen nicht, genau 2 und 30 schon",
+  "call": "usage",
+  "args": {
+    "today": "2026-12-22",
+    "fills": [
+      ["a", "2026-11-01", 0, 1, true, false, null],
+      ["b", "2026-11-02", 1000, 19999, true, false, null],
+      ["c", "2026-11-03", 2000, 300001, true, false, null],
+      ["d", "2026-11-04", 3000, 20000, true, false, null],
+      ["e", "2026-11-05", 4000, 300000, true, false, null]
+    ]
+  },
+  "expect": {
+    "average": 160,
+    "last": 300,
+    "odd": ["b", "c"]
+  }
+}

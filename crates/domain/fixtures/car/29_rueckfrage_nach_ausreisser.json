@@ -1,0 +1,16 @@
+{
+  "fall": "Verglichen wird ohne den Ausreißer",
+  "call": "doubt",
+  "args": {
+    "today": "2026-12-22",
+    "fills": [
+      ["a", "2026-10-03", 41000, 40000, true, false, 7196],
+      ["b", "2026-10-20", 41350, 15000, false, false, 2699],
+      ["c", "2026-11-08", 424000, 34000, true, false, null],
+      ["d", "2026-11-28", 42400, 38000, true, false, null],
+      ["e", "2026-12-19", 43000, 40200, true, false, 6608]
+    ],
+    "new": ["n", "2026-12-22", 43500, 34000, true, false, null]
+  },
+  "expect": null
+}

@@ -1,0 +1,16 @@
+{
+  "fall": "Die Strecke steht da, ein Schnitt noch nicht",
+  "call": "usage",
+  "args": {
+    "today": "2026-12-22",
+    "fills": [
+      ["a", "2026-12-01", 1000, 30000, true, false, null],
+      ["b", "2026-12-10", 1299, 20000, true, false, null]
+    ]
+  },
+  "expect": {
+    "average": null,
+    "last": 67,
+    "odd": []
+  }
+}

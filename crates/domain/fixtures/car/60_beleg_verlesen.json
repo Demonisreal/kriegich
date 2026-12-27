@@ -1,0 +1,12 @@
+{
+  "fall": "1,74 passt nicht, es bleibt der Betrag",
+  "call": "fuel_on",
+  "args": {
+    "lines": [["SUPER E10 40,00 L x 1,74 EUR/L 70,00", "goods", 7000]]
+  },
+  "expect": [
+    0,
+    7000,
+    null
+  ]
+}

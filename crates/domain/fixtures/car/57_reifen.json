@@ -1,0 +1,34 @@
+{
+  "fall": "1. Oktober bis 30. November und vier Wochen ab Ostersonntag",
+  "call": "tires",
+  "args": {
+    "rows": [
+      ["2026-09-30", false],
+      ["2026-10-01", false],
+      ["2026-11-30", false],
+      ["2026-12-01", false],
+      ["2026-10-01", true],
+      ["2026-10-01", null],
+      ["2027-03-27", true],
+      ["2027-03-28", true],
+      ["2027-04-24", true],
+      ["2027-04-25", true],
+      ["2027-03-28", false],
+      ["2027-03-28", null]
+    ]
+  },
+  "expect": [
+    null,
+    "winter",
+    "winter",
+    null,
+    null,
+    "winter",
+    null,
+    "summer",
+    "summer",
+    null,
+    null,
+    "summer"
+  ]
+}

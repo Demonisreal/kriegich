@@ -1,0 +1,11 @@
+{
+  "fall": "299 km reichen auch nicht",
+  "call": "service",
+  "args": {
+    "today": "2026-12-22",
+    "day": null,
+    "km": 45000,
+    "km_read": [["2026-10-03", 41000], ["2026-12-19", 41299]]
+  },
+  "expect": null
+}

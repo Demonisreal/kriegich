@@ -1,0 +1,12 @@
+{
+  "fall": "Die erste rückt weiter, die zweite kommt trotzdem",
+  "call": "car_pings",
+  "args": {
+    "last_days": ["2027-03-31"],
+    "silent": ["2027-03-03", "2027-03-04", "2027-03-21"]
+  },
+  "expect": [
+    "2027-03-05",
+    "2027-03-21"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "fall": "Noch nichts eingetragen",
+  "call": "usage",
+  "args": {
+    "today": "2026-12-22",
+    "fills": []
+  },
+  "expect": {
+    "average": null,
+    "last": null,
+    "odd": []
+  }
+}

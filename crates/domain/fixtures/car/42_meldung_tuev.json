@@ -1,0 +1,12 @@
+{
+  "fall": "28 und 10 Tage vorher",
+  "call": "car_pings",
+  "args": {
+    "last_days": ["2027-03-31"],
+    "silent": []
+  },
+  "expect": [
+    "2027-03-03",
+    "2027-03-21"
+  ]
+}

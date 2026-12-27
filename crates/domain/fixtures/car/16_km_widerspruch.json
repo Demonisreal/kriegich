@@ -1,0 +1,14 @@
+{
+  "fall": "Welcher Stand stimmt: gefragt wird gegen den vorigen",
+  "call": "km_conflict",
+  "args": {
+    "km_read": [["2026-12-19", 43000], ["2026-11-28", 424000]],
+    "new": [["2026-12-22", 43500], ["2026-12-22", 42900], ["2026-12-01", 43000], ["2026-11-01", 100]]
+  },
+  "expect": [
+    1,
+    1,
+    1,
+    null
+  ]
+}

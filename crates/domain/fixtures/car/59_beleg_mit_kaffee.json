@@ -1,0 +1,12 @@
+{
+  "fall": "Es zählt die Kraftstoffzeile, nicht die Summe",
+  "call": "fuel_on",
+  "args": {
+    "lines": [["KAFFEE GROSS 2,99", "goods", 299], ["*DIESEL 40,00L 1,750€/L", "goods", 7000]]
+  },
+  "expect": [
+    1,
+    7000,
+    40000
+  ]
+}

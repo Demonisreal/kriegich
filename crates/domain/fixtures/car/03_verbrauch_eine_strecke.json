@@ -1,0 +1,17 @@
+{
+  "fall": "Bis zur Teilfüllung mit Liter aus beiden",
+  "call": "usage",
+  "args": {
+    "today": "2026-12-22",
+    "fills": [
+      ["a", "2026-10-03", 41000, 40000, true, false, 7196],
+      ["b", "2026-10-20", 41350, 15000, false, false, 2699],
+      ["c", "2026-11-08", 41700, 34000, true, false, 6117]
+    ]
+  },
+  "expect": {
+    "average": 70,
+    "last": 70,
+    "odd": []
+  }
+}

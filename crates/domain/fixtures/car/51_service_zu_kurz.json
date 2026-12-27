@@ -1,0 +1,11 @@
+{
+  "fall": "29 Tage reichen für keine Schätzung",
+  "call": "service",
+  "args": {
+    "today": "2026-12-22",
+    "day": null,
+    "km": 45000,
+    "km_read": [["2026-11-20", 41000], ["2026-12-19", 43000]]
+  },
+  "expect": null
+}

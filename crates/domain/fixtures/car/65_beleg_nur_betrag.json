@@ -1,0 +1,12 @@
+{
+  "fall": "Ohne Liter auf dem Beleg",
+  "call": "fuel_on",
+  "args": {
+    "lines": [["KRAFTSTOFF", "goods", 5000]]
+  },
+  "expect": [
+    0,
+    5000,
+    null
+  ]
+}

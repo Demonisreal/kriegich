@@ -1,0 +1,22 @@
+{
+  "fall": "Buchungstag eines festen Postens",
+  "call": "same_spend",
+  "args": {
+    "cents": 14800,
+    "day": "2027-03-13",
+    "spends": [
+      ["bon", "2026-12-03T18:20", 7299],
+      ["bon", "2026-12-03T18:20", 7000],
+      ["hand", "2026-12-05T12:00", 7000]
+    ],
+    "items": [
+      ["versicherung", "cost", 62000, 12, "2026-01-01", null],
+      ["steuer", "cost", 14800, 12, "2026-03-15", null]
+    ],
+    "taken": []
+  },
+  "expect": [
+    "2027-03-15",
+    "steuer"
+  ]
+}

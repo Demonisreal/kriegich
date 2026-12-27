@@ -1,0 +1,13 @@
+{
+  "fall": "Super-Angebot, AdBlue, Rabatt und Wasser sind kein Kraftstoff",
+  "call": "fuel_on",
+  "args": {
+    "lines": [
+      ["SUPER MIX NÜSSE 1,99", "goods", 199],
+      ["ADBLUE 10,00 L x 0,899", "goods", 899],
+      ["DIESEL RABATT", "discount", -100],
+      ["WASSER 6X1,5L 2,99", "goods", 299]
+    ]
+  },
+  "expect": null
+}

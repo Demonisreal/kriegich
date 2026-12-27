@@ -1,0 +1,27 @@
+{
+  "fall": "Beendeter Posten und abgelaufene Reparatur zählen nicht mehr, am letzten Tag schon",
+  "call": "monthly",
+  "args": {
+    "today": "2026-12-22",
+    "items": [
+      ["a", "cost", 500, 1, "2026-01-01", "2026-12-22"],
+      ["b", "cost", 900, 1, "2026-01-01", "2026-12-21"],
+      ["c", "income", 900, 1, "2026-01-01", null]
+    ],
+    "fills": [],
+    "jobs": [
+      ["repair", "2025-12-22", 12000, null],
+      ["repair", "2025-12-23", 12000, null],
+      ["repair", "2026-12-23", 12000, null]
+    ],
+    "km": []
+  },
+  "expect": {
+    "parts": [["a", 500], ["repair", 1000]],
+    "fixed": 500,
+    "total": 1500,
+    "about": null,
+    "per_km": null,
+    "unpriced": 0
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "fall": "Ein späterer Stand reicht, bei Gleichstand gilt der kleinere",
+  "call": "service",
+  "args": {
+    "today": "2026-12-22",
+    "day": null,
+    "km": 45000,
+    "km_read": [["2026-10-03", 41000], ["2026-11-28", 424000], ["2026-12-19", 43000]]
+  },
+  "expect": [
+    "2027-03-06",
+    false
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "fall": "Die erste Füllung",
+  "call": "doubt",
+  "args": {
+    "today": "2026-12-22",
+    "fills": [],
+    "new": ["n", "2026-12-22", 43500, 20000, true, false, null]
+  },
+  "expect": null
+}

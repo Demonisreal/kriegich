@@ -1,0 +1,12 @@
+{
+  "fall": "44,00 statt 40,00",
+  "call": "fuel_on",
+  "args": {
+    "lines": [["Super 44,00 l x 1,750 70,00", "goods", 7000]]
+  },
+  "expect": [
+    0,
+    7000,
+    null
+  ]
+}

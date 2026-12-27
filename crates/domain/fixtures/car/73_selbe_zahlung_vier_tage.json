@@ -1,0 +1,16 @@
+{
+  "fall": "Vier Tage nicht mehr",
+  "call": "same_spend",
+  "args": {
+    "cents": 7000,
+    "day": "2026-11-29",
+    "spends": [
+      ["bon", "2026-12-03T18:20", 7299],
+      ["bon", "2026-12-03T18:20", 7000],
+      ["hand", "2026-12-05T12:00", 7000]
+    ],
+    "items": [],
+    "taken": []
+  },
+  "expect": null
+}
