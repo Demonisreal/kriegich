@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ring_ground">#121214</color>
+    <color name="icon_ground">#FF8A4C</color>
+    <color name="info_ground">#FFFFFF</color>
+    <color name="info_ink">#16161A</color>
+</resources>

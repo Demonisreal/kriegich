@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="update_browser">Update im Browser</string>
+    <string name="health_info_title">Deine Gesundheitswerte in Kriegich</string>
+    <string name="health_info_text">Kriegich liest aus Health Connect nur, was du erlaubst:\n\nSchlaf: wann er anfing und endete und wann du wach warst.\nPuls: Schnitte über je 15 Minuten und im Training, gespeichert je Stunde und je Training.\nSauerstoff: die Messungen, gespeichert als eine Zahl je Nacht.\nTraining: Art, Beginn und Ende, keine Route.\nSchritte: die Zahl je Tag.\n\nDamit füllt Kriegich Schlaftagebuch und Verlauf, die Seite „Puls und Bewegung“ und die Bergtour.\n\nAlles liegt verschlüsselt auf diesem Handy. Puls, Sauerstoff und Training verlassen es nur in deiner Sicherung oder in einem PDF, das du selbst teilst. Schlaf und Schritte gehen sonst nur auf deinen eigenen Server, falls einer eingerichtet ist.\n\nKriegich schreibt nichts in Health Connect.</string>
+    <string name="health_origin" translatable="false">com.sec.android.app.shealth</string>
+</resources>

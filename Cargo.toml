@@ -1,0 +1,14 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/domain",
+    "crates/app_bridge",
+    "crates/vision",
+    "crates/api_types",
+    "crates/seal",
+    "crates/db",
+    "crates/api",
+]
+
+[profile.dev.package."*"]
+opt-level = 3

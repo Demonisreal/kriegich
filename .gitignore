@@ -1,0 +1,9 @@
+/target
+/secrets
+.env
+.env.*
+!.env.example
+# Straßendateien zeigen eine echte Gegend
+*.kwg
+*.pbf
+!/crates/domain/fixtures/walks/beispiel.kwg
