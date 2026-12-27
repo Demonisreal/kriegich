@@ -1,0 +1,10 @@
+{
+  "fall": "ab dem heutigen Gesamt",
+  "call": "choose",
+  "args": {
+    "book": { "days": [["2027-01-04", 3], ["2027-01-05", 1]], "picks": [] },
+    "part": "stove",
+    "today": "2027-01-05"
+  },
+  "expect": ["stove", 4, "2027-01-05"]
+}

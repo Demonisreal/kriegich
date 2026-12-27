@@ -1,0 +1,23 @@
+{
+  "fall": "zwei am Tag, nach acht Tagen stehen drei Teile",
+  "call": "hut",
+  "args": {
+    "days": [
+      ["2027-01-04", 2],
+      ["2027-01-05", 2],
+      ["2027-01-06", 2],
+      ["2027-01-07", 2],
+      ["2027-01-08", 2],
+      ["2027-01-09", 2],
+      ["2027-01-10", 2],
+      ["2027-01-11", 2]
+    ],
+    "picks": []
+  },
+  "expect": {
+    "done": [["lantern", "2027-01-05"], ["bench", "2027-01-07"], ["woodpile", "2027-01-11"]],
+    "building": "stove",
+    "begun": [],
+    "next": ["shutters", "flower_box"]
+  }
+}

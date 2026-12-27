@@ -1,0 +1,9 @@
+{
+  "fall": "zehnmal derselbe Bereich ist einer",
+  "call": "hands",
+  "args": {
+    "areas": ["tasks", "tasks", "tasks", "tasks", "tasks", "tasks", "tasks", "tasks", "tasks", "tasks"],
+    "steps": 0
+  },
+  "expect": 1
+}

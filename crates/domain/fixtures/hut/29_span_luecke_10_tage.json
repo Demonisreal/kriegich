@@ -1,0 +1,6 @@
+{
+  "fall": "zehn Tage nicht geöffnet, ab dem letzten gespeicherten Tag wird nachgezählt",
+  "call": "span",
+  "args": { "today": "2027-01-03", "days": [["2026-12-20", 2], ["2026-12-24", 0]] },
+  "expect": ["2026-12-24", "2027-01-03"]
+}

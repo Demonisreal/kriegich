@@ -1,0 +1,6 @@
+{
+  "fall": "ab 1000 Schritten war er draußen",
+  "call": "hands",
+  "args": { "areas": [], "steps": 1000 },
+  "expect": 1
+}

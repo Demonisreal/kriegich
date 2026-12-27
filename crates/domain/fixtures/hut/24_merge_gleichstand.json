@@ -1,0 +1,14 @@
+{
+  "fall": "bei gleich vielen Handgriffen geht es wie auf dem Handy weiter, der Ofen bleibt angefangen",
+  "call": "merged",
+  "args": {
+    "phone": { "days": [["2027-01-12", 3]], "picks": [] },
+    "saved": { "days": [["2027-01-04", 3]], "picks": [["stove", 0, "2027-01-04"]] }
+  },
+  "expect": {
+    "done": [["lantern", "2027-01-04"]],
+    "building": "bench",
+    "begun": [["bench", "half"], ["stove", "started"]],
+    "next": ["woodpile", "stove", "shutters"]
+  }
+}

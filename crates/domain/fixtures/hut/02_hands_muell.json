@@ -1,0 +1,6 @@
+{
+  "fall": "Müll rausgebracht",
+  "call": "hands",
+  "args": { "areas": ["tasks"], "steps": 0 },
+  "expect": 1
+}

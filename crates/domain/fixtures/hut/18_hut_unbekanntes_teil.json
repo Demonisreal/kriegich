@@ -1,0 +1,11 @@
+{
+  "fall": "Sicherung aus einer neueren Fassung, es geht mit dem ersten Vorschlag weiter",
+  "call": "hut",
+  "args": { "days": [["2027-01-04", 3], ["2027-01-05", 3]], "picks": [["hot_tub", 3, "2027-01-05"]] },
+  "expect": {
+    "done": [["lantern", "2027-01-04"]],
+    "building": "bench",
+    "begun": [["bench", "half"]],
+    "next": ["woodpile", "stove", "shutters"]
+  }
+}

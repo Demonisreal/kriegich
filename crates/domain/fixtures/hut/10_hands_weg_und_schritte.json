@@ -1,0 +1,6 @@
+{
+  "fall": "Weg und Schritte sind beide draußen",
+  "call": "hands",
+  "args": { "areas": ["outdoors"], "steps": 8000 },
+  "expect": 1
+}

@@ -1,0 +1,11 @@
+{
+  "fall": "ohne Wahl geht es mit dem ersten Vorschlag weiter",
+  "call": "hut",
+  "args": { "days": [["2027-01-04", 3], ["2027-01-05", 2]], "picks": [] },
+  "expect": {
+    "done": [["lantern", "2027-01-04"]],
+    "building": "bench",
+    "begun": [["bench", "half"]],
+    "next": ["woodpile", "stove", "shutters"]
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "fall": "Müll, Kochen, Pflanzen und ein Weg",
+  "call": "hands",
+  "args": { "areas": ["tasks", "cooking", "plants", "outdoors"], "steps": 0 },
+  "expect": 3
+}

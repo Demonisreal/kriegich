@@ -1,0 +1,6 @@
+{
+  "fall": "sie ändern auch neben anderem nichts",
+  "call": "hands",
+  "args": { "areas": ["tasks", "meds"], "steps": 0 },
+  "expect": 1
+}

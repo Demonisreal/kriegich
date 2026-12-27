@@ -1,0 +1,9 @@
+{
+  "fall": "der kleinere Tageswert senkt nichts",
+  "call": "merge",
+  "args": {
+    "phone": { "days": [["2027-01-04", 3], ["2027-01-05", 2]], "picks": [["stove", 3, "2027-01-05"]] },
+    "saved": { "days": [["2027-01-04", 1], ["2027-01-05", 1]], "picks": [] }
+  },
+  "expect": { "days": [["2027-01-04", 3], ["2027-01-05", 2]], "picks": [["stove", 3, "2027-01-05"]] }
+}

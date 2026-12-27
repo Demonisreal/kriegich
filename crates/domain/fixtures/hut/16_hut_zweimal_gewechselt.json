@@ -1,0 +1,21 @@
+{
+  "fall": "Ofen und Holzstapel behalten beide ihren Stand",
+  "call": "hut",
+  "args": {
+    "days": [
+      ["2027-01-04", 3],
+      ["2027-01-05", 3],
+      ["2027-01-06", 3],
+      ["2027-01-07", 3],
+      ["2027-01-08", 3],
+      ["2027-01-09", 3]
+    ],
+    "picks": [["stove", 3, "2027-01-04"], ["woodpile", 9, "2027-01-06"], ["stove", 15, "2027-01-08"]]
+  },
+  "expect": {
+    "done": [["lantern", "2027-01-04"]],
+    "building": "stove",
+    "begun": [["woodpile", "almost"], ["stove", "almost"]],
+    "next": ["bench", "woodpile", "shutters"]
+  }
+}

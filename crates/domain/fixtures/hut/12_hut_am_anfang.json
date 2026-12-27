@@ -1,0 +1,6 @@
+{
+  "fall": "vier Wände und ein Dach",
+  "call": "hut",
+  "args": { "days": [], "picks": [] },
+  "expect": { "done": [], "building": "lantern", "begun": [], "next": ["bench", "woodpile", "stove"] }
+}

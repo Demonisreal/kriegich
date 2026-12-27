@@ -1,0 +1,21 @@
+{
+  "fall": "die Bank behält ihren Stand und ist danach wieder dran",
+  "call": "hut",
+  "args": {
+    "days": [
+      ["2027-01-04", 3],
+      ["2027-01-05", 1],
+      ["2027-01-06", 3],
+      ["2027-01-07", 3],
+      ["2027-01-08", 3],
+      ["2027-01-09", 3]
+    ],
+    "picks": [["stove", 4, "2027-01-05"]]
+  },
+  "expect": {
+    "done": [["lantern", "2027-01-04"], ["stove", "2027-01-09"]],
+    "building": "bench",
+    "begun": [["bench", "started"]],
+    "next": ["woodpile", "shutters", "flower_box"]
+  }
+}

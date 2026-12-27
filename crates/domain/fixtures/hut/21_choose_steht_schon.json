@@ -1,0 +1,10 @@
+{
+  "fall": "die Laterne ist fertig",
+  "call": "choose",
+  "args": {
+    "book": { "days": [["2027-01-04", 3], ["2027-01-05", 1]], "picks": [] },
+    "part": "lantern",
+    "today": "2027-01-05"
+  },
+  "expect": null
+}

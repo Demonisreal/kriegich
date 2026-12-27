@@ -1,0 +1,6 @@
+{
+  "fall": "zwei Bereiche",
+  "call": "hands",
+  "args": { "areas": ["tasks", "cooking"], "steps": 0 },
+  "expect": 2
+}

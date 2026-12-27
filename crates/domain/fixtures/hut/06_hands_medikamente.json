@@ -1,0 +1,6 @@
+{
+  "fall": "Medikamente bringen nichts",
+  "call": "hands",
+  "args": { "areas": ["meds", "meds"], "steps": 0 },
+  "expect": 0
+}
