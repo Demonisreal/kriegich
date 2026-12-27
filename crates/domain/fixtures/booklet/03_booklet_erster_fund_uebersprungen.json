@@ -1,0 +1,13 @@
+{
+  "fall": "Der erste Fund ebenso",
+  "call": "booklet",
+  "args": {
+    "month": "2026-11-01",
+    "finds": [
+      ["cooked", "2026-11-03", "p1", "Linsensuppe"],
+      ["cooked", "2026-11-20", "p2", "linsensuppe "]
+    ],
+    "skipped": ["cooked:p1"]
+  },
+  "expect": []
+}

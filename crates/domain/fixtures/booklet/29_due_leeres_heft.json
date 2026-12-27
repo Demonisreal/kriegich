@@ -1,0 +1,9 @@
+{
+  "fall": "Ein leeres Heft meldet sich nicht",
+  "call": "due",
+  "args": {
+    "today": "2026-12-01",
+    "previous": []
+  },
+  "expect": null
+}

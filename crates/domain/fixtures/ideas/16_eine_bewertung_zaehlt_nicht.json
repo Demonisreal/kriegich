@@ -1,0 +1,10 @@
+{
+  "fall": "50 trotz „eher nicht“",
+  "call": "pick",
+  "args": {
+    "today": "2026-12-22",
+    "ideas": [{ "id": "a" }, { "id": "b" }],
+    "log": [{ "idea": "a", "day": "2026-11-02", "liked": 1 }]
+  },
+  "expect": ["a", "b"]
+}

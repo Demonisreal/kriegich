@@ -1,0 +1,9 @@
+{
+  "fall": "Im März eines Schaltjahrs kommt der Februar",
+  "call": "due",
+  "args": {
+    "today": "2028-03-01",
+    "previous": [["cooked", [["p1", "Linsensuppe"]]]]
+  },
+  "expect": "2028-02-01"
+}

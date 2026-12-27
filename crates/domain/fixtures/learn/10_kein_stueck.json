@@ -1,0 +1,8 @@
+{
+  "fall": "Noch kein Stück da",
+  "today": "2026-12-22",
+  "drive": null,
+  "quiet": false,
+  "morsels": [],
+  "expect": {"todays": null, "wants_more": true}
+}

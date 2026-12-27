@@ -1,0 +1,8 @@
+{
+  "fall": "Heute gelesen bleibt stehen, auch bei Antrieb 1 in voller Länge",
+  "today": "2026-12-22",
+  "drive": 1,
+  "quiet": false,
+  "morsels": [["1", 1, "2026-12-22", false], ["2", 2, null, false], ["3", 3, null, false]],
+  "expect": {"todays": ["1", "full"], "wants_more": true}
+}

@@ -1,0 +1,9 @@
+{
+  "fall": "mehr als drei, die Seite blättert",
+  "call": "pick",
+  "args": {
+    "today": "2026-12-22",
+    "ideas": [{ "id": "e" }, { "id": "d" }, { "id": "c" }, { "id": "b" }, { "id": "a" }]
+  },
+  "expect": ["a", "b", "c", "d", "e"]
+}

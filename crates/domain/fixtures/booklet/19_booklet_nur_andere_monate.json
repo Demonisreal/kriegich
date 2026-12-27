@@ -1,0 +1,9 @@
+{
+  "fall": "Gleicher Monat im Vorjahr zählt nicht",
+  "call": "booklet",
+  "args": {
+    "month": "2026-11-01",
+    "finds": [["cooked", "2025-11-10", "p1", "Curry"]]
+  },
+  "expect": []
+}

@@ -1,0 +1,16 @@
+{
+  "fall": "nach 400 Tagen ging so oder ohne Bewertung",
+  "call": "pick",
+  "args": {
+    "today": "2026-12-22",
+    "ideas": [
+      { "id": "a", "kind": "watch", "again": false },
+      { "id": "b", "kind": "watch", "again": false }
+    ],
+    "log": [
+      { "idea": "a", "day": "2025-11-17", "liked": 2 },
+      { "idea": "b", "day": "2025-11-17", "liked": null }
+    ]
+  },
+  "expect": []
+}

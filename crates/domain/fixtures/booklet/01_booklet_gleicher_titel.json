@@ -1,0 +1,12 @@
+{
+  "fall": "Gleicher Titel ohne Groß, Klein und Rand steht einmal, wie beim ersten Mal",
+  "call": "booklet",
+  "args": {
+    "month": "2026-11-01",
+    "finds": [
+      ["cooked", "2026-11-03", "p1", "Linsensuppe"],
+      ["cooked", "2026-11-20", "p2", "linsensuppe "]
+    ]
+  },
+  "expect": [["cooked", [["p1", "Linsensuppe"]]]]
+}

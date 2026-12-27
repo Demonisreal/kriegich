@@ -1,0 +1,9 @@
+{
+  "fall": "Im Januar kommt der Dezember des Vorjahrs",
+  "call": "due",
+  "args": {
+    "today": "2027-01-03",
+    "previous": [["cooked", [["p1", "Linsensuppe"]]]]
+  },
+  "expect": "2026-12-01"
+}

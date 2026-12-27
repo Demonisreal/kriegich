@@ -1,0 +1,6 @@
+{
+  "fall": "etwas",
+  "call": "energy",
+  "args": { "today": null, "yesterday": null },
+  "expect": 2
+}

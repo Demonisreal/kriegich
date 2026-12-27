@@ -1,0 +1,14 @@
+{
+  "fall": "Der 1. und der 30. gehören dazu, 31.10. und 01.12. nicht",
+  "call": "booklet",
+  "args": {
+    "month": "2026-11-01",
+    "finds": [
+      ["cooked", "2026-12-01", "p4", "Curry"],
+      ["cooked", "2026-11-30", "p3", "Pizza"],
+      ["cooked", "2026-11-01", "p2", "Eintopf"],
+      ["cooked", "2026-10-31", "p1", "Kürbissuppe"]
+    ]
+  },
+  "expect": [["cooked", [["p2", "Eintopf"], ["p3", "Pizza"]]]]
+}

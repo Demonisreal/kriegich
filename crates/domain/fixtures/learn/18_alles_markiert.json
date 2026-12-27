@@ -1,0 +1,8 @@
+{
+  "fall": "Alle markiert",
+  "today": "2026-12-22",
+  "drive": null,
+  "quiet": false,
+  "morsels": [["1", 1, null, true], ["2", 2, "2026-12-22", true]],
+  "expect": {"todays": null, "wants_more": true}
+}

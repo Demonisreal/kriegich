@@ -1,0 +1,10 @@
+{
+  "fall": "markiert, zählt wie jede andere",
+  "call": "pick",
+  "args": {
+    "today": "2026-12-22",
+    "ideas": [{ "id": "a", "kind": "watch", "again": true }],
+    "log": [{ "idea": "a", "day": "2026-12-01", "liked": 2 }]
+  },
+  "expect": ["a"]
+}

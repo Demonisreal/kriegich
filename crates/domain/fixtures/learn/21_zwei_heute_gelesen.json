@@ -1,0 +1,12 @@
+{
+  "fall": "Markierung zurückgenommen, zwei heute gelesen: der kleinere Platz",
+  "today": "2026-12-22",
+  "drive": null,
+  "quiet": false,
+  "morsels": [
+    ["2", 2, "2026-12-22", false],
+    ["1", 1, "2026-12-22", false],
+    ["3", 3, null, false]
+  ],
+  "expect": {"todays": ["1", "full"], "wants_more": true}
+}

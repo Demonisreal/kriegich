@@ -1,0 +1,52 @@
+{
+  "fall": "24 verschiedene Titel, jeder zweite",
+  "call": "booklet",
+  "args": {
+    "month": "2026-11-01",
+    "finds": [
+      ["watched", "2026-11-01", "w00", "Film 0"],
+      ["watched", "2026-11-02", "w01", "Film 1"],
+      ["watched", "2026-11-03", "w02", "Film 2"],
+      ["watched", "2026-11-04", "w03", "Film 3"],
+      ["watched", "2026-11-05", "w04", "Film 4"],
+      ["watched", "2026-11-06", "w05", "Film 5"],
+      ["watched", "2026-11-07", "w06", "Film 6"],
+      ["watched", "2026-11-08", "w07", "Film 7"],
+      ["watched", "2026-11-09", "w08", "Film 8"],
+      ["watched", "2026-11-10", "w09", "Film 9"],
+      ["watched", "2026-11-11", "w10", "Film 10"],
+      ["watched", "2026-11-12", "w11", "Film 11"],
+      ["watched", "2026-11-13", "w12", "Film 12"],
+      ["watched", "2026-11-14", "w13", "Film 13"],
+      ["watched", "2026-11-15", "w14", "Film 14"],
+      ["watched", "2026-11-16", "w15", "Film 15"],
+      ["watched", "2026-11-17", "w16", "Film 16"],
+      ["watched", "2026-11-18", "w17", "Film 17"],
+      ["watched", "2026-11-19", "w18", "Film 18"],
+      ["watched", "2026-11-20", "w19", "Film 19"],
+      ["watched", "2026-11-21", "w20", "Film 20"],
+      ["watched", "2026-11-22", "w21", "Film 21"],
+      ["watched", "2026-11-23", "w22", "Film 22"],
+      ["watched", "2026-11-24", "w23", "Film 23"]
+    ]
+  },
+  "expect": [
+    [
+      "watched",
+      [
+        ["w00", "Film 0"],
+        ["w02", "Film 2"],
+        ["w04", "Film 4"],
+        ["w06", "Film 6"],
+        ["w08", "Film 8"],
+        ["w10", "Film 10"],
+        ["w12", "Film 12"],
+        ["w14", "Film 14"],
+        ["w16", "Film 16"],
+        ["w18", "Film 18"],
+        ["w20", "Film 20"],
+        ["w22", "Film 22"]
+      ]
+    ]
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "fall": "36 mal 0,4 sind 14, Gleichstand nach ID",
+  "call": "pick",
+  "args": {
+    "today": "2026-12-22",
+    "ideas": [{ "id": "a" }, { "id": "b" }],
+    "log": [
+      { "idea": "a", "day": "2026-12-08", "liked": null },
+      { "idea": "b", "day": "2026-11-16", "liked": 1 },
+      { "idea": "b", "day": "2026-11-01", "liked": 1 }
+    ]
+  },
+  "expect": ["a", "b"]
+}

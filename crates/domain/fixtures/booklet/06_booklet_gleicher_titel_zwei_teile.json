@@ -1,0 +1,13 @@
+{
+  "fall": "Weglassen gilt nur für den einen Teil",
+  "call": "booklet",
+  "args": {
+    "month": "2026-11-01",
+    "finds": [
+      ["cooked", "2026-11-05", "p3", "Wäsche"],
+      ["done", "2026-11-05", "c1", "Wäsche"]
+    ],
+    "skipped": ["done:c1"]
+  },
+  "expect": [["cooked", [["p3", "Wäsche"]]]]
+}

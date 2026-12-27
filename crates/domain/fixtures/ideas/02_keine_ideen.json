@@ -1,0 +1,6 @@
+{
+  "fall": "leere Liste",
+  "call": "pick",
+  "args": { "today": "2026-12-22", "ideas": [] },
+  "expect": []
+}

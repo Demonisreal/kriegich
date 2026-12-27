@@ -1,0 +1,9 @@
+{
+  "fall": "Zwei Fotos ohne Satz sind zwei Einträge",
+  "call": "booklet",
+  "args": {
+    "month": "2026-11-01",
+    "finds": [["photos", "2026-11-08", "f1", ""], ["photos", "2026-11-08", "f2", ""]]
+  },
+  "expect": [["photos", [["f1", ""], ["f2", ""]]]]
+}

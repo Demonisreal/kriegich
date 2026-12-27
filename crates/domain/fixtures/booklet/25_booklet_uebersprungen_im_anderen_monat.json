@@ -1,0 +1,13 @@
+{
+  "fall": "Gleicher Titel im Folgemonat weggelassen ändert den November nicht",
+  "call": "booklet",
+  "args": {
+    "month": "2026-11-01",
+    "finds": [
+      ["cooked", "2026-11-05", "p1", "Curry"],
+      ["cooked", "2026-12-05", "p2", "Curry"]
+    ],
+    "skipped": ["cooked:p2"]
+  },
+  "expect": [["cooked", [["p1", "Curry"]]]]
+}

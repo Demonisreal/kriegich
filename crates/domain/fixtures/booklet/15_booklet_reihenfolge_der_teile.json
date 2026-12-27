@@ -1,0 +1,25 @@
+{
+  "fall": "Alle sieben Teile in fester Reihenfolge",
+  "call": "booklet",
+  "args": {
+    "month": "2026-11-01",
+    "finds": [
+      ["learned", "2026-11-10", "x6", "Polarlichter"],
+      ["watched", "2026-11-10", "x5", "Sherlock"],
+      ["outside", "2026-11-10", "x4", ""],
+      ["done", "2026-11-10", "x3", "Fenster geputzt"],
+      ["out", "2026-11-10", "x2", "Museum"],
+      ["cooked", "2026-11-10", "x1", "Curry"],
+      ["photos", "2026-11-10", "x0", "Das Licht war schön"]
+    ]
+  },
+  "expect": [
+    ["photos", [["x0", "Das Licht war schön"]]],
+    ["cooked", [["x1", "Curry"]]],
+    ["out", [["x2", "Museum"]]],
+    ["done", [["x3", "Fenster geputzt"]]],
+    ["outside", [["x4", ""]]],
+    ["watched", [["x5", "Sherlock"]]],
+    ["learned", [["x6", "Polarlichter"]]]
+  ]
+}

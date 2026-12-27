@@ -1,0 +1,44 @@
+{
+  "fall": "14 Fotos mit demselben Satz bleiben alle",
+  "call": "booklet",
+  "args": {
+    "month": "2026-11-01",
+    "finds": [
+      ["photos", "2026-11-01", "f00", "Draußen"],
+      ["photos", "2026-11-02", "f01", "Draußen"],
+      ["photos", "2026-11-03", "f02", "Draußen"],
+      ["photos", "2026-11-04", "f03", "Draußen"],
+      ["photos", "2026-11-05", "f04", "Draußen"],
+      ["photos", "2026-11-06", "f05", "Draußen"],
+      ["photos", "2026-11-07", "f06", "Draußen"],
+      ["photos", "2026-11-08", "f07", "Draußen"],
+      ["photos", "2026-11-09", "f08", "Draußen"],
+      ["photos", "2026-11-10", "f09", "Draußen"],
+      ["photos", "2026-11-11", "f10", "Draußen"],
+      ["photos", "2026-11-12", "f11", "Draußen"],
+      ["photos", "2026-11-13", "f12", "Draußen"],
+      ["photos", "2026-11-14", "f13", "Draußen"]
+    ]
+  },
+  "expect": [
+    [
+      "photos",
+      [
+        ["f00", "Draußen"],
+        ["f01", "Draußen"],
+        ["f02", "Draußen"],
+        ["f03", "Draußen"],
+        ["f04", "Draußen"],
+        ["f05", "Draußen"],
+        ["f06", "Draußen"],
+        ["f07", "Draußen"],
+        ["f08", "Draußen"],
+        ["f09", "Draußen"],
+        ["f10", "Draußen"],
+        ["f11", "Draußen"],
+        ["f12", "Draußen"],
+        ["f13", "Draußen"]
+      ]
+    ]
+  ]
+}

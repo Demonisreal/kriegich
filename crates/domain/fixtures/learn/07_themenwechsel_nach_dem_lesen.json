@@ -1,0 +1,8 @@
+{
+  "fall": "Heute gelesenes aus dem alten Thema bleibt nach dem Wechsel stehen",
+  "today": "2026-12-22",
+  "drive": 3,
+  "quiet": false,
+  "morsels": [["X", 5, "2026-12-22", false], ["Y", 1, null, false]],
+  "expect": {"todays": ["X", "full"], "wants_more": true}
+}

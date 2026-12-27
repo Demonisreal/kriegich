@@ -1,0 +1,13 @@
+{
+  "fall": "30. Dezember bis 2. Januar sind 3 Tage",
+  "call": "pick",
+  "args": {
+    "today": "2027-01-02",
+    "ideas": [{ "id": "a" }, { "id": "b" }],
+    "log": [
+      { "idea": "a", "day": "2026-12-30", "liked": null },
+      { "idea": "b", "day": "2026-12-29", "liked": null }
+    ]
+  },
+  "expect": ["b"]
+}

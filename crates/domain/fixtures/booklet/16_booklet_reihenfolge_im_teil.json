@@ -1,0 +1,13 @@
+{
+  "fall": "Im Teil nach Tag, am selben Tag nach ID",
+  "call": "booklet",
+  "args": {
+    "month": "2026-11-01",
+    "finds": [
+      ["cooked", "2026-11-20", "a", "Curry"],
+      ["cooked", "2026-11-04", "c", "Pizza"],
+      ["cooked", "2026-11-04", "b", "Eintopf"]
+    ]
+  },
+  "expect": [["cooked", [["b", "Eintopf"], ["c", "Pizza"], ["a", "Curry"]]]]
+}

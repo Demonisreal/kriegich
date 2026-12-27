@@ -1,0 +1,10 @@
+{
+  "fall": "Gleiche Wege werden nicht zusammen weggelassen",
+  "call": "booklet",
+  "args": {
+    "month": "2026-11-01",
+    "finds": [["outside", "2026-11-02", "w1", ""], ["outside", "2026-11-03", "w2", ""]],
+    "skipped": ["outside:w1"]
+  },
+  "expect": [["outside", [["w2", ""]]]]
+}

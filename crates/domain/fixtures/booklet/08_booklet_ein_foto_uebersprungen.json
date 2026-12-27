@@ -1,0 +1,10 @@
+{
+  "fall": "Ein Foto weggelassen, das andere bleibt",
+  "call": "booklet",
+  "args": {
+    "month": "2026-11-01",
+    "finds": [["photos", "2026-11-08", "f1", ""], ["photos", "2026-11-08", "f2", ""]],
+    "skipped": ["photos:f1"]
+  },
+  "expect": [["photos", [["f2", ""]]]]
+}

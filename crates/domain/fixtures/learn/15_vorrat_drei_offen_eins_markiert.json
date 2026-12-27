@@ -1,0 +1,8 @@
+{
+  "fall": "Markierte zählen nicht zum Vorrat",
+  "today": "2026-12-22",
+  "drive": null,
+  "quiet": false,
+  "morsels": [["1", 1, null, true], ["2", 2, null, false], ["3", 3, null, false]],
+  "expect": {"todays": ["2", "full"], "wants_more": true}
+}

@@ -1,0 +1,9 @@
+{
+  "fall": "Zweimal am selben Tag zählt die kleinere ID",
+  "call": "booklet",
+  "args": {
+    "month": "2026-11-01",
+    "finds": [["cooked", "2026-11-04", "b", "CURRY"], ["cooked", "2026-11-04", "a", "Curry"]]
+  },
+  "expect": [["cooked", [["a", "Curry"]]]]
+}

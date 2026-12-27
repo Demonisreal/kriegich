@@ -1,0 +1,17 @@
+{
+  "fall": "Ähnliche Titel bleiben im Heft",
+  "call": "booklet",
+  "args": {
+    "month": "2026-11-01",
+    "finds": [
+      ["done", "2026-11-05", "c1", "Einkaufsliste aufschreiben"],
+      ["done", "2026-11-06", "c2", "Fragen für das Quiz sammeln"]
+    ]
+  },
+  "expect": [
+    [
+      "done",
+      [["c1", "Einkaufsliste aufschreiben"], ["c2", "Fragen für das Quiz sammeln"]]
+    ]
+  ]
+}

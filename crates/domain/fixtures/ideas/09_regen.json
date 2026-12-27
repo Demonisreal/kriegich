@@ -1,0 +1,10 @@
+{
+  "fall": "was trocken sein muss, fällt heraus",
+  "call": "pick",
+  "args": {
+    "today": "2026-12-22",
+    "ask": { "rain": true },
+    "ideas": [{ "id": "a", "kind": "place", "dry": true }, { "id": "b", "kind": "place" }]
+  },
+  "expect": ["b"]
+}

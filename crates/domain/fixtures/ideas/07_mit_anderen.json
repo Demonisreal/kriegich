@@ -1,0 +1,10 @@
+{
+  "fall": "nur mit anderen",
+  "call": "pick",
+  "args": {
+    "today": "2026-12-22",
+    "ask": { "with": "company" },
+    "ideas": [{ "id": "a", "company": true }, { "id": "b" }]
+  },
+  "expect": ["a"]
+}

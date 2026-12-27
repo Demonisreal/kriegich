@@ -1,0 +1,9 @@
+{
+  "fall": "Keine Funde",
+  "call": "booklet",
+  "args": {
+    "month": "2026-11-01",
+    "finds": []
+  },
+  "expect": []
+}

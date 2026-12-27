@@ -1,0 +1,8 @@
+{
+  "fall": "An einem ruhigen Tag kommt nichts, auch nicht bei Antrieb 5",
+  "today": "2026-12-22",
+  "drive": 5,
+  "quiet": true,
+  "morsels": [["1", 1, null, false], ["2", 2, null, false], ["3", 3, null, false]],
+  "expect": {"todays": null, "wants_more": false}
+}

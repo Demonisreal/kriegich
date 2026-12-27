@@ -1,0 +1,10 @@
+{
+  "fall": "ein Hobby kommt auch ohne die Marke wieder",
+  "call": "pick",
+  "args": {
+    "today": "2026-12-22",
+    "ideas": [{ "id": "a", "again": false }],
+    "log": [{ "idea": "a", "day": "2026-12-01", "liked": null }]
+  },
+  "expect": ["a"]
+}

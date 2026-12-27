@@ -1,0 +1,15 @@
+{
+  "fall": "10 mal 1,3 vor 12, der letzte Eintrag blieb ohne Antwort",
+  "call": "pick",
+  "args": {
+    "today": "2026-12-22",
+    "ideas": [{ "id": "a" }, { "id": "b" }],
+    "log": [
+      { "idea": "a", "day": "2026-12-12", "liked": null },
+      { "idea": "a", "day": "2026-11-12", "liked": 3 },
+      { "idea": "a", "day": "2026-11-01", "liked": 3 },
+      { "idea": "b", "day": "2026-12-10", "liked": null }
+    ]
+  },
+  "expect": ["a", "b"]
+}

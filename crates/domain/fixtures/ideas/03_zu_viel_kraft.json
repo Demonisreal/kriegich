@@ -1,0 +1,10 @@
+{
+  "fall": "etwas Kraft",
+  "call": "pick",
+  "args": {
+    "today": "2026-12-22",
+    "ask": { "energy": 2 },
+    "ideas": [{ "id": "a", "energy": 1 }, { "id": "b", "energy": 2 }, { "id": "c", "energy": 3 }]
+  },
+  "expect": ["a", "b"]
+}

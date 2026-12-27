@@ -1,0 +1,9 @@
+{
+  "fall": "Ab dem 8. nicht mehr",
+  "call": "due",
+  "args": {
+    "today": "2026-12-08",
+    "previous": [["cooked", [["p1", "Linsensuppe"]]]]
+  },
+  "expect": null
+}

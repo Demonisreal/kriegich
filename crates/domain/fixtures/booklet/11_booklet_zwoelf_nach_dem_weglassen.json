@@ -1,0 +1,42 @@
+{
+  "fall": "Erst weglassen, dann kürzen: 13 minus 1 bleibt ungekürzt",
+  "call": "booklet",
+  "args": {
+    "month": "2026-11-01",
+    "finds": [
+      ["learned", "2026-11-01", "h00", "Stück 0"],
+      ["learned", "2026-11-02", "h01", "Stück 1"],
+      ["learned", "2026-11-03", "h02", "Stück 2"],
+      ["learned", "2026-11-04", "h03", "Stück 3"],
+      ["learned", "2026-11-05", "h04", "Stück 4"],
+      ["learned", "2026-11-06", "h05", "Stück 5"],
+      ["learned", "2026-11-07", "h06", "Stück 6"],
+      ["learned", "2026-11-08", "h07", "Stück 7"],
+      ["learned", "2026-11-09", "h08", "Stück 8"],
+      ["learned", "2026-11-10", "h09", "Stück 9"],
+      ["learned", "2026-11-11", "h10", "Stück 10"],
+      ["learned", "2026-11-12", "h11", "Stück 11"],
+      ["learned", "2026-11-13", "h12", "Stück 12"]
+    ],
+    "skipped": ["learned:h00"]
+  },
+  "expect": [
+    [
+      "learned",
+      [
+        ["h01", "Stück 1"],
+        ["h02", "Stück 2"],
+        ["h03", "Stück 3"],
+        ["h04", "Stück 4"],
+        ["h05", "Stück 5"],
+        ["h06", "Stück 6"],
+        ["h07", "Stück 7"],
+        ["h08", "Stück 8"],
+        ["h09", "Stück 9"],
+        ["h10", "Stück 10"],
+        ["h11", "Stück 11"],
+        ["h12", "Stück 12"]
+      ]
+    ]
+  ]
+}

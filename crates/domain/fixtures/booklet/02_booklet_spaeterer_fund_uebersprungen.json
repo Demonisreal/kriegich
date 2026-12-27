@@ -1,0 +1,13 @@
+{
+  "fall": "Auch der spätere Fund lässt den Eintrag fehlen",
+  "call": "booklet",
+  "args": {
+    "month": "2026-11-01",
+    "finds": [
+      ["cooked", "2026-11-03", "p1", "Linsensuppe"],
+      ["cooked", "2026-11-20", "p2", "linsensuppe "]
+    ],
+    "skipped": ["cooked:p2"]
+  },
+  "expect": []
+}

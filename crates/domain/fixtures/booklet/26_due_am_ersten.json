@@ -1,0 +1,9 @@
+{
+  "fall": "Am 1. liegt das Heft bereit",
+  "call": "due",
+  "args": {
+    "today": "2026-12-01",
+    "previous": [["cooked", [["p1", "Linsensuppe"]]]]
+  },
+  "expect": "2026-11-01"
+}

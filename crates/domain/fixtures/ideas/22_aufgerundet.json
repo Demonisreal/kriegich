@@ -1,0 +1,13 @@
+{
+  "fall": "35 mal 1,3 sind 46, vor nie gemacht",
+  "call": "pick",
+  "args": {
+    "today": "2026-12-22",
+    "ideas": [{ "id": "a" }, { "id": "b" }],
+    "log": [
+      { "idea": "b", "day": "2026-11-17", "liked": 3 },
+      { "idea": "b", "day": "2026-11-01", "liked": 3 }
+    ]
+  },
+  "expect": ["b", "a"]
+}

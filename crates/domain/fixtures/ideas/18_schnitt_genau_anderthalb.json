@@ -1,0 +1,14 @@
+{
+  "fall": "40 mal 1 vor 39",
+  "call": "pick",
+  "args": {
+    "today": "2026-12-22",
+    "ideas": [{ "id": "a" }, { "id": "b" }],
+    "log": [
+      { "idea": "a", "day": "2026-11-12", "liked": 2 },
+      { "idea": "a", "day": "2026-11-01", "liked": 1 },
+      { "idea": "b", "day": "2026-11-13", "liked": null }
+    ]
+  },
+  "expect": ["a", "b"]
+}

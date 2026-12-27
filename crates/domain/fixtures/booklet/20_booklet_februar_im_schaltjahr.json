@@ -1,0 +1,12 @@
+{
+  "fall": "Der 29. Februar gehört zum Februar, der 1. März nicht",
+  "call": "booklet",
+  "args": {
+    "month": "2028-02-01",
+    "finds": [
+      ["cooked", "2028-02-29", "p1", "Curry"],
+      ["cooked", "2028-03-01", "p2", "Pizza"]
+    ]
+  },
+  "expect": [["cooked", [["p1", "Curry"]]]]
+}

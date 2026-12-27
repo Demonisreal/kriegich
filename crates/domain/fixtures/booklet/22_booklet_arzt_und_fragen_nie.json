@@ -1,0 +1,13 @@
+{
+  "fall": "„Arzttermin machen“ und „Fragen für … aufschreiben“ stehen nie im Heft",
+  "call": "booklet",
+  "args": {
+    "month": "2026-11-01",
+    "finds": [
+      ["done", "2026-11-05", "c1", "Arzttermin machen"],
+      ["done", "2026-11-06", "c2", "Fragen für Dr. Muster aufschreiben"],
+      ["done", "2026-11-07", "c3", " arzttermin MACHEN "]
+    ]
+  },
+  "expect": []
+}

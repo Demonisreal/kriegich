@@ -1,0 +1,14 @@
+{
+  "fall": "heute und vor 3 Tagen fallen heraus, vor 4 Tagen nicht",
+  "call": "pick",
+  "args": {
+    "today": "2026-12-22",
+    "ideas": [{ "id": "a" }, { "id": "b" }, { "id": "c" }],
+    "log": [
+      { "idea": "a", "day": "2026-12-22", "liked": null },
+      { "idea": "b", "day": "2026-12-19", "liked": null },
+      { "idea": "c", "day": "2026-12-18", "liked": null }
+    ]
+  },
+  "expect": ["c"]
+}

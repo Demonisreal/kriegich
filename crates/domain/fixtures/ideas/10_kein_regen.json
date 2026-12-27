@@ -1,0 +1,10 @@
+{
+  "fall": "beide",
+  "call": "pick",
+  "args": {
+    "today": "2026-12-22",
+    "ask": { "rain": false },
+    "ideas": [{ "id": "a", "kind": "place", "dry": true }, { "id": "b", "kind": "place" }]
+  },
+  "expect": ["a", "b"]
+}

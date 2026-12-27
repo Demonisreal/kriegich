@@ -1,0 +1,14 @@
+{
+  "fall": "46, dann nie und 45 nach ID, dann 44",
+  "call": "pick",
+  "args": {
+    "today": "2026-12-22",
+    "ideas": [{ "id": "a" }, { "id": "b" }, { "id": "c" }, { "id": "d" }],
+    "log": [
+      { "idea": "a", "day": "2026-11-08", "liked": null },
+      { "idea": "b", "day": "2026-11-06", "liked": null },
+      { "idea": "d", "day": "2026-11-07", "liked": null }
+    ]
+  },
+  "expect": ["b", "c", "d", "a"]
+}

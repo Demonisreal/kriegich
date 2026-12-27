@@ -1,0 +1,10 @@
+{
+  "fall": "nur kurz",
+  "call": "pick",
+  "args": {
+    "today": "2026-12-22",
+    "ask": { "span": 0 },
+    "ideas": [{ "id": "a", "span": 0 }, { "id": "b", "span": 1 }, { "id": "c", "span": 2 }]
+  },
+  "expect": ["a"]
+}

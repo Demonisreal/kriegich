@@ -1,0 +1,6 @@
+{
+  "fall": "heute ohne Eintrag",
+  "call": "energy",
+  "args": { "today": null, "yesterday": 5 },
+  "expect": 3
+}

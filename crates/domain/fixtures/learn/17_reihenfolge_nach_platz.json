@@ -1,0 +1,8 @@
+{
+  "fall": "Es zählt der Platz, nicht die Reihenfolge der Übergabe",
+  "today": "2026-12-22",
+  "drive": null,
+  "quiet": false,
+  "morsels": [["c", 3, null, false], ["a", 7, null, false], ["b", 2, null, false]],
+  "expect": {"todays": ["b", "full"], "wants_more": false}
+}

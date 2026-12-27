@@ -1,0 +1,18 @@
+{
+  "fall": "50 mal 0,4 trotz früher gern",
+  "call": "pick",
+  "args": {
+    "today": "2026-12-22",
+    "ideas": [{ "id": "a" }, { "id": "b" }],
+    "log": [
+      { "idea": "a", "day": "2026-07-01", "liked": 3 },
+      { "idea": "a", "day": "2026-07-08", "liked": 3 },
+      { "idea": "a", "day": "2026-07-15", "liked": 3 },
+      { "idea": "a", "day": "2026-10-01", "liked": 1 },
+      { "idea": "a", "day": "2026-10-08", "liked": 1 },
+      { "idea": "a", "day": "2026-11-02", "liked": 1 },
+      { "idea": "b", "day": "2026-12-01", "liked": null }
+    ]
+  },
+  "expect": ["b", "a"]
+}

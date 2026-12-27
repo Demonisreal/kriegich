@@ -1,0 +1,8 @@
+{
+  "fall": "Heute gelesen und dann markiert: das nächste rückt nach",
+  "today": "2026-12-22",
+  "drive": 3,
+  "quiet": false,
+  "morsels": [["1", 1, "2026-12-22", true], ["2", 2, null, false], ["3", 3, null, false]],
+  "expect": {"todays": ["2", "full"], "wants_more": true}
+}

@@ -1,0 +1,10 @@
+{
+  "fall": "nach Westen gereist, gerade erst gemacht",
+  "call": "pick",
+  "args": {
+    "today": "2026-12-22",
+    "ideas": [{ "id": "a" }, { "id": "b" }],
+    "log": [{ "idea": "a", "day": "2026-12-23", "liked": null }]
+  },
+  "expect": ["b"]
+}

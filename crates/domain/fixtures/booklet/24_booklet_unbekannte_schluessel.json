@@ -1,0 +1,10 @@
+{
+  "fall": "Der Merker „seen“ und fremde Schlüssel lassen nichts weg",
+  "call": "booklet",
+  "args": {
+    "month": "2026-11-01",
+    "finds": [["cooked", "2026-11-05", "p1", "Curry"]],
+    "skipped": ["seen", "p1", "photos:p1", "cooked:p9"]
+  },
+  "expect": [["cooked", [["p1", "Curry"]]]]
+}

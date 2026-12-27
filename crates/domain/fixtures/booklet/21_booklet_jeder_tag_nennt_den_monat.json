@@ -1,0 +1,9 @@
+{
+  "fall": "Der Monat darf mit jedem seiner Tage genannt sein",
+  "call": "booklet",
+  "args": {
+    "month": "2026-11-30",
+    "finds": [["cooked", "2026-11-01", "p1", "Curry"]]
+  },
+  "expect": [["cooked", [["p1", "Curry"]]]]
+}

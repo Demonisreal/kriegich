@@ -1,0 +1,16 @@
+{
+  "fall": "52, 45, 24, gestern fällt heraus",
+  "call": "pick",
+  "args": {
+    "today": "2026-12-22",
+    "ideas": [{ "id": "A" }, { "id": "B" }, { "id": "C" }, { "id": "D" }],
+    "log": [
+      { "idea": "A", "day": "2026-11-12", "liked": 3 },
+      { "idea": "A", "day": "2026-10-01", "liked": 3 },
+      { "idea": "C", "day": "2026-09-23", "liked": 1 },
+      { "idea": "C", "day": "2026-09-01", "liked": 1 },
+      { "idea": "D", "day": "2026-12-21", "liked": 3 }
+    ]
+  },
+  "expect": ["A", "B", "C"]
+}

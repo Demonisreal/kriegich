@@ -1,0 +1,8 @@
+{
+  "fall": "Antrieb 3 zeigt alles",
+  "today": "2026-12-22",
+  "drive": 3,
+  "quiet": false,
+  "morsels": [["1", 1, null, false], ["2", 2, null, false], ["3", 3, null, false]],
+  "expect": {"todays": ["1", "full"], "wants_more": false}
+}

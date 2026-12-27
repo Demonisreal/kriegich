@@ -1,0 +1,18 @@
+{
+  "fall": "a gefiel zuletzt nicht mehr, b blieb zuletzt ohne Antwort",
+  "call": "pick",
+  "args": {
+    "today": "2026-12-22",
+    "ideas": [
+      { "id": "a", "kind": "watch", "again": false },
+      { "id": "b", "kind": "watch", "again": false }
+    ],
+    "log": [
+      { "idea": "a", "day": "2024-10-01", "liked": 3 },
+      { "idea": "a", "day": "2025-11-17", "liked": 1 },
+      { "idea": "b", "day": "2024-10-01", "liked": 3 },
+      { "idea": "b", "day": "2025-11-17", "liked": null }
+    ]
+  },
+  "expect": ["b"]
+}
