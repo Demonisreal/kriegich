@@ -1,0 +1,44 @@
+{
+  "fall": "Ziel 3, heute voller Tag und Ziel nur für heute 1: eine erledigte Sache reicht",
+  "input": {
+    "first_day": "2026-11-02",
+    "today": "2026-11-03",
+    "tasks": [
+      {
+        "rules": [
+          { "from_day": "2026-11-02", "rule": "daily" }
+        ],
+        "start_day": "2026-11-02",
+        "done": [
+          { "day": "2026-11-02" },
+          { "day": "2026-11-03" }
+        ]
+      },
+      {
+        "rules": [
+          { "from_day": "2026-11-02", "rule": "daily" }
+        ],
+        "start_day": "2026-11-02",
+        "done": [
+          { "day": "2026-11-02" }
+        ]
+      },
+      {
+        "rules": [
+          { "from_day": "2026-11-02", "rule": "daily" }
+        ],
+        "start_day": "2026-11-02",
+        "done": [
+          { "day": "2026-11-02" }
+        ]
+      }
+    ],
+    "goals": [
+      { "from_day": "2026-11-02", "goal": 3 }
+    ],
+    "goal_days": [
+      { "day": "2026-11-03", "goal": 1 }
+    ]
+  },
+  "expect": { "today": "Reached", "yesterday": "Reached", "streak": 2, "total": 2, "goal_today": 1, "done_today": 1 }
+}

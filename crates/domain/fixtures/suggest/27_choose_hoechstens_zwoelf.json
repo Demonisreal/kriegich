@@ -1,0 +1,52 @@
+{
+  "fall": "Vier Runden zu drei",
+  "call": "choose",
+  "args": {
+    "own": [
+      {"id": "movie-901", "name": "1"},
+      {"id": "movie-902", "name": "2"},
+      {"id": "movie-903", "name": "3"},
+      {"id": "movie-904", "name": "4"},
+      {"id": "movie-905", "name": "5"},
+      {"id": "movie-906", "name": "6"},
+      {"id": "movie-907", "name": "7"},
+      {"id": "movie-908", "name": "8"},
+      {"id": "movie-909", "name": "9"},
+      {"id": "movie-910", "name": "10"},
+      {"id": "movie-911", "name": "11"},
+      {"id": "movie-912", "name": "12"},
+      {"id": "movie-913", "name": "13"},
+      {"id": "movie-914", "name": "14"}
+    ],
+    "found": [
+      {"id": "movie-1", "points": 49, "origins": ["movie-901"]},
+      {"id": "movie-2", "points": 48, "origins": ["movie-902"]},
+      {"id": "movie-3", "points": 47, "origins": ["movie-903"]},
+      {"id": "movie-4", "points": 46, "origins": ["movie-904"]},
+      {"id": "movie-5", "points": 45, "origins": ["movie-905"]},
+      {"id": "movie-6", "points": 44, "origins": ["movie-906"]},
+      {"id": "movie-7", "points": 43, "origins": ["movie-907"]},
+      {"id": "movie-8", "points": 42, "origins": ["movie-908"]},
+      {"id": "movie-9", "points": 41, "origins": ["movie-909"]},
+      {"id": "movie-10", "points": 40, "origins": ["movie-910"]},
+      {"id": "movie-11", "points": 39, "origins": ["movie-911"]},
+      {"id": "movie-12", "points": 38, "origins": ["movie-912"]},
+      {"id": "movie-13", "points": 37, "origins": ["movie-913"]},
+      {"id": "movie-14", "points": 36, "origins": ["movie-914"]}
+    ]
+  },
+  "expect": [
+    ["movie-1", "owned 1"],
+    ["movie-2", "owned 2"],
+    ["movie-3", "owned 3"],
+    ["movie-4", "owned 4"],
+    ["movie-5", "owned 5"],
+    ["movie-6", "owned 6"],
+    ["movie-7", "owned 7"],
+    ["movie-8", "owned 8"],
+    ["movie-9", "owned 9"],
+    ["movie-10", "owned 10"],
+    ["movie-11", "owned 11"],
+    ["movie-12", "owned 12"]
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "fall": "Volles Gewicht, aber noch nicht gemocht",
+  "call": "shortlist",
+  "args": {
+    "own": [
+      {"id": "movie-1", "name": "Dune", "favorite": true},
+      {"id": "movie-2", "name": "Heat", "favorite": true, "progress": "started"},
+      {"id": "movie-3", "name": "Zodiac"}
+    ],
+    "judged": [
+      ["movie-3", "good", []]
+    ],
+    "hits": [
+      {"id": "movie-101", "rating": 8.0, "votes": 9000, "released": "2020-01-01"},
+      {"id": "movie-102", "rating": 8.0, "votes": 9000, "released": "2020-01-01"},
+      {"id": "movie-103", "rating": 8.0, "votes": 9000, "released": "2020-01-01"}
+    ],
+    "lists": [
+      ["movie-1", ["movie-101"]],
+      ["movie-2", ["movie-102"]],
+      ["movie-3", ["movie-103"]]
+    ]
+  },
+  "expect": [
+    ["movie-101", 108, "owned Dune"],
+    ["movie-102", 108, "liked Heat"],
+    ["movie-103", 108, "liked Zodiac"]
+  ]
+}

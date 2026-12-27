@@ -1,0 +1,33 @@
+{
+  "fall": "Alle 3 Tage, an Tag 4 und 5 offen geblieben, an Tag 6 erledigt: Tag 4 und 5 bleiben verpasst und rettbar",
+  "input": {
+    "first_day": "2026-11-02",
+    "today": "2026-11-07",
+    "tasks": [
+      {
+        "rules": [
+          {
+            "from_day": "2026-11-02",
+            "rule": { "every_n_days": 3 }
+          }
+        ],
+        "start_day": "2026-11-02",
+        "done": [
+          { "day": "2026-11-02" },
+          { "day": "2026-11-07" }
+        ]
+      }
+    ]
+  },
+  "expect": {
+    "today": "Reached",
+    "yesterday": "Missed",
+    "rescuable": [
+      { "day": "2026-11-05", "until": "2026-11-07" },
+      { "day": "2026-11-06", "until": "2026-11-08" }
+    ],
+    "streak": 2,
+    "total": 2,
+    "tokens": 0
+  }
+}

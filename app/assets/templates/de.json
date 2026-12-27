@@ -1,0 +1,227 @@
+{
+  "groups": [
+    {
+      "name": "Haushalt",
+      "area": "haushalt",
+      "templates": [
+        {
+          "title": "Wäsche waschen",
+          "repeat": "perWeek",
+          "perWeek": 1,
+          "proof": "photo",
+          "reminder": "normal",
+          "steps": ["Wäsche sortieren", "Maschine anmachen", "Aufhängen", "Wegräumen"]
+        },
+        {
+          "title": "Spülen",
+          "repeat": "daily",
+          "proof": "none",
+          "reminder": "gentle",
+          "steps": ["Geschirr zusammenstellen", "Wasser einlassen oder Maschine einräumen", "Spülen", "Wegräumen"]
+        },
+        {
+          "title": "Müll rausbringen",
+          "repeat": "perWeek",
+          "perWeek": 2,
+          "proof": "none",
+          "reminder": "gentle",
+          "steps": ["Beutel zubinden", "Schuhe an", "Runterbringen"]
+        },
+        {
+          "title": "Lüften",
+          "repeat": "daily",
+          "proof": "none",
+          "reminder": "gentle",
+          "steps": ["Fenster weit auf", "Fünf Minuten warten", "Fenster zu"]
+        },
+        {
+          "title": "Bett machen",
+          "repeat": "daily",
+          "proof": "none",
+          "reminder": "off",
+          "steps": ["Decke ausschütteln", "Kissen hinlegen"]
+        }
+      ]
+    },
+    {
+      "name": "Räume",
+      "area": "haushalt",
+      "templates": [
+        {
+          "title": "Bad putzen",
+          "repeat": "everyNDays",
+          "everyN": 7,
+          "proof": "none",
+          "reminder": "gentle",
+          "steps": ["Waschbecken", "Toilette", "Boden"]
+        },
+        {
+          "title": "Küche wischen",
+          "repeat": "everyNDays",
+          "everyN": 3,
+          "proof": "none",
+          "reminder": "gentle",
+          "steps": []
+        },
+        {
+          "title": "Staubsaugen",
+          "repeat": "everyNDays",
+          "everyN": 7,
+          "proof": "none",
+          "reminder": "gentle",
+          "steps": []
+        },
+        {
+          "title": "Bettwäsche wechseln",
+          "repeat": "everyNDays",
+          "everyN": 14,
+          "proof": "none",
+          "reminder": "gentle",
+          "steps": []
+        },
+        {
+          "title": "Kühlschrank durchsehen",
+          "repeat": "everyNDays",
+          "everyN": 14,
+          "proof": "none",
+          "reminder": "gentle",
+          "steps": []
+        }
+      ]
+    },
+    {
+      "name": "Pflanzen und Tiere",
+      "area": "haushalt",
+      "templates": [
+        {
+          "title": "Pflanzen gießen",
+          "repeat": "everyNDays",
+          "everyN": 3,
+          "proof": "none",
+          "reminder": "gentle",
+          "steps": []
+        },
+        {
+          "title": "Tier füttern",
+          "repeat": "daily",
+          "proof": "none",
+          "reminder": "normal",
+          "steps": []
+        },
+        {
+          "title": "Katzenklo",
+          "repeat": "daily",
+          "proof": "none",
+          "reminder": "gentle",
+          "steps": []
+        },
+        {
+          "title": "Wassernapf",
+          "repeat": "daily",
+          "proof": "none",
+          "reminder": "gentle",
+          "steps": []
+        }
+      ]
+    },
+    {
+      "name": "Essen",
+      "area": "essen",
+      "templates": [
+        {
+          "title": "Einkaufen",
+          "repeat": "weekdays",
+          "days": ["mo", "do"],
+          "proof": "none",
+          "reminder": "normal",
+          "steps": ["Einkaufsliste schreiben", "Tasche einpacken", "Losgehen", "Einräumen"]
+        },
+        {
+          "title": "Kochen",
+          "repeat": "perWeek",
+          "perWeek": 3,
+          "proof": "photo",
+          "reminder": "normal",
+          "steps": ["Gericht aussuchen", "Zutaten rauslegen", "Kochen", "Essen"]
+        },
+        {
+          "title": "Etwas essen",
+          "repeat": "daily",
+          "proof": "none",
+          "reminder": "normal",
+          "steps": ["Etwas aussuchen", "Hinsetzen", "Essen"]
+        },
+        {
+          "title": "Wasser trinken",
+          "repeat": "daily",
+          "proof": "none",
+          "reminder": "gentle",
+          "steps": ["Glas füllen", "Austrinken"]
+        }
+      ]
+    },
+    {
+      "name": "Körper",
+      "area": "koerper",
+      "templates": [
+        {
+          "title": "Duschen",
+          "repeat": "perWeek",
+          "perWeek": 3,
+          "proof": "none",
+          "reminder": "normal",
+          "steps": ["Handtuch hinlegen", "Wasser an", "Duschen", "Frische Sachen anziehen"]
+        },
+        {
+          "title": "Zähne putzen",
+          "repeat": "daily",
+          "proof": "none",
+          "reminder": "normal",
+          "steps": ["Zahnbürste nehmen", "Zwei Minuten putzen"]
+        },
+        {
+          "title": "Medikamente nehmen",
+          "repeat": "daily",
+          "proof": "note",
+          "reminder": "persistent",
+          "steps": ["Packung holen", "Glas Wasser", "Einnehmen"]
+        },
+        {
+          "title": "10 Minuten rausgehen",
+          "repeat": "daily",
+          "proof": "timer",
+          "reminder": "normal",
+          "steps": ["Schuhe anziehen", "Tür auf", "Zehn Minuten gehen"]
+        }
+      ]
+    },
+    {
+      "name": "Kontakt & Termine",
+      "area": "kontakt",
+      "templates": [
+        {
+          "title": "Jemanden anrufen",
+          "repeat": "once",
+          "proof": "none",
+          "reminder": "normal",
+          "steps": ["Person aussuchen", "Nummer raussuchen", "Anrufen"]
+        },
+        {
+          "title": "Arzttermin machen",
+          "repeat": "once",
+          "proof": "note",
+          "reminder": "persistent",
+          "steps": ["Praxis raussuchen", "Sprechzeiten nachsehen", "Anrufen", "Termin aufschreiben"]
+        },
+        {
+          "title": "Post öffnen",
+          "repeat": "perWeek",
+          "perWeek": 1,
+          "proof": "none",
+          "reminder": "gentle",
+          "steps": ["Briefe holen", "Öffnen", "Wichtiges zur Seite legen", "Rest wegwerfen"]
+        }
+      ]
+    }
+  ]
+}

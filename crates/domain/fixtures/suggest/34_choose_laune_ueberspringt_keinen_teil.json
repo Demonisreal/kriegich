@@ -1,0 +1,15 @@
+{
+  "fall": "Der erste Teil passt nicht zur Laune, der zweite kommt trotzdem nicht",
+  "call": "choose",
+  "args": {
+    "own": [
+      {"id": "movie-1", "name": "Arrival", "progress": "seen", "favorite": true}
+    ],
+    "mood": "funny",
+    "found": [
+      {"id": "movie-101", "points": 148, "collection": 7, "released": "2016-05-01", "genres": [27], "origins": ["movie-1"]},
+      {"id": "movie-102", "points": 122, "collection": 7, "released": "2021-05-01", "genres": [35], "origins": ["movie-1"]}
+    ]
+  },
+  "expect": []
+}

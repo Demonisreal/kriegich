@@ -1,0 +1,39 @@
+{
+  "fall": "Alle 3 Tage, an Tag 4 verpasst, ab Tag 5 bei Gelegenheit: Tag 4 bleibt verpasst, danach ist frei",
+  "input": {
+    "first_day": "2026-11-02",
+    "today": "2026-11-07",
+    "tasks": [
+      {
+        "rules": [
+          {
+            "from_day": "2026-11-02",
+            "rule": { "every_n_days": 3 }
+          },
+          {
+            "from_day": "2026-11-06",
+            "rule": { "loose": 3 }
+          }
+        ],
+        "start_day": "2026-11-02",
+        "done": [
+          { "day": "2026-11-02" }
+        ]
+      }
+    ],
+    "auto": [
+      { "from_day": "2026-11-02", "enabled": false }
+    ]
+  },
+  "expect": {
+    "today": "Free",
+    "yesterday": "Free",
+    "rescuable": [
+      { "day": "2026-11-05", "until": "2026-11-07" }
+    ],
+    "streak": 1,
+    "total": 1,
+    "goal_today": 0,
+    "done_today": 0
+  }
+}

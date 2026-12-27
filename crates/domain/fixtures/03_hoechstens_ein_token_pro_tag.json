@@ -1,0 +1,80 @@
+{
+  "fall": "Tag 7 bringt Punkte-Token und Streak 7: Bonus am Morgen von Tag 8, die 10 Punkte von Tag 8 erst an Tag 9",
+  "input": {
+    "first_day": "2026-11-02",
+    "today": "2026-11-10",
+    "tasks": [
+      {
+        "rules": [
+          { "from_day": "2026-11-02", "rule": "daily" }
+        ],
+        "start_day": "2026-11-02",
+        "done": [
+          { "day": "2026-11-02" },
+          { "day": "2026-11-03" },
+          { "day": "2026-11-04" },
+          { "day": "2026-11-05" },
+          { "day": "2026-11-06" },
+          { "day": "2026-11-07" },
+          { "day": "2026-11-08", "with_proof": true },
+          { "day": "2026-11-09", "with_proof": true }
+        ]
+      },
+      {
+        "rules": [
+          { "from_day": "2026-11-02", "rule": "once" }
+        ],
+        "start_day": "2026-11-02",
+        "done": [
+          { "day": "2026-11-08", "with_proof": true }
+        ]
+      },
+      {
+        "rules": [
+          { "from_day": "2026-11-02", "rule": "once" }
+        ],
+        "start_day": "2026-11-02",
+        "done": [
+          { "day": "2026-11-08" }
+        ]
+      },
+      {
+        "rules": [
+          { "from_day": "2026-11-09", "rule": "once" }
+        ],
+        "start_day": "2026-11-09",
+        "done": [
+          { "day": "2026-11-09", "with_proof": true }
+        ]
+      },
+      {
+        "rules": [
+          { "from_day": "2026-11-09", "rule": "once" }
+        ],
+        "start_day": "2026-11-09",
+        "done": [
+          { "day": "2026-11-09", "with_proof": true }
+        ]
+      },
+      {
+        "rules": [
+          { "from_day": "2026-11-09", "rule": "once" }
+        ],
+        "start_day": "2026-11-09",
+        "done": [
+          { "day": "2026-11-09", "with_proof": true }
+        ]
+      },
+      {
+        "rules": [
+          { "from_day": "2026-11-09", "rule": "once" }
+        ],
+        "start_day": "2026-11-09",
+        "done": [
+          { "day": "2026-11-09", "with_proof": true }
+        ]
+      }
+    ]
+  },
+  "expect": { "streak": 8, "total": 8, "tokens": 3, "points": 0, "today": "Open" }
+}

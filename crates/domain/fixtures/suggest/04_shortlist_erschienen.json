@@ -1,0 +1,18 @@
+{
+  "fall": "Heute erschienen geht, morgen und ohne Datum nicht",
+  "call": "shortlist",
+  "args": {
+    "today": "2026-12-25",
+    "hits": [
+      {"id": "movie-1", "genres": [], "rating": 8.0, "votes": 9000, "released": "2026-12-25"},
+      {"id": "movie-2", "genres": [], "rating": 8.0, "votes": 9000, "released": "2026-12-26"},
+      {"id": "movie-3", "genres": [], "rating": 8.0, "votes": 9000}
+    ],
+    "lists": [
+      [null, ["movie-1", "movie-2", "movie-3"]]
+    ]
+  },
+  "expect": [
+    ["movie-1", 28, "popular"]
+  ]
+}

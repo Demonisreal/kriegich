@@ -1,0 +1,79 @@
+{
+  "fall": "Ziel 6, Tag 2 und 3 verpasst, an Tag 3 nur 1 Token: nichts wird ausgegeben",
+  "input": {
+    "first_day": "2026-11-02",
+    "today": "2026-11-05",
+    "tasks": [
+      {
+        "rules": [
+          { "from_day": "2026-11-02", "rule": "daily" }
+        ],
+        "start_day": "2026-11-02",
+        "done": [
+          { "day": "2026-11-02" },
+          { "day": "2026-11-04", "with_proof": true }
+        ]
+      },
+      {
+        "rules": [
+          { "from_day": "2026-11-02", "rule": "daily" }
+        ],
+        "start_day": "2026-11-02",
+        "done": [
+          { "day": "2026-11-02" },
+          { "day": "2026-11-04", "with_proof": true }
+        ]
+      },
+      {
+        "rules": [
+          { "from_day": "2026-11-02", "rule": "daily" }
+        ],
+        "start_day": "2026-11-02",
+        "done": [
+          { "day": "2026-11-02" }
+        ]
+      },
+      {
+        "rules": [
+          { "from_day": "2026-11-02", "rule": "daily" }
+        ],
+        "start_day": "2026-11-02",
+        "done": [
+          { "day": "2026-11-02" }
+        ]
+      },
+      {
+        "rules": [
+          { "from_day": "2026-11-02", "rule": "daily" }
+        ],
+        "start_day": "2026-11-02",
+        "done": [
+          { "day": "2026-11-02" }
+        ]
+      },
+      {
+        "rules": [
+          { "from_day": "2026-11-02", "rule": "daily" }
+        ],
+        "start_day": "2026-11-02",
+        "done": [
+          { "day": "2026-11-02" }
+        ]
+      }
+    ],
+    "goals": [
+      { "from_day": "2026-11-02", "goal": 6 }
+    ]
+  },
+  "expect": {
+    "tokens": 1,
+    "points": 0,
+    "rescuable": [
+      { "day": "2026-11-03", "until": "2026-11-05" },
+      { "day": "2026-11-04", "until": "2026-11-06" }
+    ],
+    "streak": 1,
+    "total": 1,
+    "today": "Open"
+  }
+}

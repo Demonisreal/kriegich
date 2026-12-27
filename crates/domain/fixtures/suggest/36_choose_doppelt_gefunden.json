@@ -1,0 +1,16 @@
+{
+  "fall": "Einmal unter den 18, einmal über die Laune",
+  "call": "choose",
+  "args": {
+    "own": [
+      {"id": "movie-9", "name": "Heat", "progress": "seen"}
+    ],
+    "found": [
+      {"id": "movie-1", "points": 20},
+      {"id": "movie-1", "points": 60, "origins": ["movie-9"]}
+    ]
+  },
+  "expect": [
+    ["movie-1", "seen Heat"]
+  ]
+}

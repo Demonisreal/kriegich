@@ -1,0 +1,20 @@
+{
+  "fall": "Arrival steht inzwischen auf Eher nicht: Heat trägt den zweiten Titel, der erste fällt weg",
+  "call": "choose",
+  "args": {
+    "own": [
+      {"id": "movie-1", "name": "Arrival", "favorite": true, "progress": "seen"},
+      {"id": "movie-2", "name": "Heat", "progress": "seen"}
+    ],
+    "judged": [
+      ["movie-1", "rather_not", []]
+    ],
+    "found": [
+      {"id": "movie-101", "points": 90, "origins": ["movie-1"]},
+      {"id": "movie-102", "points": 80, "origins": ["movie-1", "movie-2"]}
+    ]
+  },
+  "expect": [
+    ["movie-102", "seen Heat"]
+  ]
+}

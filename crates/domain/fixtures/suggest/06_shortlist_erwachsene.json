@@ -1,0 +1,13 @@
+{
+  "fall": "Nur für Erwachsene nie",
+  "call": "shortlist",
+  "args": {
+    "hits": [
+      {"id": "movie-1", "adult": true, "genres": [], "rating": 8.0, "votes": 9000, "released": "2020-01-01"}
+    ],
+    "lists": [
+      [null, ["movie-1"]]
+    ]
+  },
+  "expect": []
+}

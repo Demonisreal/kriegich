@@ -1,0 +1,16 @@
+{
+  "fall": "Heat ist inzwischen gesehen, Dune nicht mehr da",
+  "call": "choose",
+  "args": {
+    "own": [
+      {"id": "movie-2", "name": "Heat", "progress": "seen"}
+    ],
+    "found": [
+      {"id": "movie-101", "points": 90, "origins": ["movie-2"]},
+      {"id": "movie-102", "points": 80, "origins": ["movie-3"]}
+    ]
+  },
+  "expect": [
+    ["movie-101", "seen Heat"]
+  ]
+}

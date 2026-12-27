@@ -1,0 +1,21 @@
+{
+  "fall": "Pause am Montag verbraucht, Morgen frei für Dienstag ohne Token: Dienstag zählt normal und ist nicht stumm",
+  "input": {
+    "first_day": "2026-11-02",
+    "today": "2026-11-03",
+    "tasks": [
+      {
+        "rules": [
+          { "from_day": "2026-11-02", "rule": "daily" }
+        ],
+        "start_day": "2026-11-02",
+        "done": []
+      }
+    ],
+    "events": [
+      { "kind": "rest", "for_day": "2026-11-02", "on_day": "2026-11-02", "seq": 1 },
+      { "kind": "rest", "for_day": "2026-11-03", "on_day": "2026-11-02", "seq": 2 }
+    ]
+  },
+  "expect": { "today": "Open", "yesterday": "Pause", "rest_today": false, "quiet_today": false, "tokens": 0, "pause_free": false }
+}

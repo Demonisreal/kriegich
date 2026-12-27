@@ -1,0 +1,19 @@
+{
+  "fall": "Bei Gleichstand nach Nummer",
+  "call": "shortlist",
+  "args": {
+    "count": 2,
+    "hits": [
+      {"id": "movie-3", "genres": [], "rating": 8.0, "votes": 9000, "released": "2020-01-01"},
+      {"id": "movie-2", "genres": [], "rating": 8.0, "votes": 9000, "released": "2020-01-01"},
+      {"id": "movie-1", "genres": [], "rating": 8.0, "votes": 9000, "released": "2020-01-01"}
+    ],
+    "lists": [
+      [null, ["movie-3", "movie-2", "movie-1"]]
+    ]
+  },
+  "expect": [
+    ["movie-1", 28, "popular"],
+    ["movie-2", 28, "popular"]
+  ]
+}

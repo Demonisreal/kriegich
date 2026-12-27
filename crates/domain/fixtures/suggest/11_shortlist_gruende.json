@@ -1,0 +1,26 @@
+{
+  "fall": "Zwei gleich starke gesehene, einer, angefangen",
+  "call": "shortlist",
+  "args": {
+    "own": [
+      {"id": "movie-1", "name": "Arrival", "progress": "seen"},
+      {"id": "movie-2", "name": "Heat", "progress": "seen"},
+      {"id": "movie-3", "name": "Dune", "progress": "started"}
+    ],
+    "hits": [
+      {"id": "movie-101", "genres": [], "rating": 8.0, "votes": 9000, "released": "2020-01-01"},
+      {"id": "movie-102", "genres": [], "rating": 8.0, "votes": 9000, "released": "2020-01-01"},
+      {"id": "movie-103", "genres": [], "rating": 8.0, "votes": 9000, "released": "2020-01-01"}
+    ],
+    "lists": [
+      ["movie-1", ["movie-101", "movie-102"]],
+      ["movie-2", ["movie-101"]],
+      ["movie-3", ["movie-103"]]
+    ]
+  },
+  "expect": [
+    ["movie-101", 88, "seen Arrival, Heat"],
+    ["movie-103", 68, "started Dune"],
+    ["movie-102", 66, "seen Arrival"]
+  ]
+}

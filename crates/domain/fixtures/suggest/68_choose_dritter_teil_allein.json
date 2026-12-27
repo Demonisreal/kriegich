@@ -1,0 +1,15 @@
+{
+  "fall": "Teil 1 ist nicht unter den Treffern",
+  "call": "choose",
+  "args": {
+    "own": [
+      {"id": "movie-1", "name": "Heat"}
+    ],
+    "found": [
+      {"id": "movie-103", "points": 50, "origins": ["movie-1"], "collection": 7}
+    ]
+  },
+  "expect": [
+    ["movie-103", "owned Heat"]
+  ]
+}

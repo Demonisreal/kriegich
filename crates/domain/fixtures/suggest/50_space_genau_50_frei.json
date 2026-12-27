@@ -1,0 +1,16 @@
+{
+  "fall": "50 GB sind nicht eng",
+  "call": "space",
+  "args": {
+    "samples": [
+      [14000, 100],
+      [5800, 100],
+      [7200, 100],
+      [6500, 100],
+      [7000, 100]
+    ],
+    "minutes": 400,
+    "free_gb": 78
+  },
+  "expect": [28, null]
+}

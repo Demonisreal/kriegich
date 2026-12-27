@@ -1,0 +1,59 @@
+{
+  "fall": "Ruhetag genommen, Ziel trotzdem erreicht: Token kommt zurück",
+  "input": {
+    "first_day": "2026-11-02",
+    "today": "2026-11-03",
+    "tasks": [
+      {
+        "rules": [
+          { "from_day": "2026-11-02", "rule": "daily" }
+        ],
+        "start_day": "2026-11-02",
+        "done": [
+          { "day": "2026-11-02", "with_proof": true },
+          { "day": "2026-11-03" }
+        ]
+      },
+      {
+        "rules": [
+          { "from_day": "2026-11-02", "rule": "once" }
+        ],
+        "start_day": "2026-11-02",
+        "done": [
+          { "day": "2026-11-02", "with_proof": true }
+        ]
+      },
+      {
+        "rules": [
+          { "from_day": "2026-11-02", "rule": "once" }
+        ],
+        "start_day": "2026-11-02",
+        "done": [
+          { "day": "2026-11-02", "with_proof": true }
+        ]
+      },
+      {
+        "rules": [
+          { "from_day": "2026-11-02", "rule": "once" }
+        ],
+        "start_day": "2026-11-02",
+        "done": [
+          { "day": "2026-11-02", "with_proof": true }
+        ]
+      },
+      {
+        "rules": [
+          { "from_day": "2026-11-02", "rule": "once" }
+        ],
+        "start_day": "2026-11-02",
+        "done": [
+          { "day": "2026-11-02", "with_proof": true }
+        ]
+      }
+    ],
+    "events": [
+      { "kind": "rest", "for_day": "2026-11-03", "on_day": "2026-11-03", "seq": 1 }
+    ]
+  },
+  "expect": { "today": "Reached", "tokens": 1, "points": 1, "rest_today": true, "streak": 2, "total": 2 }
+}

@@ -1,0 +1,15 @@
+{
+  "fall": "116 Minuten zu 70 MB sind 8,12 GB",
+  "call": "space",
+  "args": {
+    "samples": [
+      [14000, 100],
+      [5800, 100],
+      [7200, 100],
+      [6500, 100],
+      [7000, 100]
+    ],
+    "minutes": 116
+  },
+  "expect": [8, null]
+}

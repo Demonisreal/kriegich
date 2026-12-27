@@ -1,0 +1,146 @@
+{
+  "fall": "15 Abschlüsse mit Nachweis an einem Tag: 30 Punkte, gekappt auf 10, 1 Token",
+  "input": {
+    "first_day": "2026-11-02",
+    "today": "2026-11-03",
+    "tasks": [
+      {
+        "rules": [
+          { "from_day": "2026-11-02", "rule": "daily" }
+        ],
+        "start_day": "2026-11-02",
+        "done": [
+          { "day": "2026-11-02", "with_proof": true },
+          { "day": "2026-11-03" }
+        ]
+      },
+      {
+        "rules": [
+          { "from_day": "2026-11-02", "rule": "daily" }
+        ],
+        "start_day": "2026-11-02",
+        "done": [
+          { "day": "2026-11-02", "with_proof": true }
+        ]
+      },
+      {
+        "rules": [
+          { "from_day": "2026-11-02", "rule": "daily" }
+        ],
+        "start_day": "2026-11-02",
+        "done": [
+          { "day": "2026-11-02", "with_proof": true }
+        ]
+      },
+      {
+        "rules": [
+          { "from_day": "2026-11-02", "rule": "daily" }
+        ],
+        "start_day": "2026-11-02",
+        "done": [
+          { "day": "2026-11-02", "with_proof": true }
+        ]
+      },
+      {
+        "rules": [
+          { "from_day": "2026-11-02", "rule": "daily" }
+        ],
+        "start_day": "2026-11-02",
+        "done": [
+          { "day": "2026-11-02", "with_proof": true }
+        ]
+      },
+      {
+        "rules": [
+          { "from_day": "2026-11-02", "rule": "daily" }
+        ],
+        "start_day": "2026-11-02",
+        "done": [
+          { "day": "2026-11-02", "with_proof": true }
+        ]
+      },
+      {
+        "rules": [
+          { "from_day": "2026-11-02", "rule": "daily" }
+        ],
+        "start_day": "2026-11-02",
+        "done": [
+          { "day": "2026-11-02", "with_proof": true }
+        ]
+      },
+      {
+        "rules": [
+          { "from_day": "2026-11-02", "rule": "daily" }
+        ],
+        "start_day": "2026-11-02",
+        "done": [
+          { "day": "2026-11-02", "with_proof": true }
+        ]
+      },
+      {
+        "rules": [
+          { "from_day": "2026-11-02", "rule": "daily" }
+        ],
+        "start_day": "2026-11-02",
+        "done": [
+          { "day": "2026-11-02", "with_proof": true }
+        ]
+      },
+      {
+        "rules": [
+          { "from_day": "2026-11-02", "rule": "daily" }
+        ],
+        "start_day": "2026-11-02",
+        "done": [
+          { "day": "2026-11-02", "with_proof": true }
+        ]
+      },
+      {
+        "rules": [
+          { "from_day": "2026-11-02", "rule": "daily" }
+        ],
+        "start_day": "2026-11-02",
+        "done": [
+          { "day": "2026-11-02", "with_proof": true }
+        ]
+      },
+      {
+        "rules": [
+          { "from_day": "2026-11-02", "rule": "daily" }
+        ],
+        "start_day": "2026-11-02",
+        "done": [
+          { "day": "2026-11-02", "with_proof": true }
+        ]
+      },
+      {
+        "rules": [
+          { "from_day": "2026-11-02", "rule": "daily" }
+        ],
+        "start_day": "2026-11-02",
+        "done": [
+          { "day": "2026-11-02", "with_proof": true }
+        ]
+      },
+      {
+        "rules": [
+          { "from_day": "2026-11-02", "rule": "daily" }
+        ],
+        "start_day": "2026-11-02",
+        "done": [
+          { "day": "2026-11-02", "with_proof": true }
+        ]
+      },
+      {
+        "rules": [
+          { "from_day": "2026-11-02", "rule": "daily" }
+        ],
+        "start_day": "2026-11-02",
+        "done": [
+          { "day": "2026-11-02", "with_proof": true }
+        ]
+      }
+    ]
+  },
+  "expect": { "streak": 2, "tokens": 1, "points": 1, "today": "Reached" }
+}

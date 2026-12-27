@@ -1,0 +1,32 @@
+{
+  "fall": "Alle 3 Tage, Tag 4 verpasst und an Tag 5 nachgeholt: Tag 6 und 7 frei, Tag 8 wieder fällig",
+  "input": {
+    "first_day": "2026-11-02",
+    "today": "2026-11-09",
+    "tasks": [
+      {
+        "rules": [
+          {
+            "from_day": "2026-11-02",
+            "rule": { "every_n_days": 3 }
+          }
+        ],
+        "start_day": "2026-11-02",
+        "done": [
+          { "day": "2026-11-02" },
+          { "day": "2026-11-06" }
+        ]
+      }
+    ]
+  },
+  "expect": {
+    "today": "Open",
+    "yesterday": "Free",
+    "streak": 1,
+    "total": 2,
+    "points": 2,
+    "rescuable": [],
+    "goal_today": 1,
+    "done_today": 0
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "fall": "Groß, klein und Bindestrich sind gleich, Unbekanntes fällt weg",
+  "call": "genre_ids",
+  "args": {
+    "names": ["Science-Fiction", "war", "Eigenbau", "TV-Film"]
+  },
+  "expect": [878, 10752, 10770]
+}

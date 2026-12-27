@@ -1,0 +1,8 @@
+{
+  "fall": "Nummern für Entdecken",
+  "call": "mood_genres",
+  "args": {
+    "mood": "funny"
+  },
+  "expect": [35]
+}

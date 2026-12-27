@@ -1,0 +1,31 @@
+{
+  "fall": "Das stärkste Genre ist der Grund, bei Serien aus den Serien",
+  "call": "shortlist",
+  "args": {
+    "own": [
+      {"id": "movie-1", "genres": ["Science Fiction", "Drama"], "progress": "seen"},
+      {"id": "movie-2", "genres": ["Science Fiction"]},
+      {"id": "tv-1", "genres": ["Sci-Fi & Fantasy"]},
+      {"id": "movie-3", "genres": ["Science Fiction"]},
+      {"id": "movie-4", "genres": ["Science Fiction"]},
+      {"id": "movie-5", "genres": ["Science Fiction"]},
+      {"id": "tv-2", "genres": ["Sci-Fi & Fantasy"]},
+      {"id": "tv-3", "genres": ["Sci-Fi & Fantasy"]},
+      {"id": "tv-4", "genres": ["Sci-Fi & Fantasy"]},
+      {"id": "tv-5", "genres": ["Sci-Fi & Fantasy"]}
+    ],
+    "hits": [
+      {"id": "movie-101", "genres": [18, 878], "rating": 8.0, "votes": 9000, "released": "2020-01-01"},
+      {"id": "tv-101", "genres": [10765], "rating": 8.0, "votes": 9000, "released": "2020-01-01"},
+      {"id": "tv-102", "genres": [18], "rating": 8.0, "votes": 9000, "released": "2020-01-01"}
+    ],
+    "lists": [
+      [null, ["movie-101", "tv-101", "tv-102"]]
+    ]
+  },
+  "expect": [
+    ["movie-101", 48, "genre 878"],
+    ["tv-101", 38, "genre 10765"],
+    ["tv-102", 28, "popular"]
+  ]
+}

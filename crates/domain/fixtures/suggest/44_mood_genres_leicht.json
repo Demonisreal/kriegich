@@ -1,0 +1,8 @@
+{
+  "fall": "Nummern für Entdecken",
+  "call": "mood_genres",
+  "args": {
+    "mood": "light"
+  },
+  "expect": [16, 35, 10402, 10749, 10751, 10762, 10764]
+}

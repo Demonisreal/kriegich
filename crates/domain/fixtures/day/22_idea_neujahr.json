@@ -1,0 +1,6 @@
+{
+  "fall": "365 mod 3 = 2, läuft über den Jahreswechsel weiter",
+  "call": "idea",
+  "args": { "own": [], "ideas": ["Spazieren", "Backen", "Musik hören"], "day": "2027-01-01" },
+  "expect": "Musik hören"
+}

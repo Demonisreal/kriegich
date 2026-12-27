@@ -1,0 +1,21 @@
+{
+  "fall": "Der Grund zählt das heutige Regal",
+  "call": "choose",
+  "args": {
+    "own": [
+      {"id": "movie-1", "genres": ["Western"]},
+      {"id": "movie-2", "genres": ["Western"]},
+      {"id": "movie-3", "genres": ["Western"]},
+      {"id": "movie-4", "genres": ["Western"]},
+      {"id": "movie-5", "genres": ["Western"]}
+    ],
+    "found": [
+      {"id": "movie-101", "points": 50, "origins": [], "genres": [37]},
+      {"id": "movie-102", "points": 40, "origins": [], "genres": [35]}
+    ]
+  },
+  "expect": [
+    ["movie-101", "genre 37"],
+    ["movie-102", "popular"]
+  ]
+}

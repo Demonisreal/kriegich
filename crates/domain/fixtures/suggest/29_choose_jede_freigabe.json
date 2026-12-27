@@ -1,0 +1,24 @@
+{
+  "fall": "Alles heißt auch ohne Freigabe",
+  "call": "choose",
+  "args": {
+    "own": [
+      {"id": "movie-901", "name": "1"},
+      {"id": "movie-902", "name": "2"},
+      {"id": "movie-903", "name": "3"},
+      {"id": "movie-904", "name": "4"}
+    ],
+    "found": [
+      {"id": "movie-1", "points": 9, "age": 0, "origins": ["movie-901"]},
+      {"id": "movie-2", "points": 8, "age": 12, "origins": ["movie-902"]},
+      {"id": "movie-3", "points": 7, "age": 16, "origins": ["movie-903"]},
+      {"id": "movie-4", "points": 6, "origins": ["movie-904"]}
+    ]
+  },
+  "expect": [
+    ["movie-1", "owned 1"],
+    ["movie-2", "owned 2"],
+    ["movie-3", "owned 3"],
+    ["movie-4", "owned 4"]
+  ]
+}

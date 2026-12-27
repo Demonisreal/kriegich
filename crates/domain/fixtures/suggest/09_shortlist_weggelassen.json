@@ -1,0 +1,25 @@
+{
+  "fall": "Nichts für mich und Eher nicht kommen nie wieder",
+  "call": "shortlist",
+  "args": {
+    "judged": [
+      ["movie-1", "not_for_me", []],
+      ["movie-2", "rather_not", []],
+      ["movie-3", "so_so", []],
+      ["movie-4", "good", []]
+    ],
+    "hits": [
+      {"id": "movie-1", "genres": [], "rating": 8.0, "votes": 9000, "released": "2020-01-01"},
+      {"id": "movie-2", "genres": [], "rating": 8.0, "votes": 9000, "released": "2020-01-01"},
+      {"id": "movie-3", "genres": [], "rating": 8.0, "votes": 9000, "released": "2020-01-01"},
+      {"id": "movie-4", "genres": [], "rating": 8.0, "votes": 9000, "released": "2020-01-01"}
+    ],
+    "lists": [
+      [null, ["movie-1", "movie-2", "movie-3", "movie-4"]]
+    ]
+  },
+  "expect": [
+    ["movie-3", 28, "popular"],
+    ["movie-4", 28, "popular"]
+  ]
+}

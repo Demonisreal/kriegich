@@ -1,0 +1,6 @@
+{
+  "fall": "die erste der Liste",
+  "call": "one_thing",
+  "args": { "open": ["A", "B", "C"], "skipped": [] },
+  "expect": { "id": "A", "more": true }
+}

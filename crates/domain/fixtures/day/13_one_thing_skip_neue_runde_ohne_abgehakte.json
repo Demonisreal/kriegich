@@ -1,0 +1,6 @@
+{
+  "fall": "X ist schon abgehakt, A und B durch",
+  "call": "one_thing_skip",
+  "args": { "open": ["A", "B"], "skipped": ["X", "A"], "current": "B" },
+  "expect": { "skipped": ["B"], "shown": "A" }
+}

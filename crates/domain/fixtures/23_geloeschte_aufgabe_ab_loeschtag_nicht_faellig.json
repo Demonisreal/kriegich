@@ -1,0 +1,29 @@
+{
+  "fall": "Einzige Aufgabe an Tag 3 gelöscht: Tag 3 und 4 sind frei",
+  "input": {
+    "first_day": "2026-11-02",
+    "today": "2026-11-05",
+    "tasks": [
+      {
+        "rules": [
+          { "from_day": "2026-11-02", "rule": "daily" }
+        ],
+        "start_day": "2026-11-02",
+        "deleted_day": "2026-11-04",
+        "done": [
+          { "day": "2026-11-02" },
+          { "day": "2026-11-03" }
+        ]
+      }
+    ]
+  },
+  "expect": {
+    "today": "Free",
+    "yesterday": "Free",
+    "rescuable": [],
+    "streak": 2,
+    "total": 2,
+    "goal_today": 0,
+    "done_today": 0
+  }
+}

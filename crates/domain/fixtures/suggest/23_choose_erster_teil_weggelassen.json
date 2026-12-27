@@ -1,0 +1,22 @@
+{
+  "fall": "A ist nichts für mich, B rückt nach",
+  "call": "choose",
+  "args": {
+    "own": [
+      {"id": "movie-1", "name": "Arrival", "progress": "seen", "favorite": true},
+      {"id": "movie-2", "name": "Blade Runner", "progress": "seen", "favorite": true}
+    ],
+    "judged": [
+      ["movie-101", "not_for_me", []]
+    ],
+    "found": [
+      {"id": "movie-101", "points": 148, "collection": 7, "released": "2016-05-01", "origins": ["movie-1"]},
+      {"id": "movie-102", "points": 122, "collection": 7, "released": "2021-05-01", "origins": ["movie-1"]},
+      {"id": "movie-103", "points": 98, "origins": ["movie-2"]}
+    ]
+  },
+  "expect": [
+    ["movie-102", "liked Arrival"],
+    ["movie-103", "liked Blade Runner"]
+  ]
+}

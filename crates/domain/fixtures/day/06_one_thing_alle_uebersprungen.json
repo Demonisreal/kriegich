@@ -1,0 +1,6 @@
+{
+  "fall": "B abgehakt, A und C übersprungen: wieder von vorn",
+  "call": "one_thing",
+  "args": { "open": ["A", "C"], "skipped": ["A", "C"] },
+  "expect": { "id": "A", "more": true }
+}

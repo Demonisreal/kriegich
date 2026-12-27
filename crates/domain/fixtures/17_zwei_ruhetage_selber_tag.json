@@ -1,0 +1,96 @@
+{
+  "fall": "Zwei Rest-Ereignisse für denselben Tag kosten nur 1 Token",
+  "input": {
+    "first_day": "2026-11-02",
+    "today": "2026-11-04",
+    "tasks": [
+      {
+        "rules": [
+          { "from_day": "2026-11-02", "rule": "daily" }
+        ],
+        "start_day": "2026-11-02",
+        "done": [
+          { "day": "2026-11-02", "with_proof": true },
+          { "day": "2026-11-03", "with_proof": true }
+        ]
+      },
+      {
+        "rules": [
+          { "from_day": "2026-11-02", "rule": "once" }
+        ],
+        "start_day": "2026-11-02",
+        "done": [
+          { "day": "2026-11-02", "with_proof": true }
+        ]
+      },
+      {
+        "rules": [
+          { "from_day": "2026-11-02", "rule": "once" }
+        ],
+        "start_day": "2026-11-02",
+        "done": [
+          { "day": "2026-11-02", "with_proof": true }
+        ]
+      },
+      {
+        "rules": [
+          { "from_day": "2026-11-02", "rule": "once" }
+        ],
+        "start_day": "2026-11-02",
+        "done": [
+          { "day": "2026-11-02", "with_proof": true }
+        ]
+      },
+      {
+        "rules": [
+          { "from_day": "2026-11-02", "rule": "once" }
+        ],
+        "start_day": "2026-11-02",
+        "done": [
+          { "day": "2026-11-02", "with_proof": true }
+        ]
+      },
+      {
+        "rules": [
+          { "from_day": "2026-11-03", "rule": "once" }
+        ],
+        "start_day": "2026-11-03",
+        "done": [
+          { "day": "2026-11-03", "with_proof": true }
+        ]
+      },
+      {
+        "rules": [
+          { "from_day": "2026-11-03", "rule": "once" }
+        ],
+        "start_day": "2026-11-03",
+        "done": [
+          { "day": "2026-11-03", "with_proof": true }
+        ]
+      },
+      {
+        "rules": [
+          { "from_day": "2026-11-03", "rule": "once" }
+        ],
+        "start_day": "2026-11-03",
+        "done": [
+          { "day": "2026-11-03", "with_proof": true }
+        ]
+      },
+      {
+        "rules": [
+          { "from_day": "2026-11-03", "rule": "once" }
+        ],
+        "start_day": "2026-11-03",
+        "done": [
+          { "day": "2026-11-03", "with_proof": true }
+        ]
+      }
+    ],
+    "events": [
+      { "kind": "rest", "for_day": "2026-11-04", "on_day": "2026-11-04", "seq": 1 },
+      { "kind": "rest", "for_day": "2026-11-04", "on_day": "2026-11-04", "seq": 2 }
+    ]
+  },
+  "expect": { "today": "Rest", "tokens": 1, "rest_today": true, "streak": 3 }
+}

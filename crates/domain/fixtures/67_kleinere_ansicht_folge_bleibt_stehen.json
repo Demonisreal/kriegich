@@ -1,0 +1,18 @@
+{
+  "fall": "Folge 12, drei Tage kleinere Ansicht ohne Haken, danach geschafft: Folge 13",
+  "input": {
+    "first_day": "2026-12-01",
+    "today": "2026-12-16",
+    "tasks": [
+      {
+        "rules": [
+          { "from_day": "2026-12-01", "rule": "daily" }
+        ],
+        "start_day": "2026-12-01",
+        "done": [{ "day": "2026-12-01", "with_proof": false }, { "day": "2026-12-02", "with_proof": false }, { "day": "2026-12-03", "with_proof": false }, { "day": "2026-12-04", "with_proof": false }, { "day": "2026-12-05", "with_proof": false }, { "day": "2026-12-06", "with_proof": false }, { "day": "2026-12-07", "with_proof": false }, { "day": "2026-12-08", "with_proof": false }, { "day": "2026-12-09", "with_proof": false }, { "day": "2026-12-10", "with_proof": false }, { "day": "2026-12-11", "with_proof": false }, { "day": "2026-12-12", "with_proof": false }, { "day": "2026-12-16", "with_proof": false }]
+      }
+    ],
+    "small": ["2026-12-13", "2026-12-14", "2026-12-15"]
+  },
+  "expect": { "streak": 13, "total": 13, "tokens": 2, "points": 3, "today": "Reached", "yesterday": "Free", "quiet_today": false }
+}

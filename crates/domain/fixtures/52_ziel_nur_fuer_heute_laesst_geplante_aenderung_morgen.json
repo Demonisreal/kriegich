@@ -1,0 +1,46 @@
+{
+  "fall": "Ziel 3, für Tag 3 schon Ziel 2 geplant, Tag 2 nur für sich auf 1: Tag 2 erreicht, an Tag 3 gilt wieder die Historie mit 2",
+  "input": {
+    "first_day": "2026-11-02",
+    "today": "2026-11-04",
+    "tasks": [
+      {
+        "rules": [
+          { "from_day": "2026-11-02", "rule": "daily" }
+        ],
+        "start_day": "2026-11-02",
+        "done": [
+          { "day": "2026-11-02" },
+          { "day": "2026-11-03" },
+          { "day": "2026-11-04" }
+        ]
+      },
+      {
+        "rules": [
+          { "from_day": "2026-11-02", "rule": "daily" }
+        ],
+        "start_day": "2026-11-02",
+        "done": [
+          { "day": "2026-11-02" }
+        ]
+      },
+      {
+        "rules": [
+          { "from_day": "2026-11-02", "rule": "daily" }
+        ],
+        "start_day": "2026-11-02",
+        "done": [
+          { "day": "2026-11-02" }
+        ]
+      }
+    ],
+    "goals": [
+      { "from_day": "2026-11-02", "goal": 3 },
+      { "from_day": "2026-11-04", "goal": 2 }
+    ],
+    "goal_days": [
+      { "day": "2026-11-03", "goal": 1 }
+    ]
+  },
+  "expect": { "today": "Open", "yesterday": "Reached", "streak": 2, "total": 2, "goal_today": 2, "done_today": 1 }
+}

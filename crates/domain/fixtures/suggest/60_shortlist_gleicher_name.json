@@ -1,0 +1,20 @@
+{
+  "fall": "Zwei Filme namens Dune werden einmal genannt",
+  "call": "shortlist",
+  "args": {
+    "own": [
+      {"id": "movie-1", "name": "Dune", "year": 1984, "progress": "seen"},
+      {"id": "movie-2", "name": "Dune", "year": 2021, "progress": "seen"}
+    ],
+    "hits": [
+      {"id": "movie-101", "rating": 8.0, "votes": 9000, "released": "2020-01-01"}
+    ],
+    "lists": [
+      ["movie-1", ["movie-101"]],
+      ["movie-2", ["movie-101"]]
+    ]
+  },
+  "expect": [
+    ["movie-101", 88, "seen Dune"]
+  ]
+}

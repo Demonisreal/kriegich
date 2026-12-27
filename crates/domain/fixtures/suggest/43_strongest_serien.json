@@ -1,0 +1,16 @@
+{
+  "fall": "Serien zählen für sich",
+  "call": "strongest",
+  "args": {
+    "own": [
+      {"id": "movie-1", "genres": ["Drama", "Krimi"], "progress": "seen"},
+      {"id": "movie-2", "genres": ["Crime"]},
+      {"id": "movie-3", "genres": ["Science-Fiction"]},
+      {"id": "movie-4", "genres": ["Komödie", "Eigenbau"], "favorite": true},
+      {"id": "movie-", "genres": ["Western"], "progress": "seen"},
+      {"id": "tv-1", "genres": ["Reality"], "favorite": true}
+    ],
+    "kind": "tv"
+  },
+  "expect": [10764]
+}

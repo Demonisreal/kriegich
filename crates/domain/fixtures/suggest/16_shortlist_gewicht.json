@@ -1,0 +1,27 @@
+{
+  "fall": "90 Tage zählen als neu, 91 nicht, mehr als 4 gibt es nicht",
+  "call": "shortlist",
+  "args": {
+    "today": "2026-12-25",
+    "own": [
+      {"id": "movie-1", "name": "Arrival", "progress": "seen", "last": "2026-09-26"},
+      {"id": "movie-2", "name": "Dune", "progress": "seen", "last": "2026-09-25"},
+      {"id": "movie-3", "name": "Heat", "favorite": true, "last": "2026-12-24", "progress": "seen"}
+    ],
+    "hits": [
+      {"id": "movie-101", "genres": [], "rating": 8.0, "votes": 9000, "released": "2020-01-01"},
+      {"id": "movie-102", "genres": [], "rating": 8.0, "votes": 9000, "released": "2020-01-01"},
+      {"id": "movie-103", "genres": [], "rating": 8.0, "votes": 9000, "released": "2020-01-01"}
+    ],
+    "lists": [
+      ["movie-1", ["movie-101"]],
+      ["movie-2", ["movie-102"]],
+      ["movie-3", ["movie-103"]]
+    ]
+  },
+  "expect": [
+    ["movie-103", 108, "liked Heat"],
+    ["movie-101", 88, "seen Arrival"],
+    ["movie-102", 68, "seen Dune"]
+  ]
+}

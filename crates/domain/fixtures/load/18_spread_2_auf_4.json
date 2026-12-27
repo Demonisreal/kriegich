@@ -1,0 +1,6 @@
+{
+  "fall": "2 Plätze auf 4 Tage",
+  "call": "spread",
+  "args": { "len": 4, "n": 2 },
+  "expect": [0, 2]
+}

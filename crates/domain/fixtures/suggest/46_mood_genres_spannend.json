@@ -1,0 +1,8 @@
+{
+  "fall": "Nummern für Entdecken",
+  "call": "mood_genres",
+  "args": {
+    "mood": "tense"
+  },
+  "expect": [12, 27, 28, 53, 80, 878, 9648, 10752, 10759, 10765, 10768]
+}

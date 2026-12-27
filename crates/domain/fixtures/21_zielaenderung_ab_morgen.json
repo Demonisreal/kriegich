@@ -1,0 +1,39 @@
+{
+  "fall": "Ziel 3 ab morgen, heute gilt noch 1",
+  "input": {
+    "first_day": "2026-11-02",
+    "today": "2026-11-04",
+    "tasks": [
+      {
+        "rules": [
+          { "from_day": "2026-11-02", "rule": "daily" }
+        ],
+        "start_day": "2026-11-02",
+        "done": [
+          { "day": "2026-11-02" },
+          { "day": "2026-11-03" },
+          { "day": "2026-11-04" }
+        ]
+      },
+      {
+        "rules": [
+          { "from_day": "2026-11-02", "rule": "daily" }
+        ],
+        "start_day": "2026-11-02",
+        "done": []
+      },
+      {
+        "rules": [
+          { "from_day": "2026-11-02", "rule": "daily" }
+        ],
+        "start_day": "2026-11-02",
+        "done": []
+      }
+    ],
+    "goals": [
+      { "from_day": "2026-11-02", "goal": 1 },
+      { "from_day": "2026-11-05", "goal": 3 }
+    ]
+  },
+  "expect": { "today": "Reached", "streak": 3, "total": 3, "goal_today": 1, "done_today": 1 }
+}

@@ -1,0 +1,20 @@
+{
+  "fall": "Die Hälfte von 19 ist 9",
+  "call": "shortlist",
+  "args": {
+    "own": [
+      {"id": "movie-1", "name": "Arrival"},
+      {"id": "movie-2", "name": "Dune"}
+    ],
+    "hits": [
+      {"id": "movie-101", "genres": [], "rating": 8.0, "votes": 9000, "released": "2020-01-01"}
+    ],
+    "lists": [
+      ["movie-1", ["movie-101"]],
+      ["movie-2", [null, "movie-101"]]
+    ]
+  },
+  "expect": [
+    ["movie-101", 57, "owned Arrival"]
+  ]
+}

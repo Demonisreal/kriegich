@@ -1,0 +1,109 @@
+{
+  "fall": "Tag 3 an Tag 5 gerettet, Tag 4 an Tag 7 zu spät",
+  "input": {
+    "first_day": "2026-11-02",
+    "today": "2026-11-08",
+    "tasks": [
+      {
+        "rules": [
+          { "from_day": "2026-11-02", "rule": "daily" }
+        ],
+        "start_day": "2026-11-02",
+        "done": [
+          { "day": "2026-11-02", "with_proof": true },
+          { "day": "2026-11-03", "with_proof": true },
+          { "day": "2026-11-06" },
+          { "day": "2026-11-07" },
+          { "day": "2026-11-08" }
+        ]
+      },
+      {
+        "rules": [
+          { "from_day": "2026-11-02", "rule": "once" }
+        ],
+        "start_day": "2026-11-02",
+        "done": [
+          { "day": "2026-11-02", "with_proof": true }
+        ]
+      },
+      {
+        "rules": [
+          { "from_day": "2026-11-02", "rule": "once" }
+        ],
+        "start_day": "2026-11-02",
+        "done": [
+          { "day": "2026-11-02", "with_proof": true }
+        ]
+      },
+      {
+        "rules": [
+          { "from_day": "2026-11-02", "rule": "once" }
+        ],
+        "start_day": "2026-11-02",
+        "done": [
+          { "day": "2026-11-02", "with_proof": true }
+        ]
+      },
+      {
+        "rules": [
+          { "from_day": "2026-11-02", "rule": "once" }
+        ],
+        "start_day": "2026-11-02",
+        "done": [
+          { "day": "2026-11-02", "with_proof": true }
+        ]
+      },
+      {
+        "rules": [
+          { "from_day": "2026-11-03", "rule": "once" }
+        ],
+        "start_day": "2026-11-03",
+        "done": [
+          { "day": "2026-11-03", "with_proof": true }
+        ]
+      },
+      {
+        "rules": [
+          { "from_day": "2026-11-03", "rule": "once" }
+        ],
+        "start_day": "2026-11-03",
+        "done": [
+          { "day": "2026-11-03", "with_proof": true }
+        ]
+      },
+      {
+        "rules": [
+          { "from_day": "2026-11-03", "rule": "once" }
+        ],
+        "start_day": "2026-11-03",
+        "done": [
+          { "day": "2026-11-03", "with_proof": true }
+        ]
+      },
+      {
+        "rules": [
+          { "from_day": "2026-11-03", "rule": "once" }
+        ],
+        "start_day": "2026-11-03",
+        "done": [
+          { "day": "2026-11-03", "with_proof": true }
+        ]
+      }
+    ],
+    "auto": [
+      { "from_day": "2026-11-02", "enabled": false }
+    ],
+    "events": [
+      { "kind": "rescue", "for_day": "2026-11-04", "on_day": "2026-11-06", "seq": 1 },
+      { "kind": "rescue", "for_day": "2026-11-05", "on_day": "2026-11-08", "seq": 2 }
+    ]
+  },
+  "expect": {
+    "tokens": 1,
+    "points": 3,
+    "streak": 3,
+    "total": 6,
+    "rescuable": [],
+    "today": "Reached"
+  }
+}

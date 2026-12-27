@@ -1,0 +1,80 @@
+{
+  "fall": "5 Tokens nach Tag 5, Tag 6 bleibt bei 10 Punkten, Tag 7 wird gerettet, Tag 8 morgens Übertrag",
+  "input": {
+    "first_day": "2026-11-02",
+    "today": "2026-11-09",
+    "tasks": [
+      {
+        "rules": [
+          { "from_day": "2026-11-02", "rule": "daily" }
+        ],
+        "start_day": "2026-11-02",
+        "done": [
+          { "day": "2026-11-02", "with_proof": true },
+          { "day": "2026-11-03", "with_proof": true },
+          { "day": "2026-11-04", "with_proof": true },
+          { "day": "2026-11-05", "with_proof": true },
+          { "day": "2026-11-06", "with_proof": true },
+          { "day": "2026-11-07", "with_proof": true }
+        ]
+      },
+      {
+        "rules": [
+          { "from_day": "2026-11-02", "rule": "daily" }
+        ],
+        "start_day": "2026-11-02",
+        "done": [
+          { "day": "2026-11-02", "with_proof": true },
+          { "day": "2026-11-03", "with_proof": true },
+          { "day": "2026-11-04", "with_proof": true },
+          { "day": "2026-11-05", "with_proof": true },
+          { "day": "2026-11-06", "with_proof": true },
+          { "day": "2026-11-07", "with_proof": true }
+        ]
+      },
+      {
+        "rules": [
+          { "from_day": "2026-11-02", "rule": "daily" }
+        ],
+        "start_day": "2026-11-02",
+        "done": [
+          { "day": "2026-11-02", "with_proof": true },
+          { "day": "2026-11-03", "with_proof": true },
+          { "day": "2026-11-04", "with_proof": true },
+          { "day": "2026-11-05", "with_proof": true },
+          { "day": "2026-11-06", "with_proof": true },
+          { "day": "2026-11-07", "with_proof": true }
+        ]
+      },
+      {
+        "rules": [
+          { "from_day": "2026-11-02", "rule": "daily" }
+        ],
+        "start_day": "2026-11-02",
+        "done": [
+          { "day": "2026-11-02", "with_proof": true },
+          { "day": "2026-11-03", "with_proof": true },
+          { "day": "2026-11-04", "with_proof": true },
+          { "day": "2026-11-05", "with_proof": true },
+          { "day": "2026-11-06", "with_proof": true },
+          { "day": "2026-11-07", "with_proof": true }
+        ]
+      },
+      {
+        "rules": [
+          { "from_day": "2026-11-02", "rule": "daily" }
+        ],
+        "start_day": "2026-11-02",
+        "done": [
+          { "day": "2026-11-02", "with_proof": true },
+          { "day": "2026-11-03", "with_proof": true },
+          { "day": "2026-11-04", "with_proof": true },
+          { "day": "2026-11-05", "with_proof": true },
+          { "day": "2026-11-06", "with_proof": true },
+          { "day": "2026-11-07", "with_proof": true }
+        ]
+      }
+    ]
+  },
+  "expect": { "tokens": 5, "points": 0, "yesterday": "Rescued", "today": "Open", "streak": 7, "total": 7, "next_token": "StockFull" }
+}

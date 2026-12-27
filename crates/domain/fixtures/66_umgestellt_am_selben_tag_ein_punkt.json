@@ -1,0 +1,67 @@
+{
+  "fall": "Morgens abgehakt, auf Bedarf und am selben Tag auf 20:00 Uhr umgestellt, abends abgehakt: ein Medikament, ein Punkt, die Aufgabe fehlt noch",
+  "input": {
+    "first_day": "2026-11-03",
+    "today": "2026-11-03",
+    "tasks": [
+      {
+        "rules": [
+          { "from_day": "2026-11-03", "rule": "daily" }
+        ],
+        "start_day": "2026-11-03",
+        "done": []
+      }
+    ],
+    "goals": [
+      { "from_day": "2026-11-03", "goal": 2 }
+    ],
+    "meds": [
+      {
+        "id": "a",
+        "start": "2026-11-03",
+        "deleted_day": "2026-11-03",
+        "slots": [
+          { "from": "2026-11-03", "slots_min": [480] }
+        ],
+        "intakes": [
+          { "day": "2026-11-03", "slot_min": 480, "amount": 1, "taken_at": "2026-11-03T08:00" }
+        ],
+        "counts": [],
+        "per_intake": 1,
+        "warn_days": 7
+      },
+      {
+        "id": "b",
+        "start": "2026-11-03",
+        "deleted_day": "2026-11-03",
+        "restart_of": "a",
+        "as_needed": true,
+        "slots": [
+          { "from": "2026-11-03", "slots_min": [] }
+        ],
+        "intakes": [],
+        "counts": [],
+        "per_intake": 1,
+        "warn_days": 7
+      },
+      {
+        "id": "c",
+        "start": "2026-11-03",
+        "restart_of": "b",
+        "slots": [
+          { "from": "2026-11-03", "slots_min": [1200] }
+        ],
+        "intakes": [
+          { "day": "2026-11-03", "slot_min": 1200, "amount": 1, "taken_at": "2026-11-03T20:00" }
+        ],
+        "counts": [],
+        "per_intake": 1,
+        "warn_days": 7
+      }
+    ],
+    "meds_on": [
+      { "from": "2026-11-03", "on": true }
+    ]
+  },
+  "expect": { "today": "Open", "points": 1, "goal_today": 2, "done_today": 1 }
+}

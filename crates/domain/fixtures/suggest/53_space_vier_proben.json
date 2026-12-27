@@ -1,0 +1,15 @@
+{
+  "fall": "Eine Probe ohne Laufzeit zählt nicht mit",
+  "call": "space",
+  "args": {
+    "samples": [
+      [14000, 100],
+      [5800, 100],
+      [7200, 100],
+      [6500, 100],
+      [7000, 0]
+    ],
+    "minutes": 116
+  },
+  "expect": null
+}

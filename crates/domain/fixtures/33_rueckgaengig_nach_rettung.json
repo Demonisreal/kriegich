@@ -1,0 +1,59 @@
+{
+  "fall": "Rettung mit dem Token vom 10. Punkt, Abschluss danach rückgängig: Tag 2 ist wieder rettbar",
+  "input": {
+    "first_day": "2026-11-02",
+    "today": "2026-11-04",
+    "tasks": [
+      {
+        "rules": [
+          { "from_day": "2026-11-02", "rule": "daily" }
+        ],
+        "start_day": "2026-11-02",
+        "done": [
+          { "day": "2026-11-02", "with_proof": true },
+          { "day": "2026-11-04" }
+        ]
+      },
+      {
+        "rules": [
+          { "from_day": "2026-11-02", "rule": "once" }
+        ],
+        "start_day": "2026-11-02",
+        "done": [
+          { "day": "2026-11-02", "with_proof": true }
+        ]
+      },
+      {
+        "rules": [
+          { "from_day": "2026-11-02", "rule": "once" }
+        ],
+        "start_day": "2026-11-02",
+        "done": [
+          { "day": "2026-11-02", "with_proof": true }
+        ]
+      },
+      {
+        "rules": [
+          { "from_day": "2026-11-02", "rule": "once" }
+        ],
+        "start_day": "2026-11-02",
+        "done": [
+          { "day": "2026-11-02", "with_proof": true }
+        ]
+      }
+    ],
+    "events": [
+      { "kind": "rescue", "for_day": "2026-11-03", "on_day": "2026-11-04", "seq": 1 }
+    ]
+  },
+  "expect": {
+    "yesterday": "Missed",
+    "rescuable": [
+      { "day": "2026-11-03", "until": "2026-11-05" }
+    ],
+    "tokens": 0,
+    "points": 9,
+    "today": "Reached",
+    "next_token": "Points"
+  }
+}

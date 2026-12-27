@@ -1,0 +1,17 @@
+{
+  "fall": "Gemerkt ohne Nummer, die Reihe ist damit belegt",
+  "call": "choose",
+  "args": {
+    "own": [
+      {"id": "movie-1", "name": "Heat"}
+    ],
+    "wished": [
+      [null, "dune"]
+    ],
+    "found": [
+      {"id": "movie-101", "points": 50, "origins": ["movie-1"], "name": "Dune", "collection": 7},
+      {"id": "movie-102", "points": 40, "origins": ["movie-1"], "name": "Dune: Part Two", "collection": 7}
+    ]
+  },
+  "expect": []
+}

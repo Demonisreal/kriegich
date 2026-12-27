@@ -1,0 +1,23 @@
+{
+  "fall": "Gewünscht, da, gesperrt und gelöscht fallen weg",
+  "call": "shortlist",
+  "args": {
+    "hits": [
+      {"id": "movie-1", "status": 1, "genres": [], "rating": 8.0, "votes": 9000, "released": "2020-01-01"},
+      {"id": "movie-2", "status": 2, "genres": [], "rating": 8.0, "votes": 9000, "released": "2020-01-01"},
+      {"id": "movie-3", "status": 3, "genres": [], "rating": 8.0, "votes": 9000, "released": "2020-01-01"},
+      {"id": "movie-4", "status": 4, "genres": [], "rating": 8.0, "votes": 9000, "released": "2020-01-01"},
+      {"id": "movie-5", "status": 5, "genres": [], "rating": 8.0, "votes": 9000, "released": "2020-01-01"},
+      {"id": "movie-6", "status": 6, "genres": [], "rating": 8.0, "votes": 9000, "released": "2020-01-01"},
+      {"id": "movie-7", "status": 7, "genres": [], "rating": 8.0, "votes": 9000, "released": "2020-01-01"},
+      {"id": "movie-8", "genres": [], "rating": 8.0, "votes": 9000, "released": "2020-01-01"}
+    ],
+    "lists": [
+      [null, ["movie-1", "movie-2", "movie-3", "movie-4", "movie-5", "movie-6", "movie-7", "movie-8"]]
+    ]
+  },
+  "expect": [
+    ["movie-1", 28, "popular"],
+    ["movie-8", 28, "popular"]
+  ]
+}

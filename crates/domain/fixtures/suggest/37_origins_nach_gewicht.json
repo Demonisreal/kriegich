@@ -1,0 +1,23 @@
+{
+  "fall": "Gern und Favorit, dann Gesehenes nach Datum, Ging so und ohne Nummer nie",
+  "call": "origins",
+  "args": {
+    "own": [
+      {"id": "movie-1"},
+      {"id": "movie-2", "progress": "seen", "last": "2026-01-01"},
+      {"id": "movie-3", "progress": "seen", "last": "2026-08-01"},
+      {"id": "movie-4", "favorite": true},
+      {"id": "movie-5", "progress": "started"},
+      {"id": "movie-6"},
+      {"id": "movie-7", "favorite": true},
+      {"id": "movie-8", "progress": "seen"},
+      {"id": "movie-", "favorite": true}
+    ],
+    "judged": [
+      ["movie-6", "good", []],
+      ["movie-7", "so_so", []],
+      ["movie-8", "rather_not", []]
+    ]
+  },
+  "expect": ["movie-4", "movie-6", "movie-3", "movie-2", "movie-5", "movie-1"]
+}

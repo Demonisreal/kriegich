@@ -1,0 +1,6 @@
+{
+  "fall": "nichts offen",
+  "call": "one_thing",
+  "args": { "open": [], "skipped": [] },
+  "expect": null
+}

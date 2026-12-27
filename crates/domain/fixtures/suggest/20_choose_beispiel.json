@@ -1,0 +1,25 @@
+{
+  "fall": "A und B gehören zur selben Reihe",
+  "call": "choose",
+  "args": {
+    "own": [
+      {"id": "movie-1", "name": "Arrival", "progress": "seen", "favorite": true},
+      {"id": "movie-2", "name": "Blade Runner", "progress": "seen", "favorite": true},
+      {"id": "movie-3", "name": "Zodiac", "progress": "seen"},
+      {"id": "movie-4", "name": "Cube"}
+    ],
+    "found": [
+      {"id": "movie-101", "points": 148, "collection": 7, "released": "2016-05-01", "origins": ["movie-1"]},
+      {"id": "movie-102", "points": 122, "collection": 7, "released": "2021-05-01", "origins": ["movie-1"]},
+      {"id": "movie-103", "points": 98, "origins": ["movie-2"]},
+      {"id": "movie-104", "points": 80, "origins": ["movie-3"]},
+      {"id": "movie-106", "points": 10, "origins": ["movie-4"]}
+    ]
+  },
+  "expect": [
+    ["movie-101", "liked Arrival"],
+    ["movie-103", "liked Blade Runner"],
+    ["movie-104", "seen Zodiac"],
+    ["movie-106", "owned Cube"]
+  ]
+}

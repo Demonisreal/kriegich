@@ -1,0 +1,6 @@
+{
+  "fall": "„Etwas anderes“ bei C, alle durch",
+  "call": "one_thing_skip",
+  "args": { "open": ["A", "B", "C"], "skipped": ["A", "B"], "current": "C" },
+  "expect": { "skipped": ["C"], "shown": "A" }
+}

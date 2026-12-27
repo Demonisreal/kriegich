@@ -1,0 +1,6 @@
+{
+  "fall": "B steht schon drin",
+  "call": "one_thing_skip",
+  "args": { "open": ["A", "B", "C"], "skipped": ["A", "B"], "current": "B" },
+  "expect": { "skipped": ["A", "B"], "shown": "C" }
+}

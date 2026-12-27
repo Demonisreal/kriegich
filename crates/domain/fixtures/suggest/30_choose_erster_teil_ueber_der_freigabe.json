@@ -1,0 +1,17 @@
+{
+  "fall": "Der erste Teil fällt weg, der zweite rückt nach",
+  "call": "choose",
+  "args": {
+    "own": [
+      {"id": "movie-1", "name": "Arrival", "progress": "seen", "favorite": true}
+    ],
+    "max_age": 12,
+    "found": [
+      {"id": "movie-101", "points": 148, "collection": 7, "released": "2016-05-01", "age": 16, "origins": ["movie-1"]},
+      {"id": "movie-102", "points": 122, "collection": 7, "released": "2021-05-01", "age": 12, "origins": ["movie-1"]}
+    ]
+  },
+  "expect": [
+    ["movie-102", "liked Arrival"]
+  ]
+}

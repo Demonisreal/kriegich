@@ -1,0 +1,64 @@
+{
+  "fall": "Tag 2 verpasst, Token erst an Tag 4 verdient: Tag 2 wird am Ende von Tag 4 gerettet",
+  "input": {
+    "first_day": "2026-11-02",
+    "today": "2026-11-06",
+    "tasks": [
+      {
+        "rules": [
+          { "from_day": "2026-11-02", "rule": "daily" }
+        ],
+        "start_day": "2026-11-02",
+        "done": [
+          { "day": "2026-11-02" },
+          { "day": "2026-11-04" },
+          { "day": "2026-11-05", "with_proof": true }
+        ]
+      },
+      {
+        "rules": [
+          { "from_day": "2026-11-05", "rule": "once" }
+        ],
+        "start_day": "2026-11-05",
+        "done": [
+          { "day": "2026-11-05", "with_proof": true }
+        ]
+      },
+      {
+        "rules": [
+          { "from_day": "2026-11-05", "rule": "once" }
+        ],
+        "start_day": "2026-11-05",
+        "done": [
+          { "day": "2026-11-05", "with_proof": true }
+        ]
+      },
+      {
+        "rules": [
+          { "from_day": "2026-11-05", "rule": "once" }
+        ],
+        "start_day": "2026-11-05",
+        "done": [
+          { "day": "2026-11-05", "with_proof": true }
+        ]
+      },
+      {
+        "rules": [
+          { "from_day": "2026-11-05", "rule": "once" }
+        ],
+        "start_day": "2026-11-05",
+        "done": [
+          { "day": "2026-11-05", "with_proof": true }
+        ]
+      }
+    ]
+  },
+  "expect": {
+    "tokens": 0,
+    "points": 0,
+    "rescuable": [],
+    "streak": 4,
+    "total": 4,
+    "yesterday": "Reached"
+  }
+}

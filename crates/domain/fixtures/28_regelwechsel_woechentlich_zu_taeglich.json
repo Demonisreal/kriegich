@@ -1,0 +1,57 @@
+{
+  "fall": "Ziel 2, A täglich, B 1×/Woche, 14 Tage geschafft, B ab heute täglich: Streak und Gesamt bleiben",
+  "input": {
+    "first_day": "2026-11-02",
+    "today": "2026-11-16",
+    "tasks": [
+      {
+        "rules": [
+          { "from_day": "2026-11-02", "rule": "daily" }
+        ],
+        "start_day": "2026-11-02",
+        "done": [
+          { "day": "2026-11-02" },
+          { "day": "2026-11-03" },
+          { "day": "2026-11-04" },
+          { "day": "2026-11-05" },
+          { "day": "2026-11-06" },
+          { "day": "2026-11-07" },
+          { "day": "2026-11-08" },
+          { "day": "2026-11-09" },
+          { "day": "2026-11-10" },
+          { "day": "2026-11-11" },
+          { "day": "2026-11-12" },
+          { "day": "2026-11-13" },
+          { "day": "2026-11-14" },
+          { "day": "2026-11-15" }
+        ]
+      },
+      {
+        "rules": [
+          {
+            "from_day": "2026-11-02",
+            "rule": { "per_week": 1 }
+          },
+          { "from_day": "2026-11-16", "rule": "daily" }
+        ],
+        "start_day": "2026-11-02",
+        "done": [
+          { "day": "2026-11-02" },
+          { "day": "2026-11-09" }
+        ]
+      }
+    ],
+    "goals": [
+      { "from_day": "2026-11-02", "goal": 2 }
+    ]
+  },
+  "expect": {
+    "streak": 14,
+    "total": 14,
+    "today": "Open",
+    "yesterday": "Reached",
+    "rescuable": [],
+    "goal_today": 2,
+    "done_today": 0
+  }
+}

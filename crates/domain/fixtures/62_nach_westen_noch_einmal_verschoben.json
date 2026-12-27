@@ -1,0 +1,18 @@
+{
+  "fall": "am 22. verschoben, am 21. noch einmal: auch der 21. ist nicht verpasst",
+  "input": {
+    "first_day": "2026-12-20",
+    "today": "2026-12-24",
+    "tasks": [
+      {
+        "rules": [
+          { "from_day": "2026-12-21", "rule": "once" }
+        ],
+        "start_day": "2026-12-21",
+        "done": [],
+        "aways": [["2026-12-21", "2026-12-25"]]
+      }
+    ]
+  },
+  "expect": { "today": "Free", "yesterday": "Free", "rescuable": [] }
+}

@@ -1,0 +1,10 @@
+{
+  "fall": "die gelöschte kommt gar nicht erst an",
+  "call": "idea",
+  "args": {
+    "own": [["b", "Lesen"]],
+    "ideas": ["Spazieren", "Backen", "Musik hören"],
+    "day": "2026-12-21"
+  },
+  "expect": "Lesen"
+}

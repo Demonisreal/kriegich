@@ -1,0 +1,21 @@
+{
+  "fall": "Einzige Aufgabe heute erledigt und heute gelöscht: Reached statt Free",
+  "input": {
+    "first_day": "2026-11-02",
+    "today": "2026-11-03",
+    "tasks": [
+      {
+        "rules": [
+          { "from_day": "2026-11-02", "rule": "daily" }
+        ],
+        "start_day": "2026-11-02",
+        "deleted_day": "2026-11-03",
+        "done": [
+          { "day": "2026-11-02" },
+          { "day": "2026-11-03" }
+        ]
+      }
+    ]
+  },
+  "expect": { "today": "Reached", "total": 2, "streak": 2, "points": 2, "goal_today": 1, "done_today": 1 }
+}

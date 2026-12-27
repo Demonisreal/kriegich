@@ -1,0 +1,24 @@
+{
+  "fall": "gestern bleibt verpasst, heute ist frei",
+  "input": {
+    "first_day": "2026-11-02",
+    "today": "2026-11-03",
+    "tasks": [
+      {
+        "rules": [
+          { "from_day": "2026-11-02", "rule": "once" }
+        ],
+        "start_day": "2026-11-02",
+        "done": [],
+        "aways": [["2026-11-03", "2026-11-05"]]
+      }
+    ]
+  },
+  "expect": {
+    "yesterday": "Missed",
+    "today": "Free",
+    "rescuable": [
+      { "day": "2026-11-02", "until": "2026-11-04" }
+    ]
+  }
+}

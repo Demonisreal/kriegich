@@ -1,0 +1,21 @@
+{
+  "fall": "Erst ab fünf Titeln sind es viele, die Punkte gibt es trotzdem",
+  "call": "shortlist",
+  "args": {
+    "own": [
+      {"id": "movie-1", "genres": ["Western"]},
+      {"id": "movie-2", "genres": ["Western"]},
+      {"id": "movie-3", "genres": ["Western"]},
+      {"id": "movie-4", "genres": ["Western"]}
+    ],
+    "hits": [
+      {"id": "movie-101", "genres": [37], "rating": 8.0, "votes": 9000, "released": "2020-01-01"}
+    ],
+    "lists": [
+      [null, ["movie-101"]]
+    ]
+  },
+  "expect": [
+    ["movie-101", 38, "popular"]
+  ]
+}

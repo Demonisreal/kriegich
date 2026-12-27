@@ -1,0 +1,6 @@
+{
+  "fall": "1440 Minuten belegt: 0",
+  "call": "room",
+  "args": { "load": "much", "busy_min": 1440, "off": false },
+  "expect": 0
+}

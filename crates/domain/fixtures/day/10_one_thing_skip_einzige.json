@@ -1,0 +1,6 @@
+{
+  "fall": "nur A offen",
+  "call": "one_thing_skip",
+  "args": { "open": ["A"], "skipped": [], "current": "A" },
+  "expect": { "skipped": ["A"], "shown": "A" }
+}

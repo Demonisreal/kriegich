@@ -1,0 +1,24 @@
+{
+  "fall": "Nach Nummer und Art, ohne Nummer nach Titel und Jahr",
+  "call": "shortlist",
+  "args": {
+    "own": [
+      {"id": "movie-1", "name": "Dune"},
+      {"id": "movie-", "name": "Über: Morgen", "year": 2020},
+      {"id": "movie-", "name": "Heat", "year": 1995}
+    ],
+    "hits": [
+      {"id": "movie-1", "name": "Dune", "genres": [], "rating": 8.0, "votes": 9000, "released": "2020-01-01"},
+      {"id": "tv-1", "name": "Dune", "genres": [], "rating": 8.0, "votes": 9000, "released": "2020-01-01"},
+      {"id": "movie-2", "name": "Ueber Morgen", "genres": [], "rating": 8.0, "votes": 9000, "released": "2020-01-01"},
+      {"id": "movie-3", "name": "Heat", "genres": [], "rating": 8.0, "votes": 9000, "released": "2020-01-01"}
+    ],
+    "lists": [
+      [null, ["movie-1", "tv-1", "movie-2", "movie-3"]]
+    ]
+  },
+  "expect": [
+    ["movie-3", 28, "popular"],
+    ["tv-1", 28, "popular"]
+  ]
+}

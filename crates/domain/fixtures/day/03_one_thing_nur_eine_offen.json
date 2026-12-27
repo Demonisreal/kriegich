@@ -1,0 +1,6 @@
+{
+  "fall": "ohne „Etwas anderes“",
+  "call": "one_thing",
+  "args": { "open": ["A"], "skipped": [] },
+  "expect": { "id": "A", "more": false }
+}

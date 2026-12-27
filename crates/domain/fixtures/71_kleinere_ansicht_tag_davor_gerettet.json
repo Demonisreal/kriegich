@@ -1,0 +1,18 @@
+{
+  "fall": "Verpasster Tag vor der kleineren Ansicht: die Automatik rettet ihn wie bisher",
+  "input": {
+    "first_day": "2026-12-01",
+    "today": "2026-12-10",
+    "tasks": [
+      {
+        "rules": [
+          { "from_day": "2026-12-01", "rule": "daily" }
+        ],
+        "start_day": "2026-12-01",
+        "done": [{ "day": "2026-12-01", "with_proof": false }, { "day": "2026-12-02", "with_proof": false }, { "day": "2026-12-03", "with_proof": false }, { "day": "2026-12-04", "with_proof": false }, { "day": "2026-12-05", "with_proof": false }, { "day": "2026-12-06", "with_proof": false }, { "day": "2026-12-07", "with_proof": false }]
+      }
+    ],
+    "small": ["2026-12-09", "2026-12-10"]
+  },
+  "expect": { "streak": 8, "total": 8, "tokens": 0, "today": "Free", "yesterday": "Free", "rescuable": [] }
+}

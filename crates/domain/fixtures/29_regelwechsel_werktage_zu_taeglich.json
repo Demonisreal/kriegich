@@ -1,0 +1,43 @@
+{
+  "fall": "Mo-Fr zwei Wochen erledigt, ab Samstag täglich: vergangene Wochenenden bleiben frei",
+  "input": {
+    "first_day": "2026-11-02",
+    "today": "2026-11-14",
+    "tasks": [
+      {
+        "rules": [
+          {
+            "from_day": "2026-11-02",
+            "rule": { "weekdays": 31 }
+          },
+          { "from_day": "2026-11-14", "rule": "daily" }
+        ],
+        "start_day": "2026-11-02",
+        "done": [
+          { "day": "2026-11-02" },
+          { "day": "2026-11-03" },
+          { "day": "2026-11-04" },
+          { "day": "2026-11-05" },
+          { "day": "2026-11-06" },
+          { "day": "2026-11-09" },
+          { "day": "2026-11-10" },
+          { "day": "2026-11-11" },
+          { "day": "2026-11-12" },
+          { "day": "2026-11-13" }
+        ]
+      }
+    ],
+    "goals": [
+      { "from_day": "2026-11-02", "goal": 3 }
+    ]
+  },
+  "expect": {
+    "streak": 10,
+    "total": 10,
+    "today": "Open",
+    "yesterday": "Reached",
+    "rescuable": [],
+    "goal_today": 1,
+    "done_today": 0
+  }
+}

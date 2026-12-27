@@ -1,0 +1,6 @@
+{
+  "fall": "A zum zweiten Mal übersprungen: C",
+  "call": "one_thing_skip",
+  "args": { "open": ["A", "C"], "skipped": ["A", "C"], "current": "A" },
+  "expect": { "skipped": ["A"], "shown": "C" }
+}

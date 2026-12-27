@@ -1,0 +1,13 @@
+{
+  "fall": "Drei Teile, ein Ausgangspunkt",
+  "call": "origins",
+  "args": {
+    "own": [
+      {"id": "movie-1", "collection": 7},
+      {"id": "movie-2", "collection": 7, "progress": "seen"},
+      {"id": "movie-3", "collection": 7},
+      {"id": "movie-4"}
+    ]
+  },
+  "expect": ["movie-2", "movie-4"]
+}

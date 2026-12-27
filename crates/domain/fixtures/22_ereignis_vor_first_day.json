@@ -1,0 +1,25 @@
+{
+  "fall": "Pause für Tag 2 vor first_day verbraucht nichts, Abschlüsse davor zählen nicht",
+  "input": {
+    "first_day": "2026-11-04",
+    "today": "2026-11-05",
+    "tasks": [
+      {
+        "rules": [
+          { "from_day": "2026-11-02", "rule": "daily" }
+        ],
+        "start_day": "2026-11-02",
+        "done": [
+          { "day": "2026-11-02" },
+          { "day": "2026-11-03" },
+          { "day": "2026-11-04" },
+          { "day": "2026-11-05" }
+        ]
+      }
+    ],
+    "events": [
+      { "kind": "rest", "for_day": "2026-11-03", "on_day": "2026-11-02", "seq": 1 }
+    ]
+  },
+  "expect": { "pause_free": true, "streak": 2, "total": 2, "points": 2, "yesterday": "Reached" }
+}

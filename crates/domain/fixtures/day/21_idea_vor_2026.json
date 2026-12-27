@@ -1,0 +1,6 @@
+{
+  "fall": "ein Tag davor: die letzte",
+  "call": "idea",
+  "args": { "own": [], "ideas": ["Spazieren", "Backen", "Musik hören"], "day": "2025-12-31" },
+  "expect": "Musik hören"
+}

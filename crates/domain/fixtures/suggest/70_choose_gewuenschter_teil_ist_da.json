@@ -1,0 +1,20 @@
+{
+  "fall": "A war gewünscht und ist jetzt da, B kommt mit der Reihe als Grund",
+  "call": "choose",
+  "args": {
+    "own": [
+      {"id": "movie-1", "name": "Heat"},
+      {"id": "movie-101", "name": "Dune", "year": 2021, "collection": 7}
+    ],
+    "wished": [
+      ["movie-101", "Dune"]
+    ],
+    "found": [
+      {"id": "movie-101", "name": "Dune", "points": 50, "origins": ["movie-1"], "collection": 7},
+      {"id": "movie-102", "name": "Dune: Part Two", "points": 40, "origins": ["movie-1"], "collection": 7}
+    ]
+  },
+  "expect": [
+    ["movie-102", "collection Dune"]
+  ]
+}

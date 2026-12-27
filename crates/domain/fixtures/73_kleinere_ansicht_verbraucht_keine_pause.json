@@ -1,0 +1,21 @@
+{
+  "fall": "Freie Pause an einem Tag der kleineren Ansicht: sie bleibt für die Woche übrig",
+  "input": {
+    "first_day": "2026-12-01",
+    "today": "2026-12-09",
+    "tasks": [
+      {
+        "rules": [
+          { "from_day": "2026-12-01", "rule": "daily" }
+        ],
+        "start_day": "2026-12-01",
+        "done": [{ "day": "2026-12-01", "with_proof": false }, { "day": "2026-12-02", "with_proof": false }, { "day": "2026-12-03", "with_proof": false }, { "day": "2026-12-04", "with_proof": false }, { "day": "2026-12-05", "with_proof": false }, { "day": "2026-12-06", "with_proof": false }, { "day": "2026-12-07", "with_proof": false }]
+      }
+    ],
+    "events": [
+      { "kind": "pause", "for_day": "2026-12-08", "on_day": "2026-12-08", "seq": 1 }
+    ],
+    "small": ["2026-12-08", "2026-12-09"]
+  },
+  "expect": { "pause_free": true, "streak": 7, "yesterday": "Free" }
+}

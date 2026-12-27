@@ -1,0 +1,6 @@
+{
+  "fall": "beide Listen leer",
+  "call": "idea",
+  "args": { "own": [], "ideas": [], "day": "2026-12-22" },
+  "expect": null
+}

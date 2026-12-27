@@ -1,0 +1,19 @@
+{
+  "fall": "Auch wenn sonst nichts da ist",
+  "call": "choose",
+  "args": {
+    "own": [
+      {"id": "movie-9", "name": "Heat", "progress": "seen"}
+    ],
+    "found": [
+      {"id": "movie-1", "points": 49, "origins": ["movie-9"]},
+      {"id": "movie-2", "points": 48, "origins": ["movie-9"]},
+      {"id": "movie-3", "points": 47, "origins": ["movie-9"]},
+      {"id": "movie-4", "points": 46, "origins": ["movie-9"]}
+    ]
+  },
+  "expect": [
+    ["movie-1", "seen Heat"],
+    ["movie-2", "seen Heat"]
+  ]
+}

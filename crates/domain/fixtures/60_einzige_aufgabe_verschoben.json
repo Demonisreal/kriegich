@@ -1,0 +1,20 @@
+{
+  "fall": "Alle 2 Tage, die Fälligkeit am 04. auf den 10. verschoben: freie Tage, die Folge bleibt",
+  "input": {
+    "first_day": "2026-11-02",
+    "today": "2026-11-09",
+    "tasks": [
+      {
+        "rules": [
+          { "from_day": "2026-11-02", "rule": { "every_n_days": 2 } }
+        ],
+        "start_day": "2026-11-02",
+        "done": [
+          { "day": "2026-11-02" }
+        ],
+        "aways": [["2026-11-04", "2026-11-10"]]
+      }
+    ]
+  },
+  "expect": { "today": "Free", "yesterday": "Free", "streak": 1, "total": 1, "goal_today": 0, "rescuable": [] }
+}

@@ -1,0 +1,16 @@
+{
+  "fall": "Zwischen den beiden mittleren",
+  "call": "space",
+  "args": {
+    "samples": [
+      [6000, 100],
+      [7000, 100],
+      [8000, 100],
+      [9000, 100],
+      [10000, 100],
+      [11000, 100]
+    ],
+    "minutes": 100
+  },
+  "expect": [9, null]
+}

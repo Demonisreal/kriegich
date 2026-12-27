@@ -1,0 +1,13 @@
+{
+  "fall": "Zwei Fassungen zählen einmal",
+  "call": "strongest",
+  "args": {
+    "own": [
+      {"id": "movie-1", "genres": ["Drama"]},
+      {"id": "movie-1", "genres": ["Drama"]},
+      {"id": "movie-2", "genres": ["Krimi"]},
+      {"id": "movie-3", "genres": ["Krimi"]}
+    ]
+  },
+  "expect": [80, 18]
+}

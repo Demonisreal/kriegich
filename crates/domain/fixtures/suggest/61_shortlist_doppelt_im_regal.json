@@ -1,0 +1,19 @@
+{
+  "fall": "HD gesehen, 4K nicht, der stärkere Stand zählt",
+  "call": "shortlist",
+  "args": {
+    "own": [
+      {"id": "movie-1", "name": "Dune", "progress": "seen"},
+      {"id": "movie-1", "name": "Dune"}
+    ],
+    "hits": [
+      {"id": "movie-101", "rating": 8.0, "votes": 9000, "released": "2020-01-01"}
+    ],
+    "lists": [
+      ["movie-1", ["movie-101"]]
+    ]
+  },
+  "expect": [
+    ["movie-101", 68, "seen Dune"]
+  ]
+}

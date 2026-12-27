@@ -1,0 +1,66 @@
+{
+  "fall": "Rettung für Tag 2 vor dem zehnten Punkt an Tag 3 gilt trotzdem",
+  "input": {
+    "first_day": "2026-11-02",
+    "today": "2026-11-04",
+    "tasks": [
+      {
+        "rules": [
+          { "from_day": "2026-11-02", "rule": "daily" }
+        ],
+        "start_day": "2026-11-02",
+        "done": [
+          { "day": "2026-11-02" },
+          { "day": "2026-11-04", "with_proof": true }
+        ]
+      },
+      {
+        "rules": [
+          { "from_day": "2026-11-04", "rule": "once" }
+        ],
+        "start_day": "2026-11-04",
+        "done": [
+          { "day": "2026-11-04", "with_proof": true }
+        ]
+      },
+      {
+        "rules": [
+          { "from_day": "2026-11-04", "rule": "once" }
+        ],
+        "start_day": "2026-11-04",
+        "done": [
+          { "day": "2026-11-04", "with_proof": true }
+        ]
+      },
+      {
+        "rules": [
+          { "from_day": "2026-11-04", "rule": "once" }
+        ],
+        "start_day": "2026-11-04",
+        "done": [
+          { "day": "2026-11-04", "with_proof": true }
+        ]
+      },
+      {
+        "rules": [
+          { "from_day": "2026-11-04", "rule": "once" }
+        ],
+        "start_day": "2026-11-04",
+        "done": [
+          { "day": "2026-11-04", "with_proof": true }
+        ]
+      }
+    ],
+    "events": [
+      { "kind": "rescue", "for_day": "2026-11-03", "on_day": "2026-11-04", "seq": 1 }
+    ]
+  },
+  "expect": {
+    "today": "Reached",
+    "yesterday": "Rescued",
+    "tokens": 0,
+    "points": 0,
+    "streak": 3,
+    "rescuable": []
+  }
+}

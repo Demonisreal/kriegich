@@ -1,0 +1,17 @@
+{
+  "fall": "Dune kam nach dem Suchen dazu",
+  "call": "choose",
+  "args": {
+    "own": [
+      {"id": "movie-1", "name": "Heat"},
+      {"id": "movie-", "name": "Dune", "year": 2021}
+    ],
+    "found": [
+      {"id": "movie-101", "points": 50, "origins": ["movie-1"], "name": "Dune", "released": "2021-09-15"},
+      {"id": "movie-102", "points": 40, "origins": ["movie-1"], "name": "Dune", "released": "1984-12-14"}
+    ]
+  },
+  "expect": [
+    ["movie-102", "owned Heat"]
+  ]
+}

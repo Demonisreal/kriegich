@@ -1,0 +1,23 @@
+{
+  "fall": "Eine Horrorkomödie zählt",
+  "call": "choose",
+  "args": {
+    "own": [
+      {"id": "movie-901", "name": "1"},
+      {"id": "movie-902", "name": "2"},
+      {"id": "movie-903", "name": "3"},
+      {"id": "movie-904", "name": "4"}
+    ],
+    "mood": "funny",
+    "found": [
+      {"id": "movie-1", "points": 9, "genres": [35, 27], "origins": ["movie-901"]},
+      {"id": "movie-2", "points": 8, "genres": [35], "origins": ["movie-902"]},
+      {"id": "tv-3", "points": 7, "genres": [10765], "origins": ["movie-903"]},
+      {"id": "movie-4", "points": 6, "genres": [18], "origins": ["movie-904"]}
+    ]
+  },
+  "expect": [
+    ["movie-1", "owned 1"],
+    ["movie-2", "owned 2"]
+  ]
+}

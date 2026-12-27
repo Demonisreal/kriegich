@@ -1,0 +1,19 @@
+{
+  "fall": "Der spätere Teil hat mehr Punkte, der frühere kommt",
+  "call": "choose",
+  "args": {
+    "own": [
+      {"id": "movie-1", "name": "Arrival", "progress": "seen", "favorite": true},
+      {"id": "movie-2", "name": "Blade Runner", "progress": "seen", "favorite": true}
+    ],
+    "found": [
+      {"id": "movie-102", "points": 200, "collection": 7, "released": "2021-05-01", "origins": ["movie-1"]},
+      {"id": "movie-103", "points": 98, "origins": ["movie-2"]},
+      {"id": "movie-101", "points": 50, "collection": 7, "released": "2016-05-01", "origins": ["movie-1"]}
+    ]
+  },
+  "expect": [
+    ["movie-103", "liked Blade Runner"],
+    ["movie-101", "liked Arrival"]
+  ]
+}

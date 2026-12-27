@@ -1,0 +1,22 @@
+{
+  "fall": "Der beste ganz, der zweite halb",
+  "call": "shortlist",
+  "args": {
+    "own": [
+      {"id": "movie-1", "name": "Arrival", "favorite": true, "progress": "seen"},
+      {"id": "movie-2", "name": "Dune", "favorite": true, "progress": "seen"},
+      {"id": "movie-3", "name": "Heat", "favorite": true, "progress": "seen"}
+    ],
+    "hits": [
+      {"id": "movie-101", "genres": [], "rating": 8.0, "votes": 9000, "released": "2020-01-01"}
+    ],
+    "lists": [
+      ["movie-1", ["movie-101"]],
+      ["movie-2", ["movie-101"]],
+      ["movie-3", ["movie-101"]]
+    ]
+  },
+  "expect": [
+    ["movie-101", 148, "liked Arrival"]
+  ]
+}

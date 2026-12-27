@@ -1,0 +1,29 @@
+{
+  "fall": "Gekürzt wird erst, wenn je Ausgangspunkt höchstens drei übrig sind",
+  "call": "shortlist",
+  "args": {
+    "count": 4,
+    "own": [
+      {"id": "movie-1", "name": "Dune", "progress": "seen", "favorite": true},
+      {"id": "movie-2", "name": "Heat"}
+    ],
+    "hits": [
+      {"id": "movie-101", "rating": 8.0, "votes": 9000, "released": "2020-01-01"},
+      {"id": "movie-102", "rating": 8.0, "votes": 9000, "released": "2020-01-01"},
+      {"id": "movie-103", "rating": 8.0, "votes": 9000, "released": "2020-01-01"},
+      {"id": "movie-104", "rating": 8.0, "votes": 9000, "released": "2020-01-01"},
+      {"id": "movie-105", "rating": 8.0, "votes": 9000, "released": "2020-01-01"},
+      {"id": "movie-106", "rating": 8.0, "votes": 9000, "released": "2020-01-01"}
+    ],
+    "lists": [
+      ["movie-1", ["movie-101", "movie-102", "movie-103", "movie-104", "movie-105"]],
+      ["movie-2", ["movie-106"]]
+    ]
+  },
+  "expect": [
+    ["movie-101", 108, "liked Dune"],
+    ["movie-102", 104, "liked Dune"],
+    ["movie-103", 100, "liked Dune"],
+    ["movie-106", 48, "owned Heat"]
+  ]
+}

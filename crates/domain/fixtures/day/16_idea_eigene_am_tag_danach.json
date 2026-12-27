@@ -1,0 +1,10 @@
+{
+  "fall": "355 mod 2 = 1",
+  "call": "idea",
+  "args": {
+    "own": [["b", "Lesen"], ["a", "Malen"]],
+    "ideas": ["Spazieren", "Backen", "Musik hören"],
+    "day": "2026-12-22"
+  },
+  "expect": "Lesen"
+}

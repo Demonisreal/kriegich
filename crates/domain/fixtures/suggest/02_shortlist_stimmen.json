@@ -1,0 +1,16 @@
+{
+  "fall": "19 Stimmen sind zu wenig, 20 reichen",
+  "call": "shortlist",
+  "args": {
+    "hits": [
+      {"id": "movie-1", "genres": [18], "rating": 9.0, "votes": 19, "released": "2020-01-01"},
+      {"id": "movie-2", "genres": [18], "rating": 9.0, "votes": 20, "released": "2020-01-01"}
+    ],
+    "lists": [
+      [null, ["movie-1", "movie-2"]]
+    ]
+  },
+  "expect": [
+    ["movie-2", 4, "popular"]
+  ]
+}

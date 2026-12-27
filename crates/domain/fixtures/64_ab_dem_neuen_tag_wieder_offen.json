@@ -1,0 +1,18 @@
+{
+  "fall": "heute ist der neue Tag",
+  "input": {
+    "first_day": "2026-11-02",
+    "today": "2026-11-04",
+    "tasks": [
+      {
+        "rules": [
+          { "from_day": "2026-11-02", "rule": "once" }
+        ],
+        "start_day": "2026-11-02",
+        "done": [],
+        "aways": [["2026-11-02", "2026-11-04"]]
+      }
+    ]
+  },
+  "expect": { "yesterday": "Free", "today": "Open", "goal_today": 1, "rescuable": [] }
+}

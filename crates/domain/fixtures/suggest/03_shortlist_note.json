@@ -1,0 +1,19 @@
+{
+  "fall": "Geglättet zählt, 5,4 bis 2000 Stimmen gerade noch",
+  "call": "shortlist",
+  "args": {
+    "hits": [
+      {"id": "movie-1", "genres": [], "rating": 5.4, "votes": 2000, "released": "2020-01-01"},
+      {"id": "movie-2", "genres": [], "rating": 5.4, "votes": 2001, "released": "2020-01-01"},
+      {"id": "movie-3", "genres": [], "rating": 5.5, "votes": 100000, "released": "2020-01-01"},
+      {"id": "movie-4", "genres": [], "rating": 5.4, "votes": 100000, "released": "2020-01-01"}
+    ],
+    "lists": [
+      [null, ["movie-1", "movie-2", "movie-3", "movie-4"]]
+    ]
+  },
+  "expect": [
+    ["movie-1", -20, "popular"],
+    ["movie-3", -20, "popular"]
+  ]
+}

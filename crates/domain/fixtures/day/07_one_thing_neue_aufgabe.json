@@ -1,0 +1,6 @@
+{
+  "fall": "eine neue reiht sich vor B ein",
+  "call": "one_thing",
+  "args": { "open": ["A", "N", "B"], "skipped": ["A"] },
+  "expect": { "id": "N", "more": true }
+}

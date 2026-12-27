@@ -1,0 +1,42 @@
+{
+  "fall": "Sieben Treffer, der schlecht bewertete und der mit zwölf Stimmen fallen weg",
+  "call": "shortlist",
+  "args": {
+    "own": [
+      {"id": "movie-1", "name": "Arrival", "genres": ["Science Fiction", "Drama"], "progress": "seen"},
+      {"id": "movie-2", "name": "Blade Runner", "genres": ["Science Fiction", "Thriller"], "favorite": true, "progress": "seen"},
+      {"id": "movie-3", "name": "Zodiac", "genres": ["Drama"], "progress": "seen"},
+      {"id": "movie-4", "name": "Cube", "genres": ["Thriller"]},
+      {"id": "movie-5", "name": "Contact", "genres": ["Science Fiction"], "progress": "seen", "last": "2026-12-01"}
+    ],
+    "judged": [
+      ["movie-1", "good", [878, 18]],
+      ["movie-201", "not_for_me", [27]],
+      ["movie-202", "not_for_me", [27]],
+      ["movie-203", "rather_not", [27]]
+    ],
+    "hits": [
+      {"id": "movie-101", "genres": [878, 18], "rating": 8.1, "votes": 12000, "released": "2020-01-01"},
+      {"id": "movie-102", "genres": [878, 53], "rating": 7.9, "votes": 9000, "released": "2020-01-01"},
+      {"id": "movie-103", "genres": [18], "rating": 7.4, "votes": 3000, "released": "2020-01-01"},
+      {"id": "movie-104", "genres": [53], "rating": 8.4, "votes": 5000, "released": "2020-01-01"},
+      {"id": "movie-105", "genres": [18], "rating": 4.9, "votes": 2500, "released": "2020-01-01"},
+      {"id": "movie-106", "genres": [27], "rating": 7.2, "votes": 800, "released": "2020-01-01"},
+      {"id": "movie-107", "genres": [878], "rating": 9.0, "votes": 12, "released": "2020-01-01"}
+    ],
+    "lists": [
+      ["movie-1", ["movie-101", "movie-102", null, "movie-105"]],
+      ["movie-3", ["movie-104", null, "movie-101"]],
+      ["movie-2", [null, null, "movie-103"]],
+      ["movie-4", ["movie-106"]],
+      ["movie-5", [null, null, null, null, null, "movie-107"]]
+    ]
+  },
+  "expect": [
+    ["movie-101", 148, "liked Arrival"],
+    ["movie-102", 122, "liked Arrival"],
+    ["movie-103", 98, "liked Blade Runner"],
+    ["movie-104", 80, "seen Zodiac"],
+    ["movie-106", 10, "owned Cube"]
+  ]
+}

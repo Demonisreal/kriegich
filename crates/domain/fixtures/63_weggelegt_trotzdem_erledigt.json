@@ -1,0 +1,20 @@
+{
+  "fall": "am 03. trotzdem erledigt: der Tag zählt, die anderen sind frei",
+  "input": {
+    "first_day": "2026-11-02",
+    "today": "2026-11-04",
+    "tasks": [
+      {
+        "rules": [
+          { "from_day": "2026-11-02", "rule": { "every_n_days": 3 } }
+        ],
+        "start_day": "2026-11-02",
+        "done": [
+          { "day": "2026-11-03" }
+        ],
+        "aways": [["2026-11-02", null]]
+      }
+    ]
+  },
+  "expect": { "yesterday": "Reached", "today": "Free", "streak": 1, "total": 1, "rescuable": [] }
+}
