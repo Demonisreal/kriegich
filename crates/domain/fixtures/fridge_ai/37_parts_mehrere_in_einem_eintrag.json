@@ -1,0 +1,13 @@
+{
+  "fall": "Ein Eintrag mit mehreren Sachen gilt für jede einzeln",
+  "call": "idea_parts",
+  "args": {
+    "never": ["Fisch und Oliven", "Nüsse (alle)", "Kein Rosenkohl"],
+    "ingredients": ["Thunfisch", "Olivenringe", "Haselnüsse", "Nussmischung", "Rosenkohl", "Reis"],
+    "steps": ["Mit Oliven belegen.", "Alle Zutaten mischen.", "Alles und noch mehr Reis kochen."]
+  },
+  "expect": {
+    "ingredients": ["Thunfisch", "Olivenringe", "Haselnüsse", "Nussmischung", "Rosenkohl"],
+    "steps": ["Mit Oliven belegen."]
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "fall": "Hackfleisch im Gefrierfach",
+  "call": "fridge_start",
+  "args": {
+    "today": "2026-12-26",
+    "home": [
+      {
+        "name": "Hackfleisch",
+        "aisle": "meat",
+        "bought": "2026-12-01",
+        "id": "vorrat:1",
+        "frozen": true
+      }
+    ]
+  },
+  "expect": [{ "id": "vorrat:1", "here": "yes", "first": false, "frozen": true }]
+}

@@ -1,0 +1,8 @@
+{
+  "fall": "Speck und Schinken machen Rohes nicht fertig",
+  "call": "raw_meat",
+  "args": {
+    "names": [["Hähnchen mit Speck", "other"], ["Putenschinken", "other"], ["Kochschinken", "meat"]]
+  },
+  "expect": ["other", "other", null]
+}

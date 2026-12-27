@@ -1,0 +1,10 @@
+{
+  "fall": "Einen Tag danach noch nicht, nach vier Tagen nicht mehr",
+  "call": "freeze_hint",
+  "args": {
+    "cooked": "2026-12-20",
+    "left": 2,
+    "days": ["2026-12-20", "2026-12-21", "2026-12-22", "2026-12-23", "2026-12-24"]
+  },
+  "expect": [false, false, true, true, false]
+}

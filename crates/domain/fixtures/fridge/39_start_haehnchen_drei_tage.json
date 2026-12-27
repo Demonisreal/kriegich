@@ -1,0 +1,9 @@
+{
+  "fall": "3 Tage",
+  "call": "fridge_start",
+  "args": {
+    "today": "2026-12-26",
+    "home": [{ "name": "Hähnchen", "aisle": "meat", "bought": "2026-12-23" }]
+  },
+  "expect": [{ "id": "Hähnchen", "here": "ask", "first": false, "frozen": false }]
+}

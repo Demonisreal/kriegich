@@ -1,0 +1,8 @@
+{
+  "fall": "Cordon Bleu, Gehacktes, Entrecôte",
+  "call": "raw_meat",
+  "args": {
+    "names": [["Cordon Bleu", "other"], ["Gehacktes", "other"], ["Entrecôte", "other"]]
+  },
+  "expect": ["other", "mince", "other"]
+}

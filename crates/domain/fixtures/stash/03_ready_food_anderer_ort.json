@@ -1,0 +1,8 @@
+{
+  "fall": "Im Kühlschrank, am Bett oder in der Tasche zählt nicht",
+  "call": "ready_food",
+  "args": {
+    "items": [["suppe", "food", "other", 1, "2026-12-01"]]
+  },
+  "expect": null
+}

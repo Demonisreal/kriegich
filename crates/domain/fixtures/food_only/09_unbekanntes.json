@@ -1,0 +1,23 @@
+{
+  "fall": "Unbekanntes bleibt hier",
+  "call": "food_only",
+  "args": {
+    "names": [{ "name": "Zeug von Oma" }],
+    "known": [
+      "Brot",
+      "Milch",
+      "Eier",
+      "Butter",
+      "Käse",
+      "Quark",
+      "Reis",
+      "Kartoffeln",
+      "Tee",
+      "Salz",
+      "Linsen",
+      "Glas Hühnerfond",
+      "Tomaten aus der Dose"
+    ]
+  },
+  "expect": { "send": [], "kept": ["Zeug von Oma"] }
+}

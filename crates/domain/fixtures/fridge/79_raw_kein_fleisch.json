@@ -1,0 +1,42 @@
+{
+  "fall": "Klingt nur nach Fleisch oder Fisch",
+  "call": "raw_meat",
+  "args": {
+    "names": [
+      ["Sekundenkleber", "other"],
+      ["Prothesenkleber", "other"],
+      ["Computer", "other"],
+      ["Krebsvorsorge", "other"],
+      ["Brustkrebs", "other"],
+      ["Enterobene", "other"],
+      ["Entecavir", "other"],
+      ["Hühneraugenpflaster", "other"],
+      ["Lebertran", "other"],
+      ["Leberwerte", "other"],
+      ["Hirschtalgcreme", "other"],
+      ["Kalender", "other"],
+      ["Schweineschmalz", "other"],
+      ["Gemüseschnitzel", "other"],
+      ["Krebse", "other"],
+      ["Flusskrebse", "other"]
+    ]
+  },
+  "expect": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    "other",
+    "other"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "fall": "Eine Zutat steht auf der eigenen Liste",
+  "call": "never_dish",
+  "args": {
+    "dish": { "name": "Auflauf", "own": true, "ingredients": ["250 g Rosenkohl", "Käse"] },
+    "never": ["Rosenkohl", "Koriander"]
+  },
+  "expect": true
+}

@@ -1,0 +1,8 @@
+{
+  "fall": "Wie auf dem Bon",
+  "call": "raw_meat",
+  "args": {
+    "names": [["HAEHNCHENBRUST", "other"]]
+  },
+  "expect": ["other"]
+}

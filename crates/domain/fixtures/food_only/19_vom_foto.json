@@ -1,0 +1,33 @@
+{
+  "fall": "Vom Foto, aber kein bekanntes Lebensmittel",
+  "call": "food_only",
+  "args": {
+    "names": [
+      {"name": "Aspirin", "seen": true},
+      {"name": "Nasenspray", "seen": true},
+      {"name": "Shampoo", "seen": true},
+      {"name": "Zahnpasta", "seen": true},
+      {"name": "Salbeiblätter", "seen": true}
+    ],
+    "known": [
+      "Brot",
+      "Milch",
+      "Eier",
+      "Butter",
+      "Käse",
+      "Quark",
+      "Reis",
+      "Kartoffeln",
+      "Tee",
+      "Salz",
+      "Zucker",
+      "Honig",
+      "Schokolade",
+      "Zitrone",
+      "Linsen",
+      "Hühnerfond",
+      "Tomaten aus der Dose"
+    ]
+  },
+  "expect": {"send": [], "kept": ["Aspirin", "Nasenspray", "Shampoo", "Zahnpasta", "Salbeiblätter"]}
+}

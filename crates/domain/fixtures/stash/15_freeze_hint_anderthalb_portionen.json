@@ -1,0 +1,10 @@
+{
+  "fall": "Anderthalb Portionen, eine davon geht",
+  "call": "freeze_hint",
+  "args": {
+    "cooked": "2026-12-20",
+    "left": 1.5,
+    "days": ["2026-12-23"]
+  },
+  "expect": [true]
+}

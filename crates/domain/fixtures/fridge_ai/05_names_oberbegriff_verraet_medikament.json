@@ -1,0 +1,13 @@
+{
+  "fall": "Der Oberbegriff verrät das Medikament",
+  "call": "fridge_names",
+  "args": {
+    "read": [
+      { "name": "Brause", "also": "Magnesiumtabletten", "sure": true },
+      { "name": "Quark", "sure": true }
+    ]
+  },
+  "expect": [
+    { "name": "Quark", "sure": true }
+  ]
+}

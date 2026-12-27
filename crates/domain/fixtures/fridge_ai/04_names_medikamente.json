@@ -1,0 +1,16 @@
+{
+  "fall": "Medikamente fallen auch als Lebensmittel weg",
+  "call": "fridge_names",
+  "args": {
+    "read": [
+      { "name": "Ibuprofen 400 mg", "sure": true },
+      { "name": "Hustensaft", "sure": true },
+      { "name": "Insulin", "sure": true },
+      { "name": "Vitamintabletten", "sure": true },
+      { "name": "Quark", "sure": true }
+    ]
+  },
+  "expect": [
+    { "name": "Quark", "sure": true }
+  ]
+}

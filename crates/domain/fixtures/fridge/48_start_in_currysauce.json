@@ -1,0 +1,9 @@
+{
+  "fall": "Rohes in Soße",
+  "call": "fridge_start",
+  "args": {
+    "today": "2026-12-26",
+    "home": [{ "name": "Hähnchenbrust in Currysauce", "aisle": "chilled", "bought": "2026-12-17" }]
+  },
+  "expect": [{ "id": "Hähnchenbrust in Currysauce", "here": "ask", "first": false, "frozen": false }]
+}

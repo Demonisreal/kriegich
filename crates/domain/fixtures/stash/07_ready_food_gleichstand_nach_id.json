@@ -1,0 +1,8 @@
+{
+  "fall": "Am selben Tag weggelegt, dann entscheidet die ID",
+  "call": "ready_food",
+  "args": {
+    "items": [["suppe", "food", "freezer", 1, "2026-12-01"], ["reis", "food", "freezer", 1, "2026-12-01"]]
+  },
+  "expect": ["reis", "freezer"]
+}

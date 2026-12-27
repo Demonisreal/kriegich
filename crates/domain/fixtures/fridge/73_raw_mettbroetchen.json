@@ -1,0 +1,13 @@
+{
+  "fall": "Mett schlägt die Ausnahme für Brötchen, Mettwurst bleibt kein Hack",
+  "call": "raw_meat",
+  "args": {
+    "names": [
+      ["Mettbrötchen", "other"],
+      ["Mettigel", "other"],
+      ["Mettwürstchen", "meat"],
+      ["Burgerbrötchen", "other"]
+    ]
+  },
+  "expect": ["mince", "mince", "other", null]
+}

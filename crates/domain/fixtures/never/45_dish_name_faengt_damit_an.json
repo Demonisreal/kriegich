@@ -1,0 +1,40 @@
+{
+  "fall": "Was auf der Liste steht, trifft auch vorn im Namen des Gerichts",
+  "call": "allowed_dishes",
+  "args": {
+    "never": ["Oliven",
+      "Zwiebeln",
+      "Eier", "Sellerie"],
+    "dishes": [
+      {
+        "name": "Olivenauflauf",
+        "own": true,
+        "ingredients": []
+      },
+      {
+        "name": "Zwiebelkuchen",
+        "own": true,
+        "ingredients": []
+      },
+      {
+        "name": "Eierkuchen",
+        "own": true,
+        "ingredients": []
+      },
+      {
+        "name": "Nudeln mit Olivenöl",
+        "own": true,
+        "ingredients": []
+      },
+      {
+        "name": "Kartoffelsuppe",
+        "own": true,
+        "ingredients": []
+      }
+    ]
+  },
+  "expect": [
+    "Nudeln mit Olivenöl",
+    "Kartoffelsuppe"
+  ]
+}

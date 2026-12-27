@@ -1,0 +1,15 @@
+{
+  "fall": "Rind, Reh und Hase nur als ganzes Wort",
+  "call": "raw_meat",
+  "args": {
+    "names": [
+      ["Rind", "other"],
+      ["Reh", "other"],
+      ["Rehrücken", "other"],
+      ["Rehabilitation", "other"],
+      ["Fruchtfleisch", "other"],
+      ["Rindfleisch", "other"]
+    ]
+  },
+  "expect": ["other", "other", "other", null, null, "other"]
+}

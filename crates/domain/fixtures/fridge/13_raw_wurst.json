@@ -1,0 +1,8 @@
+{
+  "fall": "Wurst",
+  "call": "raw_meat",
+  "args": {
+    "names": [["Putenwurst", "other"], ["Kalbsleberwurst", "other"]]
+  },
+  "expect": [null, null]
+}

@@ -1,0 +1,20 @@
+{
+  "fall": "Mittel, die im Kühlschrank liegen, kennt die App ohne die Liste vom Handy",
+  "call": "fridge_names",
+  "args": {
+    "read": [
+      { "name": "Quark", "sure": true },
+      { "name": "Ozempic", "sure": true },
+      { "name": "Wegovy", "sure": true },
+      { "name": "Lantus SoloStar", "sure": true },
+      { "name": "NovoRapid", "sure": true },
+      { "name": "Humira", "sure": true },
+      { "name": "Novalgin", "sure": true },
+      { "name": "Penicillin V", "sure": true },
+      { "name": "Amoxicillin-Saft", "sure": true }
+    ]
+  },
+  "expect": [
+    { "name": "Quark", "sure": true }
+  ]
+}

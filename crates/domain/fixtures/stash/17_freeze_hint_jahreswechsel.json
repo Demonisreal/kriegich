@@ -1,0 +1,10 @@
+{
+  "fall": "Über den Jahreswechsel",
+  "call": "freeze_hint",
+  "args": {
+    "cooked": "2026-12-30",
+    "left": 2,
+    "days": ["2026-12-31", "2027-01-01", "2027-01-02", "2027-01-03"]
+  },
+  "expect": [false, true, true, false]
+}

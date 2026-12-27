@@ -1,0 +1,27 @@
+{
+  "fall": "Salbei ist keine Salbe",
+  "call": "food_only",
+  "args": {
+    "names": [{"name": "Salbeiblätter", "facts": true}, {"name": "Wundsalbe", "facts": true}],
+    "known": [
+      "Brot",
+      "Milch",
+      "Eier",
+      "Butter",
+      "Käse",
+      "Quark",
+      "Reis",
+      "Kartoffeln",
+      "Tee",
+      "Salz",
+      "Zucker",
+      "Honig",
+      "Schokolade",
+      "Zitrone",
+      "Linsen",
+      "Hühnerfond",
+      "Tomaten aus der Dose"
+    ]
+  },
+  "expect": {"send": ["Salbeiblätter"], "kept": ["Wundsalbe"]}
+}

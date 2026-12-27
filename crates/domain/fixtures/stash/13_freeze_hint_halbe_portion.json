@@ -1,0 +1,10 @@
+{
+  "fall": "Eine halbe Portion lohnt nicht",
+  "call": "freeze_hint",
+  "args": {
+    "cooked": "2026-12-20",
+    "left": 0.5,
+    "days": ["2026-12-22", "2026-12-23"]
+  },
+  "expect": [false, false]
+}

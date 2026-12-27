@@ -1,0 +1,8 @@
+{
+  "fall": "Unbekanntes aus dem Fleischgang gilt als roh",
+  "call": "raw_meat",
+  "args": {
+    "names": [["Metzgerplatte", "meat"], ["Metzgerplatte", "other"], ["Salami", "meat"]]
+  },
+  "expect": ["other", null, null]
+}

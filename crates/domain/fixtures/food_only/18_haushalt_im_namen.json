@@ -1,0 +1,35 @@
+{
+  "fall": "Haushaltswörter sperren auch mit Nährwerten und Gang",
+  "call": "food_only",
+  "args": {
+    "names": [
+      {"name": "Duschgel Milch und Honig"},
+      {"name": "Handseife Honig", "facts": true},
+      {"name": "WC-Reiniger Zitrone", "aisle": "produce"},
+      {"name": "Zahnpasta Salz", "seen": true}
+    ],
+    "known": [
+      "Brot",
+      "Milch",
+      "Eier",
+      "Butter",
+      "Käse",
+      "Quark",
+      "Reis",
+      "Kartoffeln",
+      "Tee",
+      "Salz",
+      "Zucker",
+      "Honig",
+      "Schokolade",
+      "Zitrone",
+      "Linsen",
+      "Hühnerfond",
+      "Tomaten aus der Dose"
+    ]
+  },
+  "expect": {
+    "send": [],
+    "kept": ["Duschgel Milch und Honig", "Handseife Honig", "WC-Reiniger Zitrone", "Zahnpasta Salz"]
+  }
+}

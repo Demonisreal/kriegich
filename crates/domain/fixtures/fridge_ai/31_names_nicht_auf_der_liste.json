@@ -1,0 +1,22 @@
+{
+  "fall": "Vom Foto bleibt auch, was die App nicht als Lebensmittel kennt",
+  "call": "fridge_names",
+  "args": {
+    "read": [
+      { "name": "Kimchi", "sure": true },
+      { "name": "Ajvar", "sure": true },
+      { "name": "Rote-Linsen-Aufstrich", "sure": true },
+      { "name": "Cola", "sure": true },
+      { "name": "Cashewmus", "sure": true },
+      { "name": "Hähnchen süß-sauer", "sure": true }
+    ]
+  },
+  "expect": [
+    { "name": "Kimchi", "sure": true },
+    { "name": "Ajvar", "sure": true },
+    { "name": "Rote-Linsen-Aufstrich", "sure": true },
+    { "name": "Cola", "sure": true },
+    { "name": "Cashewmus", "sure": true },
+    { "name": "Hähnchen süß-sauer", "sure": true }
+  ]
+}

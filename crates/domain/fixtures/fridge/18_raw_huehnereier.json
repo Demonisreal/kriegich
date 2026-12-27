@@ -1,0 +1,13 @@
+{
+  "fall": "Klingt nur nach Fleisch",
+  "call": "raw_meat",
+  "args": {
+    "names": [
+      ["Hühnereier", "other"],
+      ["Hirschhornsalz", "other"],
+      ["Muschelnudeln", "other"],
+      ["Burgerbrötchen", "other"]
+    ]
+  },
+  "expect": [null, null, null, null]
+}

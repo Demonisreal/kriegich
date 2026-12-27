@@ -1,0 +1,9 @@
+{
+  "fall": "Haferbrei ist kein Ei",
+  "call": "never_food",
+  "args": {
+    "names": ["Haferbrei", "Reis"],
+    "never": ["Ei", "Rosenkohl"]
+  },
+  "expect": []
+}

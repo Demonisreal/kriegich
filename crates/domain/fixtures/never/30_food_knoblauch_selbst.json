@@ -1,0 +1,9 @@
+{
+  "fall": "Knoblauch trifft sich selbst",
+  "call": "never_food",
+  "args": {
+    "names": ["Knoblauch", "Lauch"],
+    "never": ["Knoblauch", "Oliven"]
+  },
+  "expect": ["Knoblauch"]
+}

@@ -1,0 +1,18 @@
+{
+  "fall": "Ein eigenes Mittel kennt nur das Handy",
+  "call": "fridge_names",
+  "args": {
+    "read": [
+      { "name": "Cetirizin", "sure": true },
+      { "name": "Quark", "sure": true }
+    ],
+    "hidden": ["Cetirizin"]
+  },
+  "expect": [
+    { "name": "Quark", "sure": true }
+  ],
+  "server": [
+    { "name": "Cetirizin", "sure": true },
+    { "name": "Quark", "sure": true }
+  ]
+}

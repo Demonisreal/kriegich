@@ -1,0 +1,9 @@
+{
+  "fall": "„Fisch (alle)“ meint Fisch",
+  "call": "never_food",
+  "args": {
+    "names": ["Lachs", "Quark"],
+    "never": ["Fisch (alle)", "Koriander"]
+  },
+  "expect": ["Lachs"]
+}

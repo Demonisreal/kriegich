@@ -1,0 +1,8 @@
+{
+  "fall": "Ungegart und halbgegart schon",
+  "call": "raw_meat",
+  "args": {
+    "names": [["Hähnchenbrust ungegart", "chilled"], ["Hähnchenbrust halbgegart", "chilled"]]
+  },
+  "expect": ["other", "other"]
+}

@@ -1,0 +1,9 @@
+{
+  "fall": "Die Muskatnuss ist keine",
+  "call": "never_food",
+  "args": {
+    "names": ["Muskatnuss"],
+    "never": ["Nüsse", "Koriander"]
+  },
+  "expect": []
+}

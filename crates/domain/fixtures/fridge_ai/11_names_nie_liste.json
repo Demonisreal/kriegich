@@ -1,0 +1,20 @@
+{
+  "fall": "Mikas Liste trifft auch den Oberbegriff",
+  "call": "fridge_names",
+  "args": {
+    "read": [
+      { "name": "Lachs", "sure": true },
+      { "name": "Gouda", "also": "Käse", "sure": true },
+      { "name": "Quark", "sure": true }
+    ],
+    "never": ["Fisch", "Käse"]
+  },
+  "expect": [
+    { "name": "Quark", "sure": true }
+  ],
+  "server": [
+    { "name": "Lachs", "sure": true },
+    { "name": "Gouda", "also": "Käse", "sure": true },
+    { "name": "Quark", "sure": true }
+  ]
+}

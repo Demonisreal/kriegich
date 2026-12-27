@@ -1,0 +1,9 @@
+{
+  "fall": "Die Haselnuss ist eine Nuss",
+  "call": "never_food",
+  "args": {
+    "names": ["Haselnuss", "Haselnüsse", "Walnüsse"],
+    "never": ["Nüsse", "Rosenkohl"]
+  },
+  "expect": ["Haselnuss", "Haselnüsse", "Walnüsse"]
+}

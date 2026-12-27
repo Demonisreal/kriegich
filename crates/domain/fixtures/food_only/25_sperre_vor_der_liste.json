@@ -1,0 +1,19 @@
+{
+  "fall": "Haushalt und Mittel sperren auch mit Beiwort",
+  "call": "food_only",
+  "args": {
+    "names": [
+      {"name": "Frische Handseife", "facts": true},
+      {"name": "Rote Tropfen"},
+      {"name": "Bio Ibu"},
+      {"name": "Milch", "household": true},
+      {"name": "Senf", "aisle": "drugstore"}
+    ],
+    "known": [],
+    "hidden": ["Ibu"]
+  },
+  "expect": {
+    "send": [],
+    "kept": ["Frische Handseife", "Rote Tropfen", "Bio Ibu", "Milch", "Senf"]
+  }
+}

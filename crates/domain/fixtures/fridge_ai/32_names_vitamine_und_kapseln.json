@@ -1,0 +1,21 @@
+{
+  "fall": "Multivitaminsaft und Kaffeekapseln sind Lebensmittel, Vitamintabletten nicht",
+  "call": "fridge_names",
+  "args": {
+    "read": [
+      { "name": "Multivitaminsaft", "sure": true },
+      { "name": "Multivitamin-Saft", "sure": true },
+      { "name": "Kaffeekapseln", "sure": true },
+      { "name": "Kaffee Kapseln", "sure": true },
+      { "name": "Vitamintabletten", "sure": true },
+      { "name": "Multivitamin", "sure": true },
+      { "name": "Lavendeltee-Kapseln", "sure": true }
+    ]
+  },
+  "expect": [
+    { "name": "Multivitaminsaft", "sure": true },
+    { "name": "Multivitamin-Saft", "sure": true },
+    { "name": "Kaffeekapseln", "sure": true },
+    { "name": "Kaffee Kapseln", "sure": true }
+  ]
+}

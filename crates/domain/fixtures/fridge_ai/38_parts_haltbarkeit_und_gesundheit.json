@@ -1,0 +1,54 @@
+{
+  "fall": "Nichts darüber, wie lange etwas hält oder wie gesund es ist",
+  "call": "idea_parts",
+  "args": {
+    "ingredients": ["Reis (nur 300 kcal)", "Fettarmer Joghurt", "Reis"],
+    "steps": [
+      "Hält sich im Kühlschrank gut.",
+      "So halten sich die Reste.",
+      "Im Kühlschrank hält es lange.",
+      "So bleibt der Salat frisch.",
+      "Damit es frisch bleibt, abdecken.",
+      "Auf den Ablauf achten.",
+      "Das Ablaufdatum zählt.",
+      "Hat nur 300 kcal.",
+      "Schön fettarm.",
+      "Leicht bekömmlich.",
+      "Stärkt das Immunsystem.",
+      "Senkt den Blutdruck.",
+      "Innerhalb von 2 Tagen essen.",
+      "Am besten in drei Tagen aufbrauchen.",
+      "Reicht für 2-3 Tage.",
+      "Geht auch 3Tage später.",
+      "Eine Woche lagern.",
+      "Reis vom Vortag nehmen.",
+      "Das Wasser ablaufen lassen.",
+      "Den Topf gut festhalten.",
+      "Frische Kräuter schneiden.",
+      "2 Minuten rühren.",
+      "Tagliatelle kochen."
+    ]
+  },
+  "expect": {
+    "ingredients": ["Reis (nur 300 kcal)", "Fettarmer Joghurt"],
+    "steps": [
+      "Hält sich im Kühlschrank gut.",
+      "So halten sich die Reste.",
+      "Im Kühlschrank hält es lange.",
+      "So bleibt der Salat frisch.",
+      "Damit es frisch bleibt, abdecken.",
+      "Auf den Ablauf achten.",
+      "Das Ablaufdatum zählt.",
+      "Hat nur 300 kcal.",
+      "Schön fettarm.",
+      "Leicht bekömmlich.",
+      "Stärkt das Immunsystem.",
+      "Senkt den Blutdruck.",
+      "Innerhalb von 2 Tagen essen.",
+      "Am besten in drei Tagen aufbrauchen.",
+      "Reicht für 2-3 Tage.",
+      "Geht auch 3Tage später.",
+      "Eine Woche lagern."
+    ]
+  }
+}

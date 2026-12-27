@@ -1,0 +1,29 @@
+{
+  "fall": "Briefe, Rechnungen, Straßen und Telefonnummern",
+  "call": "fridge_names",
+  "args": {
+    "read": [
+      { "name": "Safran Briefchen", "sure": true },
+      { "name": "Milch 3,5 %", "sure": true },
+      { "name": "Mehl Typ 1050", "sure": true },
+      { "name": "Straußenei", "sure": true },
+      { "name": "Arztbrief", "sure": true },
+      { "name": "Stromrechnung", "sure": true },
+      { "name": "Beispielstraße 7", "sure": true },
+      { "name": "Lindenweg 4", "sure": true },
+      { "name": "Musterallee 12a", "sure": true },
+      { "name": "Am Markt 3", "sure": true },
+      { "name": "Beispielgasse 8", "sure": true },
+      { "name": "Rathausplatz 1", "sure": true },
+      { "name": "12345 Musterstadt", "sure": true },
+      { "name": "0123 456 78 90", "sure": true },
+      { "name": "wer@example.org", "sure": true }
+    ]
+  },
+  "expect": [
+    { "name": "Safran Briefchen", "sure": true },
+    { "name": "Milch 3,5 %", "sure": true },
+    { "name": "Mehl Typ 1050", "sure": true },
+    { "name": "Straußenei", "sure": true }
+  ]
+}

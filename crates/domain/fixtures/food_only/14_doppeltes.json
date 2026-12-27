@@ -1,0 +1,34 @@
+{
+  "fall": "Doppeltes einmal, gesperrt geht vor",
+  "call": "food_only",
+  "args": {
+    "names": [
+      {"name": "Quark"},
+      {"name": "quark"},
+      {"name": "Riegel"},
+      {"name": "Riegel", "facts": true},
+      {"name": "Milch"},
+      {"name": "Milch", "household": true}
+    ],
+    "known": [
+      "Brot",
+      "Milch",
+      "Eier",
+      "Butter",
+      "Käse",
+      "Quark",
+      "Reis",
+      "Kartoffeln",
+      "Tee",
+      "Salz",
+      "Zucker",
+      "Honig",
+      "Schokolade",
+      "Zitrone",
+      "Linsen",
+      "Hühnerfond",
+      "Tomaten aus der Dose"
+    ]
+  },
+  "expect": {"send": ["Quark", "Riegel"], "kept": ["Milch"]}
+}

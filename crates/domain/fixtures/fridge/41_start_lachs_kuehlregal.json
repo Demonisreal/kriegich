@@ -1,0 +1,9 @@
+{
+  "fall": "Lachs aus dem Kühlregal",
+  "call": "fridge_start",
+  "args": {
+    "today": "2026-12-26",
+    "home": [{ "name": "Lachs", "aisle": "chilled", "bought": "2026-12-21" }]
+  },
+  "expect": [{ "id": "Lachs", "here": "ask", "first": false, "frozen": false }]
+}

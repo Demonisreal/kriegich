@@ -1,0 +1,14 @@
+{
+  "fall": "Hack mit Tierart oder als Steak bleibt Hack",
+  "call": "raw_meat",
+  "args": {
+    "names": [
+      ["Rinderhackfleisch", "other"],
+      ["Schweinehackfleisch", "other"],
+      ["Putenhackfleisch", "other"],
+      ["Rinderhacksteak", "other"],
+      ["Rindergehacktes", "other"]
+    ]
+  },
+  "expect": ["mince", "mince", "mince", "mince", "mince"]
+}

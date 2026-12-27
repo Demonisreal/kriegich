@@ -1,0 +1,22 @@
+{
+  "fall": "Weniger Aufwand als erlaubt passt",
+  "call": "idea_fits",
+  "args": {
+    "here": [
+      { "name": "Kartoffeln" },
+      { "name": "Quark" },
+      { "name": "Eier" },
+      { "name": "Gouda" }
+    ],
+    "max_effort": "quick",
+    "idea": {
+      "name": "Kartoffeln mit Quark",
+      "effort": "none",
+      "uses": ["Kartoffeln", "Quark"],
+      "missing": ["Schnittlauch"],
+      "ingredients": ["300 g Kartoffeln", "150 g Quark", "Schnittlauch", "Salz"],
+      "steps": ["Kartoffeln weich kochen.", "Quark mit Schnittlauch und Salz verrühren."]
+    }
+  },
+  "expect": true
+}

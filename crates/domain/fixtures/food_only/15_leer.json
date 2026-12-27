@@ -1,0 +1,23 @@
+{
+  "fall": "Nichts da",
+  "call": "food_only",
+  "args": {
+    "names": [],
+    "known": [
+      "Brot",
+      "Milch",
+      "Eier",
+      "Butter",
+      "Käse",
+      "Quark",
+      "Reis",
+      "Kartoffeln",
+      "Tee",
+      "Salz",
+      "Linsen",
+      "Glas Hühnerfond",
+      "Tomaten aus der Dose"
+    ]
+  },
+  "expect": { "send": [], "kept": [] }
+}

@@ -1,0 +1,20 @@
+{
+  "fall": "„Fettarme Milch“ steht im Kühlschrank und verspricht nichts",
+  "call": "idea_fits",
+  "args": {
+    "here": [
+      { "name": "Fettarme Milch" },
+      { "name": "Reis" }
+    ],
+    "max_effort": "cook",
+    "idea": {
+      "name": "Milchreis",
+      "effort": "cook",
+      "uses": ["Fettarme Milch", "Reis"],
+      "missing": [],
+      "ingredients": ["250 ml Fettarme Milch", "60 g Reis"],
+      "steps": ["Fettarme Milch mit Reis weich kochen."]
+    }
+  },
+  "expect": true
+}

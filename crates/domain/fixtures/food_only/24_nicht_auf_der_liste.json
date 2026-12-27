@@ -1,0 +1,29 @@
+{
+  "fall": "Mehrdeutiges, Beiwörter allein und Zusätze bleiben hier",
+  "call": "food_only",
+  "args": {
+    "names": [
+      {"name": "Aloe Vera"},
+      {"name": "Heilerde"},
+      {"name": "Natron"},
+      {"name": "Kamille"},
+      {"name": "Salbei"},
+      {"name": "Kokosöl"},
+      {"name": "Mandeln"},
+      {"name": "Pilze"},
+      {"name": "Frische"},
+      {"name": "Bio"},
+      {"name": "Reise"},
+      {"name": "Zucker 180"},
+      {"name": "Milch von Oma"},
+      {"name": "Leckere Hähnchenbrust"},
+      {"name": "Paprika rot"},
+      {"name": "Bittersalz"}
+    ],
+    "known": []
+  },
+  "expect": {
+    "send": [],
+    "kept": ["Aloe Vera", "Heilerde", "Natron", "Kamille", "Salbei", "Kokosöl", "Mandeln", "Pilze", "Frische", "Bio", "Reise", "Zucker 180", "Milch von Oma", "Leckere Hähnchenbrust", "Paprika rot", "Bittersalz"]
+  }
+}

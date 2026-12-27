@@ -1,0 +1,28 @@
+{
+  "fall": "Gerichte ohne Zutaten kommen hier nicht vor",
+  "call": "fridge_dishes",
+  "args": {
+    "today": "2026-12-26",
+    "load": "some",
+    "max_effort": "cook",
+    "here": [
+      { "name": "Eier" },
+      { "name": "Butter" },
+      { "name": "Brot" },
+      { "name": "Milch" },
+      { "name": "Kartoffeln" },
+      { "name": "Quark", "first": true }
+    ],
+    "dishes": [
+      { "id": "bestellen", "name": "Bestellen", "effort": "none", "own": true, "ingredients": [] },
+      {
+        "id": "salzig",
+        "name": "Salzwasser",
+        "effort": "none",
+        "own": true,
+        "ingredients": ["Wasser", "Salz"]
+      }
+    ]
+  },
+  "expect": []
+}

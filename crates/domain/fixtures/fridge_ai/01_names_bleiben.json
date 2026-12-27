@@ -1,0 +1,16 @@
+{
+  "fall": "Einfache Namen bleiben, wie sie sind",
+  "call": "fridge_names",
+  "args": {
+    "read": [
+      { "name": "Gouda", "also": "Käse", "sure": true },
+      { "name": "Quark", "sure": true },
+      { "name": "Orangensaft", "sure": false }
+    ]
+  },
+  "expect": [
+    { "name": "Gouda", "also": "Käse", "sure": true },
+    { "name": "Quark", "sure": true },
+    { "name": "Orangensaft", "sure": false }
+  ]
+}

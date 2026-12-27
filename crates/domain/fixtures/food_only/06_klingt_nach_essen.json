@@ -1,0 +1,23 @@
+{
+  "fall": "Sonnenmilch und Tee mit Leber im Namen",
+  "call": "food_only",
+  "args": {
+    "names": [{ "name": "Sonnenmilch" }, { "name": "Leber-Galle-Tee" }],
+    "known": [
+      "Brot",
+      "Milch",
+      "Eier",
+      "Butter",
+      "Käse",
+      "Quark",
+      "Reis",
+      "Kartoffeln",
+      "Tee",
+      "Salz",
+      "Linsen",
+      "Glas Hühnerfond",
+      "Tomaten aus der Dose"
+    ]
+  },
+  "expect": { "send": [], "kept": ["Sonnenmilch", "Leber-Galle-Tee"] }
+}

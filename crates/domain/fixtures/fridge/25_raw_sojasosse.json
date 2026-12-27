@@ -1,0 +1,8 @@
+{
+  "fall": "Sojasoße macht das Hähnchen nicht fertig, Sojahack ist kein Fleisch",
+  "call": "raw_meat",
+  "args": {
+    "names": [["Hähnchen in Sojasoße", "other"], ["Sojahack", "other"], ["Vegane Bratwurst", "other"]]
+  },
+  "expect": ["other", null, null]
+}

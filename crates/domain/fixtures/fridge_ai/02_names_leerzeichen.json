@@ -1,0 +1,12 @@
+{
+  "fall": "Leerzeichen und Umbrüche werden geglättet",
+  "call": "fridge_names",
+  "args": {
+    "read": [
+      { "name": "  Rote \n Paprika ", "also": "Gemüse  ", "sure": true }
+    ]
+  },
+  "expect": [
+    { "name": "Rote Paprika", "also": "Gemüse", "sure": true }
+  ]
+}

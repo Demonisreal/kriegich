@@ -1,0 +1,17 @@
+{
+  "fall": "Telefonnummern und Adressen, Mengen und Grad bleiben",
+  "call": "idea_parts",
+  "args": {
+    "ingredients": ["Reis von Beispielstraße 7", "200 g Mehl Typ 1050"],
+    "steps": [
+      "Mehr unter 0123 4567890.",
+      "Schreib an wer@example.org.",
+      "Kommt aus 12345 Musterstadt.",
+      "Bei 180 Grad 20 bis 25 Minuten backen."
+    ]
+  },
+  "expect": {
+    "ingredients": ["Reis von Beispielstraße 7"],
+    "steps": ["Mehr unter 0123 4567890.", "Schreib an wer@example.org.", "Kommt aus 12345 Musterstadt."]
+  }
+}

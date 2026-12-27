@@ -1,0 +1,77 @@
+{
+  "fall": "Gestern Gegessenes und Geplantes ist draußen, der letzte Tag kommt mit",
+  "call": "fridge_dishes",
+  "args": {
+    "today": "2026-12-26",
+    "load": "some",
+    "max_effort": "cook",
+    "meals": [["2026-12-25", "vorlage:rührei mit brot"], ["2026-12-05", "vorlage:brot mit käse"]],
+    "plan": [["2026-12-28", "vorlage:kartoffeln mit quark"]],
+    "here": [
+      { "name": "Eier" },
+      { "name": "Butter" },
+      { "name": "Brot" },
+      { "name": "Milch" },
+      { "name": "Kartoffeln" },
+      { "name": "Quark", "first": true }
+    ],
+    "dishes": [
+      {
+        "id": "vorlage:kartoffeln mit quark",
+        "name": "Kartoffeln mit Quark",
+        "effort": "cook",
+        "ingredients": ["600 g Kartoffeln", "250 g Quark", "Schnittlauch", "Salz"]
+      },
+      {
+        "id": "vorlage:rührei mit brot",
+        "name": "Rührei mit Brot",
+        "effort": "quick",
+        "ingredients": ["3 Eier", "Butter", "Brot", "Salz"]
+      },
+      {
+        "id": "vorlage:brot mit käse",
+        "name": "Brot mit Käse",
+        "effort": "none",
+        "ingredients": ["Brot", "Käse", "Butter"]
+      },
+      {
+        "id": "vorlage:waffeln",
+        "name": "Waffeln",
+        "effort": "cook",
+        "ingredients": ["200 g Mehl", "300 ml Milch", "2 Eier", "1 Päckchen Backpulver", "Salz", "Öl"]
+      },
+      {
+        "id": "vorlage:nudeln mit rucola",
+        "name": "Nudeln mit Rucola",
+        "effort": "cook",
+        "ingredients": ["250 g Nudeln", "Rucola", "Butter", "Salz"]
+      },
+      {
+        "id": "vorlage:couscous-pfanne",
+        "name": "Couscous-Pfanne",
+        "effort": "cook",
+        "ingredients": ["200 g Couscous", "Paprika", "3 Eier", "Rucola", "Pfeffer", "Salz"]
+      }
+    ]
+  },
+  "expect": [
+    {
+      "dish": "vorlage:brot mit käse",
+      "last": "2026-12-05",
+      "there": 2,
+      "first": [],
+      "missing": ["Käse"],
+      "thaw": [],
+      "raw": []
+    },
+    {
+      "dish": "vorlage:waffeln",
+      "last": null,
+      "there": 2,
+      "first": [],
+      "missing": ["Mehl", "Backpulver"],
+      "thaw": [],
+      "raw": []
+    }
+  ]
+}

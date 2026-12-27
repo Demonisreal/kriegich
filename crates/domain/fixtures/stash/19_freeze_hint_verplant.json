@@ -1,0 +1,11 @@
+{
+  "fall": "Zwei übrig, beide für einen Esstag verplant",
+  "call": "freeze_hint",
+  "args": {
+    "cooked": "2026-12-20",
+    "left": 2,
+    "planned": 2,
+    "days": ["2026-12-22"]
+  },
+  "expect": [false]
+}

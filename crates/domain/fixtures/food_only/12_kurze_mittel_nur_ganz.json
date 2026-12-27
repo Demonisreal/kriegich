@@ -1,0 +1,28 @@
+{
+  "fall": "Unter fünf Buchstaben zählt ein Mittel nur als ganzes Wort",
+  "call": "food_only",
+  "args": {
+    "names": [{"name": "Ibu", "facts": true}, {"name": "Ibubrot", "facts": true}],
+    "known": [
+      "Brot",
+      "Milch",
+      "Eier",
+      "Butter",
+      "Käse",
+      "Quark",
+      "Reis",
+      "Kartoffeln",
+      "Tee",
+      "Salz",
+      "Zucker",
+      "Honig",
+      "Schokolade",
+      "Zitrone",
+      "Linsen",
+      "Hühnerfond",
+      "Tomaten aus der Dose"
+    ],
+    "hidden": ["Ibu"]
+  },
+  "expect": {"send": ["Ibubrot"], "kept": ["Ibu"]}
+}

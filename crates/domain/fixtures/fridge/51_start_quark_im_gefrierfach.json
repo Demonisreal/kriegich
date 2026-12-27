@@ -1,0 +1,17 @@
+{
+  "fall": "Aus dem Gefrierfach muss nichts zuerst weg",
+  "call": "fridge_start",
+  "args": {
+    "today": "2026-12-26",
+    "home": [
+      {
+        "name": "Quark",
+        "aisle": "chilled",
+        "bought": "2026-12-20",
+        "id": "vorrat:2",
+        "frozen": true
+      }
+    ]
+  },
+  "expect": [{ "id": "vorrat:2", "here": "yes", "first": false, "frozen": true }]
+}

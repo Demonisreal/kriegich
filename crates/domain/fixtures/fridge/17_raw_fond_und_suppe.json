@@ -1,0 +1,8 @@
+{
+  "fall": "Fond, Brühe und Suppe",
+  "call": "raw_meat",
+  "args": {
+    "names": [["Hühnerfond", "other"], ["Hühnerbrühe", "other"], ["Gulaschsuppe", "other"]]
+  },
+  "expect": [null, null, null]
+}

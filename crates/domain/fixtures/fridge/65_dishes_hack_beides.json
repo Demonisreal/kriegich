@@ -1,0 +1,34 @@
+{
+  "fall": "Hackfleisch frisch und gefroren, es zählt einmal",
+  "call": "fridge_dishes",
+  "args": {
+    "today": "2026-12-26",
+    "load": "some",
+    "max_effort": "cook",
+    "here": [
+      { "name": "Reis" },
+      { "id": "vorrat:1", "name": "Hackfleisch", "frozen": true },
+      { "name": "Hackfleisch" }
+    ],
+    "dishes": [
+      {
+        "id": "hackpfanne",
+        "name": "Hackpfanne mit Reis",
+        "effort": "cook",
+        "own": true,
+        "ingredients": ["400 g Hackfleisch", "150 g Reis", "Salz"]
+      }
+    ]
+  },
+  "expect": [
+    {
+      "dish": "hackpfanne",
+      "last": null,
+      "there": 2,
+      "first": [],
+      "missing": [],
+      "thaw": [],
+      "raw": [["Hackfleisch", "mince"]]
+    }
+  ]
+}

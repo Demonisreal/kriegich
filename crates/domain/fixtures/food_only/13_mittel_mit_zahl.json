@@ -1,0 +1,28 @@
+{
+  "fall": "Der Buchstabe aus „Vitamin B12“ sperrt nichts",
+  "call": "food_only",
+  "args": {
+    "names": [{"name": "Käse B", "facts": true}, {"name": "ben-u-ron", "facts": true}],
+    "known": [
+      "Brot",
+      "Milch",
+      "Eier",
+      "Butter",
+      "Käse",
+      "Quark",
+      "Reis",
+      "Kartoffeln",
+      "Tee",
+      "Salz",
+      "Zucker",
+      "Honig",
+      "Schokolade",
+      "Zitrone",
+      "Linsen",
+      "Hühnerfond",
+      "Tomaten aus der Dose"
+    ],
+    "hidden": ["B12", "ben-u-ron"]
+  },
+  "expect": {"send": ["Käse B"], "kept": ["ben-u-ron"]}
+}

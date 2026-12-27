@@ -1,0 +1,43 @@
+{
+  "fall": "Die Liste trifft auch den Anfang und die Mitte eines Wortes, Olivenöl bleibt",
+  "call": "idea_parts",
+  "args": {
+    "never": ["Lachs", "Sellerie", "Oliven", "Rosenkohl", "Koriander", "Leber", "Lauch"],
+    "ingredients": [
+      "Lachsfilet",
+      "Räucherlachsfilet",
+      "Selleriestangen",
+      "Olivenringe",
+      "Rosenkohlröschen",
+      "Koriandergrün",
+      "Leberwurst",
+      "Kalbsleberwurst",
+      "Lauchstreifen",
+      "1 EL Olivenöl",
+      "Kaltgepresstes Olivenöl",
+      "Knoblauchzehen",
+      "Schnittlauchröllchen",
+      "Reis"
+    ],
+    "steps": [
+      "Mit Koriandergrün bestreuen.",
+      "Dazu passt Lachs.",
+      "In Olivenöl anbraten.",
+      "Mit Knoblauch würzen."
+    ]
+  },
+  "expect": {
+    "ingredients": [
+      "Lachsfilet",
+      "Räucherlachsfilet",
+      "Selleriestangen",
+      "Olivenringe",
+      "Rosenkohlröschen",
+      "Koriandergrün",
+      "Leberwurst",
+      "Kalbsleberwurst",
+      "Lauchstreifen"
+    ],
+    "steps": ["Mit Koriandergrün bestreuen.", "Dazu passt Lachs."]
+  }
+}

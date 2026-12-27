@@ -1,0 +1,9 @@
+{
+  "fall": "15 Tage",
+  "call": "fridge_start",
+  "args": {
+    "today": "2026-12-26",
+    "home": [{ "name": "Joghurt", "aisle": "chilled", "bought": "2026-12-11" }]
+  },
+  "expect": [{ "id": "Joghurt", "here": "yes", "first": false, "frozen": false }]
+}

@@ -1,0 +1,19 @@
+{
+  "fall": "Vier vom selben Tag, dann nach Namen",
+  "call": "fridge_start",
+  "args": {
+    "today": "2026-12-26",
+    "home": [
+      { "name": "Zucchini", "aisle": "produce", "bought": "2026-12-20" },
+      { "name": "Paprika", "aisle": "produce", "bought": "2026-12-20" },
+      { "name": "Gurke", "aisle": "produce", "bought": "2026-12-20" },
+      { "name": "Möhren", "aisle": "produce", "bought": "2026-12-20" }
+    ]
+  },
+  "expect": [
+    { "id": "Zucchini", "here": "yes", "first": false, "frozen": false },
+    { "id": "Paprika", "here": "yes", "first": true, "frozen": false },
+    { "id": "Gurke", "here": "yes", "first": true, "frozen": false },
+    { "id": "Möhren", "here": "yes", "first": true, "frozen": false }
+  ]
+}

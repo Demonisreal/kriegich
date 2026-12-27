@@ -1,0 +1,9 @@
+{
+  "fall": "Fisch meint alle Fische",
+  "call": "never_food",
+  "args": {
+    "names": ["Thunfisch", "Lachs", "Räucheraal", "Rollmops", "Tuna", "Quark"],
+    "never": ["Fisch", "Oliven"]
+  },
+  "expect": ["Thunfisch", "Lachs", "Räucheraal", "Rollmops", "Tuna"]
+}

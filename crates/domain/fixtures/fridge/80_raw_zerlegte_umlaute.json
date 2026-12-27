@@ -1,0 +1,8 @@
+{
+  "fall": "Umlaute aus zwei Zeichen",
+  "call": "raw_meat",
+  "args": {
+    "names": [["Hähnchen", "other"]]
+  },
+  "expect": ["other"]
+}

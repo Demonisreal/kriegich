@@ -1,0 +1,8 @@
+{
+  "fall": "Gehackte Mandeln",
+  "call": "raw_meat",
+  "args": {
+    "names": [["Gehackte Mandeln", "other"]]
+  },
+  "expect": [null]
+}

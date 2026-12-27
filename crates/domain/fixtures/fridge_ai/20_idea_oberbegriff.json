@@ -1,0 +1,21 @@
+{
+  "fall": "Der Gouda ist auch Käse, das weiß nur das Handy",
+  "call": "idea_fits",
+  "args": {
+    "here": [
+      { "name": "Kartoffeln" },
+      { "name": "Gouda", "also": "Käse" }
+    ],
+    "max_effort": "cook",
+    "idea": {
+      "name": "Kartoffeln mit Käse",
+      "effort": "cook",
+      "uses": ["Kartoffeln", "Käse"],
+      "missing": [],
+      "ingredients": ["300 g Kartoffeln", "80 g Käse"],
+      "steps": ["Kartoffeln kochen.", "Mit Käse überbacken."]
+    }
+  },
+  "expect": true,
+  "server": false
+}

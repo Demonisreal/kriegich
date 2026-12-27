@@ -1,0 +1,8 @@
+{
+  "fall": "Müsliriegel aus dem Vorratsschrank",
+  "call": "ready_food",
+  "args": {
+    "items": [["riegel", "food", "pantry", 3, "2026-12-01"]]
+  },
+  "expect": ["riegel", "pantry"]
+}

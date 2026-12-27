@@ -1,0 +1,21 @@
+{
+  "fall": "Altes im Gefrierfach macht Neues nicht gefroren",
+  "call": "fridge_start",
+  "args": {
+    "today": "2026-12-26",
+    "home": [
+      {
+        "id": "vorrat:1",
+        "name": "Hackfleisch",
+        "aisle": "meat",
+        "bought": "2026-12-01",
+        "frozen": true
+      },
+      { "name": "Hackfleisch", "aisle": "meat", "bought": "2026-12-20" }
+    ]
+  },
+  "expect": [
+    { "id": "vorrat:1", "here": "yes", "first": false, "frozen": true },
+    { "id": "Hackfleisch", "here": "ask", "first": false, "frozen": false }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "fall": "Soße und Gewürz daneben",
+  "call": "raw_meat",
+  "args": {
+    "names": [["Schnitzel mit Soße", "other"], ["Hähnchen mit Grillgewürz", "other"]]
+  },
+  "expect": ["other", "other"]
+}

@@ -1,0 +1,23 @@
+{
+  "fall": "Oliven stehen erst im Schritt mit der Soße",
+  "call": "idea_fits",
+  "args": {
+    "never": ["Oliven"],
+    "here": [
+      { "name": "Kartoffeln" },
+      { "name": "Quark" },
+      { "name": "Eier" },
+      { "name": "Gouda" }
+    ],
+    "max_effort": "cook",
+    "idea": {
+      "name": "Kartoffeln mit Quark",
+      "effort": "cook",
+      "uses": ["Kartoffeln", "Quark"],
+      "missing": ["Schnittlauch"],
+      "ingredients": ["300 g Kartoffeln", "150 g Quark", "Schnittlauch", "Salz"],
+      "steps": ["Kartoffeln weich kochen.", "Quark mit Schnittlauch und Salz verrühren.", "Die Soße mit Oliven verfeinern."]
+    }
+  },
+  "expect": false
+}

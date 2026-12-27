@@ -1,0 +1,9 @@
+{
+  "fall": "Über 14 Tage",
+  "call": "fridge_start",
+  "args": {
+    "today": "2026-12-26",
+    "home": [{ "name": "Äpfel", "aisle": "produce", "bought": "2026-12-10" }]
+  },
+  "expect": [{ "id": "Äpfel", "here": "yes", "first": false, "frozen": false }]
+}

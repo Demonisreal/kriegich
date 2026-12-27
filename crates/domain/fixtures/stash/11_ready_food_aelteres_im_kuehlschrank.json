@@ -1,0 +1,8 @@
+{
+  "fall": "Das ältere Essen steht im Kühlschrank",
+  "call": "ready_food",
+  "args": {
+    "items": [["chili", "food", "other", 2, "2026-11-10"], ["suppe", "food", "freezer", 1, "2026-12-01"]]
+  },
+  "expect": ["suppe", "freezer"]
+}

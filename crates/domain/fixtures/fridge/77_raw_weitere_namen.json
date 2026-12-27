@@ -1,0 +1,34 @@
+{
+  "fall": "Fleisch und Fisch unter weiteren Namen",
+  "call": "raw_meat",
+  "args": {
+    "names": [
+      ["Kasseler", "other"],
+      ["Lende", "other"],
+      ["Salsiccia", "other"],
+      ["Poularde", "other"],
+      ["Gambas", "other"],
+      ["Wels", "other"],
+      ["Seeteufel", "other"],
+      ["Skrei", "other"],
+      ["Bulette", "other"],
+      ["Fleischbällchen", "other"],
+      ["Tartar", "other"],
+      ["Bifteki", "other"]
+    ]
+  },
+  "expect": [
+    "other",
+    "other",
+    "other",
+    "other",
+    "other",
+    "other",
+    "other",
+    "other",
+    "mince",
+    "mince",
+    "mince",
+    "mince"
+  ]
+}

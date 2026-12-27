@@ -1,0 +1,8 @@
+{
+  "fall": "Gegart ist nicht roh",
+  "call": "raw_meat",
+  "args": {
+    "names": [["Hähnchenbrust gegart", "chilled"]]
+  },
+  "expect": [null]
+}

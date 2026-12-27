@@ -1,0 +1,11 @@
+{
+  "fall": "Nur Medikamente, nichts bleibt",
+  "call": "fridge_names",
+  "args": {
+    "read": [
+      { "name": "Nasentropfen", "sure": true },
+      { "name": "Wundsalbe", "sure": true }
+    ]
+  },
+  "expect": []
+}

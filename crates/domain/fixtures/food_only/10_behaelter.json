@@ -1,0 +1,32 @@
+{
+  "fall": "Weinglas und Brotdose sind kein Essen",
+  "call": "food_only",
+  "args": {
+    "names": [
+      {"name": "Weinglas"},
+      {"name": "Brotdose"},
+      {"name": "Hühnerfond"},
+      {"name": "Tomaten aus der Dose"}
+    ],
+    "known": [
+      "Brot",
+      "Milch",
+      "Eier",
+      "Butter",
+      "Käse",
+      "Quark",
+      "Reis",
+      "Kartoffeln",
+      "Tee",
+      "Salz",
+      "Zucker",
+      "Honig",
+      "Schokolade",
+      "Zitrone",
+      "Linsen",
+      "Hühnerfond",
+      "Tomaten aus der Dose"
+    ]
+  },
+  "expect": {"send": ["Hühnerfond", "Tomaten aus der Dose"], "kept": ["Weinglas", "Brotdose"]}
+}

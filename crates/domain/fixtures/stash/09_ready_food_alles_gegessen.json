@@ -1,0 +1,8 @@
+{
+  "fall": "Alle Einträge stehen auf null",
+  "call": "ready_food",
+  "args": {
+    "items": [["chili", "food", "freezer", 0, "2026-11-10"], ["suppe", "food", "freezer", 0, "2026-12-01"]]
+  },
+  "expect": null
+}

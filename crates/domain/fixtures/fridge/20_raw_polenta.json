@@ -1,0 +1,8 @@
+{
+  "fall": "Polenta, Rinde, Flammkuchen",
+  "call": "raw_meat",
+  "args": {
+    "names": [["Polenta", "other"], ["Rinde", "other"], ["Flammkuchen", "other"]]
+  },
+  "expect": [null, null, null]
+}

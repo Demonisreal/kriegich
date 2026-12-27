@@ -1,0 +1,8 @@
+{
+  "fall": "Chili liegt länger als die Suppe",
+  "call": "ready_food",
+  "args": {
+    "items": [["suppe", "food", "freezer", 1, "2026-12-01"], ["chili", "food", "freezer", 2, "2026-11-10"]]
+  },
+  "expect": ["chili", "freezer"]
+}

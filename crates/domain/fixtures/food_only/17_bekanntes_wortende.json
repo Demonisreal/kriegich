@@ -1,0 +1,42 @@
+{
+  "fall": "Ein bekanntes Wortende belegt nichts",
+  "call": "food_only",
+  "args": {
+    "names": [
+      {"name": "Bittersalz"},
+      {"name": "Glaubersalz"},
+      {"name": "Emser Salz"},
+      {"name": "Nasenspülsalz"},
+      {"name": "Spülmaschinensalz"},
+      {"name": "Blutzucker-Teststreifen"},
+      {"name": "Muttermilch"},
+      {"name": "Scheuermilch"},
+      {"name": "Bodymilch"},
+      {"name": "Sheabutter"},
+      {"name": "Abführschokolade"}
+    ],
+    "known": [
+      "Brot",
+      "Milch",
+      "Eier",
+      "Butter",
+      "Käse",
+      "Quark",
+      "Reis",
+      "Kartoffeln",
+      "Tee",
+      "Salz",
+      "Zucker",
+      "Honig",
+      "Schokolade",
+      "Zitrone",
+      "Linsen",
+      "Hühnerfond",
+      "Tomaten aus der Dose"
+    ]
+  },
+  "expect": {
+    "send": [],
+    "kept": ["Bittersalz", "Glaubersalz", "Emser Salz", "Nasenspülsalz", "Spülmaschinensalz", "Blutzucker-Teststreifen", "Muttermilch", "Scheuermilch", "Bodymilch", "Sheabutter", "Abführschokolade"]
+  }
+}

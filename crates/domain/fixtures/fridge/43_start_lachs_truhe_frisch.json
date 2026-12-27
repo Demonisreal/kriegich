@@ -1,0 +1,9 @@
+{
+  "fall": "Lachs aus der Truhe von gestern",
+  "call": "fridge_start",
+  "args": {
+    "today": "2026-12-26",
+    "home": [{ "name": "Lachs", "aisle": "frozen", "bought": "2026-12-25" }]
+  },
+  "expect": [{ "id": "Lachs", "here": "yes", "first": false, "frozen": true }]
+}

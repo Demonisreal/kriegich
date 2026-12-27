@@ -1,0 +1,30 @@
+{
+  "fall": "Butter für Teig und Pfanne zählt einmal, auch wenn sie fehlt",
+  "call": "fridge_dishes",
+  "args": {
+    "today": "2026-12-26",
+    "load": "some",
+    "max_effort": "cook",
+    "here": [{ "name": "Mehl" }],
+    "dishes": [
+      {
+        "id": "fladen",
+        "name": "Fladen",
+        "effort": "cook",
+        "own": true,
+        "ingredients": ["250 g Mehl", "50 g Butter", "1 EL Butter"]
+      }
+    ]
+  },
+  "expect": [
+    {
+      "dish": "fladen",
+      "last": null,
+      "there": 1,
+      "first": [],
+      "missing": ["Butter"],
+      "thaw": [],
+      "raw": []
+    }
+  ]
+}

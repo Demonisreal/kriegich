@@ -1,0 +1,9 @@
+{
+  "fall": "Rohes aus dem Kühlregal",
+  "call": "fridge_start",
+  "args": {
+    "today": "2026-12-26",
+    "home": [{ "name": "Putenbrust", "aisle": "chilled", "bought": "2026-12-17" }]
+  },
+  "expect": [{ "id": "Putenbrust", "here": "ask", "first": false, "frozen": false }]
+}

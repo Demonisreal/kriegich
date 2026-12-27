@@ -1,0 +1,14 @@
+{
+  "fall": "Pflege, die nach Essen klingt",
+  "call": "fridge_names",
+  "args": {
+    "read": [
+      { "name": "Sonnenmilch", "sure": true },
+      { "name": "Körperbutter", "sure": true },
+      { "name": "Butter", "sure": true }
+    ]
+  },
+  "expect": [
+    { "name": "Butter", "sure": true }
+  ]
+}

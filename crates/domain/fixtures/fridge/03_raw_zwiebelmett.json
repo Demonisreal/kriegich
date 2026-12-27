@@ -1,0 +1,8 @@
+{
+  "fall": "Mett am Wortende",
+  "call": "raw_meat",
+  "args": {
+    "names": [["Zwiebelmett", "other"]]
+  },
+  "expect": ["mince"]
+}

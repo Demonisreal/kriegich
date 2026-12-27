@@ -1,0 +1,8 @@
+{
+  "fall": "Die Soße nimmt nur sich selbst aus",
+  "call": "raw_meat",
+  "args": {
+    "names": [["Hähnchenbrust in Currysauce", "chilled"]]
+  },
+  "expect": ["other"]
+}

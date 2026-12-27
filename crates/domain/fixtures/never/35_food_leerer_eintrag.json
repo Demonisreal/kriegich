@@ -1,0 +1,9 @@
+{
+  "fall": "Ein leerer Eintrag sperrt nichts",
+  "call": "never_food",
+  "args": {
+    "names": ["Quark", ""],
+    "never": ["", " ", "Rosenkohl"]
+  },
+  "expect": []
+}

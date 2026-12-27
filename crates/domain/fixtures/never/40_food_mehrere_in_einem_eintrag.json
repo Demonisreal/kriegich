@@ -1,0 +1,9 @@
+{
+  "fall": "Ein Eintrag mit mehreren Sachen gilt für jede einzeln",
+  "call": "never_food",
+  "args": {
+    "names": ["Lachs", "Oliven", "Walnüsse", "Quark", "Rote Bete"],
+    "never": ["Fisch und Oliven", "Nüsse (alle)", "Koriander"]
+  },
+  "expect": ["Lachs", "Oliven", "Walnüsse"]
+}

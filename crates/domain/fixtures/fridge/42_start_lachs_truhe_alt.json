@@ -1,0 +1,9 @@
+{
+  "fall": "Lachs aus der Truhe, wo er liegt, weiß niemand",
+  "call": "fridge_start",
+  "args": {
+    "today": "2026-12-26",
+    "home": [{ "name": "Lachs", "aisle": "frozen", "bought": "2026-12-01" }]
+  },
+  "expect": [{ "id": "Lachs", "here": "ask_frozen", "first": false, "frozen": true }]
+}

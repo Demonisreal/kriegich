@@ -1,0 +1,12 @@
+{
+  "fall": "Gerichte, die roh gegessen werden, und Fleisch, das innen roh bleibt",
+  "call": "idea_parts",
+  "args": {
+    "ingredients": ["Rindertatar", "Carpaccio", "Ceviche", "Sashimi", "Tiramisu", "Rosa Grapefruit"],
+    "steps": ["Das Steak darf blutig sein.", "Innen noch rosa lassen.", "Das rohe Fleisch ganz durchbraten."]
+  },
+  "expect": {
+    "ingredients": ["Rindertatar", "Carpaccio", "Ceviche", "Sashimi", "Tiramisu"],
+    "steps": ["Das Steak darf blutig sein.", "Innen noch rosa lassen."]
+  }
+}

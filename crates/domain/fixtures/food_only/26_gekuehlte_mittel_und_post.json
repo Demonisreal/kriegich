@@ -1,0 +1,28 @@
+{
+  "fall": "Gekühlte Mittel und Post, auch mit Essensgang",
+  "call": "food_only",
+  "args": {
+    "names": [
+      { "name": "Ozempic", "aisle": "chilled" },
+      { "name": "Lantus SoloStar", "aisle": "chilled" },
+      { "name": "Humira", "aisle": "chilled" },
+      { "name": "Novalgin", "aisle": "chilled" },
+      { "name": "Penicillin V", "aisle": "chilled" },
+      { "name": "Arztbrief", "aisle": "chilled" },
+      { "name": "Stromrechnung", "aisle": "chilled" }
+    ],
+    "known": ["Brot"]
+  },
+  "expect": {
+    "send": [],
+    "kept": [
+      "Ozempic",
+      "Lantus SoloStar",
+      "Humira",
+      "Novalgin",
+      "Penicillin V",
+      "Arztbrief",
+      "Stromrechnung"
+    ]
+  }
+}

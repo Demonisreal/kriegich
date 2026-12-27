@@ -1,0 +1,8 @@
+{
+  "fall": "Noch nichts weggelegt",
+  "call": "ready_food",
+  "args": {
+    "items": []
+  },
+  "expect": null
+}

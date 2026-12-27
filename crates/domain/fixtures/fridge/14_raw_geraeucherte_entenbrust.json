@@ -1,0 +1,8 @@
+{
+  "fall": "Geräuchertes Fleisch",
+  "call": "raw_meat",
+  "args": {
+    "names": [["Geräucherte Entenbrust", "chilled"]]
+  },
+  "expect": [null]
+}

@@ -1,0 +1,13 @@
+{
+  "fall": "Eine Soße hebt den Fleischgang nicht auf",
+  "call": "raw_meat",
+  "args": {
+    "names": [
+      ["Lende in Pfeffersoße", "meat"],
+      ["Nackenscheiben in Kräutersoße", "meat"],
+      ["Skrei", "meat"],
+      ["Berner Würstchen mit Käse", "meat"]
+    ]
+  },
+  "expect": ["other", "other", "other", null]
+}

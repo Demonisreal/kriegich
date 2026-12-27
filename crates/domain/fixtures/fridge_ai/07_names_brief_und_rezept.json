@@ -1,0 +1,14 @@
+{
+  "fall": "Ein Brief an der Tür ist nichts zu essen",
+  "call": "fridge_names",
+  "args": {
+    "read": [
+      { "name": "Brief vom Amt", "sure": true },
+      { "name": "Rechnung", "sure": true },
+      { "name": "Quark", "sure": true }
+    ]
+  },
+  "expect": [
+    { "name": "Quark", "sure": true }
+  ]
+}

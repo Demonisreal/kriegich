@@ -1,0 +1,27 @@
+{
+  "fall": "Ein Zusatz zum bekannten Namen geht nicht mit raus",
+  "call": "food_only",
+  "args": {
+    "names": [{"name": "Quark, für Oma"}, {"name": "Quark"}],
+    "known": [
+      "Brot",
+      "Milch",
+      "Eier",
+      "Butter",
+      "Käse",
+      "Quark",
+      "Reis",
+      "Kartoffeln",
+      "Tee",
+      "Salz",
+      "Zucker",
+      "Honig",
+      "Schokolade",
+      "Zitrone",
+      "Linsen",
+      "Hühnerfond",
+      "Tomaten aus der Dose"
+    ]
+  },
+  "expect": {"send": ["Quark"], "kept": ["Quark, für Oma"]}
+}

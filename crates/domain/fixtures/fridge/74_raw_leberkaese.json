@@ -1,0 +1,16 @@
+{
+  "fall": "Leberkäse ist gegart, außer der Name sagt etwas anderes",
+  "call": "raw_meat",
+  "args": {
+    "names": [
+      ["Leberkäse", "other"],
+      ["Leberkäs", "meat"],
+      ["Fleischkäse", "meat"],
+      ["Leberkäse zum Selberbacken", "chilled"],
+      ["Fleischkäse zum Selberbacken", "chilled"],
+      ["Leberkäsbrät", "meat"],
+      ["Roher Fleischkäse", "other"]
+    ]
+  },
+  "expect": [null, null, null, "other", "other", "mince", "other"]
+}

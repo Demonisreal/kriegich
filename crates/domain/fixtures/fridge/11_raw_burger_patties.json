@@ -1,0 +1,8 @@
+{
+  "fall": "Burger Patties sind Hack",
+  "call": "raw_meat",
+  "args": {
+    "names": [["Burger Patties", "other"]]
+  },
+  "expect": ["mince"]
+}

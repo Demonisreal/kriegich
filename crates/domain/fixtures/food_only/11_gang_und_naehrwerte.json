@@ -1,0 +1,27 @@
+{
+  "fall": "Ein Essensgang von Hand oder Nährwerte reichen, „Sonstiges“ nicht",
+  "call": "food_only",
+  "args": {
+    "names": [
+      { "name": "Zeug von Oma", "aisle": "pantry" },
+      { "name": "Riegel", "facts": true },
+      { "name": "Kram", "aisle": "other" }
+    ],
+    "known": [
+      "Brot",
+      "Milch",
+      "Eier",
+      "Butter",
+      "Käse",
+      "Quark",
+      "Reis",
+      "Kartoffeln",
+      "Tee",
+      "Salz",
+      "Linsen",
+      "Glas Hühnerfond",
+      "Tomaten aus der Dose"
+    ]
+  },
+  "expect": { "send": ["Zeug von Oma", "Riegel"], "kept": ["Kram"] }
+}

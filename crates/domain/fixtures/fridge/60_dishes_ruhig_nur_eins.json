@@ -1,0 +1,44 @@
+{
+  "fall": "Nach „Heute geht nichts“ höchstens ein Gericht",
+  "call": "fridge_dishes",
+  "args": {
+    "today": "2026-12-26",
+    "load": "little",
+    "max_effort": "quick",
+    "quiet": true,
+    "here": [
+      { "name": "Eier" },
+      { "name": "Butter" },
+      { "name": "Brot" },
+      { "name": "Milch" },
+      { "name": "Kartoffeln" },
+      { "name": "Quark", "first": true },
+      { "name": "Käse" }
+    ],
+    "dishes": [
+      {
+        "id": "vorlage:rührei mit brot",
+        "name": "Rührei mit Brot",
+        "effort": "quick",
+        "ingredients": ["3 Eier", "Butter", "Brot", "Salz"]
+      },
+      {
+        "id": "vorlage:brot mit käse",
+        "name": "Brot mit Käse",
+        "effort": "none",
+        "ingredients": ["Brot", "Käse", "Butter"]
+      }
+    ]
+  },
+  "expect": [
+    {
+      "dish": "vorlage:brot mit käse",
+      "last": null,
+      "there": 3,
+      "first": [],
+      "missing": [],
+      "thaw": [],
+      "raw": []
+    }
+  ]
+}

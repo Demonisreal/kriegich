@@ -1,0 +1,8 @@
+{
+  "fall": "Fertige Würstchen aus dem Fleischgang",
+  "call": "raw_meat",
+  "args": {
+    "names": [["Berner Würstchen", "meat"]]
+  },
+  "expect": [null]
+}

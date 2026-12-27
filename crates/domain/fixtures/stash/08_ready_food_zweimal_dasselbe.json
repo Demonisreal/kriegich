@@ -1,0 +1,8 @@
+{
+  "fall": "Zweimal Chili eingefroren, das ältere zuerst",
+  "call": "ready_food",
+  "args": {
+    "items": [["chili-neu", "food", "freezer", 2, "2026-12-10"], ["chili-alt", "food", "freezer", 2, "2026-11-10"]]
+  },
+  "expect": ["chili-alt", "freezer"]
+}

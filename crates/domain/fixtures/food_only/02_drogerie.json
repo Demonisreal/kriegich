@@ -1,0 +1,26 @@
+{
+  "fall": "Drogerie nach Gang und nach Art",
+  "call": "food_only",
+  "args": {
+    "names": [
+      { "name": "Shampoo", "aisle": "drugstore" },
+      { "name": "Quarkmaske", "household": true, "facts": true }
+    ],
+    "known": [
+      "Brot",
+      "Milch",
+      "Eier",
+      "Butter",
+      "Käse",
+      "Quark",
+      "Reis",
+      "Kartoffeln",
+      "Tee",
+      "Salz",
+      "Linsen",
+      "Glas Hühnerfond",
+      "Tomaten aus der Dose"
+    ]
+  },
+  "expect": { "send": [], "kept": ["Shampoo", "Quarkmaske"] }
+}

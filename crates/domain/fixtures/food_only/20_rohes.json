@@ -1,0 +1,33 @@
+{
+  "fall": "Rohes Fleisch und Fisch als ganzes Wort",
+  "call": "food_only",
+  "args": {
+    "names": [
+      {"name": "Rinderhackfleisch"},
+      {"name": "Lachs"},
+      {"name": "HAEHNCHENBRUST"},
+      {"name": "Kasseler"},
+      {"name": "Leber-Galle-Tee"}
+    ],
+    "known": [
+      "Brot",
+      "Milch",
+      "Eier",
+      "Butter",
+      "Käse",
+      "Quark",
+      "Reis",
+      "Kartoffeln",
+      "Tee",
+      "Salz",
+      "Zucker",
+      "Honig",
+      "Schokolade",
+      "Zitrone",
+      "Linsen",
+      "Hühnerfond",
+      "Tomaten aus der Dose"
+    ]
+  },
+  "expect": {"send": ["Rinderhackfleisch", "Lachs", "HAEHNCHENBRUST", "Kasseler"], "kept": ["Leber-Galle-Tee"]}
+}

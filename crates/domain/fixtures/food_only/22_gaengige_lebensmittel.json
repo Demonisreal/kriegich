@@ -1,0 +1,37 @@
+{
+  "fall": "Gängige Lebensmittel gehen raus, auch wenn sie nicht in `known` stehen",
+  "call": "food_only",
+  "args": {
+    "names": [
+      {"name": "Buttermilch"},
+      {"name": "Meersalz"},
+      {"name": "Puderzucker"},
+      {"name": "Vollkornbrot"},
+      {"name": "Skyr"},
+      {"name": "Feta"},
+      {"name": "Mozzarella"},
+      {"name": "Tortellini"},
+      {"name": "Gnocchi"},
+      {"name": "Kokosmilch"},
+      {"name": "Tofu"},
+      {"name": "Hummus"},
+      {"name": "Pesto"},
+      {"name": "Senf"},
+      {"name": "Marmelade"},
+      {"name": "Haferflocken"},
+      {"name": "Tiefkühlgemüse"},
+      {"name": "MOEHREN"},
+      {"name": "Apfel"},
+      {"name": "Äpfel"},
+      {"name": "Kiwis"},
+      {"name": "Rote Bete"},
+      {"name": "Crème fraîche"},
+      {"name": "Reis"}
+    ],
+    "known": []
+  },
+  "expect": {
+    "send": ["Buttermilch", "Meersalz", "Puderzucker", "Vollkornbrot", "Skyr", "Feta", "Mozzarella", "Tortellini", "Gnocchi", "Kokosmilch", "Tofu", "Hummus", "Pesto", "Senf", "Marmelade", "Haferflocken", "Tiefkühlgemüse", "MOEHREN", "Apfel", "Äpfel", "Kiwis", "Rote Bete", "Crème fraîche", "Reis"],
+    "kept": []
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "fall": "Hackfleisch nur frisch",
+  "call": "fridge_dishes",
+  "args": {
+    "today": "2026-12-26",
+    "load": "some",
+    "max_effort": "cook",
+    "here": [{ "name": "Reis" }, { "name": "Hackfleisch" }],
+    "dishes": [
+      {
+        "id": "hackpfanne",
+        "name": "Hackpfanne mit Reis",
+        "effort": "cook",
+        "own": true,
+        "ingredients": ["400 g Hackfleisch", "150 g Reis", "Salz"]
+      }
+    ]
+  },
+  "expect": [
+    {
+      "dish": "hackpfanne",
+      "last": null,
+      "there": 2,
+      "first": [],
+      "missing": [],
+      "thaw": [],
+      "raw": [["Hackfleisch", "mince"]]
+    }
+  ]
+}

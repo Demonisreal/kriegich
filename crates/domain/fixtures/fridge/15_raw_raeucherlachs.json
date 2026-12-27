@@ -1,0 +1,8 @@
+{
+  "fall": "Räucherlachs ist meist nicht gegart",
+  "call": "raw_meat",
+  "args": {
+    "names": [["Räucherlachs", "chilled"]]
+  },
+  "expect": ["other"]
+}

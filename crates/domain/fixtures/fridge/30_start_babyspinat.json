@@ -1,0 +1,9 @@
+{
+  "fall": "Vor 4 Tagen gekauft",
+  "call": "fridge_start",
+  "args": {
+    "today": "2026-12-26",
+    "home": [{ "name": "Babyspinat", "aisle": "produce", "bought": "2026-12-22" }]
+  },
+  "expect": [{ "id": "Babyspinat", "here": "yes", "first": true, "frozen": false }]
+}

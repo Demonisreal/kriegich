@@ -1,0 +1,11 @@
+{
+  "fall": "Eine bleibt frei",
+  "call": "freeze_hint",
+  "args": {
+    "cooked": "2026-12-20",
+    "left": 2.5,
+    "planned": 1,
+    "days": ["2026-12-22"]
+  },
+  "expect": [true]
+}

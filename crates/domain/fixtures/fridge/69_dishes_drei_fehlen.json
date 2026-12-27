@@ -1,0 +1,20 @@
+{
+  "fall": "Vier da, drei fehlen: einer zu viel",
+  "call": "fridge_dishes",
+  "args": {
+    "today": "2026-12-26",
+    "load": "some",
+    "max_effort": "cook",
+    "here": [{ "name": "Reis" }, { "name": "Möhren" }, { "name": "Lauch" }, { "name": "Eier" }],
+    "dishes": [
+      {
+        "id": "pfanne",
+        "name": "Bunte Pfanne",
+        "effort": "cook",
+        "own": true,
+        "ingredients": ["Reis", "Möhren", "Lauch", "Eier", "Zucchini", "Paprika", "Sojasprossen"]
+      }
+    ]
+  },
+  "expect": []
+}

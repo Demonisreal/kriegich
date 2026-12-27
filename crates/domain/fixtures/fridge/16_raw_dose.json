@@ -1,0 +1,8 @@
+{
+  "fall": "Aus der Dose",
+  "call": "raw_meat",
+  "args": {
+    "names": [["Thunfisch aus der Dose", "pantry"]]
+  },
+  "expect": [null]
+}

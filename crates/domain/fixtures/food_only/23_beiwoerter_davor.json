@@ -1,0 +1,20 @@
+{
+  "fall": "Beiwörter aus der festen Liste dürfen davorstehen",
+  "call": "food_only",
+  "args": {
+    "names": [
+      {"name": "Frische Hähnchenbrust"},
+      {"name": "Bio-Milch"},
+      {"name": "Rote Paprika"},
+      {"name": "Tiefgekühlter Lachs"},
+      {"name": "Gekochte Eier"},
+      {"name": "Große grüne Äpfel"},
+      {"name": "Gekochter Reis"}
+    ],
+    "known": []
+  },
+  "expect": {
+    "send": ["Frische Hähnchenbrust", "Bio-Milch", "Rote Paprika", "Tiefgekühlter Lachs", "Gekochte Eier", "Große grüne Äpfel", "Gekochter Reis"],
+    "kept": []
+  }
+}

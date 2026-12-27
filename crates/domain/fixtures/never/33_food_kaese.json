@@ -1,0 +1,9 @@
+{
+  "fall": "Käse in allen Schreibweisen",
+  "call": "never_food",
+  "args": {
+    "names": ["Schafskäse", "Frischkäse", "KAESE"],
+    "never": ["Käse", "Sellerie"]
+  },
+  "expect": ["Schafskäse", "Frischkäse", "KAESE"]
+}

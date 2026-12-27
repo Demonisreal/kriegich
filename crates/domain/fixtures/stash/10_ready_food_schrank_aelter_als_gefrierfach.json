@@ -1,0 +1,8 @@
+{
+  "fall": "Der Ort ändert nichts an der Reihenfolge",
+  "call": "ready_food",
+  "args": {
+    "items": [["suppe", "food", "freezer", 1, "2026-12-01"], ["riegel", "food", "pantry", 3, "2026-11-30"]]
+  },
+  "expect": ["riegel", "pantry"]
+}

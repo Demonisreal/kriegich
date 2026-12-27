@@ -1,0 +1,14 @@
+{
+  "fall": "Die Reihenfolge bleibt",
+  "call": "allowed_dishes",
+  "args": {
+    "dishes": [
+      { "name": "Suppe", "own": true, "ingredients": ["Möhren"] },
+      { "name": "Rosenkohlpfanne", "own": true },
+      { "name": "Auflauf", "own": true, "ingredients": ["Oliven"] },
+      { "name": "Brot mit Käse", "own": false, "ingredients": ["Brot", "Käse"] }
+    ],
+    "never": ["Olive", "Rosenkohl"]
+  },
+  "expect": ["Suppe", "Brot mit Käse"]
+}

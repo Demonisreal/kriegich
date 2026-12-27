@@ -1,0 +1,8 @@
+{
+  "fall": "Nach „zum“ steht nur noch, wofür",
+  "call": "raw_meat",
+  "args": {
+    "names": [["Öl zum Braten", "pantry"]]
+  },
+  "expect": [null]
+}

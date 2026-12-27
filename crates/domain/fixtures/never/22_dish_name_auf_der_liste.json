@@ -1,0 +1,9 @@
+{
+  "fall": "Ohne Zutaten zählt der Name",
+  "call": "never_dish",
+  "args": {
+    "dish": { "name": "Leber mit Zwiebeln", "own": true, "ingredients": [] },
+    "never": ["Leber", "Oliven"]
+  },
+  "expect": true
+}

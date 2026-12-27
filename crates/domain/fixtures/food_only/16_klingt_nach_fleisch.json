@@ -1,0 +1,43 @@
+{
+  "fall": "Mittel, Körper und Kleber, die nach Fleisch klingen",
+  "call": "food_only",
+  "args": {
+    "names": [
+      {"name": "Enterobene"},
+      {"name": "Entecavir"},
+      {"name": "Hühneraugenpflaster"},
+      {"name": "Lebertran"},
+      {"name": "Hirschtalgcreme"},
+      {"name": "Krebsvorsorge"},
+      {"name": "Brustkrebs"},
+      {"name": "Krebs"},
+      {"name": "Leberwerte"},
+      {"name": "Sekundenkleber"},
+      {"name": "Prothesenkleber"},
+      {"name": "Computer"}
+    ],
+    "known": [
+      "Brot",
+      "Milch",
+      "Eier",
+      "Butter",
+      "Käse",
+      "Quark",
+      "Reis",
+      "Kartoffeln",
+      "Tee",
+      "Salz",
+      "Zucker",
+      "Honig",
+      "Schokolade",
+      "Zitrone",
+      "Linsen",
+      "Hühnerfond",
+      "Tomaten aus der Dose"
+    ]
+  },
+  "expect": {
+    "send": [],
+    "kept": ["Enterobene", "Entecavir", "Hühneraugenpflaster", "Lebertran", "Hirschtalgcreme", "Krebsvorsorge", "Brustkrebs", "Krebs", "Leberwerte", "Sekundenkleber", "Prothesenkleber", "Computer"]
+  }
+}

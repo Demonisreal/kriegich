@@ -1,0 +1,32 @@
+{
+  "fall": "Bekannt oder rohes Fleisch, ein bekanntes Wortende reicht nicht",
+  "call": "food_only",
+  "args": {
+    "names": [
+      {"name": "Quark"},
+      {"name": "Kartoffel"},
+      {"name": "Putenbrust"},
+      {"name": "Sonntagsbrot"}
+    ],
+    "known": [
+      "Brot",
+      "Milch",
+      "Eier",
+      "Butter",
+      "Käse",
+      "Quark",
+      "Reis",
+      "Kartoffeln",
+      "Tee",
+      "Salz",
+      "Zucker",
+      "Honig",
+      "Schokolade",
+      "Zitrone",
+      "Linsen",
+      "Hühnerfond",
+      "Tomaten aus der Dose"
+    ]
+  },
+  "expect": {"send": ["Quark", "Kartoffel", "Putenbrust"], "kept": ["Sonntagsbrot"]}
+}

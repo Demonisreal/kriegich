@@ -1,0 +1,8 @@
+{
+  "fall": "Zusammensetzungen",
+  "call": "raw_meat",
+  "args": {
+    "names": [["Roastbeef", "other"], ["Spareribs", "other"], ["Hasenkeule", "other"]]
+  },
+  "expect": ["other", "other", "other"]
+}

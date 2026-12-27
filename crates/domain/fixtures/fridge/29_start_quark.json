@@ -1,0 +1,9 @@
+{
+  "fall": "Vor 6 Tagen gekauft",
+  "call": "fridge_start",
+  "args": {
+    "today": "2026-12-26",
+    "home": [{ "name": "Quark", "aisle": "chilled", "bought": "2026-12-20" }]
+  },
+  "expect": [{ "id": "Quark", "here": "yes", "first": true, "frozen": false }]
+}

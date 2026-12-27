@@ -1,0 +1,9 @@
+{
+  "fall": "Rinderhackfleisch von gestern fragt nach",
+  "call": "fridge_start",
+  "args": {
+    "today": "2026-12-26",
+    "home": [{"name": "Rinderhackfleisch", "aisle": "other", "bought": "2026-12-25"}]
+  },
+  "expect": [{"id": "Rinderhackfleisch", "here": "ask", "first": false, "frozen": false}]
+}

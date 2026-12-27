@@ -1,0 +1,24 @@
+{
+  "fall": "Ein bekanntes Mittel am Wortanfang, auch vom Foto",
+  "call": "food_only",
+  "args": {
+    "names": [{ "name": "Ibuprofensaft" }, { "name": "Ibuprofensaft forte", "seen": true }],
+    "known": [
+      "Brot",
+      "Milch",
+      "Eier",
+      "Butter",
+      "Käse",
+      "Quark",
+      "Reis",
+      "Kartoffeln",
+      "Tee",
+      "Salz",
+      "Linsen",
+      "Glas Hühnerfond",
+      "Tomaten aus der Dose"
+    ],
+    "hidden": ["Ibuprofen"]
+  },
+  "expect": { "send": [], "kept": ["Ibuprofensaft", "Ibuprofensaft forte"] }
+}

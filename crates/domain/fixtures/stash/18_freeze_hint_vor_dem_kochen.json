@@ -1,0 +1,10 @@
+{
+  "fall": "Der Kochtag liegt noch vor heute",
+  "call": "freeze_hint",
+  "args": {
+    "cooked": "2026-12-24",
+    "left": 2,
+    "days": ["2026-12-22"]
+  },
+  "expect": [false]
+}

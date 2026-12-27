@@ -1,0 +1,28 @@
+{
+  "fall": "Kontaktlinsen sind keine Linsen",
+  "call": "food_only",
+  "args": {
+    "names": [
+      { "name": "Kontaktlinsen" },
+      { "name": "Badesalz" },
+      { "name": "Duschmilch" },
+      { "name": "Linsen" }
+    ],
+    "known": [
+      "Brot",
+      "Milch",
+      "Eier",
+      "Butter",
+      "Käse",
+      "Quark",
+      "Reis",
+      "Kartoffeln",
+      "Tee",
+      "Salz",
+      "Linsen",
+      "Glas Hühnerfond",
+      "Tomaten aus der Dose"
+    ]
+  },
+  "expect": { "send": ["Linsen"], "kept": ["Kontaktlinsen", "Badesalz", "Duschmilch"] }
+}

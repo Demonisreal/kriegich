@@ -1,0 +1,8 @@
+{
+  "fall": "Haselnuss ist kein Hase",
+  "call": "raw_meat",
+  "args": {
+    "names": [["Haselnuss", "other"]]
+  },
+  "expect": [null]
+}

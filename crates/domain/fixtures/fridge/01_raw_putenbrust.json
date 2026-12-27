@@ -1,0 +1,8 @@
+{
+  "fall": "Der Gang ändert nichts",
+  "call": "raw_meat",
+  "args": {
+    "names": [["Putenbrust", "other"], ["Putenbrust", "chilled"]]
+  },
+  "expect": ["other", "other"]
+}

@@ -1,0 +1,42 @@
+{
+  "fall": "Im Namen ganz andere Wörter bleiben",
+  "call": "allowed_dishes",
+  "args": {
+    "never": ["Butter",
+      "Hase",
+      "Nüsse",
+      "Lauch", "Sellerie"],
+    "dishes": [
+      {
+        "name": "Butternutkürbis aus dem Ofen",
+        "own": true,
+        "ingredients": []
+      },
+      {
+        "name": "Kartoffeln mit Muskatnuss",
+        "own": true,
+        "ingredients": []
+      },
+      {
+        "name": "Knoblauchbrot",
+        "own": true,
+        "ingredients": []
+      },
+      {
+        "name": "Nusskuchen",
+        "own": true,
+        "ingredients": []
+      },
+      {
+        "name": "Lauchsuppe",
+        "own": true,
+        "ingredients": []
+      }
+    ]
+  },
+  "expect": [
+    "Butternutkürbis aus dem Ofen",
+    "Kartoffeln mit Muskatnuss",
+    "Knoblauchbrot"
+  ]
+}

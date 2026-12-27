@@ -1,0 +1,23 @@
+{
+  "fall": "Eine Zahl mit mg, auch ohne dass das Mittel bekannt ist",
+  "call": "food_only",
+  "args": {
+    "names": [{ "name": "Ibuprofen 400 mg" }, { "name": "Brot 20mg" }],
+    "known": [
+      "Brot",
+      "Milch",
+      "Eier",
+      "Butter",
+      "Käse",
+      "Quark",
+      "Reis",
+      "Kartoffeln",
+      "Tee",
+      "Salz",
+      "Linsen",
+      "Glas Hühnerfond",
+      "Tomaten aus der Dose"
+    ]
+  },
+  "expect": { "send": [], "kept": ["Ibuprofen 400 mg", "Brot 20mg"] }
+}

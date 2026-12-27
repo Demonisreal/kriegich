@@ -1,0 +1,8 @@
+{
+  "fall": "Hack am Wortende",
+  "call": "raw_meat",
+  "args": {
+    "names": [["Rinderhack", "other"]]
+  },
+  "expect": ["mince"]
+}

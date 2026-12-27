@@ -1,0 +1,9 @@
+{
+  "fall": "Knoblauch, Schnittlauch und Bärlauch sind kein Lauch",
+  "call": "never_food",
+  "args": {
+    "names": ["Knoblauch", "Schnittlauch", "Bärlauch", "Lauch"],
+    "never": ["Lauch", "Sellerie"]
+  },
+  "expect": ["Lauch"]
+}

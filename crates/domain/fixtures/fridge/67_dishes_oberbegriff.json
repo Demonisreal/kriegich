@@ -1,0 +1,29 @@
+{
+  "fall": "Der Gouda ist auch Käse",
+  "call": "fridge_dishes",
+  "args": {
+    "today": "2026-12-26",
+    "load": "some",
+    "max_effort": "cook",
+    "here": [{ "name": "Brot" }, { "name": "Gouda", "also": "Käse", "first": true }],
+    "dishes": [
+      {
+        "id": "vorlage:brot mit käse",
+        "name": "Brot mit Käse",
+        "effort": "none",
+        "ingredients": ["Brot", "Käse", "Butter"]
+      }
+    ]
+  },
+  "expect": [
+    {
+      "dish": "vorlage:brot mit käse",
+      "last": null,
+      "there": 2,
+      "first": ["Käse"],
+      "missing": ["Butter"],
+      "thaw": [],
+      "raw": []
+    }
+  ]
+}

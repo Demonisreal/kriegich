@@ -1,0 +1,19 @@
+{
+  "fall": "Was nach „mit“, „in“ oder „im“ steht, macht Rohes nicht fertig",
+  "call": "raw_meat",
+  "args": {
+    "names": [
+      ["Hähnchenbrust in Soja-Honig-Marinade", "chilled"],
+      ["Hähnchen mit Tofu", "other"],
+      ["Hähnchenbrust mit Räucherspeck", "other"],
+      ["Gulasch mit Räucherspeck", "meat"],
+      ["Hähnchen mit Dosentomaten", "other"],
+      ["Hähnchen mit Tomaten aus der Dose", "other"],
+      ["Tofu mit Hackfleisch", "other"],
+      ["Thunfisch in der Dose", "pantry"],
+      ["Vegane Nuggets mit Sojahack", "other"],
+      ["Nudeln mit Hühnerbrühe", "other"]
+    ]
+  },
+  "expect": ["other", "other", "other", "other", "other", "other", "mince", null, null, null]
+}

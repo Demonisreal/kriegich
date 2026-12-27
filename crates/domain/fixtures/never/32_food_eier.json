@@ -1,0 +1,9 @@
+{
+  "fall": "Einzahl trifft Mehrzahl",
+  "call": "never_food",
+  "args": {
+    "names": ["Eier", "2 Eier"],
+    "never": ["Ei", "Koriander"]
+  },
+  "expect": ["Eier", "2 Eier"]
+}

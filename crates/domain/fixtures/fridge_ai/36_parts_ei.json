@@ -1,0 +1,22 @@
+{
+  "fall": "„Ei“ meint auch Eigelb, Eiweiß und Rührei, aber keinen Brei",
+  "call": "idea_parts",
+  "args": {
+    "never": ["Ei"],
+    "ingredients": [
+      "Eigelb",
+      "2 Eiweiß",
+      "Rührei",
+      "Spiegeleier",
+      "3 Eier",
+      "Eiernudeln",
+      "Haferbrei",
+      "Eisbergsalat"
+    ],
+    "steps": ["Das Eigelb unterrühren.", "Mit einem Spiegelei essen.", "Den Brei umrühren."]
+  },
+  "expect": {
+    "ingredients": ["Eigelb", "2 Eiweiß", "Rührei", "Spiegeleier", "3 Eier", "Eiernudeln"],
+    "steps": ["Das Eigelb unterrühren.", "Mit einem Spiegelei essen."]
+  }
+}

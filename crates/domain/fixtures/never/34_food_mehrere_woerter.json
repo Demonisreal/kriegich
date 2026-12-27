@@ -1,0 +1,9 @@
+{
+  "fall": "Zwei Wörter gelten nur zusammen",
+  "call": "never_food",
+  "args": {
+    "names": ["Rote Bete", "Rote Paprika"],
+    "never": ["Rote Bete", "Oliven"]
+  },
+  "expect": ["Rote Bete"]
+}

@@ -1,0 +1,9 @@
+{
+  "fall": "Rohes ohne Kaufdatum",
+  "call": "fridge_start",
+  "args": {
+    "today": "2026-12-26",
+    "home": [{ "name": "Schnitzel", "aisle": "meat" }]
+  },
+  "expect": [{ "id": "Schnitzel", "here": "ask", "first": false, "frozen": false }]
+}

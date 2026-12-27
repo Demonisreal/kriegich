@@ -1,0 +1,8 @@
+{
+  "fall": "Bratwürstchen sind roh, obwohl sie auf Würstchen enden",
+  "call": "raw_meat",
+  "args": {
+    "names": [["Rostbratwürstchen", "other"]]
+  },
+  "expect": ["other"]
+}

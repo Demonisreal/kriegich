@@ -1,0 +1,15 @@
+{
+  "fall": "Auf zwei Fotos dasselbe: einmal, sicher reicht einmal",
+  "call": "fridge_names",
+  "args": {
+    "read": [
+      { "name": "Milch", "sure": false },
+      { "name": "Quark", "sure": true },
+      { "name": "milch", "also": "Milchprodukt", "sure": true }
+    ]
+  },
+  "expect": [
+    { "name": "Milch", "also": "Milchprodukt", "sure": true },
+    { "name": "Quark", "sure": true }
+  ]
+}

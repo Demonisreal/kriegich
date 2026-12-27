@@ -1,0 +1,18 @@
+{
+  "fall": "Am Kauftag eingefroren ist ein Eintrag",
+  "call": "fridge_start",
+  "args": {
+    "today": "2026-12-26",
+    "home": [
+      { "name": "Hackfleisch", "aisle": "meat", "bought": "2026-12-01" },
+      {
+        "id": "vorrat:1",
+        "name": "Hackfleisch",
+        "aisle": "meat",
+        "bought": "2026-12-01",
+        "frozen": true
+      }
+    ]
+  },
+  "expect": [{ "id": "vorrat:1", "here": "yes", "first": false, "frozen": true }]
+}

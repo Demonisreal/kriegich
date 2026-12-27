@@ -1,0 +1,17 @@
+{
+  "fall": "Saft mit Vitaminen und Kapseln mit Kaffee sind Lebensmittel",
+  "call": "food_only",
+  "args": {
+    "names": [
+      { "name": "Multivitaminsaft", "aisle": "drinks" },
+      { "name": "Multivitamin-Saft", "aisle": "drinks" },
+      { "name": "Kaffeekapseln", "aisle": "drinks" },
+      { "name": "Vitamin C", "aisle": "drinks" }
+    ],
+    "known": ["Brot"]
+  },
+  "expect": {
+    "send": ["Multivitaminsaft", "Multivitamin-Saft", "Kaffeekapseln"],
+    "kept": ["Vitamin C"]
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "fall": "Vom Chili ist nichts mehr da",
+  "call": "ready_food",
+  "args": {
+    "items": [["chili", "food", "freezer", 0, "2026-11-10"], ["suppe", "food", "freezer", 1, "2026-12-01"]]
+  },
+  "expect": ["suppe", "freezer"]
+}

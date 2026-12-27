@@ -1,0 +1,22 @@
+{
+  "fall": "Nutzt etwas, das nicht da ist",
+  "call": "idea_fits",
+  "args": {
+    "here": [
+      { "name": "Kartoffeln" },
+      { "name": "Quark" },
+      { "name": "Eier" },
+      { "name": "Gouda" }
+    ],
+    "max_effort": "cook",
+    "idea": {
+      "name": "Kartoffeln mit Quark",
+      "effort": "cook",
+      "uses": ["Kartoffeln", "Quark", "Sahne"],
+      "missing": ["Schnittlauch"],
+      "ingredients": ["300 g Kartoffeln", "150 g Quark", "Schnittlauch", "Salz"],
+      "steps": ["Kartoffeln weich kochen.", "Quark mit Schnittlauch und Salz verrühren."]
+    }
+  },
+  "expect": false
+}

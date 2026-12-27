@@ -1,0 +1,52 @@
+{
+  "fall": "Bei Gleichstand eigene vor Vorlagen, sonst wie „suggest“",
+  "call": "fridge_dishes",
+  "args": {
+    "today": "2026-12-26",
+    "load": "some",
+    "max_effort": "cook",
+    "here": [
+      { "name": "Eier" },
+      { "name": "Butter" },
+      { "name": "Brot" },
+      { "name": "Milch" },
+      { "name": "Kartoffeln" },
+      { "name": "Quark", "first": true }
+    ],
+    "dishes": [
+      {
+        "id": "vorlage:butterbrot",
+        "name": "Butterbrot",
+        "effort": "none",
+        "ingredients": ["Brot", "Butter"]
+      },
+      {
+        "id": "z-stulle",
+        "name": "Stulle",
+        "effort": "none",
+        "own": true,
+        "ingredients": ["Brot", "Butter"]
+      }
+    ]
+  },
+  "expect": [
+    {
+      "dish": "z-stulle",
+      "last": null,
+      "there": 2,
+      "first": [],
+      "missing": [],
+      "thaw": [],
+      "raw": []
+    },
+    {
+      "dish": "vorlage:butterbrot",
+      "last": null,
+      "there": 2,
+      "first": [],
+      "missing": [],
+      "thaw": [],
+      "raw": []
+    }
+  ]
+}
