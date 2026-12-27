@@ -1,0 +1,30 @@
+{
+  "name": "Pizza",
+  "kcal_low": 500,
+  "kcal_high": 900,
+  "protein": {
+    "low": 20,
+    "high": 35
+  },
+  "fat": {
+    "low": 18,
+    "high": 40
+  },
+  "carbs": {
+    "low": 60,
+    "high": 100
+  },
+  "parts": [
+    {
+      "name": "Stück Pizza",
+      "count": 4,
+      "grams": 320,
+      "kcal": 660
+    },
+    {
+      "name": "Kräuterbutter",
+      "grams": 8,
+      "kcal": 55
+    }
+  ]
+}

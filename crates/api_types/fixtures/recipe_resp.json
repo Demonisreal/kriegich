@@ -1,0 +1,22 @@
+{
+  "name": "Linsensuppe",
+  "servings": 4,
+  "ingredients": [
+    {
+      "amount": 250.5,
+      "unit": "g",
+      "name": "Linsen"
+    },
+    {
+      "amount": 0.5,
+      "unit": "Bund",
+      "name": "Petersilie"
+    },
+    {
+      "name": "Salz"
+    }
+  ],
+  "steps": [
+    "Linsen 30 Minuten kochen."
+  ]
+}

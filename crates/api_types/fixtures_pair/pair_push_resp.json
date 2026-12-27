@@ -1,0 +1,28 @@
+{
+  "results": [
+    {
+      "id": "6c1f0e5a-3b7d-8c42-9e10-5d2a7b8c9f01",
+      "status": "ok",
+      "version": 1
+    },
+    {
+      "id": "7592b810-33bf-8662-b059-1edf2ed4b4de",
+      "status": "conflict",
+      "current": {
+        "id": "7592b810-33bf-8662-b059-1edf2ed4b4de",
+        "version": 4,
+        "seq": 17,
+        "deleted": false,
+        "sealed": "AQQFBgcICQoLDA0ODxAREhMUFRYXGBkaGwQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBA=="
+      }
+    },
+    {
+      "id": "5874302b-10d2-8103-99aa-80854918b288",
+      "status": "full"
+    },
+    {
+      "id": "kaputt",
+      "status": "invalid"
+    }
+  ]
+}

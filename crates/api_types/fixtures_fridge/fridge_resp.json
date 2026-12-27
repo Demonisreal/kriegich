@@ -1,0 +1,8 @@
+{
+  "foods": [
+    { "name": "Gouda", "also": "Käse", "sure": true },
+    { "name": "Orangensaft", "sure": true },
+    { "name": "Quark", "sure": false }
+  ],
+  "other": true
+}

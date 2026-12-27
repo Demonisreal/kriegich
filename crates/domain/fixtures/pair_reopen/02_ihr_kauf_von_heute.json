@@ -1,0 +1,7 @@
+{
+  "fall": "Kauf durch den Haken der anderen Person, am selben Tag zurück",
+  "buys": [["k1", "2026-12-21"]],
+  "their_buy": "k1",
+  "today": "2026-12-21",
+  "expect": "unbuy"
+}

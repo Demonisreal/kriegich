@@ -1,0 +1,12 @@
+<adresse> {
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		X-Robots-Tag "noindex, nofollow"
+		Referrer-Policy "no-referrer"
+		-Server
+	}
+	reverse_proxy schritt-api:8080 {
+		header_up X-Real-IP {client_ip}
+	}
+}

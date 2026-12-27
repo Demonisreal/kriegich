@@ -1,0 +1,146 @@
+{
+  "master": "0fee664495181a220b23a334a10136074bea292e29db017583f61288312d4ab9",
+  "hkdf": {
+    "seal": "77023ccf9f60f726362487903ff913fc3003287ee9222e195e524601bbe08415",
+    "index": "86ad82cf507b3cddc16a8f7507121d50fef39c6c55c31acc3fbee4d8929e4467",
+    "check": "8a4e029d2b117324d6a0e761d04908fd2c0974690f3a5f426db708070ceb4d44"
+  },
+  "key_check": "ytu733hVHE0olRwL/wHXFrpmOTHybhFavZm2GtzR9lI=",
+  "table_tag": [
+    {
+      "table": "tasks",
+      "tag": "~Iq938IXVkrfS2sN6"
+    },
+    {
+      "table": "anxiety_log",
+      "tag": "~kqr_VREndHiB5pMl"
+    },
+    {
+      "table": "settings",
+      "tag": "~BFPbLEM4mbfz60qD"
+    }
+  ],
+  "key_id": [
+    {
+      "table": "completions",
+      "parts": [
+        "01976f2e-5b10-7c3d-a1b2-c3d4e5f60718",
+        "2026-12-09"
+      ],
+      "id": "677ee50c-91cb-8840-b18d-066c0b380173"
+    },
+    {
+      "table": "intakes",
+      "parts": [
+        "01976f2e-5b11-7f00-8abc-0123456789ab",
+        "2026-12-09",
+        "480"
+      ],
+      "id": "c51d88fe-0992-85a8-88f9-38ab0691f338"
+    },
+    {
+      "table": "milestones",
+      "parts": [
+        "100"
+      ],
+      "id": "23f57b6f-3c38-822a-9cc6-19b38bbc4120"
+    },
+    {
+      "table": "moods",
+      "parts": [
+        "2026-12-09"
+      ],
+      "id": "8b860aba-3f04-8c38-9d05-a32a4ded058b"
+    },
+    {
+      "table": "sleep",
+      "parts": [
+        "2026-12-09"
+      ],
+      "id": "99f0f094-2e92-8874-a31b-6d08e9fd6206"
+    },
+    {
+      "table": "settings",
+      "parts": [],
+      "id": "229fa2c8-8728-8850-8e7a-fccdcddc3e66"
+    },
+    {
+      "table": "tasks",
+      "parts": [
+        "01976f2e-5b10-7c3d-a1b2-c3d4e5f60718"
+      ],
+      "id": "7592b810-33bf-8662-b059-1edf2ed4b4de"
+    }
+  ],
+  "seal": [
+    {
+      "table": "tasks",
+      "id": "7592b810-33bf-8662-b059-1edf2ed4b4de",
+      "deleted": false,
+      "nonce": "000102030405060708090a0b0c0d0e0f1011121314151617",
+      "body": "{\"id\":\"01976f2e-5b10-7c3d-a1b2-c3d4e5f60718\",\"title\":\"Wäsche\",\"created_at\":\"2026-12-09T08:00:00.000Z\"}",
+      "envelope": "AQABAgMEBQYHCAkKCwwNDg8QERITFBUWF0Mjtq8RjPzr1toByFXl1mAko/Gb6GnJEn0UK5xVlyz5VVn7cnntI8D0YrdYJe8PSDTtI7oIphKs5Loe8l0LMYeBtl5yGrobhTS4g2c5fkbCmuawYO4R2O88CdKMb79k30qGmJ4FehUWmp7CGtSGuUw21iDPtxe8xtN8MPtMtvYkQuadtaWB04jdbgZSv9teWxlFgSUVtHNAE/YUe42iYw1K9pGbODb6O8Rf3FeZYVue4I92n47YEkcgmmypAtPaoslFh7rZf2J6ipOQa4qZIVhrZrIN2+frjiLLWHeb2yqyGHBNeHu99Dijol3UidWH9A9qebluzoH7lcnZAyI+43Eeanp/GabGLCIUX29d7Ij7"
+    },
+    {
+      "table": "tasks",
+      "id": "7592b810-33bf-8662-b059-1edf2ed4b4de",
+      "deleted": true,
+      "nonce": "18191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f",
+      "body": "{\"id\":\"01976f2e-5b10-7c3d-a1b2-c3d4e5f60718\",\"title\":\"Wäsche\",\"deleted_at\":\"2026-12-09T09:00:00.000Z\"}",
+      "envelope": "ARgZGhscHR4fICEiIyQlJicoKSorLC0uL0TZWd/HkzWRcB0vKhm6DUJ6yqagzDyhfRCy6ZuL5UYnvzPo+Jpb1RURV6C62ubCO4Iq1weWN8hVi6i4+5ZWCEieHfsVJQF3Kg8J7dhfzk7WKtBPXPvdNm9OWsQ8hFNQXs7yei+8g2dx4dYcFBzphTgPmHtmHRIjosqlCub6WHuBWK0bjgRtXu/ZNpVanLn/2vXlLFEITirHxJyYBH+pwvs0a2Z5XjpxrNpi0qkTXzFRijr0l+gx1oOwiv5p9AJql1Hy0jbU92FGQc1+QqTnnxo9sCA4stGGWMosDEIGaW4W5hvo3qbKZkAvO3VxMZxkgNK/sEMOnMd7VLi2or9/3KpjyT8Ke7znkhZ1QCSKcPZD"
+    },
+    {
+      "table": "settings",
+      "id": "229fa2c8-8728-8850-8e7a-fccdcddc3e66",
+      "deleted": false,
+      "nonce": "6465666768696a6b6c6d6e6f707172737475767778797a7b",
+      "body": "{}",
+      "envelope": "AWRlZmdoaWprbG1ub3BxcnN0dXZ3eHl6e4JlheZh4gNdfaeUCADu/srOW4OEp/fsJhTg32yUlF4UwfubTxbJZMxta//LqqsH6qkMcYAqD20judgITaDeBQpBfJElXLZg5hs96xawqZElI5z4gDJmJ0YkbnEhqcVCuoOsDc6qgD0A5bQtqslO9cQNzpPCUkTnIZ2OFQNJRABvrtO0ux+wNjB4Ub/GD9ZaGSVuGSl6EeRDpfVvqI6qZ6W7OB884KovqJUEb7OfWTFXJy1R6I8j4KoJA2DnU/ko0ZwTmXJAzKJWq7y/TLW4RGCA2VZnmzg7ivd1IevggvRJ+R6ASlbTkf9JzW5OV7LTDRy468BEfUsIUtoYMVm22R7IG1IkVMPx2YFw6IsQpLPU"
+    },
+    {
+      "table": "moods",
+      "id": "8b860aba-3f04-8c38-9d05-a32a4ded058b",
+      "deleted": false,
+      "nonce": "c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedf",
+      "body": "{\"note\":\"müde müde müde müde müde müde müde müde müde müde müde müde müde müde müde müde müde müde müde müde müde müde müde müde müde müde müde müde müde müde müde müde müde müde müde müde müde müde müde müde müde müde müde müde müde müde müde müde müde müde \"}",
+      "envelope": "AcjJysvMzc7P0NHS09TV1tfY2drb3N3e387RmoZpVhntDp2lYgt1oAD5W1LFhQniYO21jumHBI1kJRHOLJLFxnnE/tRvqle4LGXQl7+3WUVuhtOfaiX0aTeywMofhdFEp0JerNqENgkxqm9GPCWDNh7hAzD8FIrjSyH/wVgpKdflzVLMZqaD5Hj53v43O0zPpFszL7hL8ZuboE7qJ4lc6sWrHUGkY8RBn/L3yypDZInOW1pswcaZqBIC4vq02RyB2o51cJ2ybfnJCrCuztxuTJUU5OrJh1V1iIc8eujZBERmSIoi/qMZrHKKzk0aMTayMQtOvQEyMxZ0rNJ8I89Zba8b9gI4jensUufOku4wUeQHiMJfQaNeRfij/12uwZgkrizeCwTQEuDUUo0pSx41KmbIFxkekARbi4nzo5rBbLZzD71u/MhXhLKAhxD7kSZegoa77VjeLaOSNI6rk8qJg2Y34+kVSTKdAyd7Tj//KgFhX8juAUCVUnhEh8ZNnIfPE0vd2smdGQBvTbURC/Kc/a/wOgb5IXai/ZAa9llQi25uJ2dgk9Ol0fh8ZrUkqZM/CY0pd7pWkek8HojQuSG/56TQ44TBcdggBfP8aCgB0eHnAZ2jx4W9oewzNbGqk4OeCyXPzVVqbAxIJubAww7Re5oas/CRl2Mmb8oWlG3RvHUvTuS6XPnrAkIyW0zl4il/puOjw5TbJjYIj6vO/zVhYphvp1RhZHy5qw=="
+    }
+  ],
+  "recovery": {
+    "text": "1ZQ6-CH4N-30D2-42S3-MCTA-209P-0X5Y-MA9E-57DG-2XC3-YR98-GC9D-9AWG-702R",
+    "typos": [
+      {
+        "text": "2ZQ6-CH4N-30D2-42S3-MCTA-209P-0X5Y-MA9E-57DG-2XC3-YR98-GC9D-9AWG-702R",
+        "error": "typo"
+      },
+      {
+        "text": "Z1Q6-CH4N-30D2-42S3-MCTA-209P-0X5Y-MA9E-57DG-2XC3-YR98-GC9D-9AWG-702R",
+        "error": "typo"
+      },
+      {
+        "text": "1ZQ6-CH4N-30D2-42S3-MCTA-209P-0X5Y-MA9E-57DG-2XC3-YR98-GC9D-9AWG-702S",
+        "error": "typo"
+      },
+      {
+        "text": "1ZQ6-CH4N-30D2-42S3-MCTA-209P-0X5Y-MA9E-57DG-2XC3-YR98-GC9D-9AWH-702R",
+        "error": "typo"
+      },
+      {
+        "text": "1ZQ6-CH4N-30D2-42S3-MCTA-209P-0X5Y-MA9E-57DG-2XC3-YR98-GC9D-9AWG-702",
+        "error": "format"
+      },
+      {
+        "text": "1ZQ6-CH4N-30D2-42S3-MCTA-209P-0X5Y-MA9E-57DG-2XC3-YR98-GC9D-9AWG-702R0",
+        "error": "format"
+      },
+      {
+        "text": "UZQ6-CH4N-30D2-42S3-MCTA-209P-0X5Y-MA9E-57DG-2XC3-YR98-GC9D-9AWG-702R",
+        "error": "format"
+      },
+      {
+        "text": "",
+        "error": "format"
+      }
+    ]
+  }
+}

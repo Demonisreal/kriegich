@@ -1,0 +1,7 @@
+{
+  "fall": "Neben ihrem Kauf hängt ein eigener an der Zeile",
+  "buys": [["k1", "2026-12-21"], ["k2", "2026-12-21"]],
+  "their_buy": "k1",
+  "today": "2026-12-21",
+  "expect": "new_row"
+}

@@ -1,0 +1,16 @@
+{
+  "species": [
+    {
+      "name": "Einblatt",
+      "botanical": "Spathiphyllum",
+      "light": "hell bis halbschattig",
+      "water": "viel",
+      "summer_days": 5,
+      "winter_days": 8
+    },
+    {
+      "name": "Flamingoblume"
+    }
+  ],
+  "checks": []
+}

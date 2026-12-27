@@ -1,0 +1,49 @@
+{
+  "readable": true,
+  "shop": "REWE",
+  "date": "2026-12-21",
+  "time": "17:42",
+  "number": "4711",
+  "total_cents": 853,
+  "dropped": 1,
+  "lines": [
+    {
+      "raw": "BANANEN",
+      "kind": "goods",
+      "unit_cents": 199,
+      "weight_g": 456,
+      "cents": 91,
+      "guess": "Bananen",
+      "household": false
+    },
+    {
+      "raw": "COLA ZERO 1,25L",
+      "kind": "goods",
+      "qty": 2,
+      "unit_cents": 129,
+      "cents": 258
+    },
+    {
+      "raw": "PFAND 0,25",
+      "kind": "deposit",
+      "cents": 50,
+      "for_line": 1
+    },
+    {
+      "raw": "LEERGUT",
+      "kind": "deposit_return",
+      "cents": -25
+    },
+    {
+      "raw": "RABATT",
+      "kind": "discount",
+      "cents": -30,
+      "for_line": 0
+    },
+    {
+      "raw": "TRAGETASCHE",
+      "kind": "other",
+      "cents": 20
+    }
+  ]
+}

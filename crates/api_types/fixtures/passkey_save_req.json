@@ -1,0 +1,12 @@
+{
+  "ticket": "dGlja2V0LW5ldQ",
+  "credential": {
+    "id": "bmV1ZXI",
+    "rawId": "bmV1ZXI",
+    "type": "public-key",
+    "response": {
+      "clientDataJSON": "e30",
+      "attestationObject": "oA"
+    }
+  }
+}

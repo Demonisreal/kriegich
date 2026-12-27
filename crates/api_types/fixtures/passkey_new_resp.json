@@ -1,0 +1,50 @@
+{
+  "ticket": "dGlja2V0LW5ldQ",
+  "options": {
+    "rp": {
+      "name": "Kriegich",
+      "id": "sicherung.example"
+    },
+    "user": {
+      "id": "bnV0emVy",
+      "name": "test@example.org",
+      "displayName": "test@example.org"
+    },
+    "challenge": "YXVmZ2FiZQ",
+    "pubKeyCredParams": [
+      {
+        "alg": -35,
+        "type": "public-key"
+      },
+      {
+        "alg": -257,
+        "type": "public-key"
+      },
+      {
+        "alg": -7,
+        "type": "public-key"
+      }
+    ],
+    "timeout": 300000,
+    "excludeCredentials": [
+      {
+        "type": "public-key",
+        "id": "YWx0ZXI"
+      }
+    ],
+    "authenticatorSelection": {
+      "authenticatorAttachment": "platform",
+      "residentKey": "required",
+      "requireResidentKey": true,
+      "userVerification": "required"
+    },
+    "hints": [
+      "client-device"
+    ],
+    "attestation": "none",
+    "extensions": {
+      "uvm": true,
+      "credProps": true
+    }
+  }
+}

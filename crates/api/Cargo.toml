@@ -1,0 +1,47 @@
+[package]
+name = "api"
+version = "0.1.0"
+edition = "2024"
+
+[[bin]]
+name = "schritt-server"
+path = "src/main.rs"
+
+[features]
+pg = []
+
+[dependencies]
+anthropic = { version = "=0.4.0", default-features = false, features = ["rustls", "schemars"] }
+anyhow = "1.0.105"
+api_types = { path = "../api_types" }
+argon2 = "0.6.0"
+axum = { version = "0.8.9", features = ["macros"] }
+base64 = "0.23.1"
+chacha20poly1305 = "=0.11.0"
+chrono = "0.4.45"
+chrono-tz = "0.10.4"
+clap = { version = "4.6.10", features = ["derive"] }
+db = { path = "../db" }
+domain = { path = "../domain" }
+getrandom = { version = "0.4.4", features = ["std"] }
+qrcode = { version = "0.15.0", default-features = false, features = ["std"] }
+rpassword = "7.5.5"
+schemars = "1.2.3"
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.157"
+sha2 = "0.11.3"
+sqlx = { version = "0.9.1", default-features = false }
+tokio = { version = "1.54.1", features = ["macros", "net", "rt-multi-thread", "signal", "sync", "time"] }
+totp-rs = { version = "6.0.0", default-features = false, features = ["otpauth", "std"] }
+tracing = "0.1.45"
+tracing-subscriber = { version = "0.3.24", features = ["env-filter"] }
+uuid = { version = "1.29.3", features = ["v4"] }
+webauthn-rs = { version = "0.6.3", default-features = false, features = ["conditional-ui", "workaround-google-passkey-specific-issues"] }
+
+[dev-dependencies]
+anthropic = { version = "=0.4.0", default-features = false, features = ["test-util"] }
+http-body-util = { version = "0.1.5", features = ["channel"] }
+tokio = { version = "1.54.1", features = ["test-util"] }
+tower = { version = "0.5.3", features = ["util"] }
+uuid = { version = "1.29.3", features = ["v7"] }
+webauthn-authenticator-rs = { version = "0.6.3", features = ["softpasskey"] }

@@ -1,0 +1,14 @@
+.git
+.env
+.env.*
+app/*
+!app/assets
+app/assets/*
+!app/assets/household
+app/assets/household/*
+!app/assets/household/de.json
+deploy
+docs
+secrets
+target
+tools

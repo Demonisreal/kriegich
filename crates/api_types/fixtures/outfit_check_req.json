@@ -1,0 +1,24 @@
+{
+  "pieces": [
+    {
+      "number": 1,
+      "part": "top",
+      "name": "Ringelshirt",
+      "color": "Bunt",
+      "image": "/9j/4AAQSkZJRg=="
+    },
+    {
+      "number": 2,
+      "part": "bottom",
+      "name": "Graue Hose",
+      "color": "Grau",
+      "image": "/9j/4AAQSkZJRg=="
+    },
+    {
+      "number": 3,
+      "part": "shoes",
+      "name": "Turnschuhe"
+    }
+  ],
+  "occasion": "office"
+}

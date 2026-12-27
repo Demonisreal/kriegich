@@ -1,0 +1,14 @@
+{
+  "image": "/9j/4AAQSkZJRg==",
+  "pots": [
+    {
+      "ref": 1,
+      "name": "Chili",
+      "servings": 3.5,
+      "ingredients": [
+        "Hackfleisch",
+        "Kidneybohnen"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+services:
+  api:
+    secrets: [claude_key]
+
+secrets:
+  claude_key:
+    file: ./secrets/claude_key

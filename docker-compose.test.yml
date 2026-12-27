@@ -1,0 +1,5 @@
+services:
+  db:
+    environment:
+      SCHRITT_TEST_DB_PASSWORD: ${SCHRITT_TEST_DB_PASSWORD:?}
+    ports: ['127.0.0.1:5432:5432']

@@ -1,0 +1,13 @@
+{
+  "ticket": "dGlja2V0LWFzaw",
+  "options": {
+    "challenge": "YXVmZ2FiZQ",
+    "timeout": 300000,
+    "rpId": "sicherung.example",
+    "allowCredentials": [],
+    "userVerification": "required",
+    "extensions": {
+      "uvm": true
+    }
+  }
+}

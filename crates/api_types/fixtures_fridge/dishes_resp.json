@@ -1,0 +1,12 @@
+{
+  "dishes": [
+    {
+      "name": "Kartoffeln mit Kräuterquark",
+      "effort": "cook",
+      "uses": ["Kartoffeln", "Quark"],
+      "missing": ["Schnittlauch"],
+      "ingredients": ["300 g Kartoffeln", "150 g Quark", "Schnittlauch", "Salz"],
+      "steps": ["Kartoffeln in Salzwasser weich kochen.", "Schnittlauch schneiden und mit Quark und Salz verrühren."]
+    }
+  ]
+}

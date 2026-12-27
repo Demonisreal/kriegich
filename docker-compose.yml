@@ -1,0 +1,55 @@
+name: schritt-server
+
+services:
+  db:
+    image: postgres:18.7-alpine3.24
+    environment:
+      POSTGRES_DB: schritt
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?}
+      SCHRITT_APP_DB_PASSWORD: ${SCHRITT_APP_DB_PASSWORD:?}
+    volumes:
+      - pgdata:/var/lib/postgresql
+      - ./crates/db/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ['CMD', 'pg_isready', '-h', '127.0.0.1', '-U', 'schritt_app', '-d', 'schritt']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+    security_opt: [no-new-privileges:true]
+    mem_limit: 512m
+    cpus: 1
+    logging: &logging
+      driver: local
+      options: {max-size: 10m, max-file: '3'}
+
+  api:
+    build:
+      context: .
+      dockerfile: crates/api/Dockerfile
+    init: true
+    read_only: true
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+    # mehr halbe Anfragen passen nicht in mem_limit
+    ulimits:
+      nofile: 2048
+    environment:
+      DATABASE_URL: ${DATABASE_URL:?}
+      SCHRITT_SECRET_KEY: ${SCHRITT_SECRET_KEY:?}
+      SCHRITT_BIND: ${SCHRITT_BIND:-0.0.0.0:8080}
+      SCHRITT_IP_HEADER: ${SCHRITT_IP_HEADER:-}
+      SCHRITT_CLAUDE_MODEL: ${SCHRITT_CLAUDE_MODEL:-}
+      SCHRITT_PASSKEY_DOMAIN: ${SCHRITT_PASSKEY_DOMAIN:-}
+      SCHRITT_APP_CERT: ${SCHRITT_APP_CERT:-}
+      RUST_LOG: ${RUST_LOG:-info}
+    ports: ['127.0.0.1:8080:8080']
+    depends_on:
+      db: {condition: service_healthy}
+    restart: unless-stopped
+    mem_limit: 256m
+    cpus: 1
+    logging: *logging
+
+volumes:
+  pgdata:

@@ -1,0 +1,11 @@
+{
+  "user_id": "u",
+  "key_check": "k",
+  "epoch": "e",
+  "tokens": {
+    "access_token": "a",
+    "access_expires_in": 900,
+    "refresh_token": "r"
+  },
+  "email": "test@example.org"
+}

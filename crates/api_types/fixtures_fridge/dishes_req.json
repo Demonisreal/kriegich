@@ -1,0 +1,6 @@
+{
+  "foods": ["Kartoffeln", "Quark", "Eier", "Butter"],
+  "first": ["Quark"],
+  "never": ["Fisch", "Oliven"],
+  "effort": "cook"
+}
