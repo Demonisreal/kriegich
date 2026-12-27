@@ -1,0 +1,10 @@
+{
+  "fall": "am Donnerstag darauf",
+  "now": "2026-12-24T08:20:00+01:00",
+  "alarms": [
+    { "id": "extra", "at": "08:20", "weekdays": 8, "only": "2026-12-24" }
+  ],
+  "call": "next_slots",
+  "args": { "days": 366 },
+  "expect": []
+}

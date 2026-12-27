@@ -1,0 +1,12 @@
+{
+  "fall": "28.03.2027, 02:30 gibt es nicht, klingelt um 03:00",
+  "now": "2027-03-27T12:00:00+01:00",
+  "alarms": [
+    { "id": "extra", "at": "02:30", "weekdays": 64, "only": "2027-03-28" }
+  ],
+  "call": "next_slots",
+  "args": { "days": 9 },
+  "expect": [
+    ["extra", "2027-03-28T03:00:00+02:00"]
+  ]
+}

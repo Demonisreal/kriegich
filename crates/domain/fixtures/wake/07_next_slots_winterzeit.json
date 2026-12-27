@@ -1,0 +1,12 @@
+{
+  "fall": "31.10.2027, 02:30 gibt es zweimal, klingelt beim ersten Mal",
+  "now": "2027-10-30T12:00:00+02:00",
+  "alarms": [
+    { "id": "extra", "at": "02:30", "weekdays": 64, "only": "2027-10-31" }
+  ],
+  "call": "next_slots",
+  "args": { "days": 9 },
+  "expect": [
+    ["extra", "2027-10-31T02:30:00+02:00"]
+  ]
+}

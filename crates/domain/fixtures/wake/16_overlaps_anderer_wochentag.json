@@ -1,0 +1,11 @@
+{
+  "fall": "der übliche klingelt donnerstags nicht",
+  "now": "2026-12-23T12:00:00+01:00",
+  "alarms": [
+    { "id": "extra", "at": "08:20", "weekdays": 8, "only": "2026-12-24" },
+    { "id": "freitags", "at": "08:45", "weekdays": 16 }
+  ],
+  "call": "overlaps",
+  "args": { "id": "extra" },
+  "expect": []
+}

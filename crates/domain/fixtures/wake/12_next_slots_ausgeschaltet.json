@@ -1,0 +1,10 @@
+{
+  "fall": "aus bleibt aus",
+  "now": "2026-12-23T12:00:00+01:00",
+  "alarms": [
+    { "id": "extra", "at": "08:20", "weekdays": 8, "only": "2026-12-24", "on": false }
+  ],
+  "call": "next_slots",
+  "args": { "days": 9 },
+  "expect": []
+}

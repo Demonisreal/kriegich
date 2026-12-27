@@ -1,0 +1,14 @@
+{
+  "fall": "der Extra-Wecker steht vorn, die Reihe kommt trotzdem zuerst",
+  "now": "2026-12-23T12:00:00+01:00",
+  "alarms": [
+    { "id": "extra", "at": "08:20", "weekdays": 8, "only": "2026-12-24" },
+    { "id": "reihe", "at": "08:20", "count": 4 }
+  ],
+  "call": "next_slots",
+  "args": { "days": 2 },
+  "expect": [
+    ["reihe", "2026-12-24T08:20:00+01:00"],
+    ["extra", "2026-12-24T08:20:00+01:00"]
+  ]
+}

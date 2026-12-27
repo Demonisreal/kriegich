@@ -1,0 +1,13 @@
+{
+  "fall": "in Auckland ist schon der 24.",
+  "tz": "Pacific/Auckland",
+  "now": "2026-12-23T16:00:00Z",
+  "alarms": [
+    { "id": "extra", "at": "08:20", "weekdays": 8, "only": "2026-12-24" }
+  ],
+  "call": "next_slots",
+  "args": { "days": 9 },
+  "expect": [
+    ["extra", "2026-12-24T08:20:00+13:00"]
+  ]
+}

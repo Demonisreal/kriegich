@@ -1,0 +1,9 @@
+{
+  "fall": "viermal alle 5 Minuten bis 08:35, dazu 30 Minuten",
+  "now": "2026-12-24T09:05:00+01:00",
+  "alarms": [
+    { "id": "extra", "at": "08:20", "weekdays": 8, "only": "2026-12-24", "count": 4 }
+  ],
+  "call": "spent",
+  "expect": []
+}

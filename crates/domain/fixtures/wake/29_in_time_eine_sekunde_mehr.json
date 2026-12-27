@@ -1,0 +1,9 @@
+{
+  "fall": "geht noch",
+  "now": "2026-12-24T08:18:59+01:00",
+  "alarms": [
+    { "id": "extra", "at": "08:20", "weekdays": 8, "only": "2026-12-24" }
+  ],
+  "call": "in_time",
+  "expect": [true]
+}

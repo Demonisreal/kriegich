@@ -1,0 +1,12 @@
+{
+  "fall": "08:20 läuft bis 08:50",
+  "now": "2026-12-23T12:00:00+01:00",
+  "alarms": [
+    { "id": "extra", "at": "08:20", "weekdays": 8, "only": "2026-12-24" },
+    { "id": "ueblich", "at": "08:45" },
+    { "id": "spaeter", "at": "08:50" }
+  ],
+  "call": "overlaps",
+  "args": { "id": "extra" },
+  "expect": ["ueblich"]
+}

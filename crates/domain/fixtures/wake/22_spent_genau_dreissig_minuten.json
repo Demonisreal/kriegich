@@ -1,0 +1,9 @@
+{
+  "fall": "08:50 ist noch nicht vorbei",
+  "now": "2026-12-24T08:50:00+01:00",
+  "alarms": [
+    { "id": "extra", "at": "08:20", "weekdays": 8, "only": "2026-12-24" }
+  ],
+  "call": "spent",
+  "expect": []
+}

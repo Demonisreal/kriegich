@@ -1,0 +1,15 @@
+{
+  "fall": "beide bleiben, der Extra-Wecker nur an diesem Tag und dahinter",
+  "now": "2026-12-23T12:00:00+01:00",
+  "alarms": [
+    { "id": "ueblich", "at": "08:20" },
+    { "id": "extra", "at": "08:20", "weekdays": 8, "only": "2026-12-24" }
+  ],
+  "call": "next_slots",
+  "args": { "days": 3 },
+  "expect": [
+    ["ueblich", "2026-12-24T08:20:00+01:00"],
+    ["extra", "2026-12-24T08:20:00+01:00"],
+    ["ueblich", "2026-12-25T08:20:00+01:00"]
+  ]
+}

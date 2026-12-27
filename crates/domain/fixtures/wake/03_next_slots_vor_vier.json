@@ -1,0 +1,12 @@
+{
+  "fall": "02:40 in der Nacht auf den 24., Kalendertag statt App-Tag",
+  "now": "2026-12-23T12:00:00+01:00",
+  "alarms": [
+    { "id": "extra", "at": "02:40", "weekdays": 8, "only": "2026-12-24" }
+  ],
+  "call": "next_slots",
+  "args": { "days": 9 },
+  "expect": [
+    ["extra", "2026-12-24T02:40:00+01:00"]
+  ]
+}

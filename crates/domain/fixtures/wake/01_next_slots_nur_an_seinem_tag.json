@@ -1,0 +1,12 @@
+{
+  "fall": "in 366 Tagen genau einmal, auch nicht eine Woche oder ein Jahr später",
+  "now": "2026-12-23T12:00:00+01:00",
+  "alarms": [
+    { "id": "extra", "at": "08:20", "weekdays": 8, "only": "2026-12-24" }
+  ],
+  "call": "next_slots",
+  "args": { "days": 366 },
+  "expect": [
+    ["extra", "2026-12-24T08:20:00+01:00"]
+  ]
+}

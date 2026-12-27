@@ -1,0 +1,12 @@
+{
+  "fall": "28.03.2027 um 08:20, 19 Stunden 20 Minuten nach 12 Uhr",
+  "now": "2027-03-27T12:00:00+01:00",
+  "alarms": [
+    { "id": "extra", "at": "08:20", "weekdays": 64, "only": "2027-03-28" }
+  ],
+  "call": "next_slots",
+  "args": { "days": 9 },
+  "expect": [
+    ["extra", "2027-03-28T08:20:00+02:00"]
+  ]
+}

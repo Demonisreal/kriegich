@@ -1,0 +1,11 @@
+{
+  "fall": "übliche und ausgeschaltete übliche bleiben, ein ausgeschalteter Extra-Wecker geht",
+  "now": "2026-12-24T12:00:00+01:00",
+  "alarms": [
+    { "id": "ueblich", "at": "08:45" },
+    { "id": "aus", "at": "08:45", "on": false },
+    { "id": "extra", "at": "08:20", "weekdays": 8, "only": "2026-12-24", "on": false }
+  ],
+  "call": "spent",
+  "expect": ["extra"]
+}

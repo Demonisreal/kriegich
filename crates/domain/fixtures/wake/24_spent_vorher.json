@@ -1,0 +1,9 @@
+{
+  "fall": "am Abend davor",
+  "now": "2026-12-23T22:00:00+01:00",
+  "alarms": [
+    { "id": "extra", "at": "08:20", "weekdays": 8, "only": "2026-12-24" }
+  ],
+  "call": "spent",
+  "expect": []
+}

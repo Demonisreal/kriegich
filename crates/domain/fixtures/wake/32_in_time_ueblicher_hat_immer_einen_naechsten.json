@@ -1,0 +1,9 @@
+{
+  "fall": "08:20 ist vorbei, morgen kommt der nächste",
+  "now": "2026-12-24T08:20:00+01:00",
+  "alarms": [
+    { "id": "ueblich", "at": "08:20" }
+  ],
+  "call": "in_time",
+  "expect": [true]
+}
