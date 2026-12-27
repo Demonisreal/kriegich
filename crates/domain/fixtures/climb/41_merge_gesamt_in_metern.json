@@ -1,0 +1,16 @@
+{
+  "fall": "20 000 Schritte an einem Tag sind weniger als dreimal 3000",
+  "call": "merged",
+  "args": {
+    "phone": { "days": [["2027-01-04", 20000]], "picks": [["brocken", 0, "2027-01-04"]] },
+    "saved": {
+      "days": [["2027-01-05", 3000], ["2027-01-06", 3000], ["2027-01-07", 3000]],
+      "picks": [["watzmann", 0, "2027-01-05"]]
+    }
+  },
+  "expect": {
+    "now": ["watzmann", 1200, false, false],
+    "begun": [["brocken", 847], ["watzmann", 1200]],
+    "summits": []
+  }
+}

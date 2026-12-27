@@ -1,0 +1,18 @@
+{
+  "fall": "4000 Schritte sind 120 m, nach vier Tagen noch nicht oben",
+  "call": "climb",
+  "args": {
+    "days": [
+      ["2027-01-04", 4000],
+      ["2027-01-05", 4000],
+      ["2027-01-06", 4000],
+      ["2027-01-07", 4000]
+    ],
+    "picks": [["brocken", 0, "2027-01-04"]]
+  },
+  "expect": {
+    "now": ["brocken", 1097, false, false],
+    "begun": [["brocken", 1097]],
+    "summits": []
+  }
+}

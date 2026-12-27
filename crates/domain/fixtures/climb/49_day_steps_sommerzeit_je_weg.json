@@ -1,0 +1,16 @@
+{
+  "fall": "ab dem 28.03.2027 beginnt der Tag in Berlin eine Stunde früher, in Bangkok nicht",
+  "call": "day_steps",
+  "args": {
+    "from": "2027-03-01",
+    "to": "2027-03-31",
+    "counted": [],
+    "walks": [
+      ["2027-03-27T22:30:00Z", 700, "Europe/Berlin"],
+      ["2027-03-28T22:30:00Z", 1400, "Europe/Berlin"],
+      ["2027-03-27T16:30:00Z", 1400, "Asia/Bangkok"],
+      ["2027-03-28T17:30:00Z", 2100, "Asia/Bangkok"]
+    ]
+  },
+  "expect": [["2027-03-27", 3000], ["2027-03-29", 5000]]
+}

@@ -1,0 +1,6 @@
+{
+  "fall": "erste Wahl liegt zu weit in der Zukunft",
+  "call": "span",
+  "args": { "today": "2027-01-10", "last_read": null, "first_pick": "2027-01-20" },
+  "expect": null
+}

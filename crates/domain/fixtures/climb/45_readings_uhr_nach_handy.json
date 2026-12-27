@@ -1,0 +1,16 @@
+{
+  "fall": "erst 6000 vom Handy, dann 4000 von der Uhr: die 160 m bleiben, erst mehr von der Uhr bringt wieder etwas",
+  "call": "readings",
+  "args": {
+    "peak": "watzmann",
+    "first_pick": "2027-01-04",
+    "today": "2027-01-05",
+    "counted": [
+      [["2027-01-04", 6000]],
+      [["2027-01-04", 4000]],
+      [["2027-01-04", 4000], ["2027-01-05", 2000]],
+      [["2027-01-04", 10000], ["2027-01-05", 2000]]
+    ]
+  },
+  "expect": [830, 830, 910, 930]
+}

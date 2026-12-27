@@ -1,0 +1,6 @@
+{
+  "fall": "ab dem Tag des letzten Lesens",
+  "call": "span",
+  "args": { "today": "2027-03-10", "last_read": "2027-01-20", "first_pick": "2027-01-04" },
+  "expect": ["2027-01-20", "2027-03-10"]
+}

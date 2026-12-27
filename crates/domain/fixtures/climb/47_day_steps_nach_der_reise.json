@@ -1,0 +1,15 @@
+{
+  "fall": "18:00 in Berlin bleibt am 12., auch wenn es in Bangkok schon der 13. war",
+  "call": "day_steps",
+  "args": {
+    "from": "2027-01-01",
+    "to": "2027-01-31",
+    "counted": [["2027-01-12", 1500]],
+    "walks": [
+      ["2027-01-12T17:00:00Z", 1400, "Europe/Berlin"],
+      ["2027-01-13T17:00:00Z", 700, "Europe/Berlin"],
+      ["2027-01-15T11:00:00Z", 1400, "Asia/Bangkok"]
+    ]
+  },
+  "expect": [["2027-01-12", 2000], ["2027-01-13", 1000], ["2027-01-15", 2000]]
+}

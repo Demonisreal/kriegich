@@ -1,0 +1,11 @@
+{
+  "fall": "der Weg zählt mehr als die Uhr",
+  "call": "day_steps",
+  "args": {
+    "from": "2027-01-01",
+    "to": "2027-01-31",
+    "counted": [["2027-01-12", 900]],
+    "walks": [["2027-01-12T13:00:00Z", 1400]]
+  },
+  "expect": [["2027-01-12", 2000]]
+}

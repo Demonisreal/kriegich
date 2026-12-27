@@ -1,0 +1,9 @@
+{
+  "fall": "sieben gute Tage vor der Wahl bringen niemanden auf den Brocken",
+  "call": "climb",
+  "args": {
+    "days": [["2027-01-01", 6000], ["2027-01-02", 6000], ["2027-01-03", 6000], ["2027-01-04", 6000], ["2027-01-05", 6000], ["2027-01-06", 6000], ["2027-01-07", 6000], ["2027-01-08", 1000]],
+    "picks": [["brocken", 0, "2027-01-08"]]
+  },
+  "expect": { "now": ["brocken", 657, false, false], "begun": [["brocken", 657]], "summits": [] }
+}

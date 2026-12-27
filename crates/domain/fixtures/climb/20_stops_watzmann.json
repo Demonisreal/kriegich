@@ -1,0 +1,6 @@
+{
+  "fall": "bis zum Watzmannhaus 1260 m, dazwischen ein Bild",
+  "call": "stops",
+  "args": { "heights": [670, 1930, 2713], "height": 1300 },
+  "expect": [[670, false, true], [1300, true, true], [1930, false, false], [2713, false, false]]
+}

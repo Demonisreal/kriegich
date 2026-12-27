@@ -1,0 +1,6 @@
+{
+  "fall": "ohne Wahl gibt es keinen Berg",
+  "call": "climb",
+  "args": { "days": [], "picks": [] },
+  "expect": { "now": null, "begun": [], "summits": [] }
+}

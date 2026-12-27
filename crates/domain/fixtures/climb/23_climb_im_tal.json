@@ -1,0 +1,6 @@
+{
+  "fall": "gerade gewählt, noch kein Schritt",
+  "call": "climb",
+  "args": { "days": [], "picks": [["watzmann", 0, "2027-01-04"]] },
+  "expect": { "now": ["watzmann", 670, false, false], "begun": [["watzmann", 670]], "summits": [] }
+}

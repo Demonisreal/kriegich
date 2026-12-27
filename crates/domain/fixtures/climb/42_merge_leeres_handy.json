@@ -1,0 +1,9 @@
+{
+  "fall": "Berg gewählt und noch nicht gegangen, die Wahl bleibt",
+  "call": "merge",
+  "args": {
+    "phone": { "days": [], "picks": [] },
+    "saved": { "days": [], "picks": [["watzmann", 0, "2027-01-04"]] }
+  },
+  "expect": { "days": [], "picks": [["watzmann", 0, "2027-01-04"]] }
+}

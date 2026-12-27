@@ -1,0 +1,9 @@
+{
+  "fall": "524 m auf den Punkt, nichts wartet",
+  "call": "climb",
+  "args": {
+    "days": [["2027-01-04", 6000], ["2027-01-05", 6000], ["2027-01-06", 6000], ["2027-01-07", 1100]],
+    "picks": [["brocken", 0, "2027-01-04"]]
+  },
+  "expect": { "now": ["brocken", 1141, true, false], "begun": [], "summits": [["brocken", "2027-01-07"]] }
+}

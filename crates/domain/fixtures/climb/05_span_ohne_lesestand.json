@@ -1,0 +1,6 @@
+{
+  "fall": "nach dem Einspielen ist der Lesestand leer",
+  "call": "span",
+  "args": { "today": "2027-03-10", "last_read": null, "first_pick": "2027-01-04" },
+  "expect": ["2027-02-09", "2027-03-10"]
+}

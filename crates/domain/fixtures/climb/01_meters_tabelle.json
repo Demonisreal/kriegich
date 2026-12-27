@@ -1,0 +1,6 @@
+{
+  "fall": "Schritte in Höhenmeter, mit den Grenzen dazwischen",
+  "call": "meters",
+  "args": [0, 1, 200, 1000, 2000, 4000, 6000, 10000, 20000],
+  "expect": [0, 10, 10, 40, 80, 120, 160, 180, 230]
+}

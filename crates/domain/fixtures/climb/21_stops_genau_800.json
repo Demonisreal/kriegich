@@ -1,0 +1,6 @@
+{
+  "fall": "erst über 800 m kommt ein Bild dazu",
+  "call": "stops",
+  "args": { "heights": [1000, 1800, 2601], "height": 2199 },
+  "expect": [[1000, false, true], [1800, false, true], [2200, true, false], [2601, false, false]]
+}

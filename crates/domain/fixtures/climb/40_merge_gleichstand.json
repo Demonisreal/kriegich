@@ -1,0 +1,13 @@
+{
+  "fall": "bei gleichem Gesamt geht es am Berg vom Handy weiter, der Watzmann bleibt",
+  "call": "merged",
+  "args": {
+    "phone": { "days": [["2027-01-12", 2000]], "picks": [["brocken", 0, "2027-01-12"]] },
+    "saved": { "days": [["2027-01-04", 2000]], "picks": [["watzmann", 0, "2027-01-04"]] }
+  },
+  "expect": {
+    "now": ["brocken", 777, false, false],
+    "begun": [["brocken", 777], ["watzmann", 750]],
+    "summits": []
+  }
+}

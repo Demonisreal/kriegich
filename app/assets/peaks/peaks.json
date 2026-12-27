@@ -1,0 +1,1386 @@
+[
+  {
+    "id": "brocken",
+    "name": "Brocken",
+    "on": "auf dem Brocken",
+    "to": "Zum Brocken",
+    "line": "Ein kurzer Anfang.",
+    "stops": [
+      {
+        "name": "Schierke",
+        "height": 617,
+        "photo": {
+          "file": "brocken-617.webp",
+          "title": "SchierkeWurmberg.jpg",
+          "author": "Kassandro",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:SchierkeWurmberg.jpg",
+          "proof": "Beschreibung: Blick von der Treppe der ehemaligen Skisprungschanze auf dem Wurmberg auf den Brocken nach Schierke"
+        }
+      },
+      {
+        "name": "Gipfel",
+        "height": 1141,
+        "photo": {
+          "file": "brocken-1141.webp",
+          "title": "BrockenSnowedTreesInSun.jpg",
+          "author": "Andreas Tille",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:BrockenSnowedTreesInSun.jpg",
+          "proof": "Beschreibung: Snowed trees on mount Brocken, Koordinaten 51° 47′ 55.55″ N, 10° 37′ 10.97″ E"
+        }
+      }
+    ]
+  },
+  {
+    "id": "fichtelberg",
+    "name": "Fichtelberg",
+    "on": "auf dem Fichtelberg",
+    "to": "Zum Fichtelberg",
+    "stops": [
+      {
+        "name": "Oberwiesenthal",
+        "height": 914,
+        "photo": {
+          "file": "fichtelberg-914.webp",
+          "title": "Oberwiesenthal-Blick-3.jpg",
+          "author": "SchiDD",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Oberwiesenthal-Blick-3.jpg",
+          "proof": "Beschreibung: Blick auf Oberwiesenthal und den Keilberg in Böhmen"
+        }
+      },
+      {
+        "name": "Gipfel",
+        "height": 1215,
+        "photo": {
+          "file": "fichtelberg-1215.webp",
+          "title": "Naturschutzgebiet Fichtelberg Erzgebirgskreis 01.jpg",
+          "author": "Atelier Aurablume Claudia Werner",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Naturschutzgebiet_Fichtelberg_Erzgebirgskreis_01.jpg",
+          "proof": "Beschreibung: Naturschutzgebiet Fichtelberg Erzgebirgskreis"
+        }
+      }
+    ]
+  },
+  {
+    "id": "lusen",
+    "name": "Lusen",
+    "on": "auf dem Lusen",
+    "to": "Zum Lusen",
+    "stops": [
+      {
+        "name": "Neuschönau",
+        "height": 752,
+        "photo": {
+          "file": "lusen-752.webp",
+          "title": "Neuschönau - Ort vom Baumturm.jpg",
+          "author": "Franzfoto",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Neusch%C3%B6nau_-_Ort_vom_Baumturm.jpg",
+          "proof": "Beschreibung: Neuschönau, Ort vom Baumturm"
+        }
+      },
+      {
+        "name": "Waldhäuser",
+        "at": "in Waldhäuser",
+        "height": 955,
+        "photo": {
+          "file": "lusen-955.webp",
+          "title": "Waldhäuser FRG 026.jpg",
+          "author": "DALIBRI",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Waldh%C3%A4user_FRG_026.jpg",
+          "proof": "Beschreibung: Waldhäuser im Bayrischen Wald"
+        }
+      },
+      {
+        "name": "Gipfel",
+        "height": 1373,
+        "photo": {
+          "file": "lusen-1373.webp",
+          "title": "Lusen-Gipfel, Blockmeer.JPG",
+          "author": "Rosa-Maria Rinkl",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Lusen-Gipfel%2C_Blockmeer.JPG",
+          "proof": "Beschreibung: Blick über das Blockmeer des Lusengipfels, Blick nach Westen"
+        }
+      }
+    ]
+  },
+  {
+    "id": "grosser_rachel",
+    "name": "Großer Rachel",
+    "on": "auf dem Großen Rachel",
+    "to": "Zum Großen Rachel",
+    "stops": [
+      {
+        "name": "Spiegelau",
+        "height": 759,
+        "photo": {
+          "file": "grosser_rachel-759.webp",
+          "title": "Spiegelau - Rachel.jpg",
+          "author": "Oliver Abels (SBT)",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Spiegelau_-_Rachel.jpg",
+          "proof": "Beschreibung: Kleiner und Großer Rachel von Spiegelau aus gesehen, Koordinaten 48° 54′ 46.8″ N, 13° 21′ 10.8″ E"
+        }
+      },
+      {
+        "name": "Rachelsee",
+        "at": "am Rachelsee",
+        "height": 1071,
+        "photo": {
+          "file": "grosser_rachel-1071.webp",
+          "title": "Rachelsee, NP 2.jpg",
+          "author": "Rosa-Maria Rinkl",
+          "license": "CC BY 4.0",
+          "license_url": "https://creativecommons.org/licenses/by/4.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Rachelsee%2C_NP_2.jpg",
+          "proof": "Beschreibung: Blick von der Rachelkapelle zum Rachelsee"
+        }
+      },
+      {
+        "name": "Gipfel",
+        "height": 1452,
+        "photo": {
+          "file": "grosser_rachel-1452.webp",
+          "title": "Großer Rachel.JPG",
+          "author": "Rosa-Maria Rinkl",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Gro%C3%9Fer_Rachel.JPG",
+          "proof": "Beschreibung: Gipfelkreuz auf dem Großen Rachel"
+        }
+      }
+    ]
+  },
+  {
+    "id": "grosser_arber",
+    "name": "Großer Arber",
+    "on": "auf dem Großen Arber",
+    "to": "Zum Großen Arber",
+    "stops": [
+      {
+        "name": "Bodenmais",
+        "height": 689,
+        "photo": {
+          "file": "grosser_arber-689.webp",
+          "title": "Bodenmais.JPG",
+          "author": "Tourist Information Bodenmais",
+          "notice": "User: Menz at wikivoyage shared",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Bodenmais.JPG",
+          "proof": "Beschreibung: Bodenmais mit Arber"
+        }
+      },
+      {
+        "name": "Großer Arbersee",
+        "at": "am Großen Arbersee",
+        "height": 935,
+        "photo": {
+          "file": "grosser_arber-935.webp",
+          "title": "Großer-Arbersee.jpg",
+          "author": "Rosa-Maria Rinkl",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Gro%C3%9Fer-Arbersee.jpg",
+          "proof": "Beschreibung: Blick von der Arberseewand über den Großen Arbersee mit seinen schwimmenden Inseln"
+        }
+      },
+      {
+        "name": "Gipfel",
+        "height": 1456,
+        "photo": {
+          "file": "grosser_arber-1456.webp",
+          "title": "Gipfel-Plateau Großer Arber.jpg",
+          "author": "Rosa-Maria Rinkl",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Gipfel-Plateau_Gro%C3%9Fer_Arber.jpg",
+          "proof": "Beschreibung: Blick über die geschützten Arberwiesen am Großen Arber, links einer der Gipfelfelsen"
+        }
+      }
+    ]
+  },
+  {
+    "id": "feldberg",
+    "name": "Feldberg",
+    "on": "auf dem Feldberg",
+    "to": "Zum Feldberg",
+    "stops": [
+      {
+        "name": "Hinterzarten",
+        "height": 893,
+        "photo": {
+          "file": "feldberg-893.webp",
+          "title": "Schwarzwald Hinterzarten 01.jpg",
+          "author": "Cayambe",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Schwarzwald_Hinterzarten_01.jpg",
+          "proof": "Beschreibung: Hinterzarten im Schwarzwald, vom Südwesten aus gesehen, im Vordergrund Hinterwälder Rinder"
+        }
+      },
+      {
+        "name": "Feldsee",
+        "at": "am Feldsee",
+        "height": 1109,
+        "photo": {
+          "file": "feldberg-1109.webp",
+          "title": "D-BW-FR-Feldberg (Schwarzwald) - Feldsee 002.JPG",
+          "author": "ANKAWÜ",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:D-BW-FR-Feldberg_%28Schwarzwald%29_-_Feldsee_002.JPG",
+          "proof": "Beschreibung: Gemeinde Feldberg: Feldsee"
+        }
+      },
+      {
+        "name": "Gipfel",
+        "height": 1493,
+        "photo": {
+          "file": "feldberg-1493.webp",
+          "title": "Berner Alpen vom Feldberg.jpg",
+          "author": "Jörg Braukmann",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Berner_Alpen_vom_Feldberg.jpg",
+          "proof": "Beschreibung: Blick vom Feldberg im Schwarzwald zu den Berner Alpen, Koordinaten 47° 52′ 10.16″ N, 8° 00′ 47.8″ E"
+        }
+      }
+    ]
+  },
+  {
+    "id": "rotwand",
+    "name": "Rotwand",
+    "on": "auf der Rotwand",
+    "to": "Zur Rotwand",
+    "stops": [
+      {
+        "name": "Spitzingsee",
+        "height": 1084,
+        "photo": {
+          "file": "rotwand-1084.webp",
+          "title": "Bavaria Spitzingsee from Rosskopf.jpg",
+          "author": "Dominik Hundhammer (Zerohund~commonswiki)",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Bavaria_Spitzingsee_from_Rosskopf.jpg",
+          "proof": "Beschreibung: Spitzingsee in the Bavarian Alps seen from top of Rosskopf"
+        }
+      },
+      {
+        "name": "Rotwandhaus",
+        "at": "am Rotwandhaus",
+        "height": 1737,
+        "photo": {
+          "file": "rotwand-1737.webp",
+          "title": "Rotwandhaus.jpg",
+          "author": "Michael Dommel (Caveman~commonswiki)",
+          "license": "CC BY-SA 2.5",
+          "license_url": "https://creativecommons.org/licenses/by-sa/2.5/",
+          "page": "https://commons.wikimedia.org/wiki/File:Rotwandhaus.jpg",
+          "proof": "Beschreibung: Rotwandhaus, Blick vom Weg zum Gipfel der Rotwand"
+        }
+      },
+      {
+        "name": "Gipfel",
+        "height": 1884,
+        "photo": {
+          "file": "rotwand-1884.webp",
+          "title": "Rotwand, 1884 m.jpg",
+          "author": "2015 Michael 2015",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Rotwand%2C_1884_m.jpg",
+          "proof": "Beschreibung: Die Rotwand (1884 m), fotografiert von der Auerspitz"
+        }
+      }
+    ]
+  },
+  {
+    "id": "benediktenwand",
+    "name": "Benediktenwand",
+    "on": "auf der Benediktenwand",
+    "to": "Zur Benediktenwand",
+    "stops": [
+      {
+        "name": "Benediktbeuern",
+        "height": 617,
+        "photo": {
+          "file": "benediktenwand-617.webp",
+          "title": "Benediktbeuern und Benediktenwand.JPG",
+          "author": "Joe MiGo",
+          "license": "CC0 1.0",
+          "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Benediktbeuern_und_Benediktenwand.JPG",
+          "proof": "Beschreibung: Kloster Benediktbeuern, im Hintergrund die Benediktenwand"
+        }
+      },
+      {
+        "name": "Tutzinger Hütte",
+        "at": "an der Tutzinger Hütte",
+        "height": 1327,
+        "photo": {
+          "file": "benediktenwand-1327.webp",
+          "title": "Tutzinger Hütte West.jpg",
+          "author": "Anselmikus",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Tutzinger_H%C3%BCtte_West.jpg",
+          "proof": "Beschreibung: Tutzinger Hütte gesehen vom Aufstieg an der Westflanke der Benediktenwand, Koordinaten 47° 39′ 22.33″ N, 11° 27′ 21.47″ E"
+        }
+      },
+      {
+        "name": "Gipfel",
+        "height": 1800,
+        "photo": {
+          "file": "benediktenwand-1800.webp",
+          "title": "Benediktenwand, 1800 m.jpg",
+          "author": "2015 Michael 2015",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Benediktenwand%2C_1800_m.jpg",
+          "proof": "Beschreibung: Die Nordseite der Benediktenwand (1800 m) gesehen vom Hennenkopf Gipfel"
+        }
+      }
+    ]
+  },
+  {
+    "id": "wendelstein",
+    "name": "Wendelstein",
+    "on": "auf dem Wendelstein",
+    "to": "Zum Wendelstein",
+    "stops": [
+      {
+        "name": "Bayrischzell",
+        "height": 800,
+        "photo": {
+          "file": "wendelstein-800.webp",
+          "title": "Bayrischzell vom Seeberg (Mangfallgebirge) 04.jpg",
+          "author": "Wikitarisch",
+          "license": "CC BY 4.0",
+          "license_url": "https://creativecommons.org/licenses/by/4.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Bayrischzell_vom_Seeberg_%28Mangfallgebirge%29_04.jpg",
+          "proof": "Beschreibung: Bayrischzell vom Seeberg (Mangfallgebirge), Koordinaten 47° 40′ 30.97″ N, 12° 00′ 46.75″ E"
+        }
+      },
+      {
+        "name": "Wendelsteinhaus",
+        "at": "am Wendelsteinhaus",
+        "height": 1725,
+        "halfway": {
+          "file": "wendelstein-1262.webp",
+          "title": "Wendelstein - Mitteralm (8216603611).jpg",
+          "author": "Heribert Pohl",
+          "license": "CC BY-SA 2.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Wendelstein_-_Mitteralm_%288216603611%29.jpg",
+          "proof": "Beschreibung: Wendelstein - Mitteralm, Koordinaten 47° 44′ 14.21″ N, 12° 06′ 17.02″ E"
+        },
+        "photo": {
+          "file": "wendelstein-1725.webp",
+          "title": "GER — BY — OBB — Lkr. MB — Wendelstein (Gebäude) Mattes 2021.jpg",
+          "author": "User:Mateus2019",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:GER_%E2%80%94_BY_%E2%80%94_OBB_%E2%80%94_Lkr._MB_%E2%80%94_Wendelstein_%28Geb%C3%A4ude%29_Mattes_2021.jpg",
+          "proof": "Beschreibung: v.l.n.r. Wendelsteinhaus, Rettungswache der Bergwacht, Observatorium"
+        }
+      },
+      {
+        "name": "Gipfel",
+        "height": 1838,
+        "photo": {
+          "file": "wendelstein-1838.webp",
+          "title": "Wendelstein von Süden.jpg",
+          "author": "Stefan.straub",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Wendelstein_von_S%C3%BCden.jpg",
+          "proof": "Beschreibung: Wendelstein von Süden mit Sender und Sternwarte auf dem Gipfel"
+        }
+      }
+    ]
+  },
+  {
+    "id": "jenner",
+    "name": "Jenner",
+    "on": "auf dem Jenner",
+    "to": "Zum Jenner",
+    "line": "Mit Blick auf den Königssee.",
+    "stops": [
+      {
+        "name": "Königssee",
+        "height": 603,
+        "photo": {
+          "file": "jenner-603.webp",
+          "title": "Nationalpark Berchtesgaden Schönau am Königssee Bootshäuser Villa Beust Insel Christlieger.jpg",
+          "author": "Coastfield",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Nationalpark_Berchtesgaden_Sch%C3%B6nau_am_K%C3%B6nigssee_Bootsh%C3%A4user_Villa_Beust_Insel_Christlieger.jpg",
+          "proof": "Beschreibung: Königssee-Nordufer, Anleger Seelände, Blick auf die Bootshäuser"
+        }
+      },
+      {
+        "name": "Carl-von-Stahl-Haus",
+        "at": "am Carl-von-Stahl-Haus",
+        "height": 1736,
+        "halfway": {
+          "file": "jenner-1169.webp",
+          "title": "Beschneiungsbecken Mittelstation Jennerbahn, Watzmannblick.jpg",
+          "author": "Mohammadrasty",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Beschneiungsbecken_Mittelstation_Jennerbahn%2C_Watzmannblick.jpg",
+          "proof": "Beschreibung: Speichersee nahe der Mittelstation der Jennerbahn, dahinter der Watzmann"
+        },
+        "photo": {
+          "file": "jenner-1736.webp",
+          "title": "Carl-von-Stahl-Haus, 1736 m, 2014-10-13.jpg",
+          "author": "2015 Michael 2015",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Carl-von-Stahl-Haus%2C_1736_m%2C_2014-10-13.jpg",
+          "proof": "Beschreibung: Das Carl-von-Stahl-Haus (1736 m) im Herbst 2014"
+        }
+      },
+      {
+        "name": "Gipfel",
+        "height": 1874,
+        "photo": {
+          "file": "jenner-1874.webp",
+          "title": "Jennergipfel.jpg",
+          "author": "Rosa-Maria Rinkl",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Jennergipfel.jpg",
+          "proof": "Beschreibung: Weg zum Jennergipfel im Nationalpark Berchtesgaden"
+        }
+      }
+    ]
+  },
+  {
+    "id": "schafberg",
+    "name": "Schafberg",
+    "on": "auf dem Schafberg",
+    "to": "Zum Schafberg",
+    "stops": [
+      {
+        "name": "St. Wolfgang",
+        "height": 548,
+        "photo": {
+          "file": "schafberg-548.webp",
+          "title": "Sankt Wolfgang am Wolfgangsee.jpg",
+          "author": "Nick Stenning",
+          "license": "CC BY-SA 2.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Sankt_Wolfgang_am_Wolfgangsee.jpg",
+          "proof": "Beschreibung: Sankt Wolfgang am Wolfgangsee mit Kirche und Hotel Weißes Rössl"
+        }
+      },
+      {
+        "name": "Gipfel",
+        "height": 1782,
+        "halfway": {
+          "file": "schafberg-1165.webp",
+          "title": "Schafbergalm Wolfgangsee 20110712.jpg",
+          "author": "Tigerente",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Schafbergalm_Wolfgangsee_20110712.jpg",
+          "proof": "Beschreibung: Blick vom Schafberg auf die Schafbergalm und den Wolfgangsee"
+        },
+        "photo": {
+          "file": "schafberg-1782.webp",
+          "title": "AT-Schafberg - 2026-06-08 - Wolfgangsee (DSC 7755).jpg",
+          "author": "Tsungam",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:AT-Schafberg_-_2026-06-08_-_Wolfgangsee_%28DSC_7755%29.jpg",
+          "proof": "Beschreibung: Blick vom Schafberg auf den Wolfgangsee"
+        }
+      }
+    ]
+  },
+  {
+    "id": "watzmann",
+    "name": "Watzmann",
+    "on": "auf dem Watzmann",
+    "to": "Zum Watzmann",
+    "line": "Ein langer Weg.",
+    "stops": [
+      {
+        "name": "Ramsau",
+        "height": 670,
+        "photo": {
+          "file": "watzmann-670.webp",
+          "title": "Ramsau bei Berchtesgaden, Bavaria.jpg",
+          "author": "Elisabeth Schittenhelm",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Ramsau_bei_Berchtesgaden%2C_Bavaria.jpg",
+          "proof": "Beschreibung: Blick auf die Kirche St. Sebastian in Ramsau bei Berchtesgaden"
+        }
+      },
+      {
+        "name": "Watzmannhaus",
+        "at": "am Watzmannhaus",
+        "height": 1930,
+        "halfway": {
+          "file": "watzmann-1300.webp",
+          "title": "Watzmann Mitterkaseralm 2012.jpg",
+          "author": "Bbb",
+          "notice": "User: Bbb at wikivoyage shared",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Watzmann_Mitterkaseralm_2012.jpg",
+          "proof": "Titel und Beschreibung: Mitterkaseralm am Watzmann"
+        },
+        "photo": {
+          "file": "watzmann-1930.webp",
+          "title": "Watzmannhaus von Watzmann aus.jpg",
+          "author": "Gernerillo",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Watzmannhaus_von_Watzmann_aus.jpg",
+          "proof": "Beschreibung: Watzmannhaus fotografiert beim Aufstieg auf die Mittelspitze"
+        }
+      },
+      {
+        "name": "Gipfel",
+        "height": 2713,
+        "photo": {
+          "file": "watzmann-2713.webp",
+          "title": "Watzmann Mittelspitze.jpg",
+          "author": "Maddl79",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Watzmann_Mittelspitze.jpg",
+          "proof": "Beschreibung: Blick vom Watzmann-Hocheck auf die Watzmann-Mittelspitze im April 2018"
+        }
+      }
+    ]
+  },
+  {
+    "id": "hochstaufen",
+    "name": "Hochstaufen",
+    "on": "auf dem Hochstaufen",
+    "to": "Zum Hochstaufen",
+    "stops": [
+      {
+        "name": "Piding",
+        "height": 455
+      },
+      {
+        "name": "Reichenhaller Haus",
+        "at": "am Reichenhaller Haus",
+        "height": 1750
+      },
+      {
+        "name": "Gipfel",
+        "height": 1771
+      }
+    ]
+  },
+  {
+    "id": "nebelhorn",
+    "name": "Nebelhorn",
+    "on": "auf dem Nebelhorn",
+    "to": "Zum Nebelhorn",
+    "stops": [
+      {
+        "name": "Oberstdorf",
+        "height": 813
+      },
+      {
+        "name": "Edmund-Probst-Haus",
+        "at": "am Edmund-Probst-Haus",
+        "height": 1927
+      },
+      {
+        "name": "Gipfel",
+        "height": 2224
+      }
+    ]
+  },
+  {
+    "id": "saentis",
+    "name": "Säntis",
+    "on": "auf dem Säntis",
+    "to": "Zum Säntis",
+    "stops": [
+      {
+        "name": "Wasserauen",
+        "height": 868
+      },
+      {
+        "name": "Seealpsee",
+        "at": "am Seealpsee",
+        "height": 1142
+      },
+      {
+        "name": "Rotsteinpass",
+        "at": "auf dem Rotsteinpass",
+        "height": 2120
+      },
+      {
+        "name": "Gipfel",
+        "height": 2502
+      }
+    ]
+  },
+  {
+    "id": "alpspitze",
+    "name": "Alpspitze",
+    "on": "auf der Alpspitze",
+    "to": "Zur Alpspitze",
+    "stops": [
+      {
+        "name": "Garmisch-Partenkirchen",
+        "height": 708
+      },
+      {
+        "name": "Kreuzeckhaus",
+        "at": "am Kreuzeckhaus",
+        "height": 1650
+      },
+      {
+        "name": "Osterfelderkopf",
+        "at": "auf dem Osterfelderkopf",
+        "height": 2057
+      },
+      {
+        "name": "Gipfel",
+        "height": 2628
+      }
+    ]
+  },
+  {
+    "id": "maedelegabel",
+    "name": "Mädelegabel",
+    "on": "auf der Mädelegabel",
+    "to": "Zur Mädelegabel",
+    "stops": [
+      {
+        "name": "Spielmannsau",
+        "height": 992
+      },
+      {
+        "name": "Kemptner Hütte",
+        "at": "an der Kemptner Hütte",
+        "height": 1844
+      },
+      {
+        "name": "Gipfel",
+        "height": 2645
+      }
+    ]
+  },
+  {
+    "id": "zugspitze",
+    "name": "Zugspitze",
+    "on": "auf der Zugspitze",
+    "to": "Zur Zugspitze",
+    "line": "Der höchste Berg Deutschlands.",
+    "stops": [
+      {
+        "name": "Partnachklamm",
+        "at": "in der Partnachklamm",
+        "height": 790
+      },
+      {
+        "name": "Reintalangerhütte",
+        "at": "an der Reintalangerhütte",
+        "height": 1366
+      },
+      {
+        "name": "Knorrhütte",
+        "at": "an der Knorrhütte",
+        "height": 2051
+      },
+      {
+        "name": "Gipfel",
+        "height": 2962
+      }
+    ]
+  },
+  {
+    "id": "birkkarspitze",
+    "name": "Birkkarspitze",
+    "on": "auf der Birkkarspitze",
+    "to": "Zur Birkkarspitze",
+    "stops": [
+      {
+        "name": "Scharnitz",
+        "height": 964
+      },
+      {
+        "name": "Karwendelhaus",
+        "at": "am Karwendelhaus",
+        "height": 1771
+      },
+      {
+        "name": "Gipfel",
+        "height": 2749
+      }
+    ]
+  },
+  {
+    "id": "schesaplana",
+    "name": "Schesaplana",
+    "on": "auf der Schesaplana",
+    "to": "Zur Schesaplana",
+    "stops": [
+      {
+        "name": "Brand",
+        "height": 1037
+      },
+      {
+        "name": "Lünersee",
+        "at": "am Lünersee",
+        "height": 1970
+      },
+      {
+        "name": "Totalphütte",
+        "at": "an der Totalphütte",
+        "height": 2385
+      },
+      {
+        "name": "Gipfel",
+        "height": 2965
+      }
+    ]
+  },
+  {
+    "id": "triglav",
+    "name": "Triglav",
+    "on": "auf dem Triglav",
+    "to": "Zum Triglav",
+    "line": "Der höchste Berg Sloweniens.",
+    "stops": [
+      {
+        "name": "Mojstrana",
+        "height": 661
+      },
+      {
+        "name": "Aljažev dom",
+        "at": "am Aljažev dom",
+        "height": 1015
+      },
+      {
+        "name": "Triglavski dom",
+        "at": "am Triglavski dom",
+        "height": 2515
+      },
+      {
+        "name": "Gipfel",
+        "height": 2864
+      }
+    ]
+  },
+  {
+    "id": "hochkoenig",
+    "name": "Hochkönig",
+    "on": "auf dem Hochkönig",
+    "to": "Zum Hochkönig",
+    "stops": [
+      {
+        "name": "Mühlbach",
+        "height": 860
+      },
+      {
+        "name": "Arthurhaus",
+        "at": "am Arthurhaus",
+        "height": 1502
+      },
+      {
+        "name": "Mitterfeldalm",
+        "at": "an der Mitterfeldalm",
+        "height": 1690
+      },
+      {
+        "name": "Gipfel",
+        "height": 2941
+      }
+    ]
+  },
+  {
+    "id": "hoher_dachstein",
+    "name": "Hoher Dachstein",
+    "on": "auf dem Hohen Dachstein",
+    "to": "Zum Hohen Dachstein",
+    "stops": [
+      {
+        "name": "Hallstatt",
+        "height": 511
+      },
+      {
+        "name": "Wiesberghaus",
+        "at": "am Wiesberghaus",
+        "height": 1872
+      },
+      {
+        "name": "Simonyhütte",
+        "at": "an der Simonyhütte",
+        "height": 2205
+      },
+      {
+        "name": "Gipfel",
+        "height": 2995
+      }
+    ]
+  },
+  {
+    "id": "hoher_sonnblick",
+    "name": "Hoher Sonnblick",
+    "on": "auf dem Hohen Sonnblick",
+    "to": "Zum Hohen Sonnblick",
+    "stops": [
+      {
+        "name": "Rauris",
+        "height": 950
+      },
+      {
+        "name": "Schutzhaus Neubau",
+        "at": "am Schutzhaus Neubau",
+        "height": 2176
+      },
+      {
+        "name": "Gipfel",
+        "height": 3106
+      }
+    ]
+  },
+  {
+    "id": "zuckerhuetl",
+    "name": "Zuckerhütl",
+    "on": "auf dem Zuckerhütl",
+    "to": "Zum Zuckerhütl",
+    "stops": [
+      {
+        "name": "Neustift",
+        "height": 994
+      },
+      {
+        "name": "Dresdner Hütte",
+        "at": "an der Dresdner Hütte",
+        "height": 2308
+      },
+      {
+        "name": "Gipfel",
+        "height": 3507
+      }
+    ]
+  },
+  {
+    "id": "grossvenediger",
+    "name": "Großvenediger",
+    "on": "auf dem Großvenediger",
+    "to": "Zum Großvenediger",
+    "stops": [
+      {
+        "name": "Prägraten",
+        "height": 1312
+      },
+      {
+        "name": "Johannishütte",
+        "at": "an der Johannishütte",
+        "height": 2121
+      },
+      {
+        "name": "Defreggerhaus",
+        "at": "am Defreggerhaus",
+        "height": 2963
+      },
+      {
+        "name": "Gipfel",
+        "height": 3657
+      }
+    ]
+  },
+  {
+    "id": "wildspitze",
+    "name": "Wildspitze",
+    "on": "auf der Wildspitze",
+    "to": "Zur Wildspitze",
+    "stops": [
+      {
+        "name": "Vent",
+        "height": 1895
+      },
+      {
+        "name": "Breslauer Hütte",
+        "at": "an der Breslauer Hütte",
+        "height": 2844
+      },
+      {
+        "name": "Gipfel",
+        "height": 3768
+      }
+    ]
+  },
+  {
+    "id": "grossglockner",
+    "name": "Großglockner",
+    "on": "auf dem Großglockner",
+    "to": "Zum Großglockner",
+    "line": "Der höchste Berg Österreichs.",
+    "stops": [
+      {
+        "name": "Kals",
+        "height": 1324
+      },
+      {
+        "name": "Lucknerhaus",
+        "at": "am Lucknerhaus",
+        "height": 1918
+      },
+      {
+        "name": "Stüdlhütte",
+        "at": "an der Stüdlhütte",
+        "height": 2802
+      },
+      {
+        "name": "Erzherzog-Johann-Hütte",
+        "at": "an der Erzherzog-Johann-Hütte",
+        "height": 3454
+      },
+      {
+        "name": "Gipfel",
+        "height": 3798
+      }
+    ]
+  },
+  {
+    "id": "ortler",
+    "name": "Ortler",
+    "on": "auf dem Ortler",
+    "to": "Zum Ortler",
+    "stops": [
+      {
+        "name": "Sulden",
+        "height": 1906
+      },
+      {
+        "name": "Tabarettahütte",
+        "at": "an der Tabarettahütte",
+        "height": 2556
+      },
+      {
+        "name": "Payerhütte",
+        "at": "an der Payerhütte",
+        "height": 3029
+      },
+      {
+        "name": "Gipfel",
+        "height": 3905
+      }
+    ]
+  },
+  {
+    "id": "toedi",
+    "name": "Tödi",
+    "on": "auf dem Tödi",
+    "to": "Zum Tödi",
+    "stops": [
+      {
+        "name": "Linthal",
+        "height": 662
+      },
+      {
+        "name": "Fridolinshütte",
+        "at": "an der Fridolinshütte",
+        "height": 2111
+      },
+      {
+        "name": "Gipfel",
+        "height": 3612
+      }
+    ]
+  },
+  {
+    "id": "piz_bernina",
+    "name": "Piz Bernina",
+    "on": "auf dem Piz Bernina",
+    "to": "Zum Piz Bernina",
+    "stops": [
+      {
+        "name": "Pontresina",
+        "height": 1805
+      },
+      {
+        "name": "Bovalhütte",
+        "at": "an der Bovalhütte",
+        "height": 2494
+      },
+      {
+        "name": "Rifugio Marco e Rosa",
+        "at": "am Rifugio Marco e Rosa",
+        "height": 3609
+      },
+      {
+        "name": "Gipfel",
+        "height": 4048
+      }
+    ]
+  },
+  {
+    "id": "eiger",
+    "name": "Eiger",
+    "on": "auf dem Eiger",
+    "to": "Zum Eiger",
+    "stops": [
+      {
+        "name": "Grindelwald",
+        "height": 1034
+      },
+      {
+        "name": "Mittellegihütte",
+        "at": "an der Mittellegihütte",
+        "height": 3355
+      },
+      {
+        "name": "Gipfel",
+        "height": 3967
+      }
+    ]
+  },
+  {
+    "id": "matterhorn",
+    "name": "Matterhorn",
+    "on": "auf dem Matterhorn",
+    "to": "Zum Matterhorn",
+    "stops": [
+      {
+        "name": "Zermatt",
+        "height": 1608
+      },
+      {
+        "name": "Schwarzsee",
+        "at": "am Schwarzsee",
+        "height": 2552
+      },
+      {
+        "name": "Hörnlihütte",
+        "at": "an der Hörnlihütte",
+        "height": 3260
+      },
+      {
+        "name": "Gipfel",
+        "height": 4478
+      }
+    ]
+  },
+  {
+    "id": "dom",
+    "name": "Dom",
+    "on": "auf dem Dom",
+    "to": "Zum Dom",
+    "stops": [
+      {
+        "name": "Randa",
+        "height": 1406
+      },
+      {
+        "name": "Europahütte",
+        "at": "an der Europahütte",
+        "height": 2265
+      },
+      {
+        "name": "Domhütte",
+        "at": "an der Domhütte",
+        "height": 2940
+      },
+      {
+        "name": "Gipfel",
+        "height": 4546
+      }
+    ]
+  },
+  {
+    "id": "dufourspitze",
+    "name": "Dufourspitze",
+    "on": "auf der Dufourspitze",
+    "to": "Zur Dufourspitze",
+    "line": "Der höchste Berg der Schweiz.",
+    "stops": [
+      {
+        "name": "Zermatt",
+        "height": 1608
+      },
+      {
+        "name": "Monte-Rosa-Hütte",
+        "at": "an der Monte-Rosa-Hütte",
+        "height": 2883
+      },
+      {
+        "name": "Gipfel",
+        "height": 4634
+      }
+    ]
+  },
+  {
+    "id": "mont_blanc",
+    "name": "Mont Blanc",
+    "on": "auf dem Mont Blanc",
+    "to": "Zum Mont Blanc",
+    "line": "Der höchste Berg der Alpen.",
+    "stops": [
+      {
+        "name": "Les Houches",
+        "height": 1008
+      },
+      {
+        "name": "Nid d’Aigle",
+        "at": "am Nid d’Aigle",
+        "height": 2372
+      },
+      {
+        "name": "Refuge du Goûter",
+        "at": "am Refuge du Goûter",
+        "height": 3835
+      },
+      {
+        "name": "Gipfel",
+        "height": 4806
+      }
+    ]
+  },
+  {
+    "id": "aetna",
+    "name": "Ätna",
+    "on": "auf dem Ätna",
+    "to": "Zum Ätna",
+    "line": "Ein Vulkan auf Sizilien.",
+    "stops": [
+      {
+        "name": "Nicolosi",
+        "height": 705
+      },
+      {
+        "name": "Rifugio Sapienza",
+        "at": "am Rifugio Sapienza",
+        "height": 1910
+      },
+      {
+        "name": "Torre del Filosofo",
+        "at": "am Torre del Filosofo",
+        "height": 2920
+      },
+      {
+        "name": "Gipfel",
+        "height": 3403
+      }
+    ]
+  },
+  {
+    "id": "teide",
+    "name": "Teide",
+    "on": "auf dem Teide",
+    "to": "Zum Teide",
+    "line": "Der höchste Berg Spaniens.",
+    "stops": [
+      {
+        "name": "Vilaflor",
+        "height": 1414
+      },
+      {
+        "name": "Montaña Blanca",
+        "at": "an der Montaña Blanca",
+        "height": 2748
+      },
+      {
+        "name": "Gipfel",
+        "height": 3715
+      }
+    ]
+  },
+  {
+    "id": "fuji",
+    "name": "Fuji",
+    "on": "auf dem Fuji",
+    "to": "Zum Fuji",
+    "line": "Der höchste Berg Japans.",
+    "stops": [
+      {
+        "name": "Fujiyoshida",
+        "height": 809
+      },
+      {
+        "name": "Siebte Station",
+        "at": "an der siebten Station",
+        "height": 2700
+      },
+      {
+        "name": "Achte Station",
+        "at": "an der achten Station",
+        "height": 3100
+      },
+      {
+        "name": "Gipfel",
+        "height": 3776
+      }
+    ]
+  },
+  {
+    "id": "kilimandscharo",
+    "name": "Kilimandscharo",
+    "on": "auf dem Kilimandscharo",
+    "to": "Zum Kilimandscharo",
+    "line": "Der höchste Berg Afrikas.",
+    "stops": [
+      {
+        "name": "Marangu-Tor",
+        "at": "am Marangu-Tor",
+        "height": 1879
+      },
+      {
+        "name": "Mandara-Hütten",
+        "at": "an den Mandara-Hütten",
+        "height": 2720
+      },
+      {
+        "name": "Horombo-Hütten",
+        "at": "an den Horombo-Hütten",
+        "height": 3720
+      },
+      {
+        "name": "Kibo-Hütten",
+        "at": "an den Kibo-Hütten",
+        "height": 4720
+      },
+      {
+        "name": "Gipfel",
+        "height": 5895
+      }
+    ]
+  },
+  {
+    "id": "denali",
+    "name": "Denali",
+    "on": "auf dem Denali",
+    "to": "Zum Denali",
+    "line": "Der höchste Berg Nordamerikas.",
+    "stops": [
+      {
+        "name": "Basislager",
+        "at": "im Basislager",
+        "height": 2194
+      },
+      {
+        "name": "Lager 3",
+        "at": "in Lager 3",
+        "height": 4300
+      },
+      {
+        "name": "Hochlager",
+        "at": "im Hochlager",
+        "height": 5240
+      },
+      {
+        "name": "Gipfel",
+        "height": 6190
+      }
+    ]
+  },
+  {
+    "id": "aconcagua",
+    "name": "Aconcagua",
+    "on": "auf dem Aconcagua",
+    "to": "Zum Aconcagua",
+    "line": "Der höchste Berg Südamerikas.",
+    "stops": [
+      {
+        "name": "Puente del Inca",
+        "height": 2720
+      },
+      {
+        "name": "Confluencia",
+        "at": "in Confluencia",
+        "height": 3380
+      },
+      {
+        "name": "Plaza de Mulas",
+        "at": "auf der Plaza de Mulas",
+        "height": 4370
+      },
+      {
+        "name": "Nido de Cóndores",
+        "at": "am Nido de Cóndores",
+        "height": 5570
+      },
+      {
+        "name": "Gipfel",
+        "height": 6961
+      }
+    ]
+  },
+  {
+    "id": "k2",
+    "name": "K2",
+    "on": "auf dem K2",
+    "to": "Zum K2",
+    "line": "Der zweithöchste Berg der Welt.",
+    "stops": [
+      {
+        "name": "Basislager",
+        "at": "im Basislager",
+        "height": 4965
+      },
+      {
+        "name": "Gipfel",
+        "height": 8611
+      }
+    ]
+  },
+  {
+    "id": "mount_everest",
+    "name": "Mount Everest",
+    "on": "auf dem Mount Everest",
+    "to": "Zum Mount Everest",
+    "line": "Der höchste Berg der Welt.",
+    "stops": [
+      {
+        "name": "Lukla",
+        "height": 2860
+      },
+      {
+        "name": "Namche Bazar",
+        "at": "in Namche Bazar",
+        "height": 3440
+      },
+      {
+        "name": "Tengboche",
+        "at": "in Tengboche",
+        "height": 3867
+      },
+      {
+        "name": "Basislager",
+        "at": "im Basislager",
+        "height": 5364
+      },
+      {
+        "name": "Südsattel",
+        "at": "auf dem Südsattel",
+        "height": 7906
+      },
+      {
+        "name": "Gipfel",
+        "height": 8849
+      }
+    ]
+  }
+]
