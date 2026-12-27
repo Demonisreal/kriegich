@@ -1,0 +1,9 @@
+{
+  "fall": "bei Sturm hilft Trotzdem zeigen nicht",
+  "call": "pick",
+  "args": {
+    "only": ["Q1", "Q2", "Q3"],
+    "sky": {"rain": true, "max": 10, "gusts": 80}
+  },
+  "expect": { "cards": [], "rain_only": false }
+}

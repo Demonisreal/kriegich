@@ -1,0 +1,8 @@
+{
+  "fall": "Samstag trocken 6, Sonntag Regen 3",
+  "call": "best_day",
+  "args": {
+    "days": [["2026-12-25", {"rain": false, "max": 11}], ["2026-12-26", {"rain": false, "max": 11}], ["2026-12-27", {"rain": true, "max": 10}]]
+  },
+  "expect": "2026-12-26"
+}

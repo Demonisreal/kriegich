@@ -1,0 +1,9 @@
+{
+  "fall": "dann gilt 16:00, die Runde fällt weg",
+  "call": "pick",
+  "args": {
+    "only": ["Q4"],
+    "sunset": null
+  },
+  "expect": { "cards": [["Q4", 45, 31, null]], "rain_only": false }
+}

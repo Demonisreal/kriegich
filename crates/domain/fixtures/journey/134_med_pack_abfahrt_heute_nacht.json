@@ -1,0 +1,29 @@
+{
+  "fall": "die Nachtdosis von heute kommt mit",
+  "call": "med_pack",
+  "args": {
+    "now": "2026-12-27T12:00:00+01:00",
+    "today": "2026-12-27",
+    "start": "2026-12-28",
+    "end": "2026-12-28",
+    "spare": 0,
+    "leave_min": 15,
+    "med": {
+      "id": "Mittel A",
+      "start": "2026-12-01",
+      "per_intake": 1.0,
+      "slots": [
+        ["2026-12-01", [30]]
+      ],
+      "counts": [[1.0, "2026-12-27T09:00:00+01:00"]]
+    }
+  },
+  "expect": {
+    "pieces": 2,
+    "need": 2,
+    "times": 1,
+    "supply": {
+      "missing": [1.0, 0, 1, 0, false]
+    }
+  }
+}

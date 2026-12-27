@@ -1,0 +1,11 @@
+{
+  "fall": "0,2 Grad sind noch erlaubt",
+  "call": "streets",
+  "args": {
+    "file": "KRGWEGE\t1\t49.900000\t7.900000\t50.100000\t8.100000\n101:1:2:0\tresidential\tAhornweg\t50.000000,8.000000;50.000000,8.000600\n"
+  },
+  "expect": {
+    "area": [49.9, 7.9, 50.1, 8.1],
+    "segments": [["101:1:2:0", "Ahornweg", [[50.0, 8.0], [50.0, 8.0006]]]]
+  }
+}

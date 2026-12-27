@@ -1,0 +1,6 @@
+{
+  "fall": "keine Straßendatei",
+  "call": "walked",
+  "args": {"runs": [[[0, 0], [50, 0]]], "streets": []},
+  "expect": []
+}

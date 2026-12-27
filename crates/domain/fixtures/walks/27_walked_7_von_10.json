@@ -1,0 +1,6 @@
+{
+  "fall": "genau 70 % reichen",
+  "call": "walked",
+  "args": {"runs": [[[-1, 5], [32, 5]]], "streets": [{"key": "1:1:2:0", "line": [[0, 0], [45, 0]]}]},
+  "expect": ["1:1:2:0"]
+}

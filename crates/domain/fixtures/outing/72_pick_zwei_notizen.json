@@ -1,0 +1,9 @@
+{
+  "fall": "gemerkt und besucht zählen beide",
+  "call": "pick",
+  "args": {
+    "only": ["Q1", "Q2", "Q3"],
+    "notes": [{"spot": "Q1", "saved": true}, {"spot": "Q1", "visited": "2026-08-01"}]
+  },
+  "expect": { "cards": [["Q2", 10, 38, null], ["Q3", 50, 30, null], ["Q1", 60, 18, null]], "rain_only": false }
+}

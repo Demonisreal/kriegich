@@ -1,0 +1,9 @@
+{
+  "fall": "50 Grad nicht mehr",
+  "call": "walked",
+  "args": {
+    "runs": [[[-13.6, -46.0], [63.6, 46.0]]],
+    "streets": [{"key": "1:1:2:0", "line": [[0, 0], [50, 0]]}]
+  },
+  "expect": []
+}

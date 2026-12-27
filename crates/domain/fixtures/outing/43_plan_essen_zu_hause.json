@@ -1,0 +1,8 @@
+{
+  "fall": "ohne die 45 Minuten",
+  "call": "plan",
+  "args": {
+    "food": "home"
+  },
+  "expect": { "start": "2026-12-26T08:55:00+01:00", "breakfast": "2026-12-26T09:40:00+01:00", "leave": "2026-12-26T10:00:00+01:00", "back": "2026-12-26T12:30:00+01:00", "home": "2026-12-26T13:20:00+01:00", "loop_km": null, "loop_dark": false, "cut": false }
+}

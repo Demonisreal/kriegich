@@ -1,0 +1,26 @@
+{
+  "fall": "27. bis 29. März",
+  "call": "med_pack",
+  "args": {
+    "now": "2027-03-26T12:00:00+01:00",
+    "today": "2027-03-26",
+    "start": "2027-03-27",
+    "end": "2027-03-29",
+    "spare": 0,
+    "med": {
+      "id": "Mittel A",
+      "start": "2026-12-01",
+      "per_intake": 1.0,
+      "slots": [
+        ["2026-12-01", [480]]
+      ],
+      "counts": [[4.0, "2027-03-25T20:00:00+01:00"]]
+    }
+  },
+  "expect": {
+    "pieces": 3,
+    "need": 3,
+    "times": 1,
+    "supply": "enough"
+  }
+}

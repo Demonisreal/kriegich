@@ -1,0 +1,9 @@
+{
+  "fall": "echte Minuten über die fehlende Stunde",
+  "call": "plan",
+  "args": {
+    "at": "2026-03-29T03:30:00+02:00",
+    "sunset": null
+  },
+  "expect": { "start": "2026-03-29T00:25:00+01:00", "breakfast": "2026-03-29T01:10:00+01:00", "leave": "2026-03-29T01:30:00+01:00", "back": "2026-03-29T05:45:00+02:00", "home": "2026-03-29T06:35:00+02:00", "loop_km": null, "loop_dark": false, "cut": false }
+}

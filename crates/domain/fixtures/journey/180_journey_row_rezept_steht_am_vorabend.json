@@ -1,0 +1,16 @@
+{
+  "fall": "am Vorabend, die Aufgabe ist noch offen",
+  "call": "journey_row",
+  "args": {
+    "now": "2026-12-27T17:00:00+01:00",
+    "start": "2026-12-28",
+    "open": false,
+    "supplies": ["missing_ordered"],
+    "leave_min": 615
+  },
+  "expect": {
+    "days": 1,
+    "pack": false,
+    "meds": "Short"
+  }
+}

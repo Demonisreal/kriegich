@@ -1,0 +1,6 @@
+{
+  "fall": "ein Punkt ist keine Linie",
+  "call": "runs",
+  "args": {"fixes": [[0, 0, 0, 5]]},
+  "expect": []
+}

@@ -1,0 +1,8 @@
+{
+  "fall": "samstags erst ab 13 Uhr",
+  "call": "arrive",
+  "args": {
+    "only": ["Q8"]
+  },
+  "expect": [["Q8", "2026-12-26T13:00:00+01:00"]]
+}

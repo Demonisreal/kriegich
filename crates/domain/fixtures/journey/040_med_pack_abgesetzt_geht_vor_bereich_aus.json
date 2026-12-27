@@ -1,0 +1,22 @@
+{
+  "fall": "auch dann kein Satz",
+  "call": "med_pack",
+  "args": {
+    "now": "2026-12-22T12:00:00+01:00",
+    "today": "2026-12-22",
+    "start": "2026-12-28",
+    "end": "2027-01-02",
+    "spare": 2,
+    "switches": [],
+    "med": {
+      "id": "Mittel A",
+      "start": "2026-12-01",
+      "per_intake": 1.0,
+      "slots": [
+        ["2026-12-01", [480]]
+      ],
+      "deleted_day": "2026-12-20"
+    }
+  },
+  "expect": null
+}

@@ -1,0 +1,20 @@
+1	2026-12-20	© OpenStreetMap-Mitwirkende, ODbL 1.0, https://opendatacommons.org/licenses/odbl/
+Q1	Edersee	see	51.18	8.97	3	See in Hessen				Edersee		DE
+Q2	Karlsaue	park	51.303	9.5	2	Park in Hessen	frei			Karlsaue		DE
+Q3	Burg Hanstein	burg	51.34	9.93	2	Burg in Thüringen			https://example.org/hanstein	Burg Hanstein		DE
+Q4	Tierpark Sababurg	tiere	51.54	9.53	2	Tierpark in Hessen	kostet	0101-1231:1234567:0900-1600			Tiergartenrunde|4.5	DE
+Q5	Museum am Markt	museum	51.31	9.49	1	Museum in Hessen	kostet	0101-1231:234567:1000-1700				DE
+Q6	Schloss Friedrichstein (Bad Wildungen)	schloss	51.12	9.13	1	Schloss in Hessen		0401-1031:34567:1000-1300;0401-1031:34567:1400-1700				DE
+Q7	Tropfsteinhöhle	hoehle	51.4	9.8	1	Höhle in Hessen		?				DE
+Q8	Aquarium	tierhaus	51.32	9.47	1	Aquarium in Hessen	kostet	1101-0331:67:1300-1800;0401-1031:1234567:0900-1800				DE
+Q9	Bilsteinturm	turm	51.25	9.75	1	Turm in Hessen					Turmrunde|3.0;Große Runde|9.5	DE
+Q10	Maschsee	see	52.35	9.74	2	See in Niedersachsen	frei			Maschsee		DE
+Q11	Burg im Wald	burg	49.05	7.6	2	Burg im Elsass	kostet	0401-1031:1234567:1000-1800				FR
+Q12	See in der Heide	see	52.928	9.73	3	See in Niedersachsen	frei					DE
+Q13	Stadtpark	park	52.38	9.74	2	Park in Niedersachsen	frei					DE
+Q14	Wildpark	tiere	52.35	9.65	2	Tierpark in Niedersachsen						DE
+Q15	Heimatmuseum	museum	52.36	9.72	1	Museum in Niedersachsen	frei	0101-1231:7:1400-1700				DE
+Q16	Stadtmuseum	museum	52.37	9.72	1	Museum in Niedersachsen	kostet					DE
+Q17	Technikmuseum	museum	52.37	9.74	1	Museum in Niedersachsen	kostet					DE
+Q18	Fahrradmuseum	museum	52.38	9.73	1	Museum in Niedersachsen	kostet					DE
+Q19	Gipshöhle	hoehle	52.2	9.5	1	Höhle in Niedersachsen	kostet					DE

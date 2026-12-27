@@ -1,0 +1,8 @@
+{
+  "fall": "der frühere Tag",
+  "call": "best_day",
+  "args": {
+    "days": [["2026-12-27", {"rain": false, "max": 11}], ["2026-12-26", {"rain": false, "max": 11}]]
+  },
+  "expect": "2026-12-26"
+}

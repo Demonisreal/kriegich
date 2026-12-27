@@ -1,0 +1,12 @@
+{
+  "fall": "auf beiden Seiten noch gedeckt",
+  "call": "walked",
+  "args": {
+    "runs": [[[-1, 19], [51, 19]]],
+    "streets": [
+      {"key": "1:1:2:0", "line": [[0, 0], [50, 0]]},
+      {"key": "2:3:4:0", "line": [[0, 38], [50, 38]]}
+    ]
+  },
+  "expect": ["1:1:2:0", "2:3:4:0"]
+}

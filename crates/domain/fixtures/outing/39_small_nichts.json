@@ -1,0 +1,9 @@
+{
+  "fall": "montags bei Regen bleibt die Runde ab der Haustür",
+  "call": "small",
+  "args": {
+    "day": "2026-12-28",
+    "sky": {"rain": true, "max": 10}
+  },
+  "expect": null
+}

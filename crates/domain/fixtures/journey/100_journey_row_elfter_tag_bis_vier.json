@@ -1,0 +1,12 @@
+{
+  "fall": "03:59 am 18.12. zählt zum 17.12.",
+  "call": "journey_row",
+  "args": {
+    "now": "2026-12-18T03:59:00+01:00",
+    "start": "2026-12-28",
+    "open": false,
+    "supplies": ["missing"],
+    "leave_min": 615
+  },
+  "expect": null
+}

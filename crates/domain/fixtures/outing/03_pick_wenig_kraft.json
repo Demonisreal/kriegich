@@ -1,0 +1,8 @@
+{
+  "fall": "bis 25 Minuten",
+  "call": "pick",
+  "args": {
+    "energy": 1
+  },
+  "expect": { "cards": [["Q2", 10, 38, null], ["Q5", 10, 18, null], ["Q8", 15, 17, null]], "rain_only": false }
+}

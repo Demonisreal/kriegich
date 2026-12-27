@@ -1,0 +1,9 @@
+{
+  "fall": "ab dem zweiten Tag minus 20",
+  "call": "pick",
+  "args": {
+    "only": ["Q1", "Q2", "Q3"],
+    "notes": [{"spot": "Q1", "shown": "2026-12-23"}]
+  },
+  "expect": { "cards": [["Q2", 10, 38, null], ["Q3", 50, 30, null], ["Q1", 60, 28, null]], "rain_only": false }
+}

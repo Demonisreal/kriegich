@@ -1,0 +1,9 @@
+{
+  "fall": "Edersee liegt bei 60 Minuten und fällt weg",
+  "call": "pick",
+  "args": {
+    "only": ["Q1", "Q2", "Q3"],
+    "energy": 2
+  },
+  "expect": { "cards": [["Q2", 10, 38, null], ["Q3", 50, 30, null]], "rain_only": false }
+}

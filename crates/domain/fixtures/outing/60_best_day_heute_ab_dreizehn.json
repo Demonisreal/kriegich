@@ -1,0 +1,9 @@
+{
+  "fall": "ab 13:00 nicht mehr",
+  "call": "best_day",
+  "args": {
+    "now": "2026-12-26T13:00:00+01:00",
+    "days": [["2026-12-26", {"rain": false, "max": 11}], ["2026-12-27", {"rain": true, "max": 10}]]
+  },
+  "expect": "2026-12-27"
+}

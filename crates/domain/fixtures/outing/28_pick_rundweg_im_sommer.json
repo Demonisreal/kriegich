@@ -1,0 +1,11 @@
+{
+  "fall": "bei langem Licht zählt auch der Tierpark",
+  "call": "pick",
+  "args": {
+    "day": "2026-06-20",
+    "now": "2026-06-01T18:00:00+02:00",
+    "sunset": "2026-06-20T21:35:00+02:00",
+    "wish": "loop"
+  },
+  "expect": { "cards": [["Q4", 45, 36, "Tiergartenrunde"], ["Q9", 35, 18, "Große Runde"]], "rain_only": false }
+}

@@ -1,0 +1,10 @@
+{
+  "fall": "getippte Fahrt gilt vor der Kraft",
+  "call": "pick",
+  "args": {
+    "only": ["Q1", "Q2", "Q3"],
+    "energy": 1,
+    "max_drive": 90
+  },
+  "expect": { "cards": [["Q1", 60, 48, null], ["Q2", 10, 38, null], ["Q3", 50, 30, null]], "rain_only": false }
+}

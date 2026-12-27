@@ -1,0 +1,8 @@
+{
+  "fall": "Schloss im Dezember zu",
+  "call": "pick",
+  "args": {
+    "only": ["Q6"]
+  },
+  "expect": { "cards": [], "rain_only": false }
+}

@@ -1,0 +1,9 @@
+{
+  "fall": "12:59 zählt heute noch",
+  "call": "best_day",
+  "args": {
+    "now": "2026-12-26T12:59:00+01:00",
+    "days": [["2026-12-26", {"rain": false, "max": 11}], ["2026-12-27", {"rain": false, "max": 11}]]
+  },
+  "expect": "2026-12-26"
+}

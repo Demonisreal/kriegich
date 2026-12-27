@@ -1,0 +1,12 @@
+{
+  "fall": "ab 15:00 passt eine Stunde noch vor 17 Uhr",
+  "call": "small",
+  "args": {
+    "day": "2026-12-27",
+    "sunset": "2026-12-27T16:20:00+01:00",
+    "start": [52.37, 9.73],
+    "only": ["Q15"],
+    "now": "2026-12-27T13:30:00+01:00"
+  },
+  "expect": { "id": "Q15", "arrive": "2026-12-27T15:00:00+01:00", "stay": 60, "total": 80 }
+}

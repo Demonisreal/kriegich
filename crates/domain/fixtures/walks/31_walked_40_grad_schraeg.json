@@ -1,0 +1,9 @@
+{
+  "fall": "40 Grad Abweichung zählen, das Stück liegt ganz unter 20 m",
+  "call": "walked",
+  "args": {
+    "runs": [[[-21.0, -38.6], [71.0, 38.6]]],
+    "streets": [{"key": "1:1:2:0", "line": [[0, 0], [50, 0]]}]
+  },
+  "expect": ["1:1:2:0"]
+}

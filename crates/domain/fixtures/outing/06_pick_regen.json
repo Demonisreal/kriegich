@@ -1,0 +1,8 @@
+{
+  "fall": "nur drinnen",
+  "call": "pick",
+  "args": {
+    "sky": {"rain": true, "max": 10}
+  },
+  "expect": { "cards": [["Q5", 10, 18, null], ["Q8", 15, 17, null], ["Q7", 40, 12, null]], "rain_only": false }
+}

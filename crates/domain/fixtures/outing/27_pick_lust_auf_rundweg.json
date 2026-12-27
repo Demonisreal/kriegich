@@ -1,0 +1,8 @@
+{
+  "fall": "um den Tierpark wird es im Dezember zu früh dunkel",
+  "call": "pick",
+  "args": {
+    "wish": "loop"
+  },
+  "expect": { "cards": [["Q9", 35, 18, "Große Runde"]], "rain_only": false }
+}

@@ -1,0 +1,9 @@
+{
+  "fall": "alles Passende liegt draußen",
+  "call": "pick",
+  "args": {
+    "only": ["Q1", "Q2", "Q3"],
+    "sky": {"rain": true, "max": 10}
+  },
+  "expect": { "cards": [], "rain_only": true }
+}

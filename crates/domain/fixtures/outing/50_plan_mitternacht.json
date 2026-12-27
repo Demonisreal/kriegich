@@ -1,0 +1,12 @@
+{
+  "fall": "zurück im neuen Jahr",
+  "call": "plan",
+  "args": {
+    "at": "2026-12-31T22:30:00+01:00",
+    "stay": 60,
+    "food": "home",
+    "sunset": null,
+    "indoors": true
+  },
+  "expect": { "start": "2026-12-31T20:25:00+01:00", "breakfast": "2026-12-31T21:10:00+01:00", "leave": "2026-12-31T21:30:00+01:00", "back": "2026-12-31T23:30:00+01:00", "home": "2027-01-01T00:20:00+01:00", "loop_km": null, "loop_dark": false, "cut": false }
+}

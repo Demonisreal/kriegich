@@ -1,0 +1,11 @@
+{
+  "fall": "11,1 Cent je km sind 18 statt 19 €",
+  "call": "pick",
+  "args": {
+    "start": [52.37, 9.73],
+    "cost": 1,
+    "cents_per_km": 11.1,
+    "only": ["Q12"]
+  },
+  "expect": { "cards": [["Q12", 90, 24, null]], "rain_only": false }
+}

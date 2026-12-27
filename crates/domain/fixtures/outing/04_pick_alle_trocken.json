@@ -1,0 +1,8 @@
+{
+  "fall": "Reihenfolge der ganzen Datei",
+  "call": "pick",
+  "args": {
+    "sky": {"rain": false, "max": 11}
+  },
+  "expect": { "cards": [["Q1", 60, 48, null], ["Q2", 10, 38, null], ["Q4", 45, 31, null], ["Q3", 50, 30, null], ["Q5", 10, 18, null], ["Q9", 35, 18, "Große Runde"], ["Q8", 15, 17, null], ["Q7", 40, 12, null]], "rain_only": false }
+}

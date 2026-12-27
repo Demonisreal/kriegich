@@ -1,0 +1,9 @@
+{
+  "fall": "ohne Wahrscheinlichkeit gilt der Wettercode 61",
+  "call": "pick",
+  "args": {
+    "only": ["Q3", "Q5"],
+    "sky": {"rain": null, "code": 61}
+  },
+  "expect": { "cards": [["Q5", 10, 18, null]], "rain_only": false }
+}

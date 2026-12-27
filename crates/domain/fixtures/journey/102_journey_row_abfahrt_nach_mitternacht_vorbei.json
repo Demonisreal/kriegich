@@ -1,0 +1,12 @@
+{
+  "fall": "00:30",
+  "call": "journey_row",
+  "args": {
+    "now": "2026-12-28T00:30:00+01:00",
+    "start": "2026-12-28",
+    "open": true,
+    "supplies": ["enough"],
+    "leave_min": 30
+  },
+  "expect": null
+}

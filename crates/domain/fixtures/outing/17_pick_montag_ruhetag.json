@@ -1,0 +1,9 @@
+{
+  "fall": "Museum montags zu",
+  "call": "pick",
+  "args": {
+    "day": "2026-12-28",
+    "only": ["Q5", "Q7"]
+  },
+  "expect": { "cards": [["Q7", 40, 12, null]], "rain_only": false }
+}

@@ -1,0 +1,9 @@
+{
+  "fall": "Wunsch und Kraft der großen Fassung zählen nicht",
+  "call": "small",
+  "args": {
+    "wish": "cave",
+    "energy": 3
+  },
+  "expect": { "id": "Q2", "arrive": "2026-12-26T14:00:00+01:00", "stay": 60, "total": 80 }
+}

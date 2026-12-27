@@ -1,0 +1,8 @@
+{
+  "fall": "der letzte Samstag zählt nicht mehr",
+  "call": "best_day",
+  "args": {
+    "days": [["2026-12-19", {"rain": false, "max": 11}], ["2026-12-27", {"rain": true, "max": 10}]]
+  },
+  "expect": "2026-12-27"
+}

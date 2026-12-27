@@ -1,0 +1,16 @@
+{
+  "fall": "Vorabend ist Silvester",
+  "call": "journey_row",
+  "args": {
+    "now": "2026-12-31T17:00:00+01:00",
+    "start": "2027-01-01",
+    "open": true,
+    "supplies": ["no_times"],
+    "leave_min": 615
+  },
+  "expect": {
+    "days": 1,
+    "pack": true,
+    "meds": "Times"
+  }
+}

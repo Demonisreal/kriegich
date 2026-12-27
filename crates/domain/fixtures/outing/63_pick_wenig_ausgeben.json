@@ -1,0 +1,10 @@
+{
+  "fall": "Tierpark ohne Angabe bleibt, die Fahrt zählt in Euro",
+  "call": "pick",
+  "args": {
+    "start": [52.37, 9.73],
+    "cost": 1,
+    "only": ["Q12", "Q13", "Q14"]
+  },
+  "expect": { "cards": [["Q13", 10, 38, null], ["Q14", 20, 34, null], ["Q12", 90, 23, null]], "rain_only": false }
+}

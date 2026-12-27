@@ -1,0 +1,6 @@
+{
+  "fall": "bei Wärme immer eine Schicht",
+  "call": "cloth_count",
+  "args": ["2027-07-01", "2027-07-05", "Warm"],
+  "expect": [6, 5, 2, 1, false]
+}

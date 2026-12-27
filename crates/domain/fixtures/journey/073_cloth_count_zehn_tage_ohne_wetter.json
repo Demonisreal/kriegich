@@ -1,0 +1,6 @@
+{
+  "fall": "10 Tage, Wetter leer",
+  "call": "cloth_count",
+  "args": ["2026-12-28", "2027-01-06", null],
+  "expect": [8, 7, 3, 2, true]
+}

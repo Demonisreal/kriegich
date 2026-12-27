@@ -1,0 +1,10 @@
+{
+  "fall": "47 bestätigte Minuten statt 60 geschätzter",
+  "call": "pick",
+  "args": {
+    "only": ["Q1", "Q2", "Q3"],
+    "energy": 2,
+    "notes": [{"spot": "Q1", "own_drive": 47}]
+  },
+  "expect": { "cards": [["Q1", 47, 51, null], ["Q2", 10, 38, null], ["Q3", 50, 30, null]], "rain_only": false }
+}

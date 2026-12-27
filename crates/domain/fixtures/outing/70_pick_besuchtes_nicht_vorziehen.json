@@ -1,0 +1,12 @@
+{
+  "fall": "die zweite Burg steht vor dem besuchten Museum",
+  "call": "pick",
+  "args": {
+    "day": "2026-05-06",
+    "now": "2026-05-01T18:00:00+02:00",
+    "sunset": "2026-05-06T20:50:00+02:00",
+    "only": ["Q3", "Q5", "Q6"],
+    "notes": [{"spot": "Q5", "visited": "2026-04-01"}]
+  },
+  "expect": { "cards": [["Q3", 50, 30, null], ["Q6", 55, 9, null], ["Q5", 10, -42, null]], "rain_only": false }
+}

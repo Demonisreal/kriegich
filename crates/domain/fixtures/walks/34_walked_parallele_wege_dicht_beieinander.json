@@ -1,0 +1,12 @@
+{
+  "fall": "Gehweg und Straße mit 15 m Abstand gelten beide",
+  "call": "walked",
+  "args": {
+    "runs": [[[-1, 7], [51, 7]]],
+    "streets": [
+      {"key": "1:1:2:0", "line": [[0, 0], [50, 0]]},
+      {"key": "2:3:4:0", "line": [[0, 15], [50, 15]]}
+    ]
+  },
+  "expect": ["1:1:2:0", "2:3:4:0"]
+}

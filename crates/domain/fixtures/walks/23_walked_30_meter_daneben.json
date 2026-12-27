@@ -1,0 +1,9 @@
+{
+  "fall": "ganze Länge, 30 m daneben",
+  "call": "walked",
+  "args": {
+    "runs": [[[-1, 30], [51, 30]]],
+    "streets": [{"key": "1:1:2:0", "line": [[0, 0], [50, 0]]}]
+  },
+  "expect": []
+}

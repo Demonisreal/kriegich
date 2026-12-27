@@ -1,0 +1,8 @@
+{
+  "fall": "kein Ziel in der Nähe",
+  "call": "pick",
+  "args": {
+    "only": ["Q10"]
+  },
+  "expect": { "cards": [], "rain_only": false }
+}

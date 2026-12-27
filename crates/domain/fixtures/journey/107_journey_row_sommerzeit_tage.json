@@ -1,0 +1,15 @@
+{
+  "fall": "zehn Tage über die Umstellung",
+  "call": "journey_row",
+  "args": {
+    "now": "2027-03-20T04:00:00+01:00",
+    "start": "2027-03-30",
+    "open": false,
+    "supplies": ["missing"]
+  },
+  "expect": {
+    "days": 10,
+    "pack": false,
+    "meds": "Short"
+  }
+}

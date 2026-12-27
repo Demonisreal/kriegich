@@ -1,0 +1,11 @@
+{
+  "fall": "unter 0 Punkten wird trotzdem gemischt",
+  "call": "pick",
+  "args": {
+    "start": [52.37, 9.73],
+    "cost": 1,
+    "only": ["Q16", "Q17", "Q18", "Q19"],
+    "sky": {"rain": true, "max": 10}
+  },
+  "expect": { "cards": [["Q16", 10, -2, null], ["Q19", 40, -16, null], ["Q17", 10, -2, null], ["Q18", 10, -2, null]], "rain_only": false }
+}

@@ -1,0 +1,8 @@
+{
+  "fall": "erst morgen anzukommen zählt nicht",
+  "call": "pick",
+  "args": {
+    "now": "2026-12-26T23:00:00+01:00"
+  },
+  "expect": { "cards": [], "rain_only": false }
+}

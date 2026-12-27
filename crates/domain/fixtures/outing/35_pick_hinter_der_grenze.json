@@ -1,0 +1,12 @@
+{
+  "fall": "46,7 km, im Elsass",
+  "call": "pick",
+  "args": {
+    "start": [49.2, 7.0],
+    "day": "2026-07-14",
+    "now": "2026-07-01T18:00:00+02:00",
+    "sunset": "2026-07-14T21:30:00+02:00",
+    "only": ["Q11"]
+  },
+  "expect": { "cards": [["Q11", 70, 26, null]], "rain_only": false }
+}

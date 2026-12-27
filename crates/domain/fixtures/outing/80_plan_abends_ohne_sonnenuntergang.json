@@ -1,0 +1,9 @@
+{
+  "fall": "draußen ist dann schon Schluss",
+  "call": "plan",
+  "args": {
+    "at": "2026-12-26T22:30:00+01:00",
+    "sunset": null
+  },
+  "expect": { "start": "2026-12-26T20:25:00+01:00", "breakfast": "2026-12-26T21:10:00+01:00", "leave": "2026-12-26T21:30:00+01:00", "back": "2026-12-26T22:30:00+01:00", "home": "2026-12-26T23:20:00+01:00", "loop_km": null, "loop_dark": false, "cut": true }
+}

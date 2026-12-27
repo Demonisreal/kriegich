@@ -1,0 +1,26 @@
+{
+  "fall": "ab dem Reisetag zählt sie nicht mehr",
+  "call": "med_pack",
+  "args": {
+    "now": "2026-12-22T12:00:00+01:00",
+    "today": "2026-12-22",
+    "start": "2026-12-21",
+    "end": "2027-01-02",
+    "spare": 2,
+    "own": 5,
+    "as_needed": true,
+    "med": {
+      "id": "Mittel A",
+      "start": "2026-12-01",
+      "per_intake": 1.0,
+      "slots": [],
+      "counts": [[4.0, "2026-12-21T20:00:00+01:00"]]
+    }
+  },
+  "expect": {
+    "pieces": null,
+    "need": null,
+    "times": 0,
+    "supply": "as_needed"
+  }
+}

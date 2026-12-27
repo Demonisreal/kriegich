@@ -1,0 +1,9 @@
+{
+  "fall": "60 km/h Böen, auch mit Trotzdem zeigen nichts draußen",
+  "call": "pick",
+  "args": {
+    "sky": {"rain": false, "max": 11, "gusts": 60},
+    "in_rain": true
+  },
+  "expect": { "cards": [["Q5", 10, 18, null], ["Q8", 15, 17, null], ["Q7", 40, 12, null]], "rain_only": false }
+}

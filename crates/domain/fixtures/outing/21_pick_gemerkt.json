@@ -1,0 +1,9 @@
+{
+  "fall": "gemerkt plus 30",
+  "call": "pick",
+  "args": {
+    "only": ["Q2", "Q7"],
+    "notes": [{"spot": "Q7", "saved": true}]
+  },
+  "expect": { "cards": [["Q7", 40, 42, null], ["Q2", 10, 38, null]], "rain_only": false }
+}

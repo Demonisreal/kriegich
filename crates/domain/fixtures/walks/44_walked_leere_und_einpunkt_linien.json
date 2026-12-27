@@ -1,0 +1,6 @@
+{
+  "fall": "Linien ohne Kante decken nichts",
+  "call": "walked",
+  "args": {"runs": [[], [[25, 0]]], "streets": [{"key": "1:1:2:0", "line": [[0, 0], [50, 0]]}]},
+  "expect": []
+}

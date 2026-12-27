@@ -1,0 +1,11 @@
+{
+  "fall": "Museum sonntags von 14 bis 17 Uhr",
+  "call": "arrive",
+  "args": {
+    "day": "2026-12-27",
+    "sunset": "2026-12-27T16:20:00+01:00",
+    "start": [52.37, 9.73],
+    "only": ["Q15"]
+  },
+  "expect": [["Q15", "2026-12-27T14:00:00+01:00"]]
+}

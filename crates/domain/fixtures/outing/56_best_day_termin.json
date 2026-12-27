@@ -1,0 +1,9 @@
+{
+  "fall": "Termin kostet zwei Punkte, Montag 5 vor Samstag 4",
+  "call": "best_day",
+  "args": {
+    "days": [["2026-12-26", {"rain": false, "max": 11}], ["2026-12-28", {"rain": false, "max": 11}]],
+    "events": [["2026-12-26T16:59:00+01:00", "2026-12-26T18:00:00+01:00"]]
+  },
+  "expect": "2026-12-28"
+}

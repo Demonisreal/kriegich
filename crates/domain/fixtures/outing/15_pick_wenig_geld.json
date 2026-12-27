@@ -1,0 +1,9 @@
+{
+  "fall": "Fahrt in Euro und 20 für den Eintritt gehen ab",
+  "call": "pick",
+  "args": {
+    "cost": 1,
+    "only": ["Q4", "Q5"]
+  },
+  "expect": { "cards": [["Q4", 45, 3, null], ["Q5", 10, -2, null]], "rain_only": false }
+}

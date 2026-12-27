@@ -1,0 +1,28 @@
+{
+  "fall": "nur die Zeit um 20 Uhr liegt danach: 28 − 12 = 16",
+  "call": "med_pack",
+  "args": {
+    "now": "2026-12-22T12:00:00+01:00",
+    "today": "2026-12-22",
+    "start": "2026-12-28",
+    "end": "2027-01-02",
+    "spare": 2,
+    "med": {
+      "id": "Mittel A",
+      "start": "2026-12-01",
+      "per_intake": 1.0,
+      "slots": [
+        ["2026-12-01", [480, 1200]]
+      ],
+      "counts": [[28.0, "2026-12-21T12:00:00+01:00"]]
+    }
+  },
+  "expect": {
+    "pieces": 16,
+    "need": 16,
+    "times": 2,
+    "supply": {
+      "recount": 1
+    }
+  }
+}

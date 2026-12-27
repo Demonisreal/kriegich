@@ -1,0 +1,10 @@
+{
+  "fall": "bei nichts fällt er weg",
+  "call": "pick",
+  "args": {
+    "start": [52.37, 9.73],
+    "cost": 0,
+    "only": ["Q13", "Q14"]
+  },
+  "expect": { "cards": [["Q13", 10, 38, null]], "rain_only": false }
+}

@@ -1,0 +1,8 @@
+{
+  "fall": "NaN im Kopf",
+  "call": "streets",
+  "args": {
+    "file": "KRGWEGE\t1\tNaN\t8.000000\t50.001000\t8.001000\n101:1:2:0\tresidential\tAhornweg\t50.000000,8.000000;50.000000,8.000600\n"
+  },
+  "expect": null
+}

@@ -1,0 +1,6 @@
+{
+  "fall": "1 Tag, mild",
+  "call": "cloth_count",
+  "args": ["2026-12-28", "2026-12-28", "Mild"],
+  "expect": [2, 1, 1, 1, false]
+}

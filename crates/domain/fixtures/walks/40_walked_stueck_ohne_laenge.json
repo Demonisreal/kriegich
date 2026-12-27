@@ -1,0 +1,6 @@
+{
+  "fall": "zweimal derselbe Punkt hat keine Richtung",
+  "call": "walked",
+  "args": {"runs": [[[-10, 0], [40, 0]]], "streets": [{"key": "7:1:2:0", "line": [[3, 0], [3, 0]]}]},
+  "expect": []
+}

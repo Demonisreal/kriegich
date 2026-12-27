@@ -1,0 +1,8 @@
+{
+  "fall": "6 km sind 120 Minuten, Schluss 15:15",
+  "call": "plan",
+  "args": {
+    "loop_km": 6
+  },
+  "expect": { "start": "2026-12-26T08:55:00+01:00", "breakfast": "2026-12-26T09:40:00+01:00", "leave": "2026-12-26T10:00:00+01:00", "back": "2026-12-26T15:15:00+01:00", "home": "2026-12-26T16:05:00+01:00", "loop_km": 6.0, "loop_dark": false, "cut": false }
+}

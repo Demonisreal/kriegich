@@ -1,0 +1,30 @@
+{
+  "fall": "los um 00:15, die Einnahme um 00:30 kommt mit: 6 − 5 = 1",
+  "call": "med_pack",
+  "args": {
+    "now": "2026-12-22T12:00:00+01:00",
+    "today": "2026-12-22",
+    "start": "2026-12-28",
+    "end": "2026-12-28",
+    "spare": 0,
+    "leave_min": 15,
+    "med": {
+      "id": "Mittel A",
+      "start": "2026-12-01",
+      "per_intake": 1.0,
+      "slots": [
+        ["2026-12-01", [30]]
+      ],
+      "intakes": [["2026-12-21", 30, 1.0, "2026-12-21T23:50:00+01:00"]],
+      "counts": [[7.0, "2026-12-21T20:00:00+01:00"]]
+    }
+  },
+  "expect": {
+    "pieces": 2,
+    "need": 2,
+    "times": 1,
+    "supply": {
+      "missing": [1.0, 0, 1, 0, false]
+    }
+  }
+}

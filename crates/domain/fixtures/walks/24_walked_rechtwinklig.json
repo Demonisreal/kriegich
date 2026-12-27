@@ -1,0 +1,9 @@
+{
+  "fall": "nur gekreuzt",
+  "call": "walked",
+  "args": {
+    "runs": [[[25, -50], [25, 50]]],
+    "streets": [{"key": "1:1:2:0", "line": [[0, 0], [50, 0]]}]
+  },
+  "expect": []
+}

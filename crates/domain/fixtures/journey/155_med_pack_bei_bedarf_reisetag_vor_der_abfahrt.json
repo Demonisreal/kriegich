@@ -1,0 +1,29 @@
+{
+  "fall": "08:00, los um 10:15",
+  "call": "med_pack",
+  "args": {
+    "now": "2026-12-28T08:00:00+01:00",
+    "today": "2026-12-28",
+    "start": "2026-12-28",
+    "end": "2027-01-02",
+    "spare": 2,
+    "own": 5,
+    "as_needed": true,
+    "leave_min": 615,
+    "med": {
+      "id": "Mittel A",
+      "start": "2026-12-01",
+      "per_intake": 1.0,
+      "slots": [],
+      "counts": [[2.0, "2026-12-27T19:00:00+01:00"]]
+    }
+  },
+  "expect": {
+    "pieces": 5,
+    "need": null,
+    "times": 0,
+    "supply": {
+      "missing": [2.0, 0, 3, 0, false]
+    }
+  }
+}

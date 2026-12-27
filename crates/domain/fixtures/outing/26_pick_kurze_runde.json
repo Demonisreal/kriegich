@@ -1,0 +1,9 @@
+{
+  "fall": "mit etwas Kraft nur bis 8 km",
+  "call": "pick",
+  "args": {
+    "only": ["Q9"],
+    "energy": 2
+  },
+  "expect": { "cards": [["Q9", 35, 18, "Turmrunde"]], "rain_only": false }
+}

@@ -1,0 +1,11 @@
+{
+  "fall": "Burg und Schloss gehören zusammen",
+  "call": "pick",
+  "args": {
+    "day": "2026-05-06",
+    "now": "2026-05-01T18:00:00+02:00",
+    "sunset": "2026-05-06T20:50:00+02:00",
+    "wish": "castle"
+  },
+  "expect": { "cards": [["Q3", 50, 30, null], ["Q6", 55, 9, null]], "rain_only": false }
+}

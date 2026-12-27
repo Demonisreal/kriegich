@@ -1,0 +1,6 @@
+{
+  "fall": "ohne Wege steht nichts da",
+  "call": "first_days",
+  "args": {"walks": [], "streets": [{"key": "1:1:2:0", "line": [[0, 0], [50, 0]]}]},
+  "expect": []
+}

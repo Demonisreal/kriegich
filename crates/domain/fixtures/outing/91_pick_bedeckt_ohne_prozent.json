@@ -1,0 +1,9 @@
+{
+  "fall": "Wettercode 3 ist nicht nass",
+  "call": "pick",
+  "args": {
+    "only": ["Q3", "Q5"],
+    "sky": {"rain": null, "code": 3}
+  },
+  "expect": { "cards": [["Q3", 50, 30, null], ["Q5", 10, 18, null]], "rain_only": false }
+}

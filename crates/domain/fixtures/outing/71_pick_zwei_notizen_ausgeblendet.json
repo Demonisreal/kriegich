@@ -1,0 +1,9 @@
+{
+  "fall": "ausgeblendet bleibt ausgeblendet",
+  "call": "pick",
+  "args": {
+    "only": ["Q1", "Q2", "Q3"],
+    "notes": [{"spot": "Q2", "hidden": true}, {"spot": "Q2", "saved": true}]
+  },
+  "expect": { "cards": [["Q1", 60, 48, null], ["Q3", 50, 30, null]], "rain_only": false }
+}

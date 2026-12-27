@@ -1,0 +1,8 @@
+{
+  "fall": "freier Eintritt oder draußen ohne Angabe",
+  "call": "pick",
+  "args": {
+    "cost": 0
+  },
+  "expect": { "cards": [["Q2", 10, 38, null], ["Q1", 60, 36, null], ["Q3", 50, 21, null], ["Q9", 35, 12, "Große Runde"]], "rain_only": false }
+}

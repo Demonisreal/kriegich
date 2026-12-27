@@ -1,0 +1,11 @@
+[package]
+name = "wege"
+version = "0.1.0"
+edition = "2024"
+
+# eigenes Projekt, nicht Teil des Workspace der App
+[workspace]
+
+[dependencies]
+domain = { path = "../../crates/domain" }
+osmpbf = "0.3.8"

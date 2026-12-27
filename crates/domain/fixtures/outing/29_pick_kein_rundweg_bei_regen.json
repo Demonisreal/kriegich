@@ -1,0 +1,9 @@
+{
+  "fall": "mit Regen keine Runde",
+  "call": "pick",
+  "args": {
+    "wish": "loop",
+    "sky": {"rain": true, "max": 10}
+  },
+  "expect": { "cards": [], "rain_only": true }
+}

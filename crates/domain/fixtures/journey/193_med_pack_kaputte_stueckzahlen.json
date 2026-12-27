@@ -1,0 +1,25 @@
+{
+  "fall": "eine 0 in der Liste, es gilt überall 1 Stück",
+  "call": "med_pack",
+  "args": {
+    "now": "2026-12-22T07:00:00+01:00",
+    "today": "2026-12-22",
+    "start": "2026-12-25",
+    "end": "2026-12-27",
+    "spare": 2,
+    "med": {
+      "id": "Mittel A",
+      "start": "2026-12-01",
+      "per_intake": 1.0,
+      "slots": [["2026-12-01", [480, 1200]]],
+      "pieces": [[0.0, 2.0]],
+      "counts": [[30.0, "2026-12-22T06:00:00+01:00"]]
+    }
+  },
+  "expect": {
+    "pieces": 10,
+    "need": 10,
+    "times": 2,
+    "supply": "enough"
+  }
+}

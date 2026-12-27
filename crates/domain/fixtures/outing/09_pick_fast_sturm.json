@@ -1,0 +1,9 @@
+{
+  "fall": "59,9 km/h sind noch kein Sturm",
+  "call": "pick",
+  "args": {
+    "only": ["Q1", "Q2", "Q3"],
+    "sky": {"rain": false, "max": 11, "gusts": 59.9}
+  },
+  "expect": { "cards": [["Q1", 60, 48, null], ["Q2", 10, 38, null], ["Q3", 50, 30, null]], "rain_only": false }
+}

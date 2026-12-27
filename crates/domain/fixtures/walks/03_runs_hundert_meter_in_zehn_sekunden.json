@@ -1,0 +1,6 @@
+{
+  "fall": "getrennt, beide Teile fallen weg",
+  "call": "runs",
+  "args": {"fixes": [[0, 0, 0, 5], [10, 100, 0, 5]]},
+  "expect": []
+}

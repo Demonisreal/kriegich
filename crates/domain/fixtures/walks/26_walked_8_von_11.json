@@ -1,0 +1,6 @@
+{
+  "fall": "8 von 11 Prüfpunkten sind 73 %",
+  "call": "walked",
+  "args": {"runs": [[[-1, 5], [37, 5]]], "streets": [{"key": "1:1:2:0", "line": [[0, 0], [50, 0]]}]},
+  "expect": ["1:1:2:0"]
+}

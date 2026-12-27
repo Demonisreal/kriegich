@@ -1,0 +1,12 @@
+{
+  "fall": "acht Tage vorher reicht die Aufgabe",
+  "call": "journey_row",
+  "args": {
+    "now": "2026-12-20T12:00:00+01:00",
+    "start": "2026-12-28",
+    "open": false,
+    "supplies": ["missing_ordered", "enough"],
+    "leave_min": 615
+  },
+  "expect": null
+}

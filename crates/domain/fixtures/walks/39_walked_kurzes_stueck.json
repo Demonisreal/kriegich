@@ -1,0 +1,6 @@
+{
+  "fall": "3 m zwischen zwei Kreuzungen",
+  "call": "walked",
+  "args": {"runs": [[[-10, 2], [40, 2]]], "streets": [{"key": "7:1:2:0", "line": [[0, 0], [3, 0]]}]},
+  "expect": ["7:1:2:0"]
+}

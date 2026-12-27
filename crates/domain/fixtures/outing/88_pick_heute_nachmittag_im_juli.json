@@ -1,0 +1,11 @@
+{
+  "fall": "ohne Wetter bleibt um 15 Uhr noch Zeit für draußen",
+  "call": "pick",
+  "args": {
+    "day": "2026-07-14",
+    "now": "2026-07-14T12:45:00+02:00",
+    "sunset": null,
+    "only": ["Q1", "Q2", "Q3"]
+  },
+  "expect": { "cards": [["Q1", 60, 48, null], ["Q2", 10, 38, null], ["Q3", 50, 30, null]], "rain_only": false }
+}

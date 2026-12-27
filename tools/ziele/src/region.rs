@@ -1,0 +1,56 @@
+pub struct Region {
+    pub name: &'static str,
+    pub country: &'static str,
+    pub place: &'static str,
+    pub codes: &'static [&'static str],
+}
+
+const fn region(
+    name: &'static str,
+    country: &'static str,
+    place: &'static str,
+    codes: &'static [&'static str],
+) -> Region {
+    Region { name, country, place, codes }
+}
+
+pub const REGIONS: [Region; 38] = [
+    region("baden-wuerttemberg", "DE", "in Baden-Württemberg", &["DE-BW"]),
+    region("bayern", "DE", "in Bayern", &["DE-BY"]),
+    region("berlin", "DE", "in Berlin", &["DE-BE"]),
+    region("brandenburg", "DE", "in Brandenburg", &["DE-BB"]),
+    region("bremen", "DE", "in Bremen", &["DE-HB"]),
+    region("hamburg", "DE", "in Hamburg", &["DE-HH"]),
+    region("hessen", "DE", "in Hessen", &["DE-HE"]),
+    region("mecklenburg-vorpommern", "DE", "in Mecklenburg-Vorpommern", &["DE-MV"]),
+    region("niedersachsen", "DE", "in Niedersachsen", &["DE-NI"]),
+    region("nordrhein-westfalen", "DE", "in Nordrhein-Westfalen", &["DE-NW"]),
+    region("rheinland-pfalz", "DE", "in Rheinland-Pfalz", &["DE-RP"]),
+    region("saarland", "DE", "im Saarland", &["DE-SL"]),
+    region("sachsen", "DE", "in Sachsen", &["DE-SN"]),
+    region("sachsen-anhalt", "DE", "in Sachsen-Anhalt", &["DE-ST"]),
+    region("schleswig-holstein", "DE", "in Schleswig-Holstein", &["DE-SH"]),
+    region("thueringen", "DE", "in Thüringen", &["DE-TH"]),
+    region("austria", "AT", "in Österreich", &["AT"]),
+    region("belgium", "BE", "in Belgien", &["BE"]),
+    region("switzerland", "CH", "in der Schweiz", &["CH"]),
+    region("karlovarsky", "CZ", "in Tschechien", &["CZ-41"]),
+    region("ustecky", "CZ", "in Tschechien", &["CZ-42"]),
+    region("liberecky", "CZ", "in Tschechien", &["CZ-51"]),
+    region("plzensky", "CZ", "in Tschechien", &["CZ-32"]),
+    region("jihocesky", "CZ", "in Tschechien", &["CZ-31"]),
+    region("denmark", "DK", "in Dänemark", &["DK"]),
+    region("alsace", "FR", "im Elsass", &["67", "68"]),
+    region("lorraine", "FR", "in Lothringen", &["54", "55", "57", "88"]),
+    region("franche-comte", "FR", "in der Franche-Comté", &["25", "70", "90"]),
+    region("luxembourg", "LU", "in Luxemburg", &["LU"]),
+    region("groningen", "NL", "in den Niederlanden", &["NL-GR"]),
+    region("drenthe", "NL", "in den Niederlanden", &["NL-DR"]),
+    region("overijssel", "NL", "in den Niederlanden", &["NL-OV"]),
+    region("gelderland", "NL", "in den Niederlanden", &["NL-GE"]),
+    region("limburg", "NL", "in den Niederlanden", &["NL-LI"]),
+    region("noord-brabant", "NL", "in den Niederlanden", &["NL-NB"]),
+    region("zachodniopomorskie", "PL", "in Polen", &["PL-32"]),
+    region("lubuskie", "PL", "in Polen", &["PL-08"]),
+    region("dolnoslaskie", "PL", "in Polen", &["PL-02"]),
+];

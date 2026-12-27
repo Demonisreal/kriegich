@@ -1,0 +1,8 @@
+{
+  "fall": "Edersee 48, Karlsaue 38, Hanstein 30",
+  "call": "pick",
+  "args": {
+    "only": ["Q1", "Q2", "Q3"]
+  },
+  "expect": { "cards": [["Q1", 60, 48, null], ["Q2", 10, 38, null], ["Q3", 50, 30, null]], "rain_only": false }
+}

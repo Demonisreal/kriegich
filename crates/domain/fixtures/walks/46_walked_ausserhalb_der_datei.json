@@ -1,0 +1,9 @@
+{
+  "fall": "weit weg gegangen",
+  "call": "walked",
+  "args": {
+    "runs": [[[90000, 40000], [90050, 40000]]],
+    "streets": [{"key": "1:1:2:0", "line": [[0, 0], [50, 0]]}]
+  },
+  "expect": []
+}

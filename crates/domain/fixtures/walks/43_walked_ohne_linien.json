@@ -1,0 +1,6 @@
+{
+  "fall": "noch kein Weg",
+  "call": "walked",
+  "args": {"runs": [], "streets": [{"key": "1:1:2:0", "line": [[0, 0], [50, 0]]}]},
+  "expect": []
+}

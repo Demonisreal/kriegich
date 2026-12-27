@@ -1,0 +1,6 @@
+{
+  "fall": "ab 8 Tagen waschen",
+  "call": "cloth_count",
+  "args": ["2026-12-28", "2027-01-04", "Mild"],
+  "expect": [8, 7, 3, 2, true]
+}

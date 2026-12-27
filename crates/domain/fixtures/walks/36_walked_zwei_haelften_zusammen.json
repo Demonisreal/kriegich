@@ -1,0 +1,9 @@
+{
+  "fall": "zwei Teillinien decken ein Stück gemeinsam",
+  "call": "walked",
+  "args": {
+    "runs": [[[-1, 3], [27, 3]], [[28, -3], [60, -3]]],
+    "streets": [{"key": "1:1:2:0", "line": [[0, 0], [50, 0]]}]
+  },
+  "expect": ["1:1:2:0"]
+}

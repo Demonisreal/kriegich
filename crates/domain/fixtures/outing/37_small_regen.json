@@ -1,0 +1,8 @@
+{
+  "fall": "dann drinnen",
+  "call": "small",
+  "args": {
+    "sky": {"rain": true, "max": 10}
+  },
+  "expect": { "id": "Q5", "arrive": "2026-12-26T14:00:00+01:00", "stay": 60, "total": 80 }
+}

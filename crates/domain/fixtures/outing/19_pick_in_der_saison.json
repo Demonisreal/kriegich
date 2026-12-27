@@ -1,0 +1,11 @@
+{
+  "fall": "Mittwoch im Mai, Aufenthalt endet vor der Mittagspause",
+  "call": "pick",
+  "args": {
+    "day": "2026-05-06",
+    "now": "2026-05-01T18:00:00+02:00",
+    "sunset": "2026-05-06T20:50:00+02:00",
+    "only": ["Q6"]
+  },
+  "expect": { "cards": [["Q6", 55, 9, null]], "rain_only": false }
+}

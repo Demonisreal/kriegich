@@ -1,0 +1,9 @@
+{
+  "fall": "ein doppelter Punkt mittendrin stört nicht",
+  "call": "walked",
+  "args": {
+    "runs": [[[-1, 0], [51, 0]]],
+    "streets": [{"key": "7:1:2:0", "line": [[0, 0], [20, 0], [20, 0], [50, 0]]}]
+  },
+  "expect": ["7:1:2:0"]
+}

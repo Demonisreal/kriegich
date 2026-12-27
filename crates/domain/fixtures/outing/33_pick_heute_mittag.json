@@ -1,0 +1,8 @@
+{
+  "fall": "12:45, die Ankunft rückt nach hinten",
+  "call": "pick",
+  "args": {
+    "now": "2026-12-26T12:45:00+01:00"
+  },
+  "expect": { "cards": [["Q2", 10, 38, null], ["Q5", 10, 18, null], ["Q8", 15, 17, null], ["Q9", 35, 13, null], ["Q7", 40, 12, null]], "rain_only": false }
+}

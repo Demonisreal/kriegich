@@ -1,0 +1,9 @@
+{
+  "fall": "am Knick geradeaus weiter, der zweite Schenkel fehlt",
+  "call": "walked",
+  "args": {
+    "runs": [[[-1, 0], [80, 0]]],
+    "streets": [{"key": "6:1:2:0", "line": [[0, 0], [25, 0], [25, 25]]}]
+  },
+  "expect": []
+}

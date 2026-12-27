@@ -1,0 +1,9 @@
+{
+  "fall": "unter 50 % ist trotz Code 61 trocken",
+  "call": "pick",
+  "args": {
+    "only": ["Q3", "Q5"],
+    "sky": {"rain": false, "code": 61}
+  },
+  "expect": { "cards": [["Q3", 50, 30, null], ["Q5", 10, 18, null]], "rain_only": false }
+}

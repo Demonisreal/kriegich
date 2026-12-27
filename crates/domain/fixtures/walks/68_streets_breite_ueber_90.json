@@ -1,0 +1,8 @@
+{
+  "fall": "95 Grad Nord gibt es nicht",
+  "call": "streets",
+  "args": {
+    "file": "KRGWEGE\t1\t95.000000\t8.000000\t95.001000\t8.001000\n101:1:2:0\tresidential\tAhornweg\t95.000000,8.000000;95.000000,8.000600\n"
+  },
+  "expect": null
+}

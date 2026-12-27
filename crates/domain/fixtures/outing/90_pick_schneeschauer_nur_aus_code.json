@@ -1,0 +1,9 @@
+{
+  "fall": "Wettercode 86",
+  "call": "pick",
+  "args": {
+    "only": ["Q3", "Q5"],
+    "sky": {"rain": null, "code": 86}
+  },
+  "expect": { "cards": [["Q5", 10, 18, null]], "rain_only": false }
+}

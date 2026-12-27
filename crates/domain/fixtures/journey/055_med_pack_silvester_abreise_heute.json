@@ -1,0 +1,28 @@
+{
+  "fall": "31.12. bis 01.01. und 2 Reserve",
+  "call": "med_pack",
+  "args": {
+    "now": "2026-12-31T12:00:00+01:00",
+    "today": "2026-12-31",
+    "start": "2026-12-31",
+    "end": "2027-01-01",
+    "spare": 2,
+    "med": {
+      "id": "Mittel A",
+      "start": "2026-12-01",
+      "per_intake": 1.0,
+      "slots": [
+        ["2026-12-01", [480]]
+      ],
+      "counts": [[3.0, "2026-12-30T20:00:00+01:00"]]
+    }
+  },
+  "expect": {
+    "pieces": 4,
+    "need": 4,
+    "times": 1,
+    "supply": {
+      "missing": [3.0, 0, 1, 0, false]
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "fall": "28.02. bis 01.03.2028 sind 3 Tage",
+  "call": "cloth_count",
+  "args": ["2028-02-28", "2028-03-01", "Mild"],
+  "expect": [4, 3, 2, 1, false]
+}

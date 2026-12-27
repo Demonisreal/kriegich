@@ -1,0 +1,16 @@
+{
+  "fall": "02:30 gibt es nicht, gefahren wird um 03:00",
+  "call": "journey_row",
+  "args": {
+    "now": "2027-03-28T01:59:00+01:00",
+    "start": "2027-03-28",
+    "open": true,
+    "supplies": ["enough"],
+    "leave_min": 150
+  },
+  "expect": {
+    "days": 1,
+    "pack": true,
+    "meds": null
+  }
+}

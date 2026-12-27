@@ -1,0 +1,27 @@
+{
+  "fall": "heute zählt nicht mehr, 2 Tage und 2 Reserve",
+  "call": "med_pack",
+  "args": {
+    "now": "2026-12-22T12:00:00+01:00",
+    "today": "2026-12-22",
+    "start": "2026-12-22",
+    "end": "2026-12-24",
+    "spare": 2,
+    "med": {
+      "id": "Mittel A",
+      "start": "2026-12-01",
+      "per_intake": 1.0,
+      "slots": [
+        ["2026-12-01", [480]]
+      ],
+      "intakes": [["2026-12-22", 480, 1.0, "2026-12-22T08:00:00+01:00"]],
+      "counts": [[4.0, "2026-12-22T09:00:00+01:00"]]
+    }
+  },
+  "expect": {
+    "pieces": 4,
+    "need": 4,
+    "times": 1,
+    "supply": "enough"
+  }
+}

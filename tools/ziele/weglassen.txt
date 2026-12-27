@@ -1,0 +1,79 @@
+Q158011 Buddleja (Artikel über die Pflanze)
+Q319994 Niedersächsischer Landtag
+Q439528 Altes Schloss Dillingen (im Hüttenwerk)
+Q466256 Denkort Bunker Valentin
+Q561993 Villa Hammerschmidt
+Q606631 Schloss Sonnenstein
+Q632314 Nonnenwerth
+Q642435 Parkresidenz Lychen
+Q652402 Palais Schaumburg
+Q692809 Mittelpunktstein der Gemeinde Otter
+Q697086 Schloss Hartheim
+Q874856 Schloss Anif (bewohnt)
+Q895640 Unterbecken Markersbach
+Q1154754 DOMiD
+Q1478877 Gleichenhäuschen (Artikel über den Ort)
+Q1555800 Cockerwiese
+Q1735415 Kastell Sasbach-Jechtingen
+Q1748772 Hermann-Lietz-Schule Schloss Bieberstein
+Q1793056 Universitätshauptgebäude Bonn
+Q1799128 Schader Forum
+Q15807394 Effizienzhaus-Plus mit Elektromobilität
+Q56007 Dokumentations- und Lernort Baracke Wilhelmine
+Q61961878 Stadtverwaltung Battenberg
+Q84322842 Lernort Keibelstraße
+Q1243550 Annexkastell Osterburken
+Q1590205 Haus Heyde
+Q2282474 Siebleber Teich
+Q17521549 Beobachtungsturm Kaltbrunner Ried (klein)
+Q103822618 Schloss Beesdau
+Q106697286 Wasserturm Laage
+Q1444067 Jägersbleeker Teich
+Q1646336 Sumpfteich
+Q1940684 Mittlerer Pfauenteich
+Q18629505 Oberer Einersberger Teich
+Q96176493 Schwarzenbacher Teich
+Q96176791 Unterer Pfauenteich
+Q96176792 Oberer Pfauenteich
+Q96178359 Fortuner Teich
+Q96178424 Oberer Hausherzberger Teich
+Q96178453 Kiefhölzer Teich
+Q96178548 Stadtweger Teich
+Q96178554 Johann-Friedricher-Teich
+Q96178570 Pixhaier Teich
+Q96208543 Oberer Flambacher Teich
+Q96209160 Haderbacher Teich
+Q96209240 Großer Kellerhalsteich
+Q96209702 Unterer Spiegeltaler Teich
+Q96276705 Neuer Grumbacher Teich
+Q96276799 Oberer Grumbacher Teich
+Q96276821 Mittlerer Grumbacher Teich
+Q131586029 Oberer Nassenwieser Teich
+Q111471775 Monte Diggelmann
+Q1114099 Comenius-Garten
+Q1462191 Kurländer Palais
+Q44486116 Rammelburg
+Q151195 Vogelsang IP (NS-Ordensburg)
+Q325121 Internierungslager Frøslev
+Q425622 Mahnmal St. Nikolai
+Q560033 NS-Dokumentationszentrum Köln
+Q570472 Stasimuseum
+Q627414 Gedenkstätte Augustaschacht
+Q819081 Topographie des Terrors
+Q824871 Dokumentation Obersalzberg
+Q877333 Dokumentationszentrum Reichsparteitagsgelände
+Q1235173 Dokumentationszentrum Deutscher Sinti und Roma
+Q1746130 Schloss Lichtenburg (Gedenkstätte)
+Q2242844 Schloss Osnabrück (Gedenkstätte Gestapokeller)
+Q2281397 Dokumentationszentrum Flucht, Vertreibung, Versöhnung
+Q2375511 Aktives Museum Südwestfalen
+Q54879296 Flandernbunker Kiel (Mahnmal)
+Q611 Eris (Artikel über den Zwergplaneten)
+Q431735 Museumskasse (Schloss Burgk)
+Q473477 Ostflügel (Kieler Schloss)
+Q1167477 Mosaik (Artikel über ein Kino)
+Q1229451 Erbprinzenpalais (Sitz der IHK Wiesbaden)
+Q2118400 Stadion der Jugend (Sportplatz)
+Q2242910 Dikasterialgebäude (Behördensitz)
+Q23785348 Wehrgeschichtliches Ausbildungszentrum (WGAZ)
+Q76637690 Wohngebäude (Geschichtenhof Wyhra)

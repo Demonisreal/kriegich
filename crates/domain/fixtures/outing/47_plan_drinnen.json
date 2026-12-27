@@ -1,0 +1,10 @@
+{
+  "fall": "im Museum stört die Dunkelheit nicht",
+  "call": "plan",
+  "args": {
+    "at": "2026-12-26T15:00:00+01:00",
+    "stay": 120,
+    "indoors": true
+  },
+  "expect": { "start": "2026-12-26T12:55:00+01:00", "breakfast": "2026-12-26T13:40:00+01:00", "leave": "2026-12-26T14:00:00+01:00", "back": "2026-12-26T17:45:00+01:00", "home": "2026-12-26T18:35:00+01:00", "loop_km": null, "loop_dark": false, "cut": false }
+}

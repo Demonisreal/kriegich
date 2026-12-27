@@ -1,0 +1,8 @@
+{
+  "fall": "unendlich im Kopf",
+  "call": "streets",
+  "args": {
+    "file": "KRGWEGE\t1\t-inf\t8.000000\tinf\t8.001000\n101:1:2:0\tresidential\tAhornweg\t50.000000,8.000000;50.000000,8.000600\n"
+  },
+  "expect": null
+}

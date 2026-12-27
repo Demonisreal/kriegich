@@ -1,0 +1,8 @@
+{
+  "fall": "10 + 60 + 10 = 80 Minuten",
+  "call": "small",
+  "args": {
+    "sky": {"rain": false, "max": 11}
+  },
+  "expect": { "id": "Q2", "arrive": "2026-12-26T14:00:00+01:00", "stay": 60, "total": 80 }
+}

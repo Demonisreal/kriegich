@@ -1,0 +1,10 @@
+{
+  "fall": "19 € Fahrt zum See, der freie Park nebenan steht davor",
+  "call": "pick",
+  "args": {
+    "start": [52.37, 9.73],
+    "cost": 0,
+    "only": ["Q12", "Q13"]
+  },
+  "expect": { "cards": [["Q13", 10, 38, null], ["Q12", 90, 23, null]], "rain_only": false }
+}

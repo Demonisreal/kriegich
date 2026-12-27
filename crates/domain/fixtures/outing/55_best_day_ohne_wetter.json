@@ -1,0 +1,8 @@
+{
+  "fall": "dann zählen Termin und Wochenende",
+  "call": "best_day",
+  "args": {
+    "days": [["2026-12-28", null], ["2026-12-27", null]]
+  },
+  "expect": "2026-12-27"
+}

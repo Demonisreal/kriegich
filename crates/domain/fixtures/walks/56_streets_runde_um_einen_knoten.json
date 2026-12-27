@@ -1,0 +1,14 @@
+{
+  "fall": "ein Weg, der in sich zurückläuft, hat zweimal denselben Knoten",
+  "call": "streets",
+  "args": {
+    "file": "KRGWEGE\t1\t50.000000\t8.000000\t50.001000\t8.001000\n101:7:7:0\tresidential\tAhornweg\t50.000000,8.000000;50.000000,8.000600\n101:7:7:1\tresidential\tAhornweg\t50.000000,8.000000;50.000000,8.000600\n"
+  },
+  "expect": {
+    "area": [50.0, 8.0, 50.001, 8.001],
+    "segments": [
+      ["101:7:7:0", "Ahornweg", [[50.0, 8.0], [50.0, 8.0006]]],
+      ["101:7:7:1", "Ahornweg", [[50.0, 8.0], [50.0, 8.0006]]]
+    ]
+  }
+}

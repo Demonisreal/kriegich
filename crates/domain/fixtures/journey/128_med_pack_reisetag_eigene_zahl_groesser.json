@@ -1,0 +1,29 @@
+{
+  "fall": "bis zur Abfahrt gilt sie noch",
+  "call": "med_pack",
+  "args": {
+    "now": "2026-12-28T12:00:00+01:00",
+    "today": "2026-12-28",
+    "start": "2026-12-28",
+    "end": "2027-01-02",
+    "spare": 2,
+    "own": 12,
+    "med": {
+      "id": "Mittel A",
+      "start": "2026-12-01",
+      "per_intake": 1.0,
+      "slots": [
+        ["2026-12-01", [480]]
+      ],
+      "counts": [[8.0, "2026-12-27T19:00:00+01:00"]]
+    }
+  },
+  "expect": {
+    "pieces": 12,
+    "need": 8,
+    "times": 1,
+    "supply": {
+      "missing": [8.0, 0, 4, 0, false]
+    }
+  }
+}

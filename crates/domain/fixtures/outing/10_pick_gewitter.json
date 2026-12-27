@@ -1,0 +1,8 @@
+{
+  "fall": "Wettercode 95",
+  "call": "pick",
+  "args": {
+    "sky": {"rain": false, "max": 11, "code": 95}
+  },
+  "expect": { "cards": [["Q5", 10, 18, null], ["Q8", 15, 17, null], ["Q7", 40, 12, null]], "rain_only": false }
+}

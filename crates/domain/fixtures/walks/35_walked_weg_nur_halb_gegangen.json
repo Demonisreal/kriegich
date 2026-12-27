@@ -1,0 +1,13 @@
+{
+  "fall": "nach 75 m umgekehrt: nur das erste von drei Teilen",
+  "call": "walked",
+  "args": {
+    "runs": [[[0, 2], [75, 2], [0, 2]]],
+    "streets": [
+      {"key": "5:1:2:0", "line": [[0, 0], [50, 0]]},
+      {"key": "5:1:2:1", "line": [[50, 0], [100, 0]]},
+      {"key": "5:1:2:2", "line": [[100, 0], [150, 0]]}
+    ]
+  },
+  "expect": ["5:1:2:0"]
+}

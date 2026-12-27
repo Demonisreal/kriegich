@@ -1,0 +1,11 @@
+{
+  "fall": "21:00 aus der Tabelle, die Runde passt",
+  "call": "pick",
+  "args": {
+    "day": "2026-07-14",
+    "now": "2026-07-01T18:00:00+02:00",
+    "sunset": null,
+    "only": ["Q4"]
+  },
+  "expect": { "cards": [["Q4", 45, 36, "Tiergartenrunde"]], "rain_only": false }
+}

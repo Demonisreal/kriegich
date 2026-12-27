@@ -1,0 +1,8 @@
+{
+  "fall": "trockener Sturm 1, nasser Sonntag 3",
+  "call": "best_day",
+  "args": {
+    "days": [["2026-12-26", {"rain": false, "max": 11, "gusts": 75}], ["2026-12-27", {"rain": true, "max": 10}]]
+  },
+  "expect": "2026-12-27"
+}
