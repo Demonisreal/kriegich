@@ -1,0 +1,14 @@
+{
+  "fall": "Die Haushaltssache gilt nur an ihrem Tag",
+  "call": "view",
+  "args": {
+    "now": "2026-12-26T12:00",
+    "entries": [],
+    "made": "2026-12-25T12:00",
+    "chore": "Staub wischen"
+  },
+  "expect": {
+    "stamp": "2026-12-25T12:00",
+    "free": true
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "fall": "Am Morgen danach steht alles wieder da",
+  "call": "view",
+  "args": {
+    "now": "2026-12-27T06:30",
+    "entries": [],
+    "made": "2026-12-26T12:00",
+    "guest_until": "2026-12-27T06:30"
+  },
+  "expect": {
+    "stamp": "2026-12-26T12:00",
+    "free": true
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "fall": "Nach genau sieben Tagen noch nicht zu alt",
+  "call": "view",
+  "args": {
+    "now": "2026-12-26T12:00",
+    "entries": [],
+    "made": "2026-12-19T12:00"
+  },
+  "expect": {
+    "stamp": "2026-12-19T12:00"
+  }
+}

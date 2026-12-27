@@ -1,0 +1,12 @@
+{
+  "fall": "Ab 18:00 steht morgen dabei",
+  "call": "view",
+  "args": {
+    "now": "2026-12-26T18:00",
+    "entries": [["2026-12-27T09:00", true]]
+  },
+  "expect": {
+    "free": true,
+    "tomorrow": ["2026-12-27T09:00"]
+  }
+}

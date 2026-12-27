@@ -1,0 +1,9 @@
+{
+  "fall": "In der Nacht der Umstellung",
+  "call": "night_end",
+  "args": {
+    "now": "2026-10-25T01:00",
+    "night": [1320, 390]
+  },
+  "expect": "2026-10-25T06:30"
+}

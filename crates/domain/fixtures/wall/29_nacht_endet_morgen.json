@@ -1,0 +1,9 @@
+{
+  "fall": "Mittags endet die nächste Nacht am Tag danach",
+  "call": "night_end",
+  "args": {
+    "now": "2026-12-26T12:00",
+    "night": [1320, 390]
+  },
+  "expect": "2026-12-27T06:30"
+}

@@ -1,0 +1,11 @@
+{
+  "fall": "Termine nach Uhrzeit",
+  "call": "view",
+  "args": {
+    "now": "2026-12-26T09:00",
+    "entries": [["2026-12-26T14:30", true], ["2026-12-26T10:00", true]]
+  },
+  "expect": {
+    "times": ["2026-12-26T10:00", "2026-12-26T14:30"]
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "fall": "Der Kalender ist leer",
+  "call": "view",
+  "args": {
+    "now": "2026-12-26T12:00",
+    "entries": []
+  },
+  "expect": {
+    "free": true
+  }
+}

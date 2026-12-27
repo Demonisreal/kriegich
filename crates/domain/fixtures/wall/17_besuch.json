@@ -1,0 +1,17 @@
+{
+  "fall": "Besuch ist da",
+  "call": "view",
+  "args": {
+    "now": "2026-12-26T12:00",
+    "entries": [["2026-12-26T14:30", true]],
+    "guest_until": "2026-12-27T06:30",
+    "meals": [["2026-12-26", "Linsensuppe"]],
+    "leave": "2026-12-26T23:30",
+    "chore": "Staub wischen",
+    "spot": [47.42, 10.98]
+  },
+  "expect": {
+    "picture_only": true,
+    "spot": [47.42, 10.98]
+  }
+}

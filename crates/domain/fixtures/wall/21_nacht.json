@@ -1,0 +1,15 @@
+{
+  "fall": "Nachts steht nichts da",
+  "call": "view",
+  "args": {
+    "now": "2026-12-26T22:00",
+    "entries": [["2026-12-26T22:10", true], ["2026-12-27T09:00", true]],
+    "meals": [["2026-12-26", "Linsensuppe"]],
+    "leave": "2026-12-26T23:30",
+    "chore": "Staub wischen",
+    "spot": [47.42, 10.98]
+  },
+  "expect": {
+    "night": true
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "fall": "Was aus ist, steht nicht im Paket",
+  "call": "pack",
+  "args": {
+    "now": "2026-12-26T12:00",
+    "entries": [],
+    "leave": "2026-12-26T13:00",
+    "chore": "Staub wischen",
+    "spot": [47.42, 10.98],
+    "off": ["next", "weather"]
+  },
+  "expect": {
+    "meals": [],
+    "leave": null,
+    "chore": null,
+    "chore_day": null,
+    "spot": null
+  }
+}

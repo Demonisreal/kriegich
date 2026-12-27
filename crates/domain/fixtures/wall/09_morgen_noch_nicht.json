@@ -1,0 +1,11 @@
+{
+  "fall": "Vor 18:00 kein Blick auf morgen",
+  "call": "view",
+  "args": {
+    "now": "2026-12-26T17:59",
+    "entries": [["2026-12-27T09:00", true]]
+  },
+  "expect": {
+    "free": true
+  }
+}

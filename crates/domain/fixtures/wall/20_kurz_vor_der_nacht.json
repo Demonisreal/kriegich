@@ -1,0 +1,11 @@
+{
+  "fall": "Um 21:59 ist noch nicht Nacht",
+  "call": "view",
+  "args": {
+    "now": "2026-12-26T21:59",
+    "entries": []
+  },
+  "expect": {
+    "free": true
+  }
+}

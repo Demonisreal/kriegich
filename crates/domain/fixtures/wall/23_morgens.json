@@ -1,0 +1,11 @@
+{
+  "fall": "Ab 06:30 ist es hell",
+  "call": "view",
+  "args": {
+    "now": "2026-12-26T06:30",
+    "entries": []
+  },
+  "expect": {
+    "free": true
+  }
+}

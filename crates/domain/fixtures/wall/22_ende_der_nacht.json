@@ -1,0 +1,15 @@
+{
+  "fall": "Um 06:29 ist noch Nacht",
+  "call": "view",
+  "args": {
+    "now": "2026-12-26T06:29",
+    "entries": [["2026-12-26T06:40", true]],
+    "meals": [["2026-12-26", "Linsensuppe"]],
+    "leave": "2026-12-26T23:30",
+    "chore": "Staub wischen",
+    "spot": [47.42, 10.98]
+  },
+  "expect": {
+    "night": true
+  }
+}

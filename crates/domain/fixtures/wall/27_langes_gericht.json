@@ -1,0 +1,16 @@
+{
+  "fall": "Nach 40 Zeichen ist Schluss, auch bei Umlauten",
+  "call": "pack",
+  "args": {
+    "now": "2026-12-26T12:00",
+    "entries": [],
+    "meals": [["2026-12-26", "äääääääääääääääääääääääääääääääääääääääääääää"]]
+  },
+  "expect": {
+    "meals": ["ääääääääääääääääääääääääääääääääääääääää"],
+    "leave": null,
+    "chore": null,
+    "chore_day": null,
+    "spot": null
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "fall": "Ein eigener Titel geht nicht hinaus",
+  "call": "view",
+  "args": {
+    "now": "2026-12-26T12:00",
+    "entries": [],
+    "chore": "Tabletten holen"
+  },
+  "expect": {
+    "free": true,
+    "next": {
+      "chore": "Eine Sache im Haushalt"
+    }
+  }
+}

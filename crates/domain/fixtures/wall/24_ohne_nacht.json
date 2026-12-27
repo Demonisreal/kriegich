@@ -1,0 +1,12 @@
+{
+  "fall": "Gleiche Zeiten heißen keine Nacht",
+  "call": "view",
+  "args": {
+    "now": "2026-12-26T23:00",
+    "entries": [],
+    "night": [0, 0]
+  },
+  "expect": {
+    "free": true
+  }
+}

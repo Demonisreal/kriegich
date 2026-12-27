@@ -1,0 +1,10 @@
+{
+  "fall": "Noch nichts geschickt",
+  "call": "view",
+  "args": {
+    "now": "2026-12-26T12:00",
+    "entries": [],
+    "no_pack": true
+  },
+  "expect": {}
+}
