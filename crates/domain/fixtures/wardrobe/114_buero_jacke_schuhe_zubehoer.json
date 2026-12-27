@@ -1,0 +1,23 @@
+{
+  "fall": "Jacke, Schuhe und Zubehör gehen mit „Alltag“ ins Büro, der Alltagspulli nicht",
+  "call": "outfit",
+  "args": {
+    "ask": {"feel": "cold", "occasion": 16, "today": "2026-12-22"},
+    "clothes": [
+      {"id": "hemd", "part": "top", "warmth": 2, "formal": 4},
+      {"id": "pulli", "part": "layer", "warmth": 3, "formal": 2},
+      {"id": "hose", "part": "bottom", "warmth": 2, "formal": 4},
+      {"id": "a_sportjacke", "part": "jacket", "warmth": 3, "occasions": 8},
+      {"id": "winterjacke", "part": "jacket", "warmth": 3, "formal": 2},
+      {"id": "a_zuhause", "part": "shoes", "warmth": 3, "occasions": 1},
+      {"id": "boots", "part": "shoes", "warmth": 3, "formal": 2},
+      {"id": "schal", "part": "extra", "warmth": 3}
+    ],
+    "events": []
+  },
+  "expect": {
+    "ids": ["hemd", "hose", "winterjacke", "boots", "schal"],
+    "missing": ["layer"],
+    "umbrella": false
+  }
+}

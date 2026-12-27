@@ -1,0 +1,24 @@
+{
+  "fall": "Büro: Haken oder schick genug, sonst nicht",
+  "call": "turns",
+  "args": {
+    "ask": {"feel": "warm", "occasion": 16, "today": "2026-12-22"},
+    "turns": 4,
+    "clothes": [
+      {"id": "a_shirt", "part": "top", "warmth": 1, "wears": 0, "formal": 2},
+      {"id": "b_hemd", "part": "top", "warmth": 1, "wears": 0, "formal": 4},
+      {"id": "c_hoodie", "part": "top", "warmth": 1, "wears": 0, "formal": 1, "occasions": 16},
+      {"id": "d_smoking", "part": "top", "warmth": 1, "wears": 0, "formal": 5},
+      {"id": "e_ohne", "part": "top", "warmth": 1, "wears": 0},
+      {"id": "hose", "part": "bottom", "warmth": 1, "wears": 0, "formal": 3},
+      {"id": "slipper", "part": "shoes", "warmth": 1, "wears": 0}
+    ],
+    "events": []
+  },
+  "expect": [
+    ["b_hemd", "hose", "slipper"],
+    ["c_hoodie", "hose", "slipper"],
+    ["b_hemd", "hose", "slipper"],
+    ["c_hoodie", "hose", "slipper"]
+  ]
+}

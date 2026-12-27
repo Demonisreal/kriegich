@@ -1,0 +1,20 @@
+{
+  "fall": "„In die Wäsche“ gilt sofort",
+  "call": "outfit",
+  "args": {
+    "ask": {"feel": "warm", "today": "2026-12-22"},
+    "clothes": [
+      {"id": "a_shirt", "part": "top", "warmth": 1},
+      {"id": "b_shirt", "part": "top", "warmth": 1}
+    ],
+    "events": [
+      ["a_shirt", "2026-12-22T07:00:00Z", "worn"],
+      ["a_shirt", "2026-12-22T08:00:00Z", "basket"]
+    ]
+  },
+  "expect": {
+    "ids": ["b_shirt"],
+    "missing": ["bottom", "shoes"],
+    "umbrella": false
+  }
+}

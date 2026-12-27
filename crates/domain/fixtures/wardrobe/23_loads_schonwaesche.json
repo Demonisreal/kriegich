@@ -1,0 +1,34 @@
+{
+  "fall": "Schonwäsche ist eine eigene Gruppe",
+  "call": "loads",
+  "args": {
+    "clothes": [
+      {"id": "a", "part": "top", "tone": "dark", "care": "gentle"},
+      {"id": "b", "part": "top", "tone": "dark", "care": "gentle"},
+      {"id": "c", "part": "top", "tone": "dark", "care": "gentle"},
+      {"id": "d", "part": "top", "tone": "dark", "care": "gentle"},
+      {"id": "e", "part": "top", "tone": "dark", "care": "gentle"},
+      {"id": "f", "part": "top", "tone": "dark", "care": "c30"},
+      {"id": "g", "part": "top", "tone": "dark", "care": "c30"},
+      {"id": "h", "part": "top", "tone": "dark", "care": "c30"},
+      {"id": "i", "part": "top", "tone": "dark", "care": "c30"}
+    ],
+    "events": [
+      ["a", "2026-12-20T07:00:00Z", "basket"],
+      ["b", "2026-12-20T07:00:00Z", "basket"],
+      ["c", "2026-12-20T07:00:00Z", "basket"],
+      ["d", "2026-12-20T07:00:00Z", "basket"],
+      ["e", "2026-12-20T07:00:00Z", "basket"],
+      ["f", "2026-12-20T07:00:00Z", "basket"],
+      ["g", "2026-12-20T07:00:00Z", "basket"],
+      ["h", "2026-12-20T07:00:00Z", "basket"],
+      ["i", "2026-12-20T07:00:00Z", "basket"]
+    ]
+  },
+  "expect": {
+    "loads": [["dark", "gentle", ["a", "b", "c", "d", "e"]]],
+    "rest": ["f", "g", "h", "i"],
+    "alone": [],
+    "colorless": []
+  }
+}

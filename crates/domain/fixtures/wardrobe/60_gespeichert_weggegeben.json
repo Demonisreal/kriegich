@@ -1,0 +1,23 @@
+{
+  "fall": "Ein Teil gibt es nicht mehr",
+  "call": "outfit",
+  "args": {
+    "ask": {"feel": "warm", "today": "2026-12-22"},
+    "clothes": [
+      {"id": "a_shirt", "part": "top", "warmth": 1, "wears": 0},
+      {"id": "b_shirt", "part": "top", "warmth": 1, "wears": 0},
+      {"id": "a_hose", "part": "bottom", "warmth": 1, "wears": 0},
+      {"id": "b_hose", "part": "bottom", "warmth": 1, "wears": 0},
+      {"id": "sandalen", "part": "shoes", "warmth": 1, "wears": 0}
+    ],
+    "matches": [
+      ["m1", "b_shirt", "b_hose", "weg"]
+    ],
+    "events": []
+  },
+  "expect": {
+    "ids": ["a_shirt", "a_hose", "sandalen"],
+    "missing": [],
+    "umbrella": false
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "fall": "Zweimal am selben App-Tag ist ein Tragetag, auch nach Mitternacht",
+  "call": "in_basket",
+  "args": {
+    "clothes": [
+      {"id": "ein_tag", "part": "top", "wears": 2},
+      {"id": "zwei_tage", "part": "top", "wears": 2}
+    ],
+    "events": [
+      ["ein_tag", "2026-12-20T07:00:00Z", "worn"],
+      ["ein_tag", "2026-12-21T02:59:00Z", "worn"],
+      ["zwei_tage", "2026-12-20T07:00:00Z", "worn"],
+      ["zwei_tage", "2026-12-21T03:00:00Z", "worn"]
+    ]
+  },
+  "expect": ["zwei_tage"]
+}

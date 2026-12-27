@@ -1,0 +1,16 @@
+{
+  "fall": "Nur ein Kleid: kein Satz für Oberteil und Unten",
+  "call": "outfit",
+  "args": {
+    "ask": {"feel": "mild", "today": "2026-12-22"},
+    "clothes": [
+      {"id": "kleid", "part": "whole", "warmth": 1, "wears": 2}
+    ],
+    "events": []
+  },
+  "expect": {
+    "ids": ["kleid"],
+    "missing": ["shoes"],
+    "umbrella": false
+  }
+}

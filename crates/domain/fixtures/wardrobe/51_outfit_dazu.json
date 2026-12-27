@@ -1,0 +1,17 @@
+{
+  "fall": "Dazu nur Warmes, fehlt es, steht dazu nichts",
+  "call": "outfit",
+  "args": {
+    "ask": {"feel": "cold", "turn": 3, "today": "2026-12-22"},
+    "clothes": [
+      {"id": "kappe", "part": "extra", "warmth": 1},
+      {"id": "muetze", "part": "extra", "warmth": 3}
+    ],
+    "events": []
+  },
+  "expect": {
+    "ids": ["muetze"],
+    "missing": ["top", "layer", "bottom", "jacket", "shoes"],
+    "umbrella": false
+  }
+}

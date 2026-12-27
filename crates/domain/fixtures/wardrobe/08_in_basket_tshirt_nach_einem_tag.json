@@ -1,0 +1,14 @@
+{
+  "fall": "Ein Tragetag reicht beim T-Shirt",
+  "call": "in_basket",
+  "args": {
+    "clothes": [
+      {"id": "getragen", "part": "top", "warmth": 1},
+      {"id": "neu", "part": "top", "warmth": 1}
+    ],
+    "events": [
+      ["getragen", "2026-12-20T07:00:00Z", "worn"]
+    ]
+  },
+  "expect": ["getragen"]
+}

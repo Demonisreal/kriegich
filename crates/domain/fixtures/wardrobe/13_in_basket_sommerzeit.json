@@ -1,0 +1,17 @@
+{
+  "fall": "Nacht zum 29.03.2026: 03:59 Sommerzeit zählt noch zum Vortag, 04:00 nicht mehr",
+  "call": "in_basket",
+  "args": {
+    "clothes": [
+      {"id": "davor", "part": "top", "wears": 2},
+      {"id": "danach", "part": "top", "wears": 2}
+    ],
+    "events": [
+      ["davor", "2026-03-28T11:00:00Z", "worn"],
+      ["davor", "2026-03-29T01:59:00Z", "worn"],
+      ["danach", "2026-03-28T11:00:00Z", "worn"],
+      ["danach", "2026-03-29T02:00:00Z", "worn"]
+    ]
+  },
+  "expect": ["danach"]
+}

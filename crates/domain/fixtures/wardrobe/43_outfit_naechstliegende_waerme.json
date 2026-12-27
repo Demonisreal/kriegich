@@ -1,0 +1,23 @@
+{
+  "fall": "Passt keine Wärme, dann die nächstliegende",
+  "call": "outfit",
+  "args": {
+    "ask": {"feel": "cold", "today": "2026-12-22"},
+    "clothes": [
+      {"id": "top", "part": "top", "warmth": 0},
+      {"id": "bluse", "part": "top", "warmth": 1},
+      {"id": "weste", "part": "layer", "warmth": 1},
+      {"id": "leggings", "part": "bottom", "warmth": 1},
+      {"id": "uebergang", "part": "jacket", "warmth": 2},
+      {"id": "windjacke", "part": "jacket", "warmth": 1},
+      {"id": "sandalen", "part": "shoes", "warmth": 1},
+      {"id": "sneaker", "part": "shoes", "warmth": 2}
+    ],
+    "events": []
+  },
+  "expect": {
+    "ids": ["bluse", "weste", "leggings", "uebergang", "sneaker"],
+    "missing": [],
+    "umbrella": false
+  }
+}

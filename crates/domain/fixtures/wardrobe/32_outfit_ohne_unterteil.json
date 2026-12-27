@@ -1,0 +1,19 @@
+{
+  "fall": "Für unten fehlt etwas Sauberes",
+  "call": "outfit",
+  "args": {
+    "ask": {"feel": "warm", "today": "2026-12-22"},
+    "clothes": [
+      {"id": "bluse", "part": "top", "warmth": 1},
+      {"id": "rock", "part": "bottom", "warmth": 1}
+    ],
+    "events": [
+      ["rock", "2026-12-20T07:00:00Z", "worn"]
+    ]
+  },
+  "expect": {
+    "ids": ["bluse"],
+    "missing": ["bottom", "shoes"],
+    "umbrella": false
+  }
+}

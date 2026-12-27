@@ -1,0 +1,25 @@
+{
+  "fall": "Mehrere davon oder 0: nur mit „in die Wäsche“",
+  "call": "in_basket",
+  "args": {
+    "clothes": [
+      {"id": "shirts1", "part": "top", "many": true},
+      {"id": "shirts2", "part": "top", "many": true},
+      {"id": "jacke1", "part": "jacket", "wears": 0},
+      {"id": "jacke2", "part": "jacket", "wears": 0}
+    ],
+    "events": [
+      ["shirts1", "2026-12-10T07:00:00Z", "worn"],
+      ["shirts1", "2026-12-11T07:00:00Z", "worn"],
+      ["shirts1", "2026-12-12T07:00:00Z", "worn"],
+      ["shirts1", "2026-12-13T07:00:00Z", "worn"],
+      ["jacke1", "2026-12-10T07:00:00Z", "worn"],
+      ["jacke1", "2026-12-11T07:00:00Z", "worn"],
+      ["jacke1", "2026-12-12T07:00:00Z", "worn"],
+      ["jacke1", "2026-12-13T07:00:00Z", "worn"],
+      ["shirts2", "2026-12-14T07:00:00Z", "basket"],
+      ["jacke2", "2026-12-14T07:00:00Z", "basket"]
+    ]
+  },
+  "expect": ["jacke2", "shirts2"]
+}

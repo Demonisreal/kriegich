@@ -1,0 +1,19 @@
+{
+  "fall": "Reihum je Art, Neues zuerst, dann am längsten nicht kombiniert, ohne Anlass gar nicht",
+  "call": "combine",
+  "args": {
+    "candidates": [
+      {"id": "a_shirt", "part": "top", "combined": "2026-12-10T10:00:00Z"},
+      {"id": "b_shirt", "part": "top"},
+      {"id": "c_shirt", "part": "top", "combined": "2026-12-01T10:00:00Z"},
+      {"id": "jeans", "part": "bottom", "combined": "2026-12-10T10:00:00Z"},
+      {"id": "cord", "part": "bottom", "combined": "2026-12-01T10:00:00Z"},
+      {"id": "sneaker", "part": "shoes"},
+      {"id": "ohne", "part": "shoes", "occasions": 0}
+    ]
+  },
+  "expect": {
+    "ids": ["b_shirt", "sneaker", "cord", "c_shirt", "jeans", "a_shirt"],
+    "fresh": 2
+  }
+}

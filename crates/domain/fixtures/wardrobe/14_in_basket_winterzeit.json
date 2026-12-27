@@ -1,0 +1,17 @@
+{
+  "fall": "Getragen 02:30 Sommerzeit, gewaschen 02:10 Winterzeit: sauber",
+  "call": "in_basket",
+  "args": {
+    "clothes": [
+      {"id": "shirt", "part": "top"},
+      {"id": "umgekehrt", "part": "top"}
+    ],
+    "events": [
+      ["shirt", "2026-10-25T00:30:00Z", "worn"],
+      ["shirt", "2026-10-25T01:10:00Z", "washed"],
+      ["umgekehrt", "2026-10-25T00:30:00Z", "washed"],
+      ["umgekehrt", "2026-10-25T01:10:00Z", "worn"]
+    ]
+  },
+  "expect": ["umgekehrt"]
+}

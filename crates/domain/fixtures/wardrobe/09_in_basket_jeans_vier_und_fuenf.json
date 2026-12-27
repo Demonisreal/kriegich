@@ -1,0 +1,22 @@
+{
+  "fall": "Jeans nach vier Tagen noch nicht, nach fünf schon",
+  "call": "in_basket",
+  "args": {
+    "clothes": [
+      {"id": "vier", "part": "bottom", "wears": 5},
+      {"id": "fuenf", "part": "bottom", "wears": 5}
+    ],
+    "events": [
+      ["vier", "2026-12-10T07:00:00Z", "worn"],
+      ["vier", "2026-12-11T07:00:00Z", "worn"],
+      ["vier", "2026-12-12T07:00:00Z", "worn"],
+      ["vier", "2026-12-13T07:00:00Z", "worn"],
+      ["fuenf", "2026-12-10T07:00:00Z", "worn"],
+      ["fuenf", "2026-12-11T07:00:00Z", "worn"],
+      ["fuenf", "2026-12-12T07:00:00Z", "worn"],
+      ["fuenf", "2026-12-13T07:00:00Z", "worn"],
+      ["fuenf", "2026-12-14T07:00:00Z", "worn"]
+    ]
+  },
+  "expect": ["fuenf"]
+}

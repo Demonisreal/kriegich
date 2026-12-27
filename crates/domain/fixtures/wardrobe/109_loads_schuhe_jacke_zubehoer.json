@@ -1,0 +1,32 @@
+{
+  "fall": "Schuhe, Jacke und Zubehör ohne Etikett einzeln, mit Etikett nach dem Etikett",
+  "call": "loads",
+  "args": {
+    "clothes": [
+      {"id": "a", "part": "top", "tone": "dark"},
+      {"id": "b", "part": "top", "tone": "dark"},
+      {"id": "c", "part": "top", "tone": "dark"},
+      {"id": "d", "part": "top", "tone": "dark"},
+      {"id": "jacke", "part": "jacket", "tone": "dark"},
+      {"id": "muetze", "part": "extra", "tone": "dark"},
+      {"id": "schal", "part": "extra", "tone": "dark", "care": "c30"},
+      {"id": "sneaker", "part": "shoes"}
+    ],
+    "events": [
+      ["a", "2026-12-20T07:00:00Z", "basket"],
+      ["b", "2026-12-20T07:00:00Z", "basket"],
+      ["c", "2026-12-20T07:00:00Z", "basket"],
+      ["d", "2026-12-20T07:00:00Z", "basket"],
+      ["jacke", "2026-12-20T07:00:00Z", "basket"],
+      ["muetze", "2026-12-20T07:00:00Z", "basket"],
+      ["schal", "2026-12-20T07:00:00Z", "basket"],
+      ["sneaker", "2026-12-20T07:00:00Z", "basket"]
+    ]
+  },
+  "expect": {
+    "loads": [["dark", "c30", ["a", "b", "c", "d", "schal"]]],
+    "rest": [],
+    "alone": ["jacke", "muetze", "sneaker"],
+    "colorless": []
+  }
+}

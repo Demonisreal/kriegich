@@ -1,0 +1,23 @@
+{
+  "fall": "Kühl: ohne Pulli passt sie nicht, solange einer sauber ist",
+  "call": "outfit",
+  "args": {
+    "ask": {"feel": "cool", "today": "2026-12-22"},
+    "clothes": [
+      {"id": "a_shirt", "part": "top", "warmth": 1, "wears": 0},
+      {"id": "b_shirt", "part": "top", "warmth": 1, "wears": 0},
+      {"id": "pulli", "part": "layer", "warmth": 2, "wears": 0},
+      {"id": "jeans", "part": "bottom", "warmth": 2, "wears": 0},
+      {"id": "sneaker", "part": "shoes", "warmth": 2, "wears": 0}
+    ],
+    "matches": [
+      ["m1", "b_shirt", "jeans", "sneaker"]
+    ],
+    "events": []
+  },
+  "expect": {
+    "ids": ["a_shirt", "pulli", "jeans", "sneaker"],
+    "missing": ["jacket"],
+    "umbrella": false
+  }
+}

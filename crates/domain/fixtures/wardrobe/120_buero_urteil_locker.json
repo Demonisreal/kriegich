@@ -1,0 +1,15 @@
+{
+  "fall": "Im lockeren Büro passt der Hoodie",
+  "call": "dress",
+  "args": {
+    "office": [2, 4],
+    "outfits": [
+      [["hoodie", 2], ["jeans", 3]],
+      [["jogger", 1], ["anzug", 5]]
+    ]
+  },
+  "expect": [
+    "fits",
+    ["too_easy", "jogger"]
+  ]
+}

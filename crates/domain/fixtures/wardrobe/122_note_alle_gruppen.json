@@ -1,0 +1,42 @@
+{
+  "fall": "„Anderes Outfit“: ausgeruhte nach Note, die der letzten 7 Tage, eine Runde der Regel, dann „gestern an“ und unter 6",
+  "call": "turns",
+  "args": {
+    "ask": {"feel": "warm", "today": "2026-12-22"},
+    "turns": 10,
+    "clothes": [
+      {"id": "a_shirt", "part": "top", "warmth": 1, "wears": 0},
+      {"id": "b_shirt", "part": "top", "warmth": 1, "wears": 0},
+      {"id": "c_shirt", "part": "top", "warmth": 1, "wears": 0},
+      {"id": "d_shirt", "part": "top", "warmth": 1, "wears": 0},
+      {"id": "a_hose", "part": "bottom", "warmth": 1, "wears": 0},
+      {"id": "b_hose", "part": "bottom", "warmth": 1, "wears": 0},
+      {"id": "sandalen", "part": "shoes", "warmth": 1, "wears": 0}
+    ],
+    "matches": [
+      ["m1", "a_shirt", "a_hose"],
+      ["m2", "b_shirt", "b_hose"],
+      ["m3", "c_shirt", "b_hose"],
+      ["m4", "d_shirt", "a_hose"],
+      ["m5", "a_shirt", "b_hose"]
+    ],
+    "styles": {"m2": 8, "m3": 10, "m4": 9, "m5": 5},
+    "events": [
+      ["b_shirt", "2026-12-10T07:00:00Z", "worn"],
+      ["c_shirt", "2026-12-18T07:00:00Z", "worn"],
+      ["d_shirt", "2026-12-21T07:00:00Z", "worn"]
+    ]
+  },
+  "expect": [
+    ["b_shirt", "b_hose", "sandalen"],
+    ["a_shirt", "a_hose", "sandalen"],
+    ["c_shirt", "b_hose", "sandalen"],
+    ["a_shirt", "a_hose", "sandalen"],
+    ["b_shirt", "b_hose", "sandalen"],
+    ["c_shirt", "a_hose", "sandalen"],
+    ["d_shirt", "b_hose", "sandalen"],
+    ["d_shirt", "a_hose", "sandalen"],
+    ["a_shirt", "b_hose", "sandalen"],
+    ["a_shirt", "a_hose", "sandalen"]
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "fall": "Kalt: zu dünn, obwohl etwas Wärmeres sauber ist",
+  "call": "outfit",
+  "args": {
+    "ask": {"feel": "cold", "today": "2026-12-22"},
+    "clothes": [
+      {"id": "rolli", "part": "top", "warmth": 2, "wears": 0},
+      {"id": "shirt", "part": "top", "warmth": 2, "wears": 0},
+      {"id": "wollpulli", "part": "layer", "warmth": 3, "wears": 0},
+      {"id": "hoodie", "part": "layer", "warmth": 3, "wears": 0},
+      {"id": "jeans", "part": "bottom", "warmth": 2, "wears": 0},
+      {"id": "cord", "part": "bottom", "warmth": 2, "wears": 0},
+      {"id": "winterjacke", "part": "jacket", "warmth": 3, "wears": 0},
+      {"id": "winterschuhe", "part": "shoes", "warmth": 3, "wears": 0},
+      {"id": "handschuhe", "part": "extra", "warmth": 3, "wears": 0},
+      {"id": "muetze", "part": "extra", "warmth": 3, "wears": 0},
+      {"id": "schal", "part": "extra", "warmth": 3, "wears": 0},
+      {"id": "a_duenn", "part": "top", "warmth": 1, "wears": 0}
+    ],
+    "matches": [
+      ["m1", "a_duenn", "wollpulli", "jeans"]
+    ],
+    "events": []
+  },
+  "expect": {
+    "ids": ["rolli", "hoodie", "cord", "winterjacke", "winterschuhe", "handschuhe", "muetze"],
+    "missing": [],
+    "umbrella": false
+  }
+}

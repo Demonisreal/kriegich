@@ -1,0 +1,26 @@
+{
+  "fall": "Alles andere ist verplant oder im Korb",
+  "call": "trip_swap",
+  "args": {
+    "ask": {"feel": "mild", "today": "2026-12-28"},
+    "plan": [
+      ["a", "jeans1", "sneaker"],
+      ["b", "jeans1", "sneaker"],
+      ["c", "jeans1", "sneaker"]
+    ],
+    "at": 0,
+    "id": "a",
+    "clothes": [
+      {"id": "a", "part": "top", "warmth": 1, "wears": 1},
+      {"id": "b", "part": "top", "warmth": 1, "wears": 1},
+      {"id": "c", "part": "top", "warmth": 1, "wears": 1},
+      {"id": "d", "part": "top", "warmth": 1, "wears": 1},
+      {"id": "jeans1", "part": "bottom", "warmth": 2, "wears": 5},
+      {"id": "sneaker", "part": "shoes", "warmth": 2, "wears": 0}
+    ],
+    "events": [
+      ["d", "2026-12-22T07:00:00Z", "worn"]
+    ]
+  },
+  "expect": null
+}

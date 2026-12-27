@@ -1,0 +1,18 @@
+{
+  "fall": "Weit über das Ende hinaus: 4294967295 mod 2 = 1",
+  "call": "outfit",
+  "args": {
+    "ask": {"feel": "warm", "turn": 4294967295, "today": "2026-12-22"},
+    "clothes": [
+      {"id": "a_shirt", "part": "top", "warmth": 1},
+      {"id": "b_shirt", "part": "top", "warmth": 1},
+      {"id": "hose", "part": "bottom", "warmth": 1}
+    ],
+    "events": []
+  },
+  "expect": {
+    "ids": ["b_shirt", "hose"],
+    "missing": ["shoes"],
+    "umbrella": false
+  }
+}

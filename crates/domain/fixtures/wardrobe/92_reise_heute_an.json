@@ -1,0 +1,21 @@
+{
+  "fall": "Am Abreisetag schon an: zählt für diesen Tag",
+  "call": "trip",
+  "args": {
+    "ask": {"feel": "mild", "today": "2026-12-28"},
+    "days": 2,
+    "clothes": [
+      {"id": "a", "part": "top", "warmth": 1, "wears": 1},
+      {"id": "jeans", "part": "bottom", "warmth": 2, "wears": 1},
+      {"id": "sneaker", "part": "shoes", "warmth": 2, "wears": 0}
+    ],
+    "events": [
+      ["a", "2026-12-28T07:00:00Z", "worn"],
+      ["jeans", "2026-12-28T07:00:00Z", "worn"]
+    ]
+  },
+  "expect": [
+    {"ids": ["a", "jeans", "sneaker"], "missing": []},
+    {"ids": ["sneaker"], "missing": ["top", "bottom"]}
+  ]
+}

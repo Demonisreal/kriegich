@@ -1,0 +1,25 @@
+{
+  "fall": "Gestern getragen, aber kein anderes Oberteil da: die Kombination bleibt vorn",
+  "call": "outfit",
+  "args": {
+    "ask": {"feel": "warm", "today": "2026-12-22"},
+    "clothes": [
+      {"id": "b_shirt", "part": "top", "warmth": 1, "wears": 0},
+      {"id": "a_hose", "part": "bottom", "warmth": 1, "wears": 0},
+      {"id": "b_hose", "part": "bottom", "warmth": 1, "wears": 0},
+      {"id": "sandalen", "part": "shoes", "warmth": 1, "wears": 0}
+    ],
+    "matches": [
+      ["m1", "b_shirt", "b_hose"]
+    ],
+    "events": [
+      ["b_shirt", "2026-12-21T07:00:00Z", "worn"]
+    ]
+  },
+  "expect": {
+    "ids": ["b_shirt", "b_hose", "sandalen"],
+    "missing": [],
+    "umbrella": false,
+    "match": "m1"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "fall": "Ganz ohne Anlass bleibt auch Schickes und jede Jacke draußen",
+  "call": "outfit",
+  "args": {
+    "ask": {"feel": "cool", "occasion": 16, "today": "2026-12-22"},
+    "clothes": [
+      {"id": "hemd", "part": "top", "formal": 4, "occasions": 0},
+      {"id": "hose", "part": "bottom", "formal": 4, "occasions": 0},
+      {"id": "jacke", "part": "jacket", "formal": 4, "occasions": 0},
+      {"id": "schuhe", "part": "shoes", "occasions": 0}
+    ],
+    "events": []
+  },
+  "expect": {
+    "ids": [],
+    "missing": ["top", "layer", "bottom", "jacket", "shoes"],
+    "umbrella": false
+  }
+}

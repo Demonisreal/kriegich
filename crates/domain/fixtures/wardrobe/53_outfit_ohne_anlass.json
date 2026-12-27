@@ -1,0 +1,16 @@
+{
+  "fall": "Anlass 0 passt zu nichts",
+  "call": "outfit",
+  "args": {
+    "ask": {"feel": "warm", "occasion": 0, "today": "2026-12-22"},
+    "clothes": [
+      {"id": "shirt", "part": "top", "warmth": 1}
+    ],
+    "events": []
+  },
+  "expect": {
+    "ids": [],
+    "missing": ["top", "bottom", "shoes"],
+    "umbrella": false
+  }
+}

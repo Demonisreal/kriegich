@@ -1,0 +1,24 @@
+{
+  "fall": "Nach „gewaschen“ zählt es von vorn",
+  "call": "in_basket",
+  "args": {
+    "clothes": [
+      {"id": "sauber", "part": "top"},
+      {"id": "wieder", "part": "top"},
+      {"id": "hose", "part": "bottom", "wears": 2}
+    ],
+    "events": [
+      ["sauber", "2026-12-10T07:00:00Z", "worn"],
+      ["sauber", "2026-12-11T07:00:00Z", "basket"],
+      ["sauber", "2026-12-12T07:00:00Z", "washed"],
+      ["wieder", "2026-12-10T07:00:00Z", "worn"],
+      ["wieder", "2026-12-12T07:00:00Z", "washed"],
+      ["wieder", "2026-12-13T07:00:00Z", "worn"],
+      ["hose", "2026-12-10T07:00:00Z", "worn"],
+      ["hose", "2026-12-11T07:00:00Z", "worn"],
+      ["hose", "2026-12-12T07:00:00Z", "washed"],
+      ["hose", "2026-12-13T07:00:00Z", "worn"]
+    ]
+  },
+  "expect": ["wieder"]
+}

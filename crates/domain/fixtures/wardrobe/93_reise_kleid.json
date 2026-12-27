@@ -1,0 +1,19 @@
+{
+  "fall": "Ein Kleid braucht keine Hose und kommt nur einmal",
+  "call": "trip",
+  "args": {
+    "ask": {"feel": "mild", "today": "2026-12-28"},
+    "days": 2,
+    "clothes": [
+      {"id": "kleid", "part": "whole", "warmth": 1, "wears": 2},
+      {"id": "shirt", "part": "top", "warmth": 1, "wears": 1},
+      {"id": "jeans", "part": "bottom", "warmth": 2, "wears": 5},
+      {"id": "sneaker", "part": "shoes", "warmth": 2, "wears": 0}
+    ],
+    "events": []
+  },
+  "expect": [
+    {"ids": ["kleid", "sneaker"], "missing": []},
+    {"ids": ["shirt", "jeans", "sneaker"], "missing": []}
+  ]
+}

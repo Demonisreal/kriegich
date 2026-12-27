@@ -1,0 +1,22 @@
+{
+  "fall": "Mild: von mehreren Regenjacken die mit Wärme 2",
+  "call": "outfit",
+  "args": {
+    "ask": {"feel": "mild", "rain": true, "today": "2026-12-22"},
+    "clothes": [
+      {"id": "shirt", "part": "top", "warmth": 1, "wears": 0},
+      {"id": "hose", "part": "bottom", "warmth": 2, "wears": 0},
+      {"id": "pulli", "part": "layer", "warmth": 2, "wears": 0},
+      {"id": "schuhe", "part": "shoes", "warmth": 2, "wears": 0},
+      {"id": "cape", "part": "jacket", "warmth": 1, "wears": 0, "rain": true},
+      {"id": "regenjacke", "part": "jacket", "warmth": 2, "wears": 0, "rain": true},
+      {"id": "parka", "part": "jacket", "warmth": 3, "wears": 0, "rain": true}
+    ],
+    "events": []
+  },
+  "expect": {
+    "ids": ["shirt", "hose", "regenjacke", "schuhe"],
+    "missing": [],
+    "umbrella": false
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "fall": "Eine andere Hose gilt für alle Tage damit",
+  "call": "trip_swap",
+  "args": {
+    "ask": {"feel": "mild", "today": "2026-12-28"},
+    "plan": [
+      ["a", "jeans1", "sneaker"],
+      ["b", "jeans1", "sneaker"],
+      ["c", "jeans1", "sneaker"]
+    ],
+    "at": 1,
+    "id": "jeans1",
+    "clothes": [
+      {"id": "a", "part": "top", "warmth": 1, "wears": 1},
+      {"id": "b", "part": "top", "warmth": 1, "wears": 1},
+      {"id": "c", "part": "top", "warmth": 1, "wears": 1},
+      {"id": "d", "part": "top", "warmth": 1, "wears": 1},
+      {"id": "e", "part": "top", "warmth": 1, "wears": 1},
+      {"id": "jeans1", "part": "bottom", "warmth": 2, "wears": 5},
+      {"id": "jeans2", "part": "bottom", "warmth": 2, "wears": 5},
+      {"id": "sneaker", "part": "shoes", "warmth": 2, "wears": 0}
+    ],
+    "events": []
+  },
+  "expect": [
+    {"ids": ["a", "jeans2", "sneaker"], "missing": []},
+    {"ids": ["b", "jeans2", "sneaker"], "missing": []},
+    {"ids": ["c", "jeans2", "sneaker"], "missing": []}
+  ]
+}

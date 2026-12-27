@@ -1,0 +1,23 @@
+{
+  "fall": "Mehr als sieben Tage werden nicht geplant",
+  "call": "trip",
+  "args": {
+    "ask": {"feel": "mild", "today": "2026-12-28"},
+    "days": 10,
+    "clothes": [
+      {"id": "shirts", "part": "top", "warmth": 1, "wears": 1, "many": true},
+      {"id": "jeans", "part": "bottom", "warmth": 2, "wears": 0},
+      {"id": "sneaker", "part": "shoes", "warmth": 2, "wears": 0}
+    ],
+    "events": []
+  },
+  "expect": [
+    {"ids": ["shirts", "jeans", "sneaker"], "missing": []},
+    {"ids": ["shirts", "jeans", "sneaker"], "missing": []},
+    {"ids": ["shirts", "jeans", "sneaker"], "missing": []},
+    {"ids": ["shirts", "jeans", "sneaker"], "missing": []},
+    {"ids": ["shirts", "jeans", "sneaker"], "missing": []},
+    {"ids": ["shirts", "jeans", "sneaker"], "missing": []},
+    {"ids": ["shirts", "jeans", "sneaker"], "missing": []}
+  ]
+}

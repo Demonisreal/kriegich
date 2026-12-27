@@ -1,0 +1,23 @@
+{
+  "fall": "Kühl: regenfest geht vor länger nicht getragen",
+  "call": "outfit",
+  "args": {
+    "ask": {"feel": "cool", "rain": true, "today": "2026-12-22"},
+    "clothes": [
+      {"id": "shirt", "part": "top", "warmth": 1, "wears": 0},
+      {"id": "hose", "part": "bottom", "warmth": 2, "wears": 0},
+      {"id": "pulli", "part": "layer", "warmth": 2, "wears": 0},
+      {"id": "schuhe", "part": "shoes", "warmth": 2, "wears": 0},
+      {"id": "uebergang", "part": "jacket", "warmth": 2, "wears": 0},
+      {"id": "regenjacke", "part": "jacket", "warmth": 2, "wears": 0, "rain": true}
+    ],
+    "events": [
+      ["regenjacke", "2026-12-20T07:00:00Z", "worn"]
+    ]
+  },
+  "expect": {
+    "ids": ["shirt", "pulli", "hose", "regenjacke", "schuhe"],
+    "missing": [],
+    "umbrella": false
+  }
+}

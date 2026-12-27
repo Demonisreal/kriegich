@@ -1,0 +1,29 @@
+{
+  "fall": "Höchste Note zuerst, ohne Note zählt wie 6",
+  "call": "turns",
+  "args": {
+    "ask": {"feel": "warm", "today": "2026-12-22"},
+    "turns": 4,
+    "clothes": [
+      {"id": "a_shirt", "part": "top", "warmth": 1, "wears": 0},
+      {"id": "b_shirt", "part": "top", "warmth": 1, "wears": 0},
+      {"id": "a_hose", "part": "bottom", "warmth": 1, "wears": 0},
+      {"id": "b_hose", "part": "bottom", "warmth": 1, "wears": 0},
+      {"id": "sandalen", "part": "shoes", "warmth": 1, "wears": 0}
+    ],
+    "matches": [
+      ["m1", "a_shirt", "a_hose"],
+      ["m2", "a_shirt", "b_hose"],
+      ["m3", "b_shirt", "a_hose"],
+      ["m4", "b_shirt", "b_hose"]
+    ],
+    "styles": {"m1": 6, "m3": 7, "m4": 9},
+    "events": []
+  },
+  "expect": [
+    ["b_shirt", "b_hose", "sandalen"],
+    ["b_shirt", "a_hose", "sandalen"],
+    ["a_shirt", "a_hose", "sandalen"],
+    ["a_shirt", "b_hose", "sandalen"]
+  ]
+}

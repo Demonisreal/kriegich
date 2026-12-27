@@ -1,0 +1,21 @@
+{
+  "fall": "Ein Kleid steht zwischen den Oberteilen, dann entfällt Unten",
+  "call": "turns",
+  "args": {
+    "ask": {"feel": "warm", "today": "2026-12-22"},
+    "turns": 4,
+    "clothes": [
+      {"id": "bluse", "part": "top", "warmth": 1},
+      {"id": "top", "part": "top", "warmth": 1},
+      {"id": "rock", "part": "bottom", "warmth": 1},
+      {"id": "kleid", "part": "whole", "warmth": 1, "wears": 2}
+    ],
+    "events": []
+  },
+  "expect": [
+    ["bluse", "rock"],
+    ["kleid"],
+    ["top", "rock"],
+    ["bluse", "rock"]
+  ]
+}

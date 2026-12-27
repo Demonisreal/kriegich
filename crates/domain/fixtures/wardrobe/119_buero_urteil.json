@@ -1,0 +1,31 @@
+{
+  "fall": "Genannt wird, was am weitesten daneben liegt, bei Gleichstand das erste",
+  "call": "dress",
+  "args": {
+    "office": [3, 4],
+    "outfits": [
+      [["hemd", 4], ["jeans", 3]],
+      [["hoodie", 1], ["shorts", 2]],
+      [["shorts", 2], ["hoodie", 1]],
+      [["anzug", 5], ["jeans", 3]],
+      [["shirt", 2], ["anzug", 5]],
+      [["anzug", 5], ["shirt", 2]],
+      [["hemd", 4], ["eigenes", null]],
+      [["eigenes", null], ["shirt", 2]],
+      [["eigenes", null]],
+      []
+    ]
+  },
+  "expect": [
+    "fits",
+    ["too_easy", "hoodie"],
+    ["too_easy", "hoodie"],
+    ["too_smart", "anzug"],
+    ["too_easy", "shirt"],
+    ["too_smart", "anzug"],
+    "fits",
+    ["too_easy", "shirt"],
+    null,
+    null
+  ]
+}

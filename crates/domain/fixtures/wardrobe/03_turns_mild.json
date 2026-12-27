@@ -1,0 +1,34 @@
+{
+  "fall": "Mild: Oberteil und Unten 1 bis 2, Schuhe 2, nichts darüber",
+  "call": "turns",
+  "args": {
+    "ask": {"feel": "mild", "today": "2026-12-22"},
+    "turns": 3,
+    "clothes": [
+      {"id": "oben1", "part": "top", "warmth": 1, "wears": 0},
+      {"id": "oben2", "part": "top", "warmth": 2, "wears": 0},
+      {"id": "oben3", "part": "top", "warmth": 3, "wears": 0},
+      {"id": "darueber1", "part": "layer", "warmth": 1, "wears": 0},
+      {"id": "darueber2", "part": "layer", "warmth": 2, "wears": 0},
+      {"id": "darueber3", "part": "layer", "warmth": 3, "wears": 0},
+      {"id": "unten1", "part": "bottom", "warmth": 1, "wears": 0},
+      {"id": "unten2", "part": "bottom", "warmth": 2, "wears": 0},
+      {"id": "unten3", "part": "bottom", "warmth": 3, "wears": 0},
+      {"id": "jacke1", "part": "jacket", "warmth": 1, "wears": 0},
+      {"id": "jacke2", "part": "jacket", "warmth": 2, "wears": 0},
+      {"id": "jacke3", "part": "jacket", "warmth": 3, "wears": 0},
+      {"id": "schuhe1", "part": "shoes", "warmth": 1, "wears": 0},
+      {"id": "schuhe2", "part": "shoes", "warmth": 2, "wears": 0},
+      {"id": "schuhe3", "part": "shoes", "warmth": 3, "wears": 0},
+      {"id": "handschuhe", "part": "extra", "warmth": 3, "wears": 0},
+      {"id": "muetze", "part": "extra", "warmth": 3, "wears": 0},
+      {"id": "schal", "part": "extra", "warmth": 3, "wears": 0}
+    ],
+    "events": []
+  },
+  "expect": [
+    ["oben1", "unten1", "schuhe2"],
+    ["oben2", "unten2", "schuhe2"],
+    ["oben1", "unten1", "schuhe2"]
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "fall": "Was im Korb liegt, kommt nicht vor",
+  "call": "outfit",
+  "args": {
+    "ask": {"feel": "warm", "today": "2026-12-22"},
+    "clothes": [
+      {"id": "a_shirt", "part": "top", "warmth": 1},
+      {"id": "b_shirt", "part": "top", "warmth": 1},
+      {"id": "jeans", "part": "bottom", "warmth": 1, "wears": 5},
+      {"id": "sneaker", "part": "shoes", "warmth": 1, "wears": 0}
+    ],
+    "events": [
+      ["a_shirt", "2026-12-20T07:00:00Z", "worn"],
+      ["b_shirt", "2026-12-19T07:00:00Z", "worn"],
+      ["b_shirt", "2026-12-20T07:00:00Z", "washed"],
+      ["jeans", "2026-12-20T07:00:00Z", "worn"],
+      ["sneaker", "2026-12-20T07:00:00Z", "worn"]
+    ]
+  },
+  "expect": {
+    "ids": ["b_shirt", "jeans", "sneaker"],
+    "missing": [],
+    "umbrella": false
+  }
+}

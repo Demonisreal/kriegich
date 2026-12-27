@@ -1,0 +1,9 @@
+{
+  "fall": "Nichts eingetragen",
+  "call": "in_basket",
+  "args": {
+    "clothes": [],
+    "events": []
+  },
+  "expect": []
+}

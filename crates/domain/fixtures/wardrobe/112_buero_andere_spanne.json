@@ -1,0 +1,19 @@
+{
+  "fall": "Büro von 4 bis 5: Jeans reicht nicht mehr, der Smoking schon",
+  "call": "outfit",
+  "args": {
+    "ask": {"feel": "warm", "occasion": 16, "today": "2026-12-22", "office": [4, 5]},
+    "clothes": [
+      {"id": "a_shirt", "part": "top", "warmth": 1, "wears": 0, "formal": 3},
+      {"id": "smoking", "part": "top", "warmth": 1, "wears": 0, "formal": 5},
+      {"id": "jeans", "part": "bottom", "warmth": 1, "wears": 0, "formal": 3},
+      {"id": "slipper", "part": "shoes", "warmth": 1, "wears": 0}
+    ],
+    "events": []
+  },
+  "expect": {
+    "ids": ["smoking", "slipper"],
+    "missing": ["bottom"],
+    "umbrella": false
+  }
+}

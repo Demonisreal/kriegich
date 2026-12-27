@@ -1,0 +1,8 @@
+{
+  "fall": "Unter 12 Grad ist der Morgen kühl, ohne Wetter nicht",
+  "call": "cool_morning",
+  "args": {
+    "min": [11, 11.9, 12, -5, null]
+  },
+  "expect": [true, true, false, true, false]
+}

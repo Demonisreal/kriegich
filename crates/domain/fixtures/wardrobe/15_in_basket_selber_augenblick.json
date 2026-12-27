@@ -1,0 +1,17 @@
+{
+  "fall": "Im selben Augenblick gewinnt „gewaschen“",
+  "call": "in_basket",
+  "args": {
+    "clothes": [
+      {"id": "shirt", "part": "top"},
+      {"id": "hose", "part": "bottom"}
+    ],
+    "events": [
+      ["shirt", "2026-12-20T07:00:00Z", "worn"],
+      ["shirt", "2026-12-20T07:00:00Z", "washed"],
+      ["hose", "2026-12-20T07:00:00Z", "basket"],
+      ["hose", "2026-12-20T07:00:00Z", "washed"]
+    ]
+  },
+  "expect": []
+}

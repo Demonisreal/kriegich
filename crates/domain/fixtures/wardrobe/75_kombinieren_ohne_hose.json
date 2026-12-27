@@ -1,0 +1,15 @@
+{
+  "fall": "Nur Oberteile: nichts zu fragen, neu sind sie trotzdem",
+  "call": "combine",
+  "args": {
+    "candidates": [
+      {"id": "a_shirt", "part": "top"},
+      {"id": "b_shirt", "part": "top"},
+      {"id": "sneaker", "part": "shoes"}
+    ]
+  },
+  "expect": {
+    "ids": [],
+    "fresh": 3
+  }
+}

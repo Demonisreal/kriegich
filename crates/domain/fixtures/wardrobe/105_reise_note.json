@@ -1,0 +1,28 @@
+{
+  "fall": "Auf der Reise das beste Outfit am ersten Tag, ein schwaches gar nicht",
+  "call": "trip",
+  "args": {
+    "ask": {"feel": "mild", "today": "2026-12-28"},
+    "days": 3,
+    "clothes": [
+      {"id": "a", "part": "top", "warmth": 1, "wears": 1},
+      {"id": "b", "part": "top", "warmth": 1, "wears": 1},
+      {"id": "c", "part": "top", "warmth": 1, "wears": 1},
+      {"id": "jeans1", "part": "bottom", "wears": 5},
+      {"id": "jeans2", "part": "bottom", "wears": 5},
+      {"id": "sneaker", "part": "shoes", "wears": 0}
+    ],
+    "matches": [
+      ["m1", "a", "jeans2"],
+      ["m2", "b", "jeans1"],
+      ["m3", "c", "jeans1"]
+    ],
+    "styles": {"m1": 4, "m2": 7, "m3": 9},
+    "events": []
+  },
+  "expect": [
+    {"ids": ["c", "jeans1", "sneaker"], "missing": []},
+    {"ids": ["b", "jeans1", "sneaker"], "missing": []},
+    {"ids": ["a", "jeans1", "sneaker"], "missing": []}
+  ]
+}

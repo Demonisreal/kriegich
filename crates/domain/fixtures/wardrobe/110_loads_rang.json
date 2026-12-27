@@ -1,0 +1,32 @@
+{
+  "fall": "Handwäsche vor allem anderen, empfindlich vor fehlender Farbe, fehlende Farbe auch mit Etikett",
+  "call": "loads",
+  "args": {
+    "clothes": [
+      {"id": "a", "part": "layer", "care": "hand", "delicate": true},
+      {"id": "b", "part": "jacket", "care": "clean"},
+      {"id": "c", "part": "layer", "delicate": true},
+      {"id": "d", "part": "jacket"},
+      {"id": "e", "part": "layer", "care": "c30", "delicate": true},
+      {"id": "f", "part": "jacket", "care": "gentle"},
+      {"id": "g", "part": "top"},
+      {"id": "h", "part": "whole", "tone": "color"}
+    ],
+    "events": [
+      ["a", "2026-12-20T07:00:00Z", "basket"],
+      ["b", "2026-12-20T07:00:00Z", "basket"],
+      ["c", "2026-12-20T07:00:00Z", "basket"],
+      ["d", "2026-12-20T07:00:00Z", "basket"],
+      ["e", "2026-12-20T07:00:00Z", "basket"],
+      ["f", "2026-12-20T07:00:00Z", "basket"],
+      ["g", "2026-12-20T07:00:00Z", "basket"],
+      ["h", "2026-12-20T07:00:00Z", "basket"]
+    ]
+  },
+  "expect": {
+    "loads": [],
+    "rest": ["a", "b", "h"],
+    "alone": ["c", "d"],
+    "colorless": ["e", "f", "g"]
+  }
+}

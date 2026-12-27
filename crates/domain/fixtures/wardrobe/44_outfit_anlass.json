@@ -1,0 +1,19 @@
+{
+  "fall": "Schick: nur was dafür eingetragen ist",
+  "call": "outfit",
+  "args": {
+    "ask": {"feel": "warm", "occasion": 4, "today": "2026-12-22"},
+    "clothes": [
+      {"id": "anzughose", "part": "bottom", "warmth": 1, "occasions": 4},
+      {"id": "hemd", "part": "top", "warmth": 1, "occasions": 6},
+      {"id": "alltag", "part": "top", "warmth": 1},
+      {"id": "sneaker", "part": "shoes", "warmth": 1}
+    ],
+    "events": []
+  },
+  "expect": {
+    "ids": ["hemd", "anzughose"],
+    "missing": ["shoes"],
+    "umbrella": false
+  }
+}

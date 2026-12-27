@@ -1,0 +1,21 @@
+{
+  "fall": "Nichts Sauberes für unten: lieber das Kleid",
+  "call": "outfit",
+  "args": {
+    "ask": {"feel": "warm", "today": "2026-12-22"},
+    "clothes": [
+      {"id": "bluse", "part": "top", "warmth": 1},
+      {"id": "rock", "part": "bottom", "warmth": 1},
+      {"id": "kleid", "part": "whole", "warmth": 1, "wears": 2}
+    ],
+    "events": [
+      ["rock", "2026-12-20T07:00:00Z", "worn"],
+      ["kleid", "2026-12-10T07:00:00Z", "worn"]
+    ]
+  },
+  "expect": {
+    "ids": ["kleid"],
+    "missing": ["shoes"],
+    "umbrella": false
+  }
+}

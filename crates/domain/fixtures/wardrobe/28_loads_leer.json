@@ -1,0 +1,14 @@
+{
+  "fall": "Leerer Schrank",
+  "call": "loads",
+  "args": {
+    "clothes": [],
+    "events": []
+  },
+  "expect": {
+    "loads": [],
+    "rest": [],
+    "alone": [],
+    "colorless": []
+  }
+}

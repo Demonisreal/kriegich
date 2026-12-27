@@ -1,0 +1,26 @@
+{
+  "fall": "Milder Regen: die Regenjacke kommt dazu",
+  "call": "outfit",
+  "args": {
+    "ask": {"feel": "mild", "rain": true, "today": "2026-12-22"},
+    "clothes": [
+      {"id": "a_shirt", "part": "top", "warmth": 1, "wears": 0},
+      {"id": "b_shirt", "part": "top", "warmth": 1, "wears": 0},
+      {"id": "pulli", "part": "layer", "warmth": 2, "wears": 0},
+      {"id": "jeans", "part": "bottom", "warmth": 2, "wears": 0},
+      {"id": "sneaker", "part": "shoes", "warmth": 2, "wears": 0},
+      {"id": "jacke", "part": "jacket", "warmth": 2, "wears": 0},
+      {"id": "regenjacke", "part": "jacket", "warmth": 2, "wears": 0, "rain": true}
+    ],
+    "matches": [
+      ["m1", "b_shirt", "jeans", "sneaker"]
+    ],
+    "events": []
+  },
+  "expect": {
+    "ids": ["b_shirt", "jeans", "regenjacke", "sneaker"],
+    "missing": [],
+    "umbrella": false,
+    "match": "m1"
+  }
+}

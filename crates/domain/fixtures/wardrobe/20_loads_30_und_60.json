@@ -1,0 +1,26 @@
+{
+  "fall": "30 und 60 Grad zusammen ergeben 30",
+  "call": "loads",
+  "args": {
+    "clothes": [
+      {"id": "a", "part": "top", "tone": "dark", "care": "c60"},
+      {"id": "b", "part": "top", "tone": "dark", "care": "c60"},
+      {"id": "c", "part": "top", "tone": "dark", "care": "c30"},
+      {"id": "d", "part": "top", "tone": "dark", "care": "c30"},
+      {"id": "e", "part": "top", "tone": "dark", "care": "c30"}
+    ],
+    "events": [
+      ["a", "2026-12-20T07:00:00Z", "basket"],
+      ["b", "2026-12-20T07:00:00Z", "basket"],
+      ["c", "2026-12-20T07:00:00Z", "basket"],
+      ["d", "2026-12-20T07:00:00Z", "basket"],
+      ["e", "2026-12-20T07:00:00Z", "basket"]
+    ]
+  },
+  "expect": {
+    "loads": [["dark", "c30", ["a", "b", "c", "d", "e"]]],
+    "rest": [],
+    "alone": [],
+    "colorless": []
+  }
+}

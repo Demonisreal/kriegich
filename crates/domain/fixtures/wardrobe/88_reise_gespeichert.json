@@ -1,0 +1,23 @@
+{
+  "fall": "Ein gespeichertes Outfit zählt mehr als eine Hose weniger im Koffer",
+  "call": "trip",
+  "args": {
+    "ask": {"feel": "mild", "today": "2026-12-28"},
+    "days": 3,
+    "clothes": [
+      {"id": "a", "part": "top", "warmth": 1, "wears": 1},
+      {"id": "b", "part": "top", "warmth": 1, "wears": 1},
+      {"id": "c", "part": "top", "warmth": 1, "wears": 1},
+      {"id": "jeans1", "part": "bottom", "warmth": 2, "wears": 5},
+      {"id": "jeans2", "part": "bottom", "warmth": 2, "wears": 5},
+      {"id": "sneaker", "part": "shoes", "warmth": 2, "wears": 0}
+    ],
+    "events": [],
+    "matches": [["m1", "b", "jeans1"], ["m2", "a", "jeans2"]]
+  },
+  "expect": [
+    {"ids": ["b", "jeans1", "sneaker"], "missing": []},
+    {"ids": ["a", "jeans2", "sneaker"], "missing": []},
+    {"ids": ["c", "jeans1", "sneaker"], "missing": []}
+  ]
+}

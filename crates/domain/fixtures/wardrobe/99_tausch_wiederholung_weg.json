@@ -1,0 +1,27 @@
+{
+  "fall": "Getauscht ist es keine Wiederholung mehr",
+  "call": "trip_swap",
+  "args": {
+    "ask": {"feel": "mild", "today": "2026-12-28"},
+    "plan": [
+      ["hemd", "jeans", "sneaker"],
+      ["a", "jeans", "sneaker"],
+      ["hemd", "jeans", "sneaker"]
+    ],
+    "at": 0,
+    "id": "hemd",
+    "clothes": [
+      {"id": "hemd", "part": "top", "warmth": 1, "wears": 2},
+      {"id": "a", "part": "top", "warmth": 1, "wears": 1},
+      {"id": "b", "part": "top", "warmth": 1, "wears": 1},
+      {"id": "jeans", "part": "bottom", "warmth": 2, "wears": 5},
+      {"id": "sneaker", "part": "shoes", "warmth": 2, "wears": 0}
+    ],
+    "events": []
+  },
+  "expect": [
+    {"ids": ["b", "jeans", "sneaker"], "missing": []},
+    {"ids": ["a", "jeans", "sneaker"], "missing": []},
+    {"ids": ["hemd", "jeans", "sneaker"], "missing": []}
+  ]
+}

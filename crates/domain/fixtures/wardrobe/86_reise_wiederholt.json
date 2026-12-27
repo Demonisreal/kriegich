@@ -1,0 +1,21 @@
+{
+  "fall": "Das Hemd hält zwei Tage, erst nach dem T-Shirt kommt es noch mal",
+  "call": "trip",
+  "args": {
+    "ask": {"feel": "mild", "today": "2026-12-28"},
+    "days": 4,
+    "clothes": [
+      {"id": "hemd", "part": "top", "warmth": 1, "wears": 2},
+      {"id": "shirt", "part": "top", "warmth": 1, "wears": 1},
+      {"id": "jeans", "part": "bottom", "warmth": 2, "wears": 5},
+      {"id": "sneaker", "part": "shoes", "warmth": 2, "wears": 0}
+    ],
+    "events": []
+  },
+  "expect": [
+    {"ids": ["hemd", "jeans", "sneaker"], "missing": []},
+    {"ids": ["shirt", "jeans", "sneaker"], "missing": []},
+    {"ids": ["hemd", "jeans", "sneaker"], "missing": [], "again": true},
+    {"ids": ["jeans", "sneaker"], "missing": ["top"]}
+  ]
+}

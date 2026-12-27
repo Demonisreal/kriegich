@@ -1,0 +1,24 @@
+{
+  "fall": "Beim Tauschen kommt nur, was ins Büro passt",
+  "call": "trip_swap",
+  "args": {
+    "ask": {"feel": "mild", "occasion": 16, "today": "2026-12-28"},
+    "at": 1,
+    "id": "c_bluse",
+    "plan": [["b_hemd", "hose", "sneaker"], ["c_bluse", "hose", "sneaker"]],
+    "clothes": [
+      {"id": "a_shirt", "part": "top", "warmth": 1, "formal": 2},
+      {"id": "b_hemd", "part": "top", "warmth": 1, "formal": 4},
+      {"id": "c_bluse", "part": "top", "warmth": 1, "formal": 3},
+      {"id": "d_polo", "part": "top", "warmth": 1, "formal": 3},
+      {"id": "hose", "part": "bottom", "wears": 5, "formal": 4},
+      {"id": "jogger", "part": "bottom", "wears": 5, "formal": 1},
+      {"id": "sneaker", "part": "shoes", "wears": 0}
+    ],
+    "events": []
+  },
+  "expect": [
+    {"ids": ["b_hemd", "hose", "sneaker"], "missing": []},
+    {"ids": ["d_polo", "hose", "sneaker"], "missing": []}
+  ]
+}

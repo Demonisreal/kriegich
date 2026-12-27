@@ -1,0 +1,13 @@
+{
+  "fall": "Leerer Schrank: alles fehlt",
+  "call": "trip",
+  "args": {
+    "ask": {"feel": "mild", "today": "2026-12-28"},
+    "days": 1,
+    "clothes": [],
+    "events": []
+  },
+  "expect": [
+    {"ids": [], "missing": ["top", "bottom", "shoes"]}
+  ]
+}

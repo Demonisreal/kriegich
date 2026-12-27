@@ -1,0 +1,22 @@
+{
+  "fall": "Wärme 0 und 255, Ereignis in der Zukunft, fremde ID",
+  "call": "outfit",
+  "args": {
+    "ask": {"feel": "warm", "turn": 1, "today": "2026-12-22"},
+    "clothes": [
+      {"id": "nie", "part": "top", "warmth": 1},
+      {"id": "morgen", "part": "top", "warmth": 1, "many": true},
+      {"id": "hose", "part": "bottom", "warmth": 255},
+      {"id": "schuhe", "part": "shoes", "warmth": 0}
+    ],
+    "events": [
+      ["morgen", "2099-01-01T07:00:00Z", "worn"],
+      ["weg", "2026-12-20T07:00:00Z", "worn"]
+    ]
+  },
+  "expect": {
+    "ids": ["morgen", "hose", "schuhe"],
+    "missing": [],
+    "umbrella": false
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "fall": "Zwei Kleider ergeben keine Kombination",
+  "call": "combine",
+  "args": {
+    "candidates": [
+      {"id": "a_kleid", "part": "whole"},
+      {"id": "b_kleid", "part": "whole"}
+    ]
+  },
+  "expect": {
+    "ids": [],
+    "fresh": 2
+  }
+}

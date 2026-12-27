@@ -1,0 +1,56 @@
+{
+  "fall": "Hell, dunkel, bunt, darin zuerst die normale Wäsche",
+  "call": "loads",
+  "args": {
+    "clothes": [
+      {"id": "p", "part": "top", "tone": "color", "care": "c30"},
+      {"id": "q", "part": "top", "tone": "color", "care": "c30"},
+      {"id": "r", "part": "top", "tone": "color", "care": "c30"},
+      {"id": "s", "part": "top", "tone": "color", "care": "c30"},
+      {"id": "t", "part": "top", "tone": "color", "care": "c30"},
+      {"id": "k", "part": "top", "tone": "light", "care": "gentle"},
+      {"id": "l", "part": "top", "tone": "light", "care": "gentle"},
+      {"id": "m", "part": "top", "tone": "light", "care": "gentle"},
+      {"id": "n", "part": "top", "tone": "light", "care": "gentle"},
+      {"id": "o", "part": "top", "tone": "light", "care": "gentle"},
+      {"id": "f", "part": "top", "tone": "light", "care": "c60"},
+      {"id": "g", "part": "top", "tone": "light", "care": "c60"},
+      {"id": "h", "part": "top", "tone": "light", "care": "c60"},
+      {"id": "i", "part": "top", "tone": "light", "care": "c60"},
+      {"id": "j", "part": "top", "tone": "light", "care": "c60"},
+      {"id": "a", "part": "top", "tone": "dark", "care": "c40"},
+      {"id": "b", "part": "top", "tone": "dark", "care": "c40"},
+      {"id": "c", "part": "top", "tone": "dark", "care": "c40"},
+      {"id": "d", "part": "top", "tone": "dark", "care": "c40"},
+      {"id": "e", "part": "top", "tone": "dark", "care": "c40"}
+    ],
+    "events": [
+      ["p", "2026-12-20T07:00:00Z", "basket"],
+      ["q", "2026-12-20T07:00:00Z", "basket"],
+      ["r", "2026-12-20T07:00:00Z", "basket"],
+      ["s", "2026-12-20T07:00:00Z", "basket"],
+      ["t", "2026-12-20T07:00:00Z", "basket"],
+      ["k", "2026-12-20T07:00:00Z", "basket"],
+      ["l", "2026-12-20T07:00:00Z", "basket"],
+      ["m", "2026-12-20T07:00:00Z", "basket"],
+      ["n", "2026-12-20T07:00:00Z", "basket"],
+      ["o", "2026-12-20T07:00:00Z", "basket"],
+      ["f", "2026-12-20T07:00:00Z", "basket"],
+      ["g", "2026-12-20T07:00:00Z", "basket"],
+      ["h", "2026-12-20T07:00:00Z", "basket"],
+      ["i", "2026-12-20T07:00:00Z", "basket"],
+      ["j", "2026-12-20T07:00:00Z", "basket"],
+      ["a", "2026-12-20T07:00:00Z", "basket"],
+      ["b", "2026-12-20T07:00:00Z", "basket"],
+      ["c", "2026-12-20T07:00:00Z", "basket"],
+      ["d", "2026-12-20T07:00:00Z", "basket"],
+      ["e", "2026-12-20T07:00:00Z", "basket"]
+    ]
+  },
+  "expect": {
+    "loads": [["light", "c60", ["f", "g", "h", "i", "j"]], ["light", "gentle", ["k", "l", "m", "n", "o"]], ["dark", "c40", ["a", "b", "c", "d", "e"]], ["color", "c30", ["p", "q", "r", "s", "t"]]],
+    "rest": [],
+    "alone": [],
+    "colorless": []
+  }
+}

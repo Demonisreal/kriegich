@@ -1,0 +1,14 @@
+{
+  "fall": "Ein Kleid und Schuhe reichen, zwei Kleider nicht",
+  "call": "combine",
+  "args": {
+    "candidates": [
+      {"id": "kleid", "part": "whole"},
+      {"id": "sneaker", "part": "shoes"}
+    ]
+  },
+  "expect": {
+    "ids": ["kleid", "sneaker"],
+    "fresh": 2
+  }
+}

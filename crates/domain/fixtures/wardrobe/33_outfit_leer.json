@@ -1,0 +1,14 @@
+{
+  "fall": "Leerer Schrank: jede Lücke wird genannt",
+  "call": "outfit",
+  "args": {
+    "ask": {"feel": "cold", "today": "2026-12-22"},
+    "clothes": [],
+    "events": []
+  },
+  "expect": {
+    "ids": [],
+    "missing": ["top", "layer", "bottom", "jacket", "shoes"],
+    "umbrella": false
+  }
+}

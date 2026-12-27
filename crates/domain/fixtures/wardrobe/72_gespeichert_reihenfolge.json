@@ -1,0 +1,32 @@
+{
+  "fall": "Am längsten nicht getragenes Oberteil zuerst, dann die Hose, dann die ID",
+  "call": "turns",
+  "args": {
+    "ask": {"feel": "warm", "today": "2026-12-22"},
+    "turns": 4,
+    "clothes": [
+      {"id": "a_shirt", "part": "top", "warmth": 1, "wears": 0},
+      {"id": "b_shirt", "part": "top", "warmth": 1, "wears": 0},
+      {"id": "a_hose", "part": "bottom", "warmth": 1, "wears": 0},
+      {"id": "b_hose", "part": "bottom", "warmth": 1, "wears": 0},
+      {"id": "sandalen", "part": "shoes", "warmth": 1, "wears": 0}
+    ],
+    "matches": [
+      ["m1", "a_shirt", "a_hose"],
+      ["m2", "b_shirt", "a_hose"],
+      ["m3", "b_shirt", "b_hose"],
+      ["m4", "b_shirt", "b_hose", "sandalen"]
+    ],
+    "events": [
+      ["a_shirt", "2026-12-20T07:00:00Z", "worn"],
+      ["b_shirt", "2026-12-10T07:00:00Z", "worn"],
+      ["a_hose", "2026-12-19T07:00:00Z", "worn"]
+    ]
+  },
+  "expect": [
+    ["b_shirt", "b_hose", "sandalen"],
+    ["b_shirt", "b_hose", "sandalen"],
+    ["b_shirt", "a_hose", "sandalen"],
+    ["a_shirt", "a_hose", "sandalen"]
+  ]
+}

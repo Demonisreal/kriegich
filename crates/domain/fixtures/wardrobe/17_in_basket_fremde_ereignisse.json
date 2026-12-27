@@ -1,0 +1,14 @@
+{
+  "fall": "Ereignisse einer anderen Sache zählen nicht",
+  "call": "in_basket",
+  "args": {
+    "clothes": [
+      {"id": "shirt", "part": "top"}
+    ],
+    "events": [
+      ["weg", "2026-12-20T07:00:00Z", "worn"],
+      ["", "2026-12-20T07:00:00Z", "basket"]
+    ]
+  },
+  "expect": []
+}
