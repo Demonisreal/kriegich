@@ -1,0 +1,11 @@
+{
+  "fall": "Einmal mit Größe reicht",
+  "call": "sized",
+  "args": {
+    "bought": [
+      { "shop": "REWE", "grocery": "joghurt", "raw": "JOGHURT", "paid": [["2026-12-19", 99]] },
+      { "shop": "ALDI", "grocery": "joghurt", "raw": "JOGHURT 500G", "paid": [["2026-12-19", 95]] }
+    ]
+  },
+  "expect": [1, 1]
+}

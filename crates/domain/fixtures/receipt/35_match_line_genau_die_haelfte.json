@@ -1,0 +1,11 @@
+{
+  "fall": "TK steht nicht im Namen, die Hälfte reicht",
+  "call": "match_line",
+  "args": {
+    "raw": "TK BEERENM",
+    "shop": "REWE",
+    "names": [],
+    "groceries": [["beeren", "Beerenmischung"]]
+  },
+  "expect": {"suggest": ["beeren"]}
+}

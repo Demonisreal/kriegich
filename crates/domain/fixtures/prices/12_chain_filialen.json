@@ -1,0 +1,36 @@
+{
+  "fall": "Filialen einer Kette, ganze Wörter",
+  "call": "chain",
+  "args": {
+    "shops": [
+      "REWE",
+      "REWE MARKT GMBH",
+      "REWE TO GO",
+      "REWE TO GO KASSEL",
+      "EDEKA CENTER",
+      "E CENTER KASSEL",
+      "MARKTKAUF",
+      "ALDI SUED",
+      "DM DROGERIE MARKT",
+      "NETTO",
+      "NETTO MARKEN DISCOUNT",
+      "GETRAENKE E CENTER",
+      "ADMIRAL"
+    ]
+  },
+  "expect": [
+    "REWE",
+    "REWE",
+    "REWE TO GO",
+    "REWE TO GO KASSEL",
+    "EDEKA",
+    "EDEKA",
+    "EDEKA",
+    "ALDI",
+    "DM",
+    "NETTO",
+    "NETTO MARKEN DISCOUNT",
+    "GETRAENKE E CENTER",
+    "ADMIRAL"
+  ]
+}

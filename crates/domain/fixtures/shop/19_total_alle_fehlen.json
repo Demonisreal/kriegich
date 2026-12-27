@@ -1,0 +1,20 @@
+{
+  "fall": "Kein Preis da",
+  "call": "total",
+  "args": {
+    "lines": [
+      [
+        null,
+        1
+      ],
+      [
+        null,
+        4
+      ]
+    ]
+  },
+  "expect": {
+    "cents": 0,
+    "missing": 2
+  }
+}

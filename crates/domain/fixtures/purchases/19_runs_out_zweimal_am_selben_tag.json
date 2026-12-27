@@ -1,0 +1,9 @@
+{
+  "fall": "Zwei Käufe am selben Tag sind ein Kauftag",
+  "call": "runs_out",
+  "args": {
+    "today": "2026-12-20",
+    "bought": [["2026-10-01", 1], ["2026-10-01", 1], ["2026-10-22", 1], ["2026-11-10", 1]]
+  },
+  "expect": {"learning": [3, 4]}
+}

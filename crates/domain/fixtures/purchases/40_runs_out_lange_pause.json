@@ -1,0 +1,9 @@
+{
+  "fall": "Ein Jahr lang nichts gekauft",
+  "call": "runs_out",
+  "args": {
+    "today": "2027-12-20",
+    "bought": [["2026-10-01", 1], ["2026-10-22", 1], ["2026-11-10", 1], ["2026-12-02", 1]]
+  },
+  "expect": {"lasts": [21, "2026-12-23", true]}
+}

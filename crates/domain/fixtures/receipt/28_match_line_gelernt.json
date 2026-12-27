@@ -1,0 +1,16 @@
+{
+  "fall": "In diesem Markt gelernt",
+  "call": "match_line",
+  "args": {
+    "raw": "HACKFL GEM 500G",
+    "shop": "REWE",
+    "names": [["EDEKA", "HACKFL GEM 500G", "rind", false], ["REWE", "HACKFL GEM 500G", "hack", false]],
+    "groceries": [
+      ["hack", "Hackfleisch gemischt"],
+      ["rind", "Hackfleisch Rind"],
+      ["gemuese", "Gemüse"],
+      ["milch", "Milch"]
+    ]
+  },
+  "expect": {"known": "hack"}
+}

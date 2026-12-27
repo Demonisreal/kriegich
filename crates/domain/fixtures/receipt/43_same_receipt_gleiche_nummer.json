@@ -1,0 +1,9 @@
+{
+  "fall": "Gleiche Belegnummer, anders gedruckt, Summe verlesen",
+  "call": "same_receipt",
+  "args": {
+    "new": ["REWE", "2026-12-21", null, "47-11", 3411],
+    "known": [["a", "REWE", "2026-12-21", 1102, "4711", 3417]]
+  },
+  "expect": {"same": "a"}
+}

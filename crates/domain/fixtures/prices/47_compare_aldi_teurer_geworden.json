@@ -1,0 +1,59 @@
+{
+  "fall": "Aldi kostet zuletzt so viel wie Rewe",
+  "call": "compare_shops",
+  "args": {
+    "today": "2026-12-26",
+    "list": [["kaffee", 1], ["butter", 1], ["kaese", 1]],
+    "bought": [
+      {
+        "shop": "REWE",
+        "grocery": "kaffee",
+        "raw": "KAFFEE 500G",
+        "paid": [["2026-11-20", 699], ["2026-12-05", 699], ["2026-12-19", 699]]
+      },
+      {
+        "shop": "REWE",
+        "grocery": "butter",
+        "raw": "BUTTER 250G",
+        "paid": [["2026-11-20", 199], ["2026-12-05", 199], ["2026-12-19", 199]]
+      },
+      {
+        "shop": "REWE",
+        "grocery": "kaese",
+        "raw": "KAESE 400G",
+        "paid": [["2026-11-20", 249], ["2026-12-05", 249], ["2026-12-19", 249]]
+      },
+      {
+        "shop": "ALDI",
+        "grocery": "kaffee",
+        "raw": "KAFFEE 500G",
+        "paid": [["2026-07-09", 549], ["2026-07-29", 549], ["2026-10-15", 699]]
+      },
+      {
+        "shop": "ALDI",
+        "grocery": "butter",
+        "raw": "BUTTER 250G",
+        "paid": [["2026-07-09", 159], ["2026-07-29", 159], ["2026-10-15", 199]]
+      },
+      {
+        "shop": "ALDI",
+        "grocery": "kaese",
+        "raw": "KAESE 400G",
+        "paid": [["2026-07-09", 199], ["2026-07-29", 199], ["2026-10-15", 249]]
+      }
+    ]
+  },
+  "expect": {
+    "usual": "REWE",
+    "of": 3,
+    "others": [
+      {
+        "shop": "ALDI",
+        "verdict": "moving",
+        "less": 0,
+        "counted": [["kaffee", 699, 549], ["butter", 199, 159], ["kaese", 249, 199]],
+        "skipped": []
+      }
+    ]
+  }
+}

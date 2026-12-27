@@ -1,0 +1,16 @@
+{
+  "fall": "Beide Wörter vor einem, dann der kürzere Name",
+  "call": "match_line",
+  "args": {
+    "raw": "HACKFL GEM 500G",
+    "shop": "REWE",
+    "names": [],
+    "groceries": [
+      ["hack", "Hackfleisch gemischt"],
+      ["rind", "Hackfleisch Rind"],
+      ["gemuese", "Gemüse"],
+      ["milch", "Milch"]
+    ]
+  },
+  "expect": {"suggest": ["hack", "gemuese", "rind"]}
+}

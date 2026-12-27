@@ -1,0 +1,12 @@
+{
+  "fall": "Zwei Gänge und Sonstiges sind keine drei",
+  "call": "walked",
+  "args": {
+    "visits": [
+      ["bread", "produce", "other"],
+      ["bread", "produce", "other"]
+    ],
+    "order": ["produce", "bread", "other"]
+  },
+  "expect": null
+}

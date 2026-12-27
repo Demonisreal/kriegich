@@ -1,0 +1,8 @@
+{
+  "fall": "10 Stück, gerundet",
+  "call": "unit_price",
+  "args": {
+    "bought": [{ "shop": "REWE", "grocery": "eier", "raw": "EIER 10ST", "paid": [["2026-12-19", 199]] }]
+  },
+  "expect": [[20, "piece"]]
+}

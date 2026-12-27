@@ -1,0 +1,114 @@
+{
+  "fall": "Zwei günstigere Läden, keiner fällt weg",
+  "call": "compare_shops",
+  "args": {
+    "today": "2026-12-26",
+    "list": [["a", 1], ["b", 1], ["c", 1], ["d", 1], ["e", 1], ["f", 1]],
+    "bought": [
+      {
+        "shop": "REWE",
+        "grocery": "a",
+        "raw": "SACHE A 500G",
+        "paid": [["2026-11-20", 249], ["2026-12-05", 249], ["2026-12-19", 249]]
+      },
+      {
+        "shop": "REWE",
+        "grocery": "b",
+        "raw": "SACHE B 500G",
+        "paid": [["2026-11-20", 199], ["2026-12-05", 199], ["2026-12-19", 199]]
+      },
+      {
+        "shop": "REWE",
+        "grocery": "c",
+        "raw": "SACHE C 500G",
+        "paid": [["2026-11-20", 299], ["2026-12-05", 299], ["2026-12-19", 299]]
+      },
+      {
+        "shop": "REWE",
+        "grocery": "d",
+        "raw": "SACHE D 500G",
+        "paid": [["2026-11-20", 279], ["2026-12-05", 279], ["2026-12-19", 279]]
+      },
+      {
+        "shop": "REWE",
+        "grocery": "e",
+        "raw": "SACHE E 500G",
+        "paid": [["2026-11-20", 349], ["2026-12-05", 349], ["2026-12-19", 349]]
+      },
+      {
+        "shop": "REWE",
+        "grocery": "f",
+        "raw": "SACHE F 500G",
+        "paid": [["2026-11-20", 299], ["2026-12-05", 299], ["2026-12-19", 299]]
+      },
+      {
+        "shop": "ALDI",
+        "grocery": "a",
+        "raw": "SACHE A 500G",
+        "paid": [["2026-11-21", 199], ["2026-12-12", 199]]
+      },
+      {
+        "shop": "ALDI",
+        "grocery": "b",
+        "raw": "SACHE B 500G",
+        "paid": [["2026-11-21", 149], ["2026-12-12", 149]]
+      },
+      {
+        "shop": "ALDI",
+        "grocery": "c",
+        "raw": "SACHE C 500G",
+        "paid": [["2026-11-21", 229], ["2026-12-12", 229]]
+      },
+      {
+        "shop": "ALDI",
+        "grocery": "d",
+        "raw": "SACHE D 500G",
+        "paid": [["2026-11-21", 229], ["2026-12-12", 229]]
+      },
+      {
+        "shop": "LIDL",
+        "grocery": "c",
+        "raw": "SACHE C 500G",
+        "paid": [["2026-11-21", 149], ["2026-12-12", 149]]
+      },
+      {
+        "shop": "LIDL",
+        "grocery": "d",
+        "raw": "SACHE D 500G",
+        "paid": [["2026-11-21", 149], ["2026-12-12", 149]]
+      },
+      {
+        "shop": "LIDL",
+        "grocery": "e",
+        "raw": "SACHE E 500G",
+        "paid": [["2026-11-21", 199], ["2026-12-12", 199]]
+      },
+      {
+        "shop": "LIDL",
+        "grocery": "f",
+        "raw": "SACHE F 500G",
+        "paid": [["2026-11-21", 149], ["2026-12-12", 149]]
+      }
+    ]
+  },
+  "expect": {
+    "usual": "REWE",
+    "of": 6,
+    "others": [
+      {
+        "shop": "ALDI",
+        "verdict": "cheaper",
+        "less": 220,
+        "counted": [["a", 249, 199], ["b", 199, 149], ["c", 299, 229], ["d", 279, 229]],
+        "skipped": [["e", "no_price"], ["f", "no_price"]]
+      },
+      {
+        "shop": "LIDL",
+        "verdict": "cheaper",
+        "less": 580,
+        "counted": [["c", 299, 149], ["d", 279, 149], ["e", 349, 199], ["f", 299, 149]],
+        "skipped": [["a", "no_price"], ["b", "no_price"]]
+      }
+    ]
+  }
+}

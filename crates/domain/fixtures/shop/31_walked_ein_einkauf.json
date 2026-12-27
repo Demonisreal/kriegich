@@ -1,0 +1,11 @@
+{
+  "fall": "Ein Einkauf reicht nicht",
+  "call": "walked",
+  "args": {
+    "visits": [
+      ["bread", "produce", "chilled"]
+    ],
+    "order": ["produce", "bread", "chilled", "pantry"]
+  },
+  "expect": null
+}

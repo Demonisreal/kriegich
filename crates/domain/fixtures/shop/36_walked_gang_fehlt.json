@@ -1,0 +1,12 @@
+{
+  "fall": "Fehlt ein Gang in der Reihenfolge, kommt er dahin, wo er dran war",
+  "call": "walked",
+  "args": {
+    "visits": [
+      ["bread", "frozen", "produce"],
+      ["bread", "frozen", "produce"]
+    ],
+    "order": ["produce", "bread", "chilled", "pantry"]
+  },
+  "expect": ["bread", "chilled", "pantry", "frozen", "produce"]
+}

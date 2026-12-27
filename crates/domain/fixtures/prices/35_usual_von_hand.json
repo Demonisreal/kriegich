@@ -1,0 +1,21 @@
+{
+  "fall": "Preise vom Regal bilden eine eigene Gruppe",
+  "call": "usual",
+  "args": {
+    "today": "2026-12-26",
+    "bought": [{ "shop": "REWE", "grocery": "butter", "raw": "BUTTER 250G", "paid": [["2026-12-19", 229]] }],
+    "typed": [["butter", "REWE", "2026-12-20", 209], ["butter", "REWE MARKT GMBH", "2026-12-01", 219]],
+    "grocery": "butter",
+    "shop": "REWE"
+  },
+  "expect": [
+    { "pack": "", "trust": "usual", "cents": 219, "last": ["2026-12-20", 209], "days": 2 },
+    {
+      "pack": { "size": 250.0, "unit": "g", "bio": false },
+      "trust": "once",
+      "cents": 229,
+      "last": ["2026-12-19", 229],
+      "days": 1
+    }
+  ]
+}

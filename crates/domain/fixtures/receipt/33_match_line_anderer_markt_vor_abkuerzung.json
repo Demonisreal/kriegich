@@ -1,0 +1,16 @@
+{
+  "fall": "Gelernt aus Edeka zuerst, nichts doppelt",
+  "call": "match_line",
+  "args": {
+    "raw": "HACKFL GEM",
+    "shop": "REWE",
+    "names": [["EDEKA", "HACKFL GEM", "rind", false], ["LIDL", "HACKFL GEM", "rind", false]],
+    "groceries": [
+      ["hack", "Hackfleisch gemischt"],
+      ["rind", "Hackfleisch Rind"],
+      ["gemuese", "Gemüse"],
+      ["milch", "Milch"]
+    ]
+  },
+  "expect": {"suggest": ["rind", "hack", "gemuese"]}
+}

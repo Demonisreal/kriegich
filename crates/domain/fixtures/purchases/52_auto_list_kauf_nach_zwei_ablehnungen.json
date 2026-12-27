@@ -1,0 +1,16 @@
+{
+  "fall": "Der nächste Kauf hebt die Ablehnungen auf",
+  "call": "auto_list",
+  "args": {
+    "today": "2027-01-30",
+    "bought": [
+      ["2026-10-01", 1],
+      ["2026-10-22", 1],
+      ["2026-11-10", 1],
+      ["2026-12-02", 1],
+      ["2027-01-12", 1]
+    ],
+    "marks": [["2026-12-20", "enough"], ["2026-12-27", "enough"]]
+  },
+  "expect": true
+}

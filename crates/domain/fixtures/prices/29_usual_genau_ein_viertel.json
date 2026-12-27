@@ -1,0 +1,26 @@
+{
+  "fall": "Genau ein Viertel schwankt noch nicht",
+  "call": "usual",
+  "args": {
+    "today": "2026-12-26",
+    "bought": [
+      {
+        "shop": "REWE",
+        "grocery": "butter",
+        "raw": "BUTTER 250G",
+        "paid": [["2026-12-03", 200], ["2026-12-19", 150]]
+      }
+    ],
+    "grocery": "butter",
+    "shop": "REWE"
+  },
+  "expect": [
+    {
+      "pack": { "size": 250.0, "unit": "g", "bio": false },
+      "trust": "usual",
+      "cents": 200,
+      "last": ["2026-12-19", 150],
+      "days": 2
+    }
+  ]
+}

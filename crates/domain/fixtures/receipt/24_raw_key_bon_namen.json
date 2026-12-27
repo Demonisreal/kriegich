@@ -1,0 +1,32 @@
+{
+  "fall": "Größen bleiben, Preis und Steuer gehen",
+  "call": "raw_key",
+  "args": {
+    "lines": [
+      ["HACKFL GEM 500G", 499],
+      ["Hackfl. Gem  500g   4,99 B", 499],
+      ["BIO H-MILCH 1,5", 115],
+      ["BIO H-MILCH 3,8 1,15 EUR A", 115],
+      ["Käse Weißbrot Öl süß", 199],
+      ["RABATT 0,50-", -50],
+      ["RABATT -0,50 €", -50],
+      ["VITAMIN B", 299],
+      ["TK BEERENM.", 249],
+      ["4,99", 499],
+      ["", 0]
+    ]
+  },
+  "expect": [
+    "HACKFL GEM 500G",
+    "HACKFL GEM 500G",
+    "BIO H MILCH 1 5",
+    "BIO H MILCH 3 8",
+    "KAESE WEISSBROT OEL SUESS",
+    "RABATT",
+    "RABATT",
+    "VITAMIN B",
+    "TK BEERENM",
+    "",
+    ""
+  ]
+}

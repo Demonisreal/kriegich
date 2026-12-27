@@ -1,0 +1,15 @@
+{
+  "fall": "Bio und Größe aus dem Bon-Namen",
+  "call": "sights",
+  "args": {
+    "bills": [
+      {
+        "shop": "REWE",
+        "day": "2026-12-19",
+        "total": 179,
+        "lines": [{ "raw": "BIO MILCH 1L", "cents": 179, "grocery": "milch" }]
+      }
+    ]
+  },
+  "expect": [[[0, 0], "milch", "REWE", 179, { "size": 1000.0, "unit": "ml", "bio": true }]]
+}

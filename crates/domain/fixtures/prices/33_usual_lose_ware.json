@@ -1,0 +1,26 @@
+{
+  "fall": "Äpfel je Kilo, verschiedene Beutel sind eine Gruppe",
+  "call": "usual",
+  "args": {
+    "today": "2026-12-26",
+    "bought": [
+      {
+        "shop": "REWE",
+        "grocery": "aepfel",
+        "raw": "AEPFEL",
+        "loose": [["2026-11-12", 159, 640], ["2026-12-03", 177, 712], ["2026-12-19", 200, 805]]
+      }
+    ],
+    "grocery": "aepfel",
+    "shop": "REWE"
+  },
+  "expect": [
+    {
+      "pack": { "weight_g": 805, "bio": false },
+      "trust": "usual",
+      "cents": 248,
+      "last": ["2026-12-19", 248],
+      "days": 3
+    }
+  ]
+}

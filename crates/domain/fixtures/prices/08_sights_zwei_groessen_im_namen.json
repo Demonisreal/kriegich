@@ -1,0 +1,15 @@
+{
+  "fall": "Zwei Größen im Namen sind keine",
+  "call": "sights",
+  "args": {
+    "bills": [
+      {
+        "shop": "REWE",
+        "day": "2026-12-19",
+        "total": 199,
+        "lines": [{ "raw": "JOGHURT 4 X 150 G", "cents": 199, "grocery": "joghurt" }]
+      }
+    ]
+  },
+  "expect": [[[0, 0], "joghurt", "REWE", 199, "JOGHURT 4 X 150 G"]]
+}

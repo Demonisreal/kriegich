@@ -1,0 +1,12 @@
+{
+  "fall": "Gleiche Folge, aber ein Gang mehr",
+  "call": "walked",
+  "args": {
+    "visits": [
+      ["bread", "produce", "chilled"],
+      ["bread", "produce", "chilled", "pantry"]
+    ],
+    "order": ["produce", "bread", "chilled", "pantry"]
+  },
+  "expect": null
+}

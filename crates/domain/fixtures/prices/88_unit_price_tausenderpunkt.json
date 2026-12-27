@@ -1,0 +1,12 @@
+{
+  "fall": "1.500 g sind anderthalb Kilo, 2.500 kg bleiben zweieinhalb",
+  "call": "unit_price",
+  "args": {
+    "bought": [
+      {"shop": "REWE", "grocery": "mehl", "raw": "MEHL 1.500G", "paid": [["2026-12-19", 150]]},
+      {"shop": "REWE", "grocery": "mehl", "raw": "MEHL 2.500 KG", "paid": [["2026-12-19", 150]]},
+      {"shop": "REWE", "grocery": "mehl", "raw": "MEHL 0.500KG", "paid": [["2026-12-19", 150]]}
+    ]
+  },
+  "expect": [[100, "kilo"], [60, "kilo"], [300, "kilo"]]
+}

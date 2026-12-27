@@ -1,0 +1,12 @@
+{
+  "fall": "Zweimal zuerst zum Brot",
+  "call": "walked",
+  "args": {
+    "visits": [
+      ["bread", "produce", "chilled"],
+      ["bread", "produce", "chilled"]
+    ],
+    "order": ["produce", "bread", "chilled", "pantry"]
+  },
+  "expect": ["bread", "produce", "chilled", "pantry"]
+}

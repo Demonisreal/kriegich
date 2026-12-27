@@ -1,0 +1,10 @@
+{
+  "fall": "Leer nach 14 Tagen beendet den Abstand: 14, 19, 22",
+  "call": "runs_out",
+  "args": {
+    "today": "2026-12-18",
+    "bought": [["2026-10-01", 1], ["2026-10-22", 1], ["2026-11-10", 1], ["2026-12-02", 1]],
+    "marks": [["2026-10-15", "empty"]]
+  },
+  "expect": {"lasts": [19, "2026-12-21", false]}
+}

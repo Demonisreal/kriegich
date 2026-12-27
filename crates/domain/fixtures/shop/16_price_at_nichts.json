@@ -1,0 +1,11 @@
+{
+  "fall": "Kein Preis bekannt",
+  "call": "price_at",
+  "args": {
+    "seen": [],
+    "grocery": "milch",
+    "shop": "REWE",
+    "today": "2026-12-22"
+  },
+  "expect": null
+}

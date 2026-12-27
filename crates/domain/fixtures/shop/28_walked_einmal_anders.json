@@ -1,0 +1,12 @@
+{
+  "fall": "Die letzten zwei Einkäufe sind verschieden",
+  "call": "walked",
+  "args": {
+    "visits": [
+      ["bread", "produce", "chilled"],
+      ["produce", "bread", "chilled"]
+    ],
+    "order": ["produce", "bread", "chilled", "pantry"]
+  },
+  "expect": null
+}

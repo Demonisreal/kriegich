@@ -1,0 +1,10 @@
+{
+  "fall": "Gehört schon zu einem anderen Bon",
+  "call": "link_purchases",
+  "args": {
+    "day": "2026-12-21",
+    "lines": [[0, "kaffee"]],
+    "ticked": [["k1", "kaffee", "2026-12-21", true]]
+  },
+  "expect": [[0, null, "2026-12-21"]]
+}

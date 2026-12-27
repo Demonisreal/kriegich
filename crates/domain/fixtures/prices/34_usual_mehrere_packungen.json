@@ -1,0 +1,52 @@
+{
+  "fall": "Der jüngste Kauf zuerst, am selben Tag Größe vor lose vor ohne, dann die größere",
+  "call": "usual",
+  "args": {
+    "today": "2026-12-26",
+    "bought": [
+      { "shop": "REWE", "grocery": "butter", "raw": "BUTTER", "paid": [["2026-12-19", 199]] },
+      { "shop": "REWE", "grocery": "butter", "raw": "BUTTER 125G", "paid": [["2026-12-19", 139]] },
+      { "shop": "REWE", "grocery": "butter", "raw": "BUTTER 250G", "paid": [["2026-12-19", 229]] },
+      {
+        "shop": "REWE",
+        "grocery": "butter",
+        "raw": "LANDBUTTER",
+        "loose": [["2026-12-19", 300, 300]]
+      },
+      { "shop": "REWE", "grocery": "butter", "raw": "BUTTER 500G", "paid": [["2026-12-20", 399]] }
+    ],
+    "grocery": "butter",
+    "shop": "REWE"
+  },
+  "expect": [
+    {
+      "pack": { "size": 500.0, "unit": "g", "bio": false },
+      "trust": "once",
+      "cents": 399,
+      "last": ["2026-12-20", 399],
+      "days": 1
+    },
+    {
+      "pack": { "size": 250.0, "unit": "g", "bio": false },
+      "trust": "once",
+      "cents": 229,
+      "last": ["2026-12-19", 229],
+      "days": 1
+    },
+    {
+      "pack": { "size": 125.0, "unit": "g", "bio": false },
+      "trust": "once",
+      "cents": 139,
+      "last": ["2026-12-19", 139],
+      "days": 1
+    },
+    {
+      "pack": { "weight_g": 300, "bio": false },
+      "trust": "once",
+      "cents": 1000,
+      "last": ["2026-12-19", 1000],
+      "days": 1
+    },
+    { "pack": "BUTTER", "trust": "once", "cents": 199, "last": ["2026-12-19", 199], "days": 1 }
+  ]
+}

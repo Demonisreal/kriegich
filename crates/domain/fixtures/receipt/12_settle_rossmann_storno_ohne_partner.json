@@ -1,0 +1,19 @@
+{
+  "fall": "Rossmann: ein Storno ohne passende Zeile ist kein Kauf",
+  "call": "settle",
+  "args": {
+    "total": 439,
+    "lines": [
+      {"raw": "CREME", "kind": "goods", "cents": 449},
+      {"raw": "STORNO TASCHE", "kind": "goods", "cents": -10}
+    ]
+  },
+  "expect": {
+    "sum": 439,
+    "diff": 0,
+    "lines": [
+      ["CREME", "goods", 1, null, 449, null, false],
+      ["STORNO TASCHE", "other", 1, null, -10, null, true]
+    ]
+  }
+}

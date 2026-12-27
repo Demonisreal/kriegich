@@ -1,0 +1,28 @@
+{
+  "fall": "181 Tage alt gilt nicht mehr",
+  "call": "price_at",
+  "args": {
+    "seen": [
+      [
+        "milch",
+        "LIDL",
+        "2026-06-24",
+        159
+      ],
+      [
+        "milch",
+        "REWE",
+        "2026-12-01",
+        189
+      ]
+    ],
+    "grocery": "milch",
+    "shop": "LIDL",
+    "today": "2026-12-22"
+  },
+  "expect": {
+    "cents": 189,
+    "shop": "REWE",
+    "here": false
+  }
+}

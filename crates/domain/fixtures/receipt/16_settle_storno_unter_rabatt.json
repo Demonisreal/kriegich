@@ -1,0 +1,23 @@
+{
+  "fall": "Der Rabatt verliert seinen Artikel, die Positionen rücken auf",
+  "call": "settle",
+  "args": {
+    "total": 47,
+    "lines": [
+      {"raw": "SEKT", "kind": "goods", "cents": 499},
+      {"raw": "RABATT", "kind": "discount", "cents": -50},
+      {"raw": "SEKT", "kind": "other", "cents": -499},
+      {"raw": "BIER", "kind": "goods", "cents": 89},
+      {"raw": "PFAND", "kind": "deposit", "cents": 8, "for_line": 3}
+    ]
+  },
+  "expect": {
+    "sum": 47,
+    "diff": 0,
+    "lines": [
+      ["RABATT", "discount", 1, null, -50, null, false],
+      ["BIER", "goods", 1, null, 89, null, false],
+      ["PFAND", "deposit", 1, null, 8, 1, false]
+    ]
+  }
+}

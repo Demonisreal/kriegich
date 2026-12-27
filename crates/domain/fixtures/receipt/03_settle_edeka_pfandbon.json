@@ -1,0 +1,21 @@
+{
+  "fall": "Edeka: der Pfandbon macht die Summe negativ",
+  "call": "settle",
+  "args": {
+    "total": -6,
+    "lines": [
+      {"raw": "WASSER 6X1,5L", "kind": "goods", "cents": 294},
+      {"raw": "PFAND", "kind": "deposit", "cents": 150, "qty": 6, "unit_cents": 25},
+      {"raw": "LEERGUT", "kind": "depositReturn", "cents": -450}
+    ]
+  },
+  "expect": {
+    "sum": -6,
+    "diff": 0,
+    "lines": [
+      ["WASSER 6X1,5L", "goods", 1, null, 294, null, false],
+      ["PFAND", "deposit", 6, null, 150, 0, false],
+      ["LEERGUT", "depositReturn", 1, null, -450, null, false]
+    ]
+  }
+}

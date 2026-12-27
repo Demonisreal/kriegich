@@ -1,0 +1,9 @@
+{
+  "fall": "Nur Sonstiges gespeichert, auch doppelt",
+  "call": "aisle_order",
+  "args": {
+    "saved": ["other", "other"],
+    "drugstore": false
+  },
+  "expect": ["produce", "bread", "chilled", "meat", "pantry", "breakfast", "snacks", "drinks", "drugstore", "household", "frozen", "other"]
+}

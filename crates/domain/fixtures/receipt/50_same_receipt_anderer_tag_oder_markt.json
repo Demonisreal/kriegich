@@ -1,0 +1,12 @@
+{
+  "fall": "Gleiche Nummer an einem anderen Tag oder in einem anderen Markt",
+  "call": "same_receipt",
+  "args": {
+    "new": ["REWE", "2026-12-21", 1102, "4711", 3417],
+    "known": [
+      ["a", "REWE", "2026-12-20", 1102, "4711", 3417],
+      ["b", "EDEKA", "2026-12-21", 1102, "4711", 3417]
+    ]
+  },
+  "expect": "new"
+}

@@ -1,0 +1,15 @@
+{
+  "fall": "Der Haken vom selben Tag zuerst, dann nach Tag und ID",
+  "call": "link_purchases",
+  "args": {
+    "day": "2026-12-21",
+    "lines": [[0, "kaffee"], [1, "kaffee"], [2, "kaffee"]],
+    "ticked": [
+      ["k4", "kaffee", "2026-12-22", false],
+      ["k3", "kaffee", "2026-12-20", false],
+      ["k2", "kaffee", "2026-12-21", false],
+      ["k1", "kaffee", "2026-12-21", false]
+    ]
+  },
+  "expect": [[0, "k1", "2026-12-21"], [1, "k2", "2026-12-21"], [2, "k3", "2026-12-20"]]
+}

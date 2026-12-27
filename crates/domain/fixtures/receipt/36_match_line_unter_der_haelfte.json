@@ -1,0 +1,16 @@
+{
+  "fall": "Ein Wort von dreien ist zu wenig",
+  "call": "match_line",
+  "args": {
+    "raw": "BIO H MILCH 1 5",
+    "shop": "REWE",
+    "names": [],
+    "groceries": [
+      ["hack", "Hackfleisch gemischt"],
+      ["rind", "Hackfleisch Rind"],
+      ["gemuese", "Gemüse"],
+      ["milch", "Milch"]
+    ]
+  },
+  "expect": "none"
+}

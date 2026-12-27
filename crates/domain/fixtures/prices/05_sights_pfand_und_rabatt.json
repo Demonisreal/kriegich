@@ -1,0 +1,23 @@
+{
+  "fall": "Pfand kommt nicht in den Preis, ein Rabatt geht nicht ab",
+  "call": "sights",
+  "args": {
+    "bills": [
+      {
+        "shop": "REWE",
+        "day": "2026-12-19",
+        "total": 209,
+        "lines": [
+          { "raw": "WASSER 1L", "cents": 99, "grocery": "wasser" },
+          { "raw": "PFAND", "cents": 25, "grocery": "wasser", "kind": "deposit" },
+          { "raw": "AKTION", "cents": -30, "grocery": "wasser", "kind": "discount" },
+          { "raw": "MILCH 1L", "cents": 115, "grocery": "milch" }
+        ]
+      }
+    ]
+  },
+  "expect": [
+    [[0, 0], "wasser", "REWE", 99, { "size": 1000.0, "unit": "ml", "bio": false }],
+    [[0, 3], "milch", "REWE", 115, { "size": 1000.0, "unit": "ml", "bio": false }]
+  ]
+}

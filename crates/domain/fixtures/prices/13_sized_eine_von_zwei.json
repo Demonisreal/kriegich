@@ -1,0 +1,11 @@
+{
+  "fall": "Äpfel lose, Joghurt ohne Größe",
+  "call": "sized",
+  "args": {
+    "bought": [
+      { "shop": "REWE", "grocery": "aepfel", "raw": "AEPFEL", "loose": [["2026-12-19", 159, 640]] },
+      { "shop": "REWE", "grocery": "joghurt", "raw": "JOGHURT", "paid": [["2026-12-19", 99]] }
+    ]
+  },
+  "expect": [1, 2]
+}

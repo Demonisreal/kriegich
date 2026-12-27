@@ -1,0 +1,14 @@
+{
+  "fall": "Bio am Ende einer Eigenmarke",
+  "call": "sights",
+  "args": {
+    "bills": [
+      {"shop": "DM", "day": "2026-12-19", "total": 145, "lines": [{"raw": "DMBIO HAFERDRINK 1L", "cents": 145, "grocery": "haferdrink"}]},
+      {"shop": "ROSSMANN", "day": "2026-12-19", "total": 149, "lines": [{"raw": "ENERBIO HAFERDRINK 1L", "cents": 149, "grocery": "haferdrink"}]}
+    ]
+  },
+  "expect": [
+    [[0, 0], "haferdrink", "DM", 145, {"size": 1000.0, "unit": "ml", "bio": true}],
+    [[1, 0], "haferdrink", "ROSSMANN", 149, {"size": 1000.0, "unit": "ml", "bio": true}]
+  ]
+}

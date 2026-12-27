@@ -1,0 +1,12 @@
+{
+  "fall": "Was vor allen besuchten steht, bleibt vorne",
+  "call": "walked",
+  "args": {
+    "visits": [
+      ["pantry", "chilled", "bread"],
+      ["pantry", "chilled", "bread"]
+    ],
+    "order": ["frozen", "produce", "bread", "chilled", "pantry"]
+  },
+  "expect": ["frozen", "produce", "pantry", "chilled", "bread"]
+}

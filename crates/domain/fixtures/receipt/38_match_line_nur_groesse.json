@@ -1,0 +1,6 @@
+{
+  "fall": "Nur eine Größe",
+  "call": "match_line",
+  "args": {"raw": "500G", "shop": "REWE", "names": [], "groceries": [["wasser", "500g Wasser"]]},
+  "expect": "none"
+}

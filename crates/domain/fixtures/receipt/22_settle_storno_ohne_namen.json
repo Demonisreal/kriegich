@@ -1,0 +1,16 @@
+{
+  "fall": "Nur „STORNO“ gedruckt: keine Zeile raten",
+  "call": "settle",
+  "args": {
+    "total": 0,
+    "lines": [
+      {"raw": "", "kind": "goods", "cents": 99},
+      {"raw": "STORNO", "kind": "goods", "cents": -99}
+    ]
+  },
+  "expect": {
+    "sum": 0,
+    "diff": 0,
+    "lines": [["", "goods", 1, null, 99, null, false], ["STORNO", "other", 1, null, -99, null, true]]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "fall": "Ohne Namen keine Zuordnung",
+  "call": "match_line",
+  "args": {
+    "raw": "",
+    "shop": "REWE",
+    "names": [["REWE", "", "milch", false]],
+    "groceries": [
+      ["hack", "Hackfleisch gemischt"],
+      ["rind", "Hackfleisch Rind"],
+      ["gemuese", "Gemüse"],
+      ["milch", "Milch"]
+    ]
+  },
+  "expect": "none"
+}

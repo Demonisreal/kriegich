@@ -1,0 +1,24 @@
+{
+  "fall": "Genau 10 % und 10 Cent",
+  "call": "price_changes",
+  "args": {
+    "today": "2026-12-26",
+    "bought": [
+      {
+        "shop": "REWE",
+        "grocery": "butter",
+        "raw": "BUTTER 250G",
+        "paid": [["2026-09-03", 100], ["2026-10-08", 100], ["2026-11-26", 110], ["2026-12-19", 110]]
+      }
+    ]
+  },
+  "expect": [
+    {
+      "grocery": "butter",
+      "shop": "REWE",
+      "pack": { "size": 250.0, "unit": "g", "bio": false },
+      "before": ["2026-10-08", 100],
+      "now": ["2026-12-19", 110]
+    }
+  ]
+}

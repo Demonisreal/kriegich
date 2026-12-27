@@ -1,0 +1,16 @@
+{
+  "fall": "Die Zeile soll nicht gemerkt werden",
+  "call": "match_line",
+  "args": {
+    "raw": "TRAGETASCHE",
+    "shop": "REWE",
+    "names": [["REWE", "TRAGETASCHE", null, true]],
+    "groceries": [
+      ["hack", "Hackfleisch gemischt"],
+      ["rind", "Hackfleisch Rind"],
+      ["gemuese", "Gemüse"],
+      ["milch", "Milch"]
+    ]
+  },
+  "expect": "skip"
+}

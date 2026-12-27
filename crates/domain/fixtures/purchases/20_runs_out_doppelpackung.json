@@ -1,0 +1,9 @@
+{
+  "fall": "42 Tage für zwei Packungen sind 21, die letzte Doppelpackung reicht 42",
+  "call": "runs_out",
+  "args": {
+    "today": "2027-01-29",
+    "bought": [["2026-10-01", 2], ["2026-11-12", 1], ["2026-12-03", 1], ["2026-12-24", 2]]
+  },
+  "expect": {"lasts": [21, "2027-02-04", true]}
+}

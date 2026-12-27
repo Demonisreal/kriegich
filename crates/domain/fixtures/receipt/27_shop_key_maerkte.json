@@ -1,0 +1,6 @@
+{
+  "fall": "Märkte ohne Satzzeichen und Umlaute",
+  "call": "shop_key",
+  "args": {"shops": ["REWE", " Rewe ", "dm-drogerie markt", "EDEKA Müller", "ALDI SÜD", "--"]},
+  "expect": ["REWE", "REWE", "DM DROGERIE MARKT", "EDEKA MUELLER", "ALDI SUED", ""]
+}

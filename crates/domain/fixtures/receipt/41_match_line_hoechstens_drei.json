@@ -1,0 +1,11 @@
+{
+  "fall": "Gleichstand nach ID, höchstens drei",
+  "call": "match_line",
+  "args": {
+    "raw": "SENF",
+    "shop": "REWE",
+    "names": [],
+    "groceries": [["d", "Senf"], ["b", "Senf"], ["c", "Senf"], ["a", "Senf"]]
+  },
+  "expect": {"suggest": ["a", "b", "c"]}
+}

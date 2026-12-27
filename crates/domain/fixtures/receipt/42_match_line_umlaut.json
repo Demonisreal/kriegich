@@ -1,0 +1,6 @@
+{
+  "fall": "KAESE findet Käse",
+  "call": "match_line",
+  "args": {"raw": "KAESE", "shop": "REWE", "names": [], "groceries": [["k", "Käse"]]},
+  "expect": {"suggest": ["k"]}
+}

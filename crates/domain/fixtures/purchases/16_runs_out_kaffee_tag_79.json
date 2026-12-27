@@ -1,0 +1,9 @@
+{
+  "fall": "am 79. Tag seit dem ersten Kauf, noch vier Tage bis leer",
+  "call": "runs_out",
+  "args": {
+    "today": "2026-12-19",
+    "bought": [["2026-10-01", 1], ["2026-10-22", 1], ["2026-11-10", 1], ["2026-12-02", 1]]
+  },
+  "expect": {"lasts": [21, "2026-12-23", false]}
+}

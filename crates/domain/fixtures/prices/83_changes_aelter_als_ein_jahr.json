@@ -1,0 +1,16 @@
+{
+  "fall": "366 Tage zurück zählt nicht mehr",
+  "call": "price_changes",
+  "args": {
+    "today": "2026-12-26",
+    "bought": [
+      {
+        "shop": "REWE",
+        "grocery": "butter",
+        "raw": "BUTTER 250G",
+        "paid": [["2025-12-25", 199], ["2026-10-08", 199], ["2026-11-26", 239], ["2026-12-19", 239]]
+      }
+    ]
+  },
+  "expect": []
+}

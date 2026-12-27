@@ -1,0 +1,65 @@
+{
+  "fall": "Das Angebot ist vorbei",
+  "call": "compare_shops",
+  "args": {
+    "today": "2026-12-26",
+    "list": [["kaffee", 1], ["butter", 1], ["milch", 1]],
+    "bought": [
+      {
+        "shop": "REWE",
+        "grocery": "kaffee",
+        "raw": "KAFFEE 500G",
+        "paid": [
+          ["2026-10-20", 799],
+          ["2026-11-05", 799],
+          ["2026-11-20", 799],
+          ["2026-12-05", 449],
+          ["2026-12-19", 799]
+        ]
+      },
+      {
+        "shop": "REWE",
+        "grocery": "butter",
+        "raw": "BUTTER 250G",
+        "paid": [["2026-11-20", 229], ["2026-12-05", 229], ["2026-12-19", 229]]
+      },
+      {
+        "shop": "REWE",
+        "grocery": "milch",
+        "raw": "MILCH 1L",
+        "paid": [["2026-11-20", 115], ["2026-12-05", 115], ["2026-12-19", 115]]
+      },
+      {
+        "shop": "ALDI",
+        "grocery": "kaffee",
+        "raw": "KAFFEE 500G",
+        "paid": [["2026-11-21", 699], ["2026-12-12", 699]]
+      },
+      {
+        "shop": "ALDI",
+        "grocery": "butter",
+        "raw": "BUTTER 250G",
+        "paid": [["2026-11-21", 199], ["2026-12-12", 199]]
+      },
+      {
+        "shop": "ALDI",
+        "grocery": "milch",
+        "raw": "MILCH 1L",
+        "paid": [["2026-11-21", 105], ["2026-12-12", 105]]
+      }
+    ]
+  },
+  "expect": {
+    "usual": "REWE",
+    "of": 3,
+    "others": [
+      {
+        "shop": "ALDI",
+        "verdict": "even",
+        "less": 140,
+        "counted": [["kaffee", 799, 699], ["butter", 229, 199], ["milch", 115, 105]],
+        "skipped": []
+      }
+    ]
+  }
+}

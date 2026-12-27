@@ -1,0 +1,8 @@
+{
+  "fall": "500 g",
+  "call": "unit_price",
+  "args": {
+    "bought": [{ "shop": "REWE", "grocery": "nudeln", "raw": "NUDELN 500G", "paid": [["2026-12-19", 79]] }]
+  },
+  "expect": [[158, "kilo"]]
+}

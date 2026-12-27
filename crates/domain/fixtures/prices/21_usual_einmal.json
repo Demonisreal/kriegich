@@ -1,0 +1,19 @@
+{
+  "fall": "Ein Kauf",
+  "call": "usual",
+  "args": {
+    "today": "2026-12-26",
+    "bought": [{ "shop": "REWE", "grocery": "butter", "raw": "BUTTER 250G", "paid": [["2026-12-19", 229]] }],
+    "grocery": "butter",
+    "shop": "REWE"
+  },
+  "expect": [
+    {
+      "pack": { "size": 250.0, "unit": "g", "bio": false },
+      "trust": "once",
+      "cents": 229,
+      "last": ["2026-12-19", 229],
+      "days": 1
+    }
+  ]
+}

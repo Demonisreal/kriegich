@@ -1,0 +1,21 @@
+{
+  "fall": "Aldi: zweimal dieselbe Zeile sind zwei Artikel",
+  "call": "settle",
+  "args": {
+    "total": 365,
+    "lines": [
+      {"raw": "NUDELN", "kind": "goods", "cents": 79},
+      {"raw": "NUDELN", "kind": "goods", "cents": 79},
+      {"raw": "TOM.MARK", "kind": "goods", "cents": 207, "qty": 3, "unit_cents": 69}
+    ]
+  },
+  "expect": {
+    "sum": 365,
+    "diff": 0,
+    "lines": [
+      ["NUDELN", "goods", 1, null, 79, null, false],
+      ["NUDELN", "goods", 1, null, 79, null, false],
+      ["TOM.MARK", "goods", 3, null, 207, null, false]
+    ]
+  }
+}

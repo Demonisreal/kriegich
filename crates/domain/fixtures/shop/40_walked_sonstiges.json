@@ -1,0 +1,12 @@
+{
+  "fall": "Sonstiges zählt nicht mit und bleibt am Ende",
+  "call": "walked",
+  "args": {
+    "visits": [
+      ["frozen", "other", "produce", "bread"],
+      ["other", "frozen", "produce", "bread"]
+    ],
+    "order": ["produce", "bread", "chilled", "frozen", "other"]
+  },
+  "expect": ["frozen", "produce", "bread", "chilled", "other"]
+}

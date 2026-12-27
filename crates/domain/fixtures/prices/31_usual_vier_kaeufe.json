@@ -1,0 +1,26 @@
+{
+  "fall": "Vier Käufe, der höhere der beiden mittleren",
+  "call": "usual",
+  "args": {
+    "today": "2026-12-26",
+    "bought": [
+      {
+        "shop": "REWE",
+        "grocery": "butter",
+        "raw": "BUTTER 250G",
+        "paid": [["2026-10-28", 199], ["2026-11-12", 209], ["2026-12-03", 219], ["2026-12-19", 229]]
+      }
+    ],
+    "grocery": "butter",
+    "shop": "REWE"
+  },
+  "expect": [
+    {
+      "pack": { "size": 250.0, "unit": "g", "bio": false },
+      "trust": "usual",
+      "cents": 219,
+      "last": ["2026-12-19", 229],
+      "days": 4
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "fall": "Lose Ware je Kilo",
+  "call": "price_changes",
+  "args": {
+    "today": "2026-12-26",
+    "bought": [
+      {
+        "shop": "REWE",
+        "grocery": "aepfel",
+        "raw": "AEPFEL",
+        "loose": [
+          ["2026-09-03", 249, 1000],
+          ["2026-10-08", 249, 1000],
+          ["2026-11-26", 299, 1000],
+          ["2026-12-19", 299, 1000]
+        ]
+      }
+    ]
+  },
+  "expect": [
+    {
+      "grocery": "aepfel",
+      "shop": "REWE",
+      "pack": { "weight_g": 1000, "bio": false },
+      "before": ["2026-10-08", 249],
+      "now": ["2026-12-19", 299]
+    }
+  ]
+}

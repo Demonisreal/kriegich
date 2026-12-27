@@ -1,0 +1,31 @@
+{
+  "fall": "Drei Joghurt, aufgerundet je Packung",
+  "call": "seen_on",
+  "args": {
+    "shop": "REWE",
+    "total": 289,
+    "lines": [
+      {
+        "raw": "JOGHURT",
+        "cents": 100,
+        "grocery": "joghurt",
+        "packs": 3
+      },
+      {
+        "raw": "MILCH",
+        "cents": 189,
+        "grocery": "milch"
+      }
+    ]
+  },
+  "expect": [
+    [
+      "joghurt",
+      34
+    ],
+    [
+      "milch",
+      189
+    ]
+  ]
+}

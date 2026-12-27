@@ -1,0 +1,12 @@
+{
+  "fall": "Die Reihenfolge stimmt schon",
+  "call": "walked",
+  "args": {
+    "visits": [
+      ["produce", "bread", "chilled"],
+      ["produce", "bread", "chilled"]
+    ],
+    "order": ["produce", "bread", "chilled", "pantry"]
+  },
+  "expect": null
+}

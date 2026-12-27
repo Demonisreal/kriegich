@@ -1,0 +1,10 @@
+{
+  "fall": "Am selben Tag gilt die letzte Marke: leer, 21, 19, 22 und 18",
+  "call": "runs_out",
+  "args": {
+    "today": "2026-12-20",
+    "bought": [["2026-10-01", 1], ["2026-10-22", 1], ["2026-11-10", 1], ["2026-12-02", 1]],
+    "marks": [["2026-12-20", "enough"], ["2026-12-20", "empty"]]
+  },
+  "expect": {"lasts": [20, "2026-12-20", true]}
+}

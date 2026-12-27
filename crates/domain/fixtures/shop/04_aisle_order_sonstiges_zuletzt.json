@@ -1,0 +1,9 @@
+{
+  "fall": "Sonstiges bleibt hinten, auch wenn es vorn gespeichert ist",
+  "call": "aisle_order",
+  "args": {
+    "saved": ["other", "bread"],
+    "drugstore": false
+  },
+  "expect": ["bread", "produce", "chilled", "meat", "pantry", "breakfast", "snacks", "drinks", "drugstore", "household", "frozen", "other"]
+}

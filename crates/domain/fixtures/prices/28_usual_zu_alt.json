@@ -1,0 +1,19 @@
+{
+  "fall": "259 Tage",
+  "call": "usual",
+  "args": {
+    "today": "2026-12-26",
+    "bought": [{ "shop": "REWE", "grocery": "butter", "raw": "BUTTER 250G", "paid": [["2026-04-11", 219]] }],
+    "grocery": "butter",
+    "shop": "REWE"
+  },
+  "expect": [
+    {
+      "pack": { "size": 250.0, "unit": "g", "bio": false },
+      "trust": "old",
+      "cents": 219,
+      "last": ["2026-04-11", 219],
+      "days": 0
+    }
+  ]
+}

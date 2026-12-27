@@ -1,0 +1,6 @@
+{
+  "fall": "Der erste Bon",
+  "call": "same_receipt",
+  "args": {"new": ["REWE", "2026-12-21", 1102, "4711", 3417], "known": []},
+  "expect": "new"
+}

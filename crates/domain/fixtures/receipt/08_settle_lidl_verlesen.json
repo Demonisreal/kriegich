@@ -1,0 +1,23 @@
+{
+  "fall": "Lidl: mehr als ein Cent daneben bekommt check",
+  "call": "settle",
+  "args": {
+    "total": 1079,
+    "lines": [
+      {"raw": "BANANEN", "kind": "goods", "cents": 191, "weight_g": 456, "unit_cents": 199},
+      {"raw": "WASSER", "kind": "goods", "cents": 297, "qty": 3, "unit_cents": 99},
+      {"raw": "QUARK", "kind": "goods", "cents": 295, "qty": 3, "unit_cents": 99},
+      {"raw": "SAFT", "kind": "goods", "cents": 296, "qty": 3, "unit_cents": 99}
+    ]
+  },
+  "expect": {
+    "sum": 1079,
+    "diff": 0,
+    "lines": [
+      ["BANANEN", "goods", 1, 456, 191, null, true],
+      ["WASSER", "goods", 3, null, 297, null, false],
+      ["QUARK", "goods", 3, null, 295, null, true],
+      ["SAFT", "goods", 3, null, 296, null, false]
+    ]
+  }
+}

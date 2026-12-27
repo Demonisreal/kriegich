@@ -1,0 +1,6 @@
+{
+  "fall": "Nichts zugeordnet",
+  "call": "link_purchases",
+  "args": {"day": "2026-12-21", "lines": [], "ticked": [["k1", "kaffee", "2026-12-21", false]]},
+  "expect": []
+}

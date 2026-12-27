@@ -1,0 +1,34 @@
+{
+  "fall": "Zwei Preise am selben Tag, der höhere gilt",
+  "call": "price_at",
+  "args": {
+    "seen": [
+      [
+        "milch",
+        "REWE",
+        "2026-12-01",
+        189
+      ],
+      [
+        "milch",
+        "REWE",
+        "2026-12-01",
+        229
+      ],
+      [
+        "milch",
+        "REWE",
+        "2026-11-01",
+        299
+      ]
+    ],
+    "grocery": "milch",
+    "shop": "REWE",
+    "today": "2026-12-22"
+  },
+  "expect": {
+    "cents": 229,
+    "shop": "REWE",
+    "here": true
+  }
+}

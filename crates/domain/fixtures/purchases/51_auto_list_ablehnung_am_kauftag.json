@@ -1,0 +1,10 @@
+{
+  "fall": "Eine Ablehnung am Kauftag gehört zur alten Packung",
+  "call": "auto_list",
+  "args": {
+    "today": "2026-12-27",
+    "bought": [["2026-10-01", 1], ["2026-10-22", 1], ["2026-11-10", 1], ["2026-12-02", 1]],
+    "marks": [["2026-12-02", "enough"], ["2026-12-20", "enough"]]
+  },
+  "expect": true
+}

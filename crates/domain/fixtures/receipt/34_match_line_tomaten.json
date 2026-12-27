@@ -1,0 +1,11 @@
+{
+  "fall": "Ganzes Wort zuerst, aber nie von selbst",
+  "call": "match_line",
+  "args": {
+    "raw": "TOMATEN",
+    "shop": "REWE",
+    "names": [],
+    "groceries": [["mark", "Tomatenmark"], ["hack", "Tomaten gehackt"], ["tom", "Tomaten"]]
+  },
+  "expect": {"suggest": ["tom", "hack", "mark"]}
+}

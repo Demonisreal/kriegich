@@ -1,0 +1,19 @@
+{
+  "fall": "Pfand mit Minus ist Rückgabe, ohne Minus gedruckte Rückgabe auch",
+  "call": "settle",
+  "args": {
+    "total": -375,
+    "lines": [
+      {"raw": "PFANDBON", "kind": "deposit", "cents": -300},
+      {"raw": "LEERGUT", "kind": "depositReturn", "cents": 75}
+    ]
+  },
+  "expect": {
+    "sum": -375,
+    "diff": 0,
+    "lines": [
+      ["PFANDBON", "depositReturn", 1, null, -300, null, false],
+      ["LEERGUT", "depositReturn", 1, null, -75, null, false]
+    ]
+  }
+}

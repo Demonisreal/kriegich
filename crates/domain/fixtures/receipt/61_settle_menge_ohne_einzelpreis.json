@@ -1,0 +1,60 @@
+{
+  "fall": "Menge ohne Einzelpreis bekommt check, eine Packung und Pfand nicht",
+  "call": "settle",
+  "args": {
+    "total": 643,
+    "lines": [
+      {
+        "raw": "WASSER 6X1,5L",
+        "kind": "goods",
+        "cents": 294,
+        "qty": 6
+      },
+      {
+        "raw": "PFAND",
+        "kind": "deposit",
+        "cents": 150,
+        "qty": 6
+      },
+      {
+        "raw": "BROT",
+        "kind": "goods",
+        "cents": 199,
+        "qty": 1
+      }
+    ]
+  },
+  "expect": {
+    "sum": 643,
+    "diff": 0,
+    "lines": [
+      [
+        "WASSER 6X1,5L",
+        "goods",
+        6,
+        null,
+        294,
+        null,
+        true
+      ],
+      [
+        "PFAND",
+        "deposit",
+        6,
+        null,
+        150,
+        0,
+        false
+      ],
+      [
+        "BROT",
+        "goods",
+        1,
+        null,
+        199,
+        null,
+        false
+      ]
+    ]
+  }
+}

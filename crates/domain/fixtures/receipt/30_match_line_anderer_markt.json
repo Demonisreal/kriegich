@@ -1,0 +1,16 @@
+{
+  "fall": "Aus einem anderen Markt nur ein Vorschlag",
+  "call": "match_line",
+  "args": {
+    "raw": "MOPRO 1",
+    "shop": "REWE",
+    "names": [["EDEKA", "MOPRO 1", "milch", false]],
+    "groceries": [
+      ["hack", "Hackfleisch gemischt"],
+      ["rind", "Hackfleisch Rind"],
+      ["gemuese", "Gemüse"],
+      ["milch", "Milch"]
+    ]
+  },
+  "expect": {"suggest": ["milch"]}
+}

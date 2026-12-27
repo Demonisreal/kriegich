@@ -1,0 +1,8 @@
+{
+  "fall": "250 g",
+  "call": "unit_price",
+  "args": {
+    "bought": [{ "shop": "REWE", "grocery": "butter", "raw": "BUTTER 250G", "paid": [["2026-12-19", 229]] }]
+  },
+  "expect": [[916, "kilo"]]
+}

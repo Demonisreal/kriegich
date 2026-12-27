@@ -1,0 +1,35 @@
+{
+  "fall": "Äpfel lose, mit dem Gewicht vom letzten Mal, Packungen zählen nicht",
+  "call": "compare_shops",
+  "args": {
+    "today": "2026-12-26",
+    "list": [["aepfel", 2]],
+    "bought": [
+      {
+        "shop": "REWE",
+        "grocery": "aepfel",
+        "raw": "AEPFEL",
+        "loose": [["2026-11-12", 159, 640], ["2026-12-03", 177, 712], ["2026-12-19", 200, 805]]
+      },
+      {
+        "shop": "ALDI",
+        "grocery": "aepfel",
+        "raw": "AEPFEL",
+        "loose": [["2026-11-21", 199, 1000], ["2026-12-12", 199, 1000]]
+      }
+    ]
+  },
+  "expect": {
+    "usual": "REWE",
+    "of": 1,
+    "others": [
+      {
+        "shop": "ALDI",
+        "verdict": "unknown",
+        "less": 0,
+        "counted": [["aepfel", 200, 160]],
+        "skipped": []
+      }
+    ]
+  }
+}

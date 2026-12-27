@@ -1,0 +1,9 @@
+{
+  "fall": "Noch nichts sortiert",
+  "call": "aisle_order",
+  "args": {
+    "saved": [],
+    "drugstore": false
+  },
+  "expect": ["produce", "bread", "chilled", "meat", "pantry", "breakfast", "snacks", "drinks", "drugstore", "household", "frozen", "other"]
+}

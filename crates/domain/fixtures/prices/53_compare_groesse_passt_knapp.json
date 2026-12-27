@@ -1,0 +1,35 @@
+{
+  "fall": "Käse 400 g gegen 500 g, umgerechnet",
+  "call": "compare_shops",
+  "args": {
+    "today": "2026-12-26",
+    "list": [["kaese", 1]],
+    "bought": [
+      {
+        "shop": "REWE",
+        "grocery": "kaese",
+        "raw": "KAESE 400G",
+        "paid": [["2026-11-20", 279], ["2026-12-05", 279], ["2026-12-19", 279]]
+      },
+      {
+        "shop": "ALDI",
+        "grocery": "kaese",
+        "raw": "KAESE 500G",
+        "paid": [["2026-11-21", 249], ["2026-12-12", 249]]
+      }
+    ]
+  },
+  "expect": {
+    "usual": "REWE",
+    "of": 1,
+    "others": [
+      {
+        "shop": "ALDI",
+        "verdict": "unknown",
+        "less": 0,
+        "counted": [["kaese", 279, 199]],
+        "skipped": []
+      }
+    ]
+  }
+}

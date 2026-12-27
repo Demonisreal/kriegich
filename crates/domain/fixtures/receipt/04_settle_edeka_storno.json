@@ -1,0 +1,23 @@
+{
+  "fall": "Edeka: das Storno nimmt die letzten Tomaten weg, die ersten bleiben",
+  "call": "settle",
+  "args": {
+    "total": 717,
+    "lines": [
+      {"raw": "TOMATEN", "kind": "goods", "cents": 199},
+      {"raw": "BUTTER", "kind": "goods", "cents": 229},
+      {"raw": "TOMATEN", "kind": "goods", "cents": 199},
+      {"raw": "STORNO TOMATEN", "kind": "goods", "cents": -199},
+      {"raw": "KÄSE", "kind": "goods", "cents": 289}
+    ]
+  },
+  "expect": {
+    "sum": 717,
+    "diff": 0,
+    "lines": [
+      ["TOMATEN", "goods", 1, null, 199, null, false],
+      ["BUTTER", "goods", 1, null, 229, null, false],
+      ["KÄSE", "goods", 1, null, 289, null, false]
+    ]
+  }
+}

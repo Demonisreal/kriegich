@@ -1,0 +1,21 @@
+{
+  "fall": "dm: Rabatt ist immer negativ",
+  "call": "settle",
+  "args": {
+    "total": 495,
+    "lines": [
+      {"raw": "DUSCHGEL", "kind": "goods", "cents": 125},
+      {"raw": "RABATT", "kind": "discount", "cents": 25},
+      {"raw": "TOPAPIER 8ER", "kind": "goods", "cents": 395}
+    ]
+  },
+  "expect": {
+    "sum": 495,
+    "diff": 0,
+    "lines": [
+      ["DUSCHGEL", "goods", 1, null, 125, null, false],
+      ["RABATT", "discount", 1, null, -25, 0, false],
+      ["TOPAPIER 8ER", "goods", 1, null, 395, null, false]
+    ]
+  }
+}

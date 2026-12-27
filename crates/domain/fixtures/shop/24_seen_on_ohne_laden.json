@@ -1,0 +1,16 @@
+{
+  "fall": "Kein Laden auf dem Bon",
+  "call": "seen_on",
+  "args": {
+    "shop": "",
+    "total": 189,
+    "lines": [
+      {
+        "raw": "MILCH",
+        "cents": 189,
+        "grocery": "milch"
+      }
+    ]
+  },
+  "expect": []
+}

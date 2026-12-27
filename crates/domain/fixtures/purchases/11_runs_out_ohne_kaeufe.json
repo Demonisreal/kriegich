@@ -1,0 +1,6 @@
+{
+  "fall": "Nichts gekauft, nichts gelernt",
+  "call": "runs_out",
+  "args": {"today": "2026-12-22", "bought": []},
+  "expect": {"learning": [0, 4]}
+}

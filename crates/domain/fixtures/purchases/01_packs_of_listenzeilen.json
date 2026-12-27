@@ -1,0 +1,18 @@
+{
+  "fall": "Nur Packungen zählen, angebrochene werden ganz gekauft",
+  "call": "packs_of",
+  "args": {
+    "rows": [
+      [2, "pack"],
+      [500, "g"],
+      [null, null],
+      [3, "piece"],
+      [null, "pack"],
+      [0.5, "pack"],
+      [1.5, "pack"],
+      [0, "pack"],
+      [-2, "pack"]
+    ]
+  },
+  "expect": [2, 1, 1, 1, 1, 1, 2, 1, 1]
+}

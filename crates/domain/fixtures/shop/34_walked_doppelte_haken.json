@@ -1,0 +1,13 @@
+{
+  "fall": "Es zählt der erste Haken je Gang, zu zweit sind es keine drei",
+  "call": "walked",
+  "args": {
+    "visits": [
+      ["bread", "produce", "chilled"],
+      ["bread", "bread", "produce", "bread", "chilled", "produce"],
+      ["bread", "produce", "bread"]
+    ],
+    "order": ["produce", "bread", "chilled", "pantry"]
+  },
+  "expect": ["bread", "produce", "chilled", "pantry"]
+}

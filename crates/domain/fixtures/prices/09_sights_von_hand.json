@@ -1,0 +1,9 @@
+{
+  "fall": "Ein Preis vom Regal ohne Bon",
+  "call": "sights",
+  "args": {
+    "bills": [],
+    "typed": [["butter", "REWE MARKT GMBH", "2026-12-19", 219]]
+  },
+  "expect": [[0, "butter", "REWE", 219, ""]]
+}

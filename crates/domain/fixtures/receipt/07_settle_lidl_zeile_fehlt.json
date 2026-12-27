@@ -1,0 +1,19 @@
+{
+  "fall": "Lidl: eine Zeile verschluckt, es fehlen 1,29 €",
+  "call": "settle",
+  "args": {
+    "total": 474,
+    "lines": [
+      {"raw": "JOGHURT NAT.", "kind": "goods", "cents": 196, "qty": 4, "unit_cents": 49},
+      {"raw": "SALAMI", "kind": "goods", "cents": 149}
+    ]
+  },
+  "expect": {
+    "sum": 345,
+    "diff": 129,
+    "lines": [
+      ["JOGHURT NAT.", "goods", 4, null, 196, null, false],
+      ["SALAMI", "goods", 1, null, 149, null, false]
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "fall": "Leer und Kauf am selben Tag: danach da",
+  "call": "at_home",
+  "args": {
+    "today": "2026-12-20",
+    "kind": "household",
+    "bought": [["2026-12-01", 1], ["2026-12-20", 1]],
+    "marks": [["2026-12-20", "empty"]]
+  },
+  "expect": true
+}

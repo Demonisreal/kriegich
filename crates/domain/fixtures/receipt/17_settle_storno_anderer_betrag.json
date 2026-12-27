@@ -1,0 +1,19 @@
+{
+  "fall": "Gleicher Name, anderer Betrag: kein Paar",
+  "call": "settle",
+  "args": {
+    "total": 198,
+    "lines": [
+      {"raw": "MILCH", "kind": "goods", "cents": 297, "qty": 3, "unit_cents": 99},
+      {"raw": "STORNO MILCH", "kind": "goods", "cents": -99}
+    ]
+  },
+  "expect": {
+    "sum": 198,
+    "diff": 0,
+    "lines": [
+      ["MILCH", "goods", 3, null, 297, null, false],
+      ["STORNO MILCH", "other", 1, null, -99, null, true]
+    ]
+  }
+}

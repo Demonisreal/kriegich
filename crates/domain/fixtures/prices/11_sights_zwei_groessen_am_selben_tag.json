@@ -1,0 +1,21 @@
+{
+  "fall": "Zwei Größen am selben Tag sind zwei Preise",
+  "call": "sights",
+  "args": {
+    "bills": [
+      {
+        "shop": "REWE",
+        "day": "2026-12-19",
+        "total": 368,
+        "lines": [
+          { "raw": "BUTTER 250G", "cents": 229, "grocery": "butter" },
+          { "raw": "BUTTER 125G", "cents": 139, "grocery": "butter" }
+        ]
+      }
+    ]
+  },
+  "expect": [
+    [[0, 0], "butter", "REWE", 229, { "size": 250.0, "unit": "g", "bio": false }],
+    [[0, 1], "butter", "REWE", 139, { "size": 125.0, "unit": "g", "bio": false }]
+  ]
+}

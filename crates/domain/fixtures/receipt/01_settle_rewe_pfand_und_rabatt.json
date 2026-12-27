@@ -1,0 +1,25 @@
+{
+  "fall": "Rewe: Pfand hängt am Getränk, Rabatt am Artikel darüber",
+  "call": "settle",
+  "args": {
+    "total": 853,
+    "lines": [
+      {"raw": "HACKFL GEM 500G", "kind": "goods", "cents": 499},
+      {"raw": "COLA ZERO 1,25L", "kind": "goods", "cents": 129},
+      {"raw": "PFAND 0,25", "kind": "deposit", "cents": 25},
+      {"raw": "BIO H-MILCH 1,5", "kind": "goods", "cents": 230, "qty": 2, "unit_cents": 115},
+      {"raw": "RABATT", "kind": "discount", "cents": -30}
+    ]
+  },
+  "expect": {
+    "sum": 853,
+    "diff": 0,
+    "lines": [
+      ["HACKFL GEM 500G", "goods", 1, null, 499, null, false],
+      ["COLA ZERO 1,25L", "goods", 1, null, 129, null, false],
+      ["PFAND 0,25", "deposit", 1, null, 25, 1, false],
+      ["BIO H-MILCH 1,5", "goods", 2, null, 230, null, false],
+      ["RABATT", "discount", 1, null, -30, 3, false]
+    ]
+  }
+}

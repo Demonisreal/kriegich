@@ -1,0 +1,12 @@
+{
+  "fall": "Unter drei Gängen sagt es nichts",
+  "call": "walked",
+  "args": {
+    "visits": [
+      ["bread", "produce"],
+      ["bread", "produce"]
+    ],
+    "order": ["produce", "bread", "chilled", "pantry"]
+  },
+  "expect": null
+}

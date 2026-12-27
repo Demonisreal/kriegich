@@ -1,0 +1,9 @@
+{
+  "fall": "Alles selbst sortiert, Sonstiges mittendrin",
+  "call": "aisle_order",
+  "args": {
+    "saved": ["frozen", "drinks", "bread", "produce", "meat", "other", "chilled", "household", "drugstore", "snacks", "pantry", "breakfast"],
+    "drugstore": false
+  },
+  "expect": ["frozen", "drinks", "bread", "produce", "meat", "chilled", "household", "drugstore", "snacks", "pantry", "breakfast", "other"]
+}

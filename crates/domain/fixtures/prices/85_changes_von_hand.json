@@ -1,0 +1,15 @@
+{
+  "fall": "Preise vom Regal zählen nicht",
+  "call": "price_changes",
+  "args": {
+    "today": "2026-12-26",
+    "bought": [],
+    "typed": [
+      ["butter", "REWE", "2026-09-03", 199],
+      ["butter", "REWE", "2026-10-08", 199],
+      ["butter", "REWE", "2026-11-26", 239],
+      ["butter", "REWE", "2026-12-19", 239]
+    ]
+  },
+  "expect": []
+}

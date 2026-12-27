@@ -1,0 +1,27 @@
+{
+  "fall": "Rossmann: for_line gilt, eine kaputte Angabe nicht",
+  "call": "settle",
+  "args": {
+    "total": 507,
+    "lines": [
+      {"raw": "DEO", "kind": "goods", "cents": 199},
+      {"raw": "SEIFE", "kind": "goods", "cents": 89},
+      {"raw": "RABATT DEO", "kind": "discount", "cents": -40, "for_line": 0},
+      {"raw": "SPUELUNG", "kind": "goods", "cents": 299},
+      {"raw": "RABATT", "kind": "discount", "cents": -30, "for_line": 99},
+      {"raw": "RABATT", "kind": "discount", "cents": -10, "for_line": -1}
+    ]
+  },
+  "expect": {
+    "sum": 507,
+    "diff": 0,
+    "lines": [
+      ["DEO", "goods", 1, null, 199, null, false],
+      ["SEIFE", "goods", 1, null, 89, null, false],
+      ["RABATT DEO", "discount", 1, null, -40, 0, false],
+      ["SPUELUNG", "goods", 1, null, 299, null, false],
+      ["RABATT", "discount", 1, null, -30, 3, false],
+      ["RABATT", "discount", 1, null, -10, 3, false]
+    ]
+  }
+}

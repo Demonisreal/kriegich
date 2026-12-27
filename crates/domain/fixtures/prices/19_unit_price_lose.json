@@ -1,0 +1,8 @@
+{
+  "fall": "640 g für 4,48 €",
+  "call": "unit_price",
+  "args": {
+    "bought": [{ "shop": "REWE", "grocery": "kaese", "raw": "GOUDA", "loose": [["2026-12-19", 448, 640]] }]
+  },
+  "expect": [[700, "kilo"]]
+}

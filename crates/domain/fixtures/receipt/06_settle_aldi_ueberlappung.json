@@ -1,0 +1,23 @@
+{
+  "fall": "Aldi: an der Überlappung doppelt gelesen, 0,99 € zu viel",
+  "call": "settle",
+  "args": {
+    "total": 383,
+    "lines": [
+      {"raw": "MEHL", "kind": "goods", "cents": 65},
+      {"raw": "ZUCKER", "kind": "goods", "cents": 99},
+      {"raw": "EIER 10ER", "kind": "goods", "cents": 219},
+      {"raw": "ZUCKER", "kind": "goods", "cents": 99}
+    ]
+  },
+  "expect": {
+    "sum": 482,
+    "diff": -99,
+    "lines": [
+      ["MEHL", "goods", 1, null, 65, null, false],
+      ["ZUCKER", "goods", 1, null, 99, null, false],
+      ["EIER 10ER", "goods", 1, null, 219, null, false],
+      ["ZUCKER", "goods", 1, null, 99, null, false]
+    ]
+  }
+}

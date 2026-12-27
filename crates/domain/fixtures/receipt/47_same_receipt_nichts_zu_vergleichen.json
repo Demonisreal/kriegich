@@ -1,0 +1,9 @@
+{
+  "fall": "Einmal nur die Uhrzeit, einmal nur die Nummer",
+  "call": "same_receipt",
+  "args": {
+    "new": ["REWE", "2026-12-21", 1102, null, 3417],
+    "known": [["a", "REWE", "2026-12-21", null, "4711", 3417]]
+  },
+  "expect": {"maybe": "a"}
+}

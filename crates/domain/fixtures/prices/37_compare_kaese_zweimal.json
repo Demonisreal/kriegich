@@ -1,0 +1,113 @@
+{
+  "fall": "Zweimal Käse, 2,30 € weniger",
+  "call": "compare_shops",
+  "args": {
+    "today": "2026-12-26",
+    "list": [["butter", 1], ["milch", 1], ["nudeln", 1], ["eier", 1], ["kaese", 2], ["duschgel", 1]],
+    "bought": [
+      {
+        "shop": "REWE",
+        "grocery": "butter",
+        "raw": "BUTTER 250G",
+        "paid": [["2026-11-20", 229], ["2026-12-05", 229], ["2026-12-19", 229]]
+      },
+      {
+        "shop": "REWE",
+        "grocery": "milch",
+        "raw": "MILCH 1L",
+        "paid": [["2026-11-20", 115], ["2026-12-05", 115], ["2026-12-19", 115]]
+      },
+      {
+        "shop": "REWE",
+        "grocery": "nudeln",
+        "raw": "NUDELN 500G",
+        "paid": [["2026-11-20", 99], ["2026-12-05", 99], ["2026-12-19", 99]]
+      },
+      {
+        "shop": "REWE",
+        "grocery": "eier",
+        "raw": "EIER 10ST",
+        "paid": [["2026-11-20", 249], ["2026-12-05", 249], ["2026-12-19", 249]]
+      },
+      {
+        "shop": "REWE",
+        "grocery": "kaese",
+        "raw": "KAESE 400G",
+        "paid": [["2026-11-20", 279], ["2026-12-05", 279], ["2026-12-19", 279]]
+      },
+      {
+        "shop": "ALDI",
+        "grocery": "butter",
+        "raw": "BUTTER 250G",
+        "paid": [["2026-11-21", 199], ["2026-12-12", 199]]
+      },
+      {
+        "shop": "ALDI",
+        "grocery": "milch",
+        "raw": "MILCH 1L",
+        "paid": [["2026-11-21", 105], ["2026-12-12", 105]]
+      },
+      {
+        "shop": "ALDI",
+        "grocery": "nudeln",
+        "raw": "NUDELN 500G",
+        "paid": [["2026-11-21", 79], ["2026-12-12", 79]]
+      },
+      {
+        "shop": "ALDI",
+        "grocery": "eier",
+        "raw": "EIER 10ST",
+        "paid": [["2026-11-21", 199], ["2026-12-12", 199]]
+      },
+      {
+        "shop": "ALDI",
+        "grocery": "kaese",
+        "raw": "KAESE 400G",
+        "paid": [["2026-11-21", 219], ["2026-12-12", 219]]
+      },
+      {
+        "shop": "EDEKA",
+        "grocery": "butter",
+        "raw": "BUTTER 250G",
+        "paid": [["2026-11-21", 239], ["2026-12-12", 239]]
+      },
+      {
+        "shop": "EDEKA",
+        "grocery": "milch",
+        "raw": "MILCH 1L",
+        "paid": [["2026-11-21", 119], ["2026-12-12", 119]]
+      }
+    ]
+  },
+  "expect": {
+    "usual": "REWE",
+    "of": 6,
+    "others": [
+      {
+        "shop": "ALDI",
+        "verdict": "cheaper",
+        "less": 230,
+        "counted": [
+          ["butter", 229, 199],
+          ["milch", 115, 105],
+          ["nudeln", 99, 79],
+          ["eier", 249, 199],
+          ["kaese", 558, 438]
+        ],
+        "skipped": [["duschgel", "no_price"]]
+      },
+      {
+        "shop": "EDEKA",
+        "verdict": "unknown",
+        "less": 0,
+        "counted": [["butter", 229, 239], ["milch", 115, 119]],
+        "skipped": [
+          ["nudeln", "no_price"],
+          ["eier", "no_price"],
+          ["kaese", "no_price"],
+          ["duschgel", "no_price"]
+        ]
+      }
+    ]
+  }
+}

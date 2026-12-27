@@ -1,0 +1,18 @@
+{
+  "fall": "Auch aus einem anderen Laden zu alt",
+  "call": "price_at",
+  "args": {
+    "seen": [
+      [
+        "milch",
+        "LIDL",
+        "2026-06-24",
+        159
+      ]
+    ],
+    "grocery": "milch",
+    "shop": "REWE",
+    "today": "2026-12-22"
+  },
+  "expect": null
+}

@@ -1,0 +1,15 @@
+{
+  "fall": "Je Packung, aufgerundet wie im Laden",
+  "call": "sights",
+  "args": {
+    "bills": [
+      {
+        "shop": "REWE",
+        "day": "2026-12-19",
+        "total": 100,
+        "lines": [{ "raw": "JOGHURT 150G", "cents": 100, "grocery": "joghurt", "packs": 3 }]
+      }
+    ]
+  },
+  "expect": [[[0, 0], "joghurt", "REWE", 34, { "size": 150.0, "unit": "g", "bio": false }]]
+}

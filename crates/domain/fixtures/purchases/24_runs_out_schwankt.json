@@ -1,0 +1,9 @@
+{
+  "fall": "31 ist mehr als dreimal 9, allein aber nur ein Ausreißer",
+  "call": "runs_out",
+  "args": {
+    "today": "2026-12-01",
+    "bought": [["2026-10-01", 1], ["2026-10-11", 1], ["2026-11-11", 1], ["2026-11-20", 1]]
+  },
+  "expect": {"lasts": [10, "2026-11-29", true]}
+}

@@ -1,0 +1,21 @@
+{
+  "fall": "Das Pfand gehört zum stornierten Sekt, nicht zum Bier darüber",
+  "call": "settle",
+  "args": {
+    "total": 114,
+    "lines": [
+      {"raw": "SEKT", "kind": "goods", "cents": 499},
+      {"raw": "SEKT", "kind": "goods", "cents": -499},
+      {"raw": "BIER", "kind": "goods", "cents": 89},
+      {"raw": "PFAND", "kind": "deposit", "cents": 25, "for_line": 0}
+    ]
+  },
+  "expect": {
+    "sum": 114,
+    "diff": 0,
+    "lines": [
+      ["BIER", "goods", 1, null, 89, null, false],
+      ["PFAND", "deposit", 1, null, 25, null, false]
+    ]
+  }
+}

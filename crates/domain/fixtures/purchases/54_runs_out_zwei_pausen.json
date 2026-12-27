@@ -1,0 +1,9 @@
+{
+  "fall": "zwei Ausreißer sind keine Ausnahme mehr",
+  "call": "runs_out",
+  "args": {
+    "today": "2026-10-01",
+    "bought": [["2026-06-01", 1], ["2026-06-11", 1], ["2026-07-26", 1], ["2026-08-05", 1], ["2026-09-19", 1]]
+  },
+  "expect": "uneven"
+}

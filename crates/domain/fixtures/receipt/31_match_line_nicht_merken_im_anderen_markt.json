@@ -1,0 +1,16 @@
+{
+  "fall": "„Nicht merken“ gilt nur im selben Markt",
+  "call": "match_line",
+  "args": {
+    "raw": "MILCH",
+    "shop": "REWE",
+    "names": [["EDEKA", "MILCH", null, true]],
+    "groceries": [
+      ["hack", "Hackfleisch gemischt"],
+      ["rind", "Hackfleisch Rind"],
+      ["gemuese", "Gemüse"],
+      ["milch", "Milch"]
+    ]
+  },
+  "expect": {"suggest": ["milch"]}
+}

@@ -1,0 +1,21 @@
+{
+  "fall": "Die Summe stimmt nicht, dann lehrt der Bon nichts",
+  "call": "sights",
+  "args": {
+    "bills": [
+      {
+        "shop": "REWE",
+        "day": "2026-12-19",
+        "total": 500,
+        "lines": [{ "raw": "BUTTER 250G", "cents": 229, "grocery": "butter" }]
+      },
+      {
+        "shop": "REWE",
+        "day": "2026-12-19",
+        "total": 115,
+        "lines": [{ "raw": "MILCH 1L", "cents": 115, "grocery": "milch" }]
+      }
+    ]
+  },
+  "expect": [[[1, 0], "milch", "REWE", 115, { "size": 1000.0, "unit": "ml", "bio": false }]]
+}

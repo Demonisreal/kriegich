@@ -1,0 +1,25 @@
+{
+  "fall": "Rewe: Gewichtsware ist eine Packung, der Rabatt ist größer als der Artikel darüber",
+  "call": "settle",
+  "args": {
+    "total": 739,
+    "lines": [
+      {"raw": "BANANEN", "kind": "goods", "cents": 91, "weight_g": 456, "unit_cents": 199},
+      {"raw": "PAPRIKA ROT", "kind": "goods", "cents": 156, "weight_g": 312, "unit_cents": 499},
+      {"raw": "KAFFEE GEMAHLEN", "kind": "goods", "cents": 549},
+      {"raw": "BROETCHEN", "kind": "goods", "cents": 25},
+      {"raw": "10% AUF ALLES", "kind": "discount", "cents": -82}
+    ]
+  },
+  "expect": {
+    "sum": 739,
+    "diff": 0,
+    "lines": [
+      ["BANANEN", "goods", 1, 456, 91, null, false],
+      ["PAPRIKA ROT", "goods", 1, 312, 156, null, false],
+      ["KAFFEE GEMAHLEN", "goods", 1, null, 549, null, false],
+      ["BROETCHEN", "goods", 1, null, 25, null, false],
+      ["10% AUF ALLES", "discount", 1, null, -82, null, false]
+    ]
+  }
+}

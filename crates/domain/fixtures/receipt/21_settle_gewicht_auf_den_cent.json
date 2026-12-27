@@ -1,0 +1,19 @@
+{
+  "fall": "456 g zu 1,99 € sind 90,7 Cent: 90 geht, 92 nicht",
+  "call": "settle",
+  "args": {
+    "total": 182,
+    "lines": [
+      {"raw": "BANANEN", "kind": "goods", "cents": 90, "weight_g": 456, "unit_cents": 199},
+      {"raw": "BANANEN", "kind": "goods", "cents": 92, "weight_g": 456, "unit_cents": 199}
+    ]
+  },
+  "expect": {
+    "sum": 182,
+    "diff": 0,
+    "lines": [
+      ["BANANEN", "goods", 1, 456, 90, null, false],
+      ["BANANEN", "goods", 1, 456, 92, null, true]
+    ]
+  }
+}

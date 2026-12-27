@@ -1,0 +1,9 @@
+{
+  "fall": "am nächsten Tag noch einmal gekauft, der kurze Abstand fällt weg",
+  "call": "runs_out",
+  "args": {
+    "today": "2026-10-14",
+    "bought": [["2026-09-01", 1], ["2026-09-15", 1], ["2026-09-29", 1], ["2026-09-30", 1], ["2026-10-14", 1]]
+  },
+  "expect": {"lasts": [14, "2026-10-28", false]}
+}

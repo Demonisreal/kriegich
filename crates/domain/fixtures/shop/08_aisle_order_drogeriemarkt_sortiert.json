@@ -1,0 +1,9 @@
+{
+  "fall": "Eigene Reihenfolge geht im Drogeriemarkt vor",
+  "call": "aisle_order",
+  "args": {
+    "saved": ["frozen", "household"],
+    "drugstore": true
+  },
+  "expect": ["frozen", "household", "drugstore", "produce", "bread", "chilled", "meat", "pantry", "breakfast", "snacks", "drinks", "other"]
+}

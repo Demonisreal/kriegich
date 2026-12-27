@@ -1,0 +1,28 @@
+{
+  "fall": "Der jüngste Preis aus diesem Laden",
+  "call": "price_at",
+  "args": {
+    "seen": [
+      [
+        "milch",
+        "REWE",
+        "2026-12-01",
+        189
+      ],
+      [
+        "milch",
+        "REWE",
+        "2026-10-01",
+        179
+      ]
+    ],
+    "grocery": "milch",
+    "shop": "REWE",
+    "today": "2026-12-22"
+  },
+  "expect": {
+    "cents": 189,
+    "shop": "REWE",
+    "here": true
+  }
+}

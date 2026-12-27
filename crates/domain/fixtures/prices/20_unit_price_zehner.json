@@ -1,0 +1,8 @@
+{
+  "fall": "„10ER“ ist keine Größe",
+  "call": "unit_price",
+  "args": {
+    "bought": [{ "shop": "REWE", "grocery": "eier", "raw": "EIER 10ER", "paid": [["2026-12-19", 199]] }]
+  },
+  "expect": [null]
+}

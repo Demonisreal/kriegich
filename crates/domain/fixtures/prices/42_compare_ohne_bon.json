@@ -1,0 +1,11 @@
+{
+  "fall": "Preise nur vom Regal, dann gibt es keinen üblichen Laden",
+  "call": "compare_shops",
+  "args": {
+    "today": "2026-12-26",
+    "list": [["butter", 1], ["milch", 1], ["nudeln", 1]],
+    "bought": [],
+    "typed": [["butter", "REWE", "2026-12-19", 229], ["butter", "ALDI", "2026-12-19", 199]]
+  },
+  "expect": { "usual": null, "of": 3, "others": [] }
+}

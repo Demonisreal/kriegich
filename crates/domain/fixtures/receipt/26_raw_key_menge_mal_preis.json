@@ -1,0 +1,15 @@
+{
+  "fall": "Menge und Gewicht wechseln bei jedem Einkauf",
+  "call": "raw_key",
+  "args": {
+    "lines": [
+      ["MILCH 3 x 0,99 2,97 A", 297],
+      ["MILCH 0,99 x 3 2,97 A", 297],
+      ["MILCH 500 ML 2 Stk x 0,99", 198],
+      ["BANANEN 0,456 kg x 1,99 EUR/kg 0,91 A", 91],
+      ["KLOPAPIER 3 x 8", 395],
+      ["x 0,99", 99]
+    ]
+  },
+  "expect": ["MILCH", "MILCH", "MILCH 500 ML", "BANANEN", "KLOPAPIER 3 X 8", "X"]
+}

@@ -1,0 +1,16 @@
+{
+  "fall": "Die Größe zählt nicht mit, auch nicht die Einheit dahinter",
+  "call": "match_line",
+  "args": {
+    "raw": "MILCH 500 G",
+    "shop": "REWE",
+    "names": [],
+    "groceries": [
+      ["hack", "Hackfleisch gemischt"],
+      ["rind", "Hackfleisch Rind"],
+      ["gemuese", "Gemüse"],
+      ["milch", "Milch"]
+    ]
+  },
+  "expect": {"suggest": ["milch"]}
+}

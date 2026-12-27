@@ -1,0 +1,41 @@
+{
+  "fall": "Bons nur von Rewe",
+  "call": "compare_shops",
+  "args": {
+    "today": "2026-12-26",
+    "list": [["butter", 1], ["milch", 1], ["nudeln", 1], ["eier", 1], ["kaese", 1], ["duschgel", 1]],
+    "bought": [
+      {
+        "shop": "REWE",
+        "grocery": "butter",
+        "raw": "BUTTER 250G",
+        "paid": [["2026-11-20", 229], ["2026-12-05", 229], ["2026-12-19", 229]]
+      },
+      {
+        "shop": "REWE",
+        "grocery": "milch",
+        "raw": "MILCH 1L",
+        "paid": [["2026-11-20", 115], ["2026-12-05", 115], ["2026-12-19", 115]]
+      },
+      {
+        "shop": "REWE",
+        "grocery": "nudeln",
+        "raw": "NUDELN 500G",
+        "paid": [["2026-11-20", 99], ["2026-12-05", 99], ["2026-12-19", 99]]
+      },
+      {
+        "shop": "REWE",
+        "grocery": "eier",
+        "raw": "EIER 10ST",
+        "paid": [["2026-11-20", 249], ["2026-12-05", 249], ["2026-12-19", 249]]
+      },
+      {
+        "shop": "REWE",
+        "grocery": "kaese",
+        "raw": "KAESE 400G",
+        "paid": [["2026-11-20", 279], ["2026-12-05", 279], ["2026-12-19", 279]]
+      }
+    ]
+  },
+  "expect": { "usual": "REWE", "of": 6, "others": [] }
+}

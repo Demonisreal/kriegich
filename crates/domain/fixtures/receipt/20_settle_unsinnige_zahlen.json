@@ -1,0 +1,26 @@
+{
+  "fall": "Unmögliche Zahlen fallen weg und bekommen check",
+  "call": "settle",
+  "args": {
+    "total": 1047,
+    "lines": [
+      {"raw": "BROT", "kind": "goods", "cents": 600000},
+      {"raw": "MILCH", "kind": "goods", "cents": 99, "qty": 0},
+      {"raw": "KAFFEE", "kind": "goods", "cents": 549, "weight_g": -5},
+      {"raw": "TEE", "kind": "goods", "cents": 199, "qty": 100000, "unit_cents": 199},
+      {"raw": " \t ", "kind": "goods", "cents": 0},
+      {"raw": "REIS", "kind": "goods", "cents": 200, "qty": 2, "weight_g": 500, "unit_cents": 399}
+    ]
+  },
+  "expect": {
+    "sum": 1047,
+    "diff": 0,
+    "lines": [
+      ["BROT", "goods", 1, null, 0, null, true],
+      ["MILCH", "goods", 1, null, 99, null, true],
+      ["KAFFEE", "goods", 1, null, 549, null, true],
+      ["TEE", "goods", 1, null, 199, null, true],
+      ["REIS", "goods", 1, 500, 200, null, false]
+    ]
+  }
+}

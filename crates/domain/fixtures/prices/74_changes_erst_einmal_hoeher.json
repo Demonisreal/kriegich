@@ -1,0 +1,16 @@
+{
+  "fall": "Erst einmal höher",
+  "call": "price_changes",
+  "args": {
+    "today": "2026-12-26",
+    "bought": [
+      {
+        "shop": "REWE",
+        "grocery": "butter",
+        "raw": "BUTTER 250G",
+        "paid": [["2026-09-03", 199], ["2026-10-08", 199], ["2026-11-26", 199], ["2026-12-19", 239]]
+      }
+    ]
+  },
+  "expect": []
+}

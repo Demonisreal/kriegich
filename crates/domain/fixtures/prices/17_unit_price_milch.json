@@ -1,0 +1,8 @@
+{
+  "fall": "1 l",
+  "call": "unit_price",
+  "args": {
+    "bought": [{ "shop": "REWE", "grocery": "milch", "raw": "MILCH 1L", "paid": [["2026-12-19", 105]] }]
+  },
+  "expect": [[105, "litre"]]
+}

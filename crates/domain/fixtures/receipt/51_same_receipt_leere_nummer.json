@@ -1,0 +1,9 @@
+{
+  "fall": "Zwei leere Nummern sind nicht dieselbe",
+  "call": "same_receipt",
+  "args": {
+    "new": ["REWE", "2026-12-21", null, " - ", 3417],
+    "known": [["a", "REWE", "2026-12-21", null, "", 999]]
+  },
+  "expect": "new"
+}

@@ -1,0 +1,52 @@
+{
+  "fall": "Menge mal Preis passt nicht, Gewicht, nicht zugeordnet",
+  "call": "seen_on",
+  "args": {
+    "shop": "REWE",
+    "total": 1026,
+    "lines": [
+      {
+        "raw": "KAESE",
+        "cents": 259,
+        "grocery": "kaese",
+        "packs": 2,
+        "check": true
+      },
+      {
+        "raw": "BANANEN",
+        "cents": 179,
+        "grocery": "bananen",
+        "weight_g": 1050
+      },
+      {
+        "raw": "TUETE",
+        "cents": 20
+      },
+      {
+        "raw": "QUARK 2 x 1,29",
+        "cents": 258,
+        "grocery": "quark"
+      },
+      {
+        "raw": "BROT",
+        "cents": 121,
+        "grocery": "brot"
+      },
+      {
+        "raw": "MILCH",
+        "cents": 189,
+        "grocery": "milch"
+      }
+    ]
+  },
+  "expect": [
+    [
+      "brot",
+      121
+    ],
+    [
+      "milch",
+      189
+    ]
+  ]
+}

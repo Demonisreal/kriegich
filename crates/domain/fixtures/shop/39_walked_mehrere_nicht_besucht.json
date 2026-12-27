@@ -1,0 +1,12 @@
+{
+  "fall": "Mehrere hintereinander bleiben zusammen hinter ihrem Gang",
+  "call": "walked",
+  "args": {
+    "visits": [
+      ["chilled", "bread", "produce"],
+      ["chilled", "bread", "produce"]
+    ],
+    "order": ["produce", "pantry", "frozen", "bread", "chilled"]
+  },
+  "expect": ["chilled", "bread", "produce", "pantry", "frozen"]
+}

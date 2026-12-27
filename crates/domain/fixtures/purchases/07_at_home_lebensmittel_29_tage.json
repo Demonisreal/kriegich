@@ -1,0 +1,6 @@
+{
+  "fall": "Lebensmittel nach 29 Tagen noch da",
+  "call": "at_home",
+  "args": {"today": "2026-12-22", "kind": "food", "bought": [["2026-11-23", 1]]},
+  "expect": true
+}

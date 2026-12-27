@@ -1,0 +1,8 @@
+{
+  "fall": "Nur der eigene Betrag fällt weg, sonst wären 0,33 und 1,25 dasselbe",
+  "call": "raw_key",
+  "args": {
+    "lines": [["COLA 0,33", 79], ["COLA 1,25", 99], ["COLA 1,25 0,99 A", 99], ["COLA 1,25 L", 125]]
+  },
+  "expect": ["COLA 0 33", "COLA 1 25", "COLA 1 25", "COLA 1 25 L"]
+}

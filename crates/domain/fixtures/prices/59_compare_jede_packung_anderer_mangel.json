@@ -1,0 +1,36 @@
+{
+  "fall": "Eine Größe zu alt, die andere erst einmal gesehen",
+  "call": "compare_shops",
+  "args": {
+    "today": "2026-12-26",
+    "list": [["butter", 1]],
+    "bought": [
+      {
+        "shop": "REWE",
+        "grocery": "butter",
+        "raw": "BUTTER 250G",
+        "paid": [["2026-08-01", 229], ["2026-08-10", 229]]
+      },
+      { "shop": "REWE", "grocery": "butter", "raw": "BUTTER 500G", "paid": [["2026-12-19", 399]] },
+      {
+        "shop": "ALDI",
+        "grocery": "butter",
+        "raw": "BUTTER 250G",
+        "paid": [["2026-11-21", 199], ["2026-12-12", 199]]
+      }
+    ]
+  },
+  "expect": {
+    "usual": "REWE",
+    "of": 1,
+    "others": [
+      {
+        "shop": "ALDI",
+        "verdict": "unknown",
+        "less": 0,
+        "counted": [],
+        "skipped": [["butter", "once"]]
+      }
+    ]
+  }
+}

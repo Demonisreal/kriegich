@@ -1,0 +1,40 @@
+{
+  "fall": "Ein Rabatt senkt den Preis nicht, Pfand hebt ihn nicht",
+  "call": "seen_on",
+  "args": {
+    "shop": "REWE",
+    "total": 359,
+    "lines": [
+      {
+        "raw": "WASSER",
+        "cents": 199,
+        "grocery": "wasser"
+      },
+      {
+        "raw": "PFAND",
+        "cents": 25,
+        "kind": "deposit"
+      },
+      {
+        "raw": "AKTION",
+        "cents": -54,
+        "kind": "discount"
+      },
+      {
+        "raw": "MILCH",
+        "cents": 189,
+        "grocery": "milch"
+      }
+    ]
+  },
+  "expect": [
+    [
+      "wasser",
+      199
+    ],
+    [
+      "milch",
+      189
+    ]
+  ]
+}

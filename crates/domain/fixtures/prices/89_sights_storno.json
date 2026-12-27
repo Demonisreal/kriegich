@@ -1,0 +1,32 @@
+{
+  "fall": "Ein Storno ohne Partner ist kein Preis, auch nicht als Ware gespeichert",
+  "call": "sights",
+  "args": {
+    "bills": [
+      {
+        "shop": "EDEKA",
+        "day": "2026-12-19",
+        "total": 417,
+        "lines": [
+          {"raw": "MILCH 1L", "cents": 297, "grocery": "milch", "packs": 3},
+          {"raw": "STORNO SAHNE 1L", "cents": -99, "grocery": "sahne", "kind": "other", "check": true},
+          {"raw": "BUTTER 250G", "cents": 229, "grocery": "butter"},
+          {"raw": "STORNO QUARK 250G", "cents": -10, "grocery": "quark"}
+        ]
+      },
+      {
+        "shop": "REWE",
+        "day": "2026-12-20",
+        "total": 0,
+        "lines": [
+          {"raw": "KÄSE 200G", "cents": 289, "grocery": "käse", "check": true},
+          {"raw": "STORNO", "cents": -289, "grocery": "käse", "kind": "other", "check": true}
+        ]
+      }
+    ]
+  },
+  "expect": [
+    [[0, 0], "milch", "EDEKA", 99, {"size": 1000.0, "unit": "ml", "bio": false}],
+    [[0, 2], "butter", "EDEKA", 229, {"size": 250.0, "unit": "g", "bio": false}]
+  ]
+}

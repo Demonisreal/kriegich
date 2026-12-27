@@ -1,0 +1,16 @@
+{
+  "fall": "Zwei einzelne am selben Tag wie eine Doppelpackung, einen Tag vor dem Hinweis",
+  "call": "runs_out",
+  "args": {
+    "today": "2027-01-28",
+    "bought": [
+      ["2026-10-01", 1],
+      ["2026-10-01", 1],
+      ["2026-11-12", 1],
+      ["2026-12-03", 1],
+      ["2026-12-24", 1],
+      ["2026-12-24", 1]
+    ]
+  },
+  "expect": {"lasts": [21, "2027-02-04", false]}
+}

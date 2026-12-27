@@ -1,0 +1,15 @@
+{
+  "fall": "Getränk und Pfand storniert",
+  "call": "settle",
+  "args": {
+    "total": 199,
+    "lines": [
+      {"raw": "COLA", "kind": "goods", "cents": 99},
+      {"raw": "PFAND", "kind": "deposit", "cents": 25},
+      {"raw": "COLA", "kind": "goods", "cents": -99},
+      {"raw": "PFAND", "kind": "deposit", "cents": -25},
+      {"raw": "BROT", "kind": "goods", "cents": 199}
+    ]
+  },
+  "expect": {"sum": 199, "diff": 0, "lines": [["BROT", "goods", 1, null, 199, null, false]]}
+}

@@ -1,0 +1,13 @@
+{
+  "fall": "Sicher geht vor vielleicht, danach die kleinste ID",
+  "call": "same_receipt",
+  "args": {
+    "new": ["REWE", "2026-12-21", 1102, "4711", 3417],
+    "known": [
+      ["a", "REWE", "2026-12-21", null, null, 3417],
+      ["c", "REWE", "2026-12-21", 1102, "4711", 3417],
+      ["b", "REWE", "2026-12-21", 1102, "4711", 3417]
+    ]
+  },
+  "expect": {"same": "b"}
+}

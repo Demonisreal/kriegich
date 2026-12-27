@@ -1,0 +1,12 @@
+{
+  "fall": "Ohne Reihenfolge gilt der Weg",
+  "call": "walked",
+  "args": {
+    "visits": [
+      ["bread", "produce", "chilled"],
+      ["bread", "produce", "chilled"]
+    ],
+    "order": []
+  },
+  "expect": ["bread", "produce", "chilled"]
+}

@@ -1,0 +1,16 @@
+{
+  "fall": "Eine Zeile fehlt, die Summe geht nicht auf",
+  "call": "seen_on",
+  "args": {
+    "shop": "DM",
+    "total": 784,
+    "lines": [
+      {
+        "raw": "MILCH",
+        "cents": 189,
+        "grocery": "milch"
+      }
+    ]
+  },
+  "expect": []
+}

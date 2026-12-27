@@ -1,0 +1,13 @@
+{
+  "fall": "Was davor war, zählt nicht mehr",
+  "call": "walked",
+  "args": {
+    "visits": [
+      ["produce", "bread", "chilled"],
+      ["bread", "produce", "chilled"],
+      ["bread", "produce", "chilled"]
+    ],
+    "order": ["produce", "bread", "chilled", "pantry"]
+  },
+  "expect": ["bread", "produce", "chilled", "pantry"]
+}

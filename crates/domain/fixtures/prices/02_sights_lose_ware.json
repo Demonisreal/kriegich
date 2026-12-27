@@ -1,0 +1,15 @@
+{
+  "fall": "Lose Ware zählt je Kilo",
+  "call": "sights",
+  "args": {
+    "bills": [
+      {
+        "shop": "REWE",
+        "day": "2026-12-19",
+        "total": 159,
+        "lines": [{ "raw": "AEPFEL", "cents": 159, "grocery": "aepfel", "weight_g": 640 }]
+      }
+    ]
+  },
+  "expect": [[[0, 0], "aepfel", "REWE", 248, { "weight_g": 640, "bio": false }]]
+}

@@ -1,0 +1,9 @@
+{
+  "fall": "Uhrzeit und Betrag gleich, Nummer verlesen",
+  "call": "same_receipt",
+  "args": {
+    "new": ["REWE", "2026-12-21", 1102, "4717", 3417],
+    "known": [["a", "REWE", "2026-12-21", 1102, "4711", 3417]]
+  },
+  "expect": {"same": "a"}
+}

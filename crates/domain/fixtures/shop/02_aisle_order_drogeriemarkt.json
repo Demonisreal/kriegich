@@ -1,0 +1,9 @@
+{
+  "fall": "Im Drogeriemarkt stehen Drogerie und Haushalt vorn",
+  "call": "aisle_order",
+  "args": {
+    "saved": [],
+    "drugstore": true
+  },
+  "expect": ["drugstore", "household", "produce", "bread", "chilled", "meat", "pantry", "breakfast", "snacks", "drinks", "frozen", "other"]
+}

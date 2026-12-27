@@ -1,0 +1,23 @@
+{
+  "fall": "Kasten mit zwei Pfandzeilen, der Rabatt steht nicht direkt unter dem Artikel",
+  "call": "settle",
+  "args": {
+    "total": 1409,
+    "lines": [
+      {"raw": "BIER KASTEN", "kind": "goods", "cents": 1299},
+      {"raw": "PFAND", "kind": "deposit", "cents": 160},
+      {"raw": "PFAND KASTEN", "kind": "deposit", "cents": 150},
+      {"raw": "RABATT", "kind": "discount", "cents": -200}
+    ]
+  },
+  "expect": {
+    "sum": 1409,
+    "diff": 0,
+    "lines": [
+      ["BIER KASTEN", "goods", 1, null, 1299, null, false],
+      ["PFAND", "deposit", 1, null, 160, 0, false],
+      ["PFAND KASTEN", "deposit", 1, null, 150, 0, false],
+      ["RABATT", "discount", 1, null, -200, null, false]
+    ]
+  }
+}

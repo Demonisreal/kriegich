@@ -1,0 +1,50 @@
+{
+  "fall": "Nach Prozent, bei Gleichstand nach ID",
+  "call": "price_changes",
+  "args": {
+    "today": "2026-12-26",
+    "bought": [
+      {
+        "shop": "REWE",
+        "grocery": "butter",
+        "raw": "BUTTER 250G",
+        "paid": [["2026-09-03", 200], ["2026-10-08", 200], ["2026-11-26", 220], ["2026-12-19", 220]]
+      },
+      {
+        "shop": "REWE",
+        "grocery": "nudeln",
+        "raw": "NUDELN 500G",
+        "paid": [["2026-09-03", 99], ["2026-10-08", 99], ["2026-11-26", 79], ["2026-12-19", 79]]
+      },
+      {
+        "shop": "REWE",
+        "grocery": "eier",
+        "raw": "EIER 10ST",
+        "paid": [["2026-09-03", 200], ["2026-10-08", 200], ["2026-11-26", 180], ["2026-12-19", 180]]
+      }
+    ]
+  },
+  "expect": [
+    {
+      "grocery": "nudeln",
+      "shop": "REWE",
+      "pack": { "size": 500.0, "unit": "g", "bio": false },
+      "before": ["2026-10-08", 99],
+      "now": ["2026-12-19", 79]
+    },
+    {
+      "grocery": "butter",
+      "shop": "REWE",
+      "pack": { "size": 250.0, "unit": "g", "bio": false },
+      "before": ["2026-10-08", 200],
+      "now": ["2026-12-19", 220]
+    },
+    {
+      "grocery": "eier",
+      "shop": "REWE",
+      "pack": { "size": 10.0, "unit": "piece", "bio": false },
+      "before": ["2026-10-08", 200],
+      "now": ["2026-12-19", 180]
+    }
+  ]
+}

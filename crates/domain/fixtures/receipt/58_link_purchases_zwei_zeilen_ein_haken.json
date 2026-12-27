@@ -1,0 +1,10 @@
+{
+  "fall": "Zweite Zeile am Tag des Hakens, sonst entstünde ein Abstand von einem Tag",
+  "call": "link_purchases",
+  "args": {
+    "day": "2026-12-21",
+    "lines": [[0, "kaffee"], [3, "kaffee"]],
+    "ticked": [["k1", "kaffee", "2026-12-20", false]]
+  },
+  "expect": [[0, "k1", "2026-12-20"], [3, null, "2026-12-20"]]
+}

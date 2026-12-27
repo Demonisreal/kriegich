@@ -1,0 +1,10 @@
+{
+  "fall": "Ein „Noch genug da“ vor dem letzten Kauf ist vorbei",
+  "call": "runs_out",
+  "args": {
+    "today": "2026-12-20",
+    "bought": [["2026-10-01", 1], ["2026-10-22", 1], ["2026-11-10", 1], ["2026-12-02", 1]],
+    "marks": [["2026-11-30", "enough"]]
+  },
+  "expect": {"lasts": [21, "2026-12-23", true]}
+}

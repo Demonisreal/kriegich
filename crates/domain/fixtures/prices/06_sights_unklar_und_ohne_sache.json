@@ -1,0 +1,19 @@
+{
+  "fall": "Unklare und nicht zugeordnete Zeilen fallen weg",
+  "call": "sights",
+  "args": {
+    "bills": [
+      {
+        "shop": "REWE",
+        "day": "2026-12-19",
+        "total": 378,
+        "lines": [
+          { "raw": "BUTTER 250G", "cents": 229, "grocery": "butter", "check": true },
+          { "raw": "TUETE", "cents": 20 },
+          { "raw": "QUARK 500G", "cents": 129, "grocery": "quark" }
+        ]
+      }
+    ]
+  },
+  "expect": [[[0, 2], "quark", "REWE", 129, { "size": 500.0, "unit": "g", "bio": false }]]
+}

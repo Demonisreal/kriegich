@@ -1,0 +1,14 @@
+{
+  "fall": "Ein kleiner Einkauf dazwischen stört nicht",
+  "call": "walked",
+  "args": {
+    "visits": [
+      ["bread", "produce", "chilled"],
+      ["produce", "bread"],
+      ["bread", "produce", "chilled"],
+      ["chilled"]
+    ],
+    "order": ["produce", "bread", "chilled", "pantry"]
+  },
+  "expect": ["bread", "produce", "chilled", "pantry"]
+}

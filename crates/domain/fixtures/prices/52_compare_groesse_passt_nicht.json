@@ -1,0 +1,35 @@
+{
+  "fall": "Joghurt 500 g gegen 150 g",
+  "call": "compare_shops",
+  "args": {
+    "today": "2026-12-26",
+    "list": [["joghurt", 1]],
+    "bought": [
+      {
+        "shop": "REWE",
+        "grocery": "joghurt",
+        "raw": "JOGHURT 500G",
+        "paid": [["2026-11-20", 179], ["2026-12-05", 179], ["2026-12-19", 179]]
+      },
+      {
+        "shop": "ALDI",
+        "grocery": "joghurt",
+        "raw": "JOGHURT 150G",
+        "paid": [["2026-11-21", 59], ["2026-12-12", 59]]
+      }
+    ]
+  },
+  "expect": {
+    "usual": "REWE",
+    "of": 1,
+    "others": [
+      {
+        "shop": "ALDI",
+        "verdict": "unknown",
+        "less": 0,
+        "counted": [],
+        "skipped": [["joghurt", "other_size"]]
+      }
+    ]
+  }
+}

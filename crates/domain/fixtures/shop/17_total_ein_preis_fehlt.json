@@ -1,0 +1,28 @@
+{
+  "fall": "Mehrere Packungen, ein Preis fehlt",
+  "call": "total",
+  "args": {
+    "lines": [
+      [
+        189,
+        2
+      ],
+      [
+        549,
+        1
+      ],
+      [
+        null,
+        1
+      ],
+      [
+        129,
+        3
+      ]
+    ]
+  },
+  "expect": {
+    "cents": 1314,
+    "missing": 1
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "fall": "Keine Zeilen",
+  "call": "settle",
+  "args": {"total": 0, "lines": []},
+  "expect": {"sum": 0, "diff": 0, "lines": []}
+}

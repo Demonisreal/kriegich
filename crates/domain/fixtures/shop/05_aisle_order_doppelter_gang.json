@@ -1,0 +1,9 @@
+{
+  "fall": "Brot steht zweimal in der Liste",
+  "call": "aisle_order",
+  "args": {
+    "saved": ["bread", "bread", "produce"],
+    "drugstore": false
+  },
+  "expect": ["bread", "produce", "chilled", "meat", "pantry", "breakfast", "snacks", "drinks", "drugstore", "household", "frozen", "other"]
+}

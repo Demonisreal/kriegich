@@ -1,0 +1,26 @@
+{
+  "fall": "Zwei Käufe, mehr als ein Viertel auseinander",
+  "call": "usual",
+  "args": {
+    "today": "2026-12-26",
+    "bought": [
+      {
+        "shop": "REWE",
+        "grocery": "butter",
+        "raw": "BUTTER 250G",
+        "paid": [["2026-12-03", 229], ["2026-12-19", 159]]
+      }
+    ],
+    "grocery": "butter",
+    "shop": "REWE"
+  },
+  "expect": [
+    {
+      "pack": { "size": 250.0, "unit": "g", "bio": false },
+      "trust": "unsure",
+      "cents": 159,
+      "last": ["2026-12-19", 159],
+      "days": 2
+    }
+  ]
+}

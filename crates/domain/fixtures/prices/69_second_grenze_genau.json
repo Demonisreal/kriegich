@@ -1,0 +1,61 @@
+{
+  "fall": "Genau die eigene Grenze reicht",
+  "call": "second_shops",
+  "args": {
+    "today": "2026-12-26",
+    "list": [["waschmittel", 2], ["shampoo", 1], ["zahnpasta", 3], ["butter", 1], ["milch", 1]],
+    "bought": [
+      {
+        "shop": "REWE",
+        "grocery": "waschmittel",
+        "raw": "WASCHMITTEL 1,35L",
+        "paid": [["2026-11-20", 695], ["2026-12-05", 695], ["2026-12-19", 695]]
+      },
+      {
+        "shop": "REWE",
+        "grocery": "shampoo",
+        "raw": "SHAMPOO 250ML",
+        "paid": [["2026-11-20", 195], ["2026-12-05", 195], ["2026-12-19", 195]]
+      },
+      {
+        "shop": "REWE",
+        "grocery": "zahnpasta",
+        "raw": "ZAHNPASTA 75ML",
+        "paid": [["2026-11-20", 95], ["2026-12-05", 95], ["2026-12-19", 95]]
+      },
+      {
+        "shop": "REWE",
+        "grocery": "butter",
+        "raw": "BUTTER 250G",
+        "paid": [["2026-11-20", 229], ["2026-12-05", 229], ["2026-12-19", 229]]
+      },
+      {
+        "shop": "REWE",
+        "grocery": "milch",
+        "raw": "MILCH 1L",
+        "paid": [["2026-11-20", 115], ["2026-12-05", 115], ["2026-12-19", 115]]
+      },
+      {
+        "shop": "DM",
+        "grocery": "waschmittel",
+        "raw": "WASCHMITTEL 1,35L",
+        "paid": [["2026-11-05", 495], ["2026-11-21", 495], ["2026-12-12", 495]]
+      },
+      {
+        "shop": "DM",
+        "grocery": "shampoo",
+        "raw": "SHAMPOO 250ML",
+        "paid": [["2026-11-21", 145], ["2026-12-12", 145]]
+      },
+      {
+        "shop": "DM",
+        "grocery": "zahnpasta",
+        "raw": "ZAHNPASTA 75ML",
+        "paid": [["2026-11-21", 65], ["2026-12-12", 65]]
+      }
+    ],
+    "load": "some",
+    "least": 540
+  },
+  "expect": [["DM", 540, ["waschmittel", "zahnpasta", "shampoo"]]]
+}

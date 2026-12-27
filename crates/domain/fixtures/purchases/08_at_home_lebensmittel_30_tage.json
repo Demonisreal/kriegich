@@ -1,0 +1,6 @@
+{
+  "fall": "Lebensmittel fallen nach 30 Tagen heraus",
+  "call": "at_home",
+  "args": {"today": "2026-12-22", "kind": "food", "bought": [["2026-11-22", 1]]},
+  "expect": false
+}

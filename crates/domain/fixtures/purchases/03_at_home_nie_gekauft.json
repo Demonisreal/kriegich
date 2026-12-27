@@ -1,0 +1,6 @@
+{
+  "fall": "Nie gekauft ist nicht da",
+  "call": "at_home",
+  "args": {"today": "2026-12-22", "kind": "household", "bought": []},
+  "expect": false
+}

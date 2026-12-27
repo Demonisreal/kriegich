@@ -1,0 +1,34 @@
+{
+  "fall": "Der sechste Kauf zählt nicht mehr",
+  "call": "usual",
+  "args": {
+    "today": "2026-12-26",
+    "bought": [
+      {
+        "shop": "REWE",
+        "grocery": "butter",
+        "raw": "BUTTER 250G",
+        "paid": [
+          ["2026-09-01", 999],
+          ["2026-09-15", 999],
+          ["2026-10-28", 199],
+          ["2026-11-12", 199],
+          ["2026-12-03", 229],
+          ["2026-12-10", 239],
+          ["2026-12-19", 239]
+        ]
+      }
+    ],
+    "grocery": "butter",
+    "shop": "REWE"
+  },
+  "expect": [
+    {
+      "pack": { "size": 250.0, "unit": "g", "bio": false },
+      "trust": "usual",
+      "cents": 229,
+      "last": ["2026-12-19", 239],
+      "days": 5
+    }
+  ]
+}

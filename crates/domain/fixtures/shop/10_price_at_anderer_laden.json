@@ -1,0 +1,22 @@
+{
+  "fall": "Hier noch nie gekauft",
+  "call": "price_at",
+  "args": {
+    "seen": [
+      [
+        "milch",
+        "REWE",
+        "2026-12-01",
+        189
+      ]
+    ],
+    "grocery": "milch",
+    "shop": "LIDL",
+    "today": "2026-12-22"
+  },
+  "expect": {
+    "cents": 189,
+    "shop": "REWE",
+    "here": false
+  }
+}

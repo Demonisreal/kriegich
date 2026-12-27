@@ -1,0 +1,9 @@
+{
+  "fall": "Einen Tag vorher noch nicht",
+  "call": "auto_list",
+  "args": {
+    "today": "2026-12-19",
+    "bought": [["2026-10-01", 1], ["2026-10-22", 1], ["2026-11-10", 1], ["2026-12-02", 1]]
+  },
+  "expect": false
+}

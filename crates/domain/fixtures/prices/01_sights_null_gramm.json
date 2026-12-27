@@ -1,0 +1,15 @@
+{
+  "fall": "Lose Ware mit 0 g fällt weg",
+  "call": "sights",
+  "args": {
+    "bills": [
+      {
+        "shop": "REWE",
+        "day": "2026-12-19",
+        "total": 159,
+        "lines": [{ "raw": "AEPFEL", "cents": 159, "grocery": "aepfel", "weight_g": 0 }]
+      }
+    ]
+  },
+  "expect": []
+}

@@ -1,0 +1,16 @@
+{
+  "fall": "Gelernt, aber das Lebensmittel gibt es nicht mehr",
+  "call": "match_line",
+  "args": {
+    "raw": "MOPRO 1",
+    "shop": "REWE",
+    "names": [["REWE", "MOPRO 1", "weg", false]],
+    "groceries": [
+      ["hack", "Hackfleisch gemischt"],
+      ["rind", "Hackfleisch Rind"],
+      ["gemuese", "Gemüse"],
+      ["milch", "Milch"]
+    ]
+  },
+  "expect": "none"
+}

@@ -1,0 +1,30 @@
+{
+  "fall": "REWE und REWE MARKT GMBH sind ein Laden, am selben Tag gilt der höhere Preis",
+  "call": "sights",
+  "args": {
+    "bills": [
+      {
+        "shop": "REWE",
+        "day": "2026-12-19",
+        "total": 219,
+        "lines": [{ "raw": "BUTTER 250G", "cents": 219, "grocery": "butter" }]
+      },
+      {
+        "shop": "REWE MARKT GMBH",
+        "day": "2026-12-19",
+        "total": 229,
+        "lines": [{ "raw": "BUTTER 250G", "cents": 229, "grocery": "butter" }]
+      },
+      {
+        "shop": "REWE TO GO",
+        "day": "2026-12-19",
+        "total": 299,
+        "lines": [{ "raw": "BUTTER 250G", "cents": 299, "grocery": "butter" }]
+      }
+    ]
+  },
+  "expect": [
+    [[1, 0], "butter", "REWE", 229, { "size": 250.0, "unit": "g", "bio": false }],
+    [[2, 0], "butter", "REWE TO GO", 299, { "size": 250.0, "unit": "g", "bio": false }]
+  ]
+}

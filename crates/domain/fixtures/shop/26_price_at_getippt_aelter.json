@@ -1,0 +1,31 @@
+{
+  "fall": "Ein neuerer Bon gewinnt gegen den älteren getippten",
+  "call": "price_at",
+  "args": {
+    "seen": [
+      [
+        "milch",
+        "REWE",
+        "2026-12-22",
+        229
+      ],
+      [
+        "milch",
+        "REWE",
+        "2026-12-20",
+        189
+      ]
+    ],
+    "typed": [
+      1
+    ],
+    "grocery": "milch",
+    "shop": "REWE",
+    "today": "2026-12-22"
+  },
+  "expect": {
+    "cents": 229,
+    "shop": "REWE",
+    "here": true
+  }
+}

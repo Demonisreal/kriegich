@@ -1,0 +1,10 @@
+{
+  "fall": "Gelöschte Zeile kommt nicht am selben Tag wieder",
+  "call": "auto_list",
+  "args": {
+    "today": "2026-12-20",
+    "bought": [["2026-10-01", 1], ["2026-10-22", 1], ["2026-11-10", 1], ["2026-12-02", 1]],
+    "marks": [["2026-12-20", "enough"]]
+  },
+  "expect": false
+}

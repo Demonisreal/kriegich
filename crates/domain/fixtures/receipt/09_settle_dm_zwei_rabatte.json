@@ -1,0 +1,23 @@
+{
+  "fall": "dm: zwei Rabatte unter einem Artikel",
+  "call": "settle",
+  "args": {
+    "total": 370,
+    "lines": [
+      {"raw": "SHAMPOO", "kind": "goods", "cents": 345},
+      {"raw": "COUPON", "kind": "discount", "cents": -50},
+      {"raw": "RABATT", "kind": "discount", "cents": -20},
+      {"raw": "ZAHNPASTA", "kind": "goods", "cents": 95}
+    ]
+  },
+  "expect": {
+    "sum": 370,
+    "diff": 0,
+    "lines": [
+      ["SHAMPOO", "goods", 1, null, 345, null, false],
+      ["COUPON", "discount", 1, null, -50, 0, false],
+      ["RABATT", "discount", 1, null, -20, 0, false],
+      ["ZAHNPASTA", "goods", 1, null, 95, null, false]
+    ]
+  }
+}
