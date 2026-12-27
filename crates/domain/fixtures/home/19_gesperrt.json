@@ -1,0 +1,8 @@
+{
+  "fall": "Was Schaden anrichten kann, wird nicht geschaltet",
+  "call": "may_switch",
+  "args": {
+    "kind": "plug:blocked"
+  },
+  "expect": false
+}

@@ -1,0 +1,12 @@
+{
+  "fall": "nach Nein zum ersten kommt beim zweiten die Frage wieder",
+  "call": "care",
+  "args": {
+    "last": "2026-11-10",
+    "weeks": 6,
+    "past": "2027-01-20",
+    "asked": "2027-01-05",
+    "today": "2027-01-21"
+  },
+  "expect": { "ask": "2027-01-20" }
+}

@@ -1,0 +1,6 @@
+{
+  "fall": "einen Tag vor den 6 Wochen",
+  "call": "care",
+  "args": { "last": "2026-11-10", "weeks": 6, "today": "2026-12-21" },
+  "expect": { "later": "2026-12-22" }
+}

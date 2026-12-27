@@ -1,0 +1,6 @@
+{
+  "fall": "mit 4 Wochen Abstand",
+  "call": "care",
+  "args": { "last": "2026-11-10", "weeks": 4, "today": "2026-12-07" },
+  "expect": { "later": "2026-12-08" }
+}

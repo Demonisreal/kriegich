@@ -1,0 +1,15 @@
+[
+  ["bath-rinse", "shower", 60, ["long", "short"]],
+  ["bath-hair-wash", "shower", 120, ["long"]],
+  ["bath-conditioner", "shower", 120, ["long"]],
+  ["bath-soap", "shower", 180, ["long"]],
+  ["bath-soap-short", "shower", 90, ["short"]],
+  ["bath-dry", "shower", 90, ["long", "short"]],
+  ["bath-floss", "teeth", 120, ["long"]],
+  ["bath-teeth", "teeth", 120, ["long", "short", "two"]],
+  ["bath-face", "skin", 60, ["long", "short"]],
+  ["bath-cream", "skin", 90, ["long"]],
+  ["bath-deo", "skin", 20, ["long", "short"]],
+  ["bath-blow-dry", "hair", 240, ["long"]],
+  ["bath-comb", "hair", 60, ["long", "short"]]
+]

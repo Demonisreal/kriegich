@@ -1,0 +1,13 @@
+{
+  "fall": "Bis 60 bleibt es genau",
+  "call": "about_minutes",
+  "args": {
+    "minutes": [
+      15,
+      15,
+      15,
+      15
+    ]
+  },
+  "expect": 60
+}

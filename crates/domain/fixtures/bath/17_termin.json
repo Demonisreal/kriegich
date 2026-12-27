@@ -1,0 +1,6 @@
+{
+  "fall": "mit Termin steht der Termin da",
+  "call": "care",
+  "args": { "last": "2026-11-10", "weeks": 6, "booked": "2027-01-05", "today": "2026-12-22" },
+  "expect": { "booked": "2027-01-05" }
+}

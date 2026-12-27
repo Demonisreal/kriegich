@@ -1,0 +1,18 @@
+{
+  "fall": "Ohne Wecker ein Beispiel um 07:00",
+  "call": "trial",
+  "args": {
+    "now": "2026-12-26T12:00",
+    "wake": null
+  },
+  "expect": {
+    "example": true,
+    "rows": [
+      ["start", "2026-12-27T06:40", 1],
+      ["half", "2026-12-27T06:50", 50],
+      ["wake", "2026-12-27T07:00", 100],
+      ["leave", null, 0],
+      ["dim", "2026-12-27T20:00", 40]
+    ]
+  }
+}

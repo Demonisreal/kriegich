@@ -1,0 +1,9 @@
+{
+  "fall": "Ruhetag trotz Antrieb 5",
+  "call": "hard_day",
+  "args": {
+    "drive": 5,
+    "quiet": true
+  },
+  "expect": true
+}

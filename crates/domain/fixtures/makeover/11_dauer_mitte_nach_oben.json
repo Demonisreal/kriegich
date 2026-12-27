@@ -1,0 +1,14 @@
+{
+  "fall": "75 liegt genau in der Mitte",
+  "call": "about_minutes",
+  "args": {
+    "minutes": [
+      15,
+      15,
+      15,
+      15,
+      15
+    ]
+  },
+  "expect": 90
+}

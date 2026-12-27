@@ -1,0 +1,10 @@
+{
+  "fall": "0,30 €",
+  "call": "about_euros",
+  "args": {
+    "buys": [
+      30
+    ]
+  },
+  "expect": 1
+}

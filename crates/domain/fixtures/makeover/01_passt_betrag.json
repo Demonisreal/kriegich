@@ -1,0 +1,32 @@
+{
+  "fall": "20 €: Lampe 25 € fällt weg, Decke 19 € bleibt",
+  "call": "fits",
+  "args": {
+    "ideas": [
+      {
+        "id": "lampe",
+        "minutes": [
+          10
+        ],
+        "buys": [
+          2500
+        ]
+      },
+      {
+        "id": "decke",
+        "minutes": [
+          5
+        ],
+        "buys": [
+          1900
+        ]
+      }
+    ],
+    "limits": {
+      "cents": 2000
+    }
+  },
+  "expect": [
+    "decke"
+  ]
+}

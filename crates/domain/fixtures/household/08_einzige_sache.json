@@ -1,0 +1,17 @@
+{
+  "fall": "Nur A angelegt",
+  "input": {
+    "today": "2026-12-22",
+    "drive": null,
+    "chores": [
+      {
+        "id": "A",
+        "every": 7,
+        "minutes": 5,
+        "start": "2026-12-01",
+        "done": ["2026-12-07", "2026-12-14"]
+      }
+    ]
+  },
+  "expect": { "id": "A", "more": false }
+}

@@ -1,0 +1,6 @@
+{
+  "fall": "alle Teile abgewählt",
+  "call": "minutes",
+  "args": { "length": "long", "parts": [] },
+  "expect": 0
+}

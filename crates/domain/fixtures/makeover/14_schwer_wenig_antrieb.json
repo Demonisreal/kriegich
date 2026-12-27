@@ -1,0 +1,8 @@
+{
+  "fall": "Antrieb 2",
+  "call": "hard_day",
+  "args": {
+    "drive": 2
+  },
+  "expect": true
+}

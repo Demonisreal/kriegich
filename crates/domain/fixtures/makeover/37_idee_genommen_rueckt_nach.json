@@ -1,0 +1,40 @@
+{
+  "fall": "b ist angelegt, c rückt nach",
+  "call": "pick",
+  "args": {
+    "ideas": [
+      {
+        "id": "a",
+        "minutes": [
+          5
+        ],
+        "buys": []
+      },
+      {
+        "id": "b",
+        "minutes": [
+          10
+        ],
+        "buys": []
+      },
+      {
+        "id": "c",
+        "minutes": [
+          15
+        ],
+        "buys": []
+      }
+    ],
+    "limits": {
+      "cents": 0
+    },
+    "today": "2026-12-25",
+    "taken": [
+      "b"
+    ]
+  },
+  "expect": {
+    "id": "c",
+    "next": 1
+  }
+}

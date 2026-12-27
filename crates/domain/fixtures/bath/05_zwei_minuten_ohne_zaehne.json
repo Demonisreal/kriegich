@@ -1,0 +1,6 @@
+{
+  "fall": "ab Werk, ohne Zähne bleibt nichts",
+  "call": "round",
+  "args": { "length": "two", "parts": ["shower", "skin", "hair"] },
+  "expect": []
+}

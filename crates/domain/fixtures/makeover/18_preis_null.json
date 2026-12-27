@@ -1,0 +1,8 @@
+{
+  "fall": "Ohne Kauf",
+  "call": "about_euros",
+  "args": {
+    "buys": []
+  },
+  "expect": 0
+}

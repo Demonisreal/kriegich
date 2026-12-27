@@ -1,0 +1,161 @@
+{
+  "rooms": [
+    {
+      "name": "Küche",
+      "chores": [
+        { "title": "Geschirr spülen", "every": 2, "minutes": 10 },
+        { "title": "Arbeitsfläche und Herd abwischen", "every": 4, "minutes": 5 },
+        { "title": "Kühlschrank durchsehen", "every": 14, "minutes": 10 }
+      ],
+      "ideas": [
+        { "title": "Spülmaschine ausräumen", "every": 2, "minutes": 5 },
+        { "title": "Spüle putzen", "every": 7, "minutes": 5 },
+        { "title": "Boden wischen", "every": 14, "minutes": 10 },
+        { "title": "Mülleimer auswischen", "every": 30, "minutes": 5 },
+        { "title": "Backofen putzen", "every": 60, "minutes": 20 }
+      ]
+    },
+    {
+      "name": "Bad",
+      "chores": [
+        { "title": "Waschbecken putzen", "every": 7, "minutes": 5 },
+        { "title": "Toilette putzen", "every": 7, "minutes": 5 },
+        { "title": "Dusche putzen", "every": 14, "minutes": 10 }
+      ],
+      "ideas": [
+        { "title": "Spiegel putzen", "every": 14, "minutes": 5 },
+        { "title": "Handtücher wechseln", "every": 7, "minutes": 5 },
+        { "title": "Boden wischen", "every": 14, "minutes": 10 },
+        { "title": "Badewanne putzen", "every": 14, "minutes": 10 },
+        { "title": "Abfluss reinigen", "every": 30, "minutes": 10 }
+      ]
+    },
+    {
+      "name": "Wäsche",
+      "chores": [
+        { "title": "Eine Maschine waschen und aufhängen", "every": 5, "minutes": 15 },
+        { "title": "Wäsche wegräumen", "every": 5, "minutes": 10 },
+        { "title": "Bett beziehen", "every": 14, "minutes": 10 }
+      ],
+      "ideas": [
+        { "title": "Wäsche sortieren", "every": 7, "minutes": 5 },
+        { "title": "Bügeln", "every": 14, "minutes": 20 },
+        { "title": "Decken und Kissen waschen", "every": 90, "minutes": 15 },
+        { "title": "Waschmaschine reinigen", "every": 60, "minutes": 10 }
+      ]
+    },
+    {
+      "name": "Überall",
+      "chores": [
+        { "title": "Eine Ecke aufräumen", "every": 2, "minutes": 5 },
+        { "title": "Müll rausbringen", "every": 3, "minutes": 5 },
+        { "title": "Staubsaugen", "every": 7, "minutes": 15 },
+        { "title": "Boden wischen", "every": 14, "minutes": 20 }
+      ],
+      "ideas": [
+        { "title": "Altpapier wegbringen", "every": 14, "minutes": 10 },
+        { "title": "Altglas wegbringen", "every": 30, "minutes": 15 },
+        { "title": "Pfand wegbringen", "every": 30, "minutes": 15 },
+        { "title": "Fenster putzen", "every": 90, "minutes": 20 },
+        { "title": "Türgriffe abwischen", "every": 30, "minutes": 5 }
+      ]
+    },
+    {
+      "name": "Schlafzimmer",
+      "chores": [
+        { "title": "Nachttisch aufräumen", "every": 7, "minutes": 5 },
+        { "title": "Staub wischen", "every": 14, "minutes": 10 }
+      ],
+      "ideas": [
+        { "title": "Staubsaugen", "every": 14, "minutes": 10 },
+        { "title": "Eine Schublade aussortieren", "every": 30, "minutes": 15 },
+        { "title": "Fenster putzen", "every": 90, "minutes": 15 }
+      ]
+    },
+    {
+      "name": "Wohnzimmer",
+      "chores": [
+        { "title": "Tisch freiräumen", "every": 4, "minutes": 5 },
+        { "title": "Staub wischen", "every": 14, "minutes": 10 }
+      ],
+      "ideas": [
+        { "title": "Staubsaugen", "every": 7, "minutes": 10 },
+        { "title": "Sofa absaugen", "every": 30, "minutes": 10 },
+        { "title": "Regal aufräumen", "every": 30, "minutes": 10 },
+        { "title": "Fenster putzen", "every": 90, "minutes": 15 }
+      ]
+    },
+    {
+      "name": "Flur",
+      "chores": [
+        { "title": "Schuhe und Jacken wegräumen", "every": 7, "minutes": 5 },
+        { "title": "Boden kehren", "every": 7, "minutes": 5 }
+      ],
+      "ideas": [
+        { "title": "Spiegel putzen", "every": 30, "minutes": 5 },
+        { "title": "Fußmatte ausschütteln", "every": 14, "minutes": 5 },
+        { "title": "Post wegräumen", "every": 7, "minutes": 5 }
+      ]
+    },
+    {
+      "name": "Arbeitszimmer",
+      "chores": [],
+      "ideas": [
+        { "title": "Schreibtisch freiräumen", "every": 7, "minutes": 10 },
+        { "title": "Papiere abheften", "every": 14, "minutes": 15 },
+        { "title": "Staub wischen", "every": 14, "minutes": 10 },
+        { "title": "Bildschirm und Tastatur putzen", "every": 30, "minutes": 5 }
+      ]
+    },
+    {
+      "name": "Balkon",
+      "chores": [],
+      "ideas": [
+        { "title": "Boden kehren", "every": 14, "minutes": 5 },
+        { "title": "Tisch abwischen", "every": 14, "minutes": 5 },
+        { "title": "Verblühtes abschneiden", "every": 14, "minutes": 10 }
+      ]
+    },
+    {
+      "name": "Kinderzimmer",
+      "chores": [],
+      "ideas": [
+        { "title": "Spielsachen wegräumen", "every": 3, "minutes": 10 },
+        { "title": "Staubsaugen", "every": 7, "minutes": 10 },
+        { "title": "Staub wischen", "every": 14, "minutes": 10 }
+      ]
+    },
+    {
+      "name": "Gästezimmer",
+      "chores": [],
+      "ideas": [
+        { "title": "Staub wischen", "every": 30, "minutes": 10 },
+        { "title": "Bett frisch beziehen", "every": 60, "minutes": 10 }
+      ]
+    },
+    {
+      "name": "Abstellraum",
+      "chores": [],
+      "ideas": [
+        { "title": "Eine Kiste aussortieren", "every": 30, "minutes": 15 },
+        { "title": "Boden kehren", "every": 30, "minutes": 5 }
+      ]
+    },
+    {
+      "name": "Keller",
+      "chores": [],
+      "ideas": [
+        { "title": "Eine Kiste aussortieren", "every": 30, "minutes": 15 },
+        { "title": "Boden kehren", "every": 60, "minutes": 15 }
+      ]
+    }
+  ],
+  "other": [
+    { "title": "Eine Ecke aufräumen", "every": 7, "minutes": 5 },
+    { "title": "Staub wischen", "every": 14, "minutes": 10 },
+    { "title": "Boden kehren", "every": 7, "minutes": 5 },
+    { "title": "Boden wischen", "every": 14, "minutes": 10 },
+    { "title": "Staubsaugen", "every": 7, "minutes": 10 },
+    { "title": "Eine Sache aussortieren", "every": 14, "minutes": 5 }
+  ]
+}

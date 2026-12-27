@@ -1,0 +1,11 @@
+{
+  "fall": "24:00 gibt es nicht",
+  "call": "points",
+  "args": {
+    "now": "2026-12-26T12:00",
+    "wakes": [],
+    "lead_min": 20,
+    "evening_min": 1440
+  },
+  "expect": []
+}

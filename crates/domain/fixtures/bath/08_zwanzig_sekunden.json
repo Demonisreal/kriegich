@@ -1,0 +1,10 @@
+{
+  "fall": "ein kurzer Schritt ist nie 0 Minuten",
+  "call": "minutes",
+  "args": {
+    "steps": [["bath-deo", "skin", 20, ["long"]]],
+    "length": "long",
+    "parts": ["shower", "teeth", "skin", "hair"]
+  },
+  "expect": 1
+}

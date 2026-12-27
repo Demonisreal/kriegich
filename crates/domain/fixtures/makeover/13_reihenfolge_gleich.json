@@ -1,0 +1,46 @@
+{
+  "fall": "Gleich lang und gleich teuer: wie in der Liste, sonst das Kürzere zuerst",
+  "call": "order",
+  "args": {
+    "ideas": [
+      {
+        "id": "x",
+        "minutes": [
+          10
+        ],
+        "buys": [
+          500
+        ]
+      },
+      {
+        "id": "y",
+        "minutes": [
+          5
+        ],
+        "buys": [
+          500
+        ]
+      },
+      {
+        "id": "q",
+        "minutes": [
+          5
+        ],
+        "buys": []
+      },
+      {
+        "id": "p",
+        "minutes": [
+          5
+        ],
+        "buys": []
+      }
+    ]
+  },
+  "expect": [
+    "q",
+    "p",
+    "y",
+    "x"
+  ]
+}

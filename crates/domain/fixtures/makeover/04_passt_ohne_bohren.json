@@ -1,0 +1,39 @@
+{
+  "fall": "Ohne Bohren, Streichen darf",
+  "call": "fits",
+  "args": {
+    "ideas": [
+      {
+        "id": "leiste",
+        "minutes": [
+          5
+        ],
+        "buys": [],
+        "drill": true
+      },
+      {
+        "id": "wand",
+        "minutes": [
+          5
+        ],
+        "buys": [],
+        "paint": true
+      },
+      {
+        "id": "decke",
+        "minutes": [
+          5
+        ],
+        "buys": []
+      }
+    ],
+    "limits": {
+      "cents": 0,
+      "no_drill": true
+    }
+  },
+  "expect": [
+    "wand",
+    "decke"
+  ]
+}

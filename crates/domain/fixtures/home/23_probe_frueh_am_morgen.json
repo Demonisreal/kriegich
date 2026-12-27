@@ -1,0 +1,18 @@
+{
+  "fall": "Um 05:00 liegt 06:40 noch vor uns",
+  "call": "trial",
+  "args": {
+    "now": "2026-12-26T05:00",
+    "wake": null
+  },
+  "expect": {
+    "example": true,
+    "rows": [
+      ["start", "2026-12-26T06:40", 1],
+      ["half", "2026-12-26T06:50", 50],
+      ["wake", "2026-12-26T07:00", 100],
+      ["leave", null, 0],
+      ["dim", "2026-12-26T20:00", 40]
+    ]
+  }
+}

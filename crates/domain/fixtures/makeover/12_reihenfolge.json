@@ -1,0 +1,49 @@
+{
+  "fall": "erst ohne Einkauf, dann die billigsten",
+  "call": "order",
+  "args": {
+    "ideas": [
+      {
+        "id": "stehlampe",
+        "minutes": [
+          10
+        ],
+        "buys": [
+          2500
+        ]
+      },
+      {
+        "id": "bild",
+        "minutes": [
+          10,
+          10
+        ],
+        "buys": [
+          1200
+        ]
+      },
+      {
+        "id": "sessel",
+        "minutes": [
+          5,
+          5,
+          5
+        ],
+        "buys": []
+      },
+      {
+        "id": "decke",
+        "minutes": [
+          5
+        ],
+        "buys": []
+      }
+    ]
+  },
+  "expect": [
+    "decke",
+    "sessel",
+    "bild",
+    "stehlampe"
+  ]
+}

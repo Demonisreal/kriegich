@@ -1,0 +1,11 @@
+{
+  "fall": "Am Morgen nach der Umstellung",
+  "call": "points",
+  "args": {
+    "now": "2027-03-27T12:00",
+    "wakes": ["2027-03-28T07:00"],
+    "lead_min": 20,
+    "evening_min": null
+  },
+  "expect": [["morning", "2027-03-28T06:40", "2027-03-28T07:00", 100, 2700]]
+}

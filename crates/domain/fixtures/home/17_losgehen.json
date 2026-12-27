@@ -1,0 +1,13 @@
+{
+  "fall": "Nur was mit soll, die gesperrte Steckdose nie",
+  "call": "leave",
+  "args": {
+    "devices": [
+      ["a", "lamp", true],
+      ["b", "lamp", false],
+      ["c", "plug:lamp", true],
+      ["d", "plug:blocked", true]
+    ]
+  },
+  "expect": [["a", false, null, null, 5], ["c", false, null, null, null]]
+}

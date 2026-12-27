@@ -1,0 +1,37 @@
+{
+  "fall": "358 mod 3 = 1",
+  "call": "pick",
+  "args": {
+    "ideas": [
+      {
+        "id": "a",
+        "minutes": [
+          5
+        ],
+        "buys": []
+      },
+      {
+        "id": "b",
+        "minutes": [
+          10
+        ],
+        "buys": []
+      },
+      {
+        "id": "c",
+        "minutes": [
+          15
+        ],
+        "buys": []
+      }
+    ],
+    "limits": {
+      "cents": 0
+    },
+    "today": "2026-12-25"
+  },
+  "expect": {
+    "id": "b",
+    "next": 1
+  }
+}

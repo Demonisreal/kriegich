@@ -1,0 +1,31 @@
+{
+  "fall": "Bohren und Streichen in einem fällt bei jeder Abwahl weg",
+  "call": "fits",
+  "args": {
+    "ideas": [
+      {
+        "id": "beides",
+        "minutes": [
+          5
+        ],
+        "buys": [],
+        "drill": true,
+        "paint": true
+      },
+      {
+        "id": "decke",
+        "minutes": [
+          5
+        ],
+        "buys": []
+      }
+    ],
+    "limits": {
+      "cents": 0,
+      "no_drill": true
+    }
+  },
+  "expect": [
+    "decke"
+  ]
+}

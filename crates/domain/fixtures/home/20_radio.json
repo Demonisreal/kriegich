@@ -1,0 +1,8 @@
+{
+  "fall": "Ein Radio darf aus",
+  "call": "may_switch",
+  "args": {
+    "kind": "plug:audio"
+  },
+  "expect": true
+}

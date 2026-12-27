@@ -1,0 +1,6 @@
+{
+  "fall": "ohne letzten Besuch",
+  "call": "care",
+  "args": { "weeks": 6, "today": "2026-12-22" },
+  "expect": "unknown"
+}

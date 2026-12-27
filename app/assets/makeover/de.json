@@ -1,0 +1,704 @@
+{
+  "rooms": [
+    {
+      "kind": "living",
+      "name": "Wohnzimmer",
+      "ideas": [
+        {
+          "title": "Sessel ans Fenster",
+          "effect": "Du sitzt tagsüber im Hellen und kannst rausschauen.",
+          "steps": [
+            { "text": "Platz neben dem Fenster frei machen", "minutes": 5 },
+            { "text": "Sessel hinschieben, die Heizung bleibt frei", "minutes": 5 },
+            { "text": "Einen Hocker danebenstellen, für Tasse und Handy", "minutes": 5 }
+          ]
+        },
+        {
+          "title": "Lampe in die dunkle Ecke",
+          "effect": "Abends reicht dann die Lampe, und das Deckenlicht bleibt aus.",
+          "steps": [
+            { "text": "Abends schauen, welche Ecke am dunkelsten ist", "minutes": 2 },
+            { "text": "Eine Lampe aus einem anderen Zimmer dorthin stellen", "minutes": 5 },
+            { "text": "Das Kabel an der Wand entlanglegen, damit du nicht hängen bleibst", "minutes": 5 }
+          ]
+        },
+        {
+          "title": "Decke übers Sofa",
+          "effect": "Das Sofa sieht anders aus, und zum Zudecken liegt sie gleich da.",
+          "steps": [
+            { "text": "Die Decke holen, die du am liebsten magst", "minutes": 2 },
+            { "text": "Übers Sofa legen und an den Seiten feststecken", "minutes": 3 }
+          ]
+        },
+        {
+          "title": "Bilder anlehnen statt aufhängen",
+          "effect": "Kein Nagel nötig, und du kannst sie jederzeit tauschen.",
+          "steps": [
+            { "text": "Ein paar Bilder oder Postkarten heraussuchen", "minutes": 10 },
+            { "text": "Aufs Regal an die Wand lehnen, das größte nach hinten", "minutes": 5 }
+          ]
+        },
+        {
+          "title": "Ein Regalbrett nur für Lieblingssachen",
+          "effect": "Beim Hinsehen fällt dein Blick auf etwas, das du magst.",
+          "steps": [
+            { "text": "Ein Brett auf Augenhöhe leer machen", "minutes": 5 },
+            { "text": "Vier Sachen aussuchen, die du gern ansiehst", "minutes": 5 },
+            { "text": "Hinstellen und dazwischen Platz lassen", "minutes": 3 }
+          ]
+        },
+        {
+          "title": "Sofa zum Fenster drehen",
+          "effect": "Du schaust beim Sitzen nach draußen statt auf die Wand.",
+          "steps": [
+            { "text": "Mit Schritten abmessen, ob Tür und Heizung frei bleiben", "minutes": 5 },
+            { "text": "Vor dem Sofa Platz machen", "minutes": 5 },
+            { "text": "Sofa drehen, zu zweit geht es leichter", "minutes": 10 },
+            { "text": "Hinsetzen und schauen, ob es so bleibt", "minutes": 2 }
+          ]
+        },
+        {
+          "title": "Lichterkette ins Regal",
+          "effect": "Weiches Licht für den Abend. Mit Timer geht sie von allein aus.",
+          "steps": [
+            { "text": "Messen, wie lang das Regalbrett ist", "minutes": 2 },
+            { "text": "Hinten am Regalbrett entlanglegen", "minutes": 10 },
+            { "text": "Timer auf die Zeit stellen, zu der du meist hier sitzt", "minutes": 2 }
+          ],
+          "buys": [{ "name": "LED-Lichterkette mit Timer", "euros": 12 }],
+          "buyAfter": 1
+        },
+        {
+          "title": "Zwei neue Kissenhüllen",
+          "effect": "Eine andere Farbe im Zimmer, ohne dass ein Möbelstück dazukommt.",
+          "steps": [
+            { "text": "Alte Kissen messen", "minutes": 3 },
+            { "text": "Neue Hüllen überziehen", "minutes": 5 }
+          ],
+          "buys": [{ "name": "Zwei Kissenhüllen", "euros": 16 }],
+          "buyAfter": 1
+        },
+        {
+          "title": "Stehlampe neben das Sofa",
+          "effect": "Hell genug zum Lesen, und der Rest vom Zimmer bleibt gemütlich dunkel.",
+          "steps": [
+            { "text": "Neben dem Sofa Platz machen, eine Steckdose muss in der Nähe sein", "minutes": 5 },
+            { "text": "Lampe zusammenstecken und hinstellen", "minutes": 10 }
+          ],
+          "buys": [{ "name": "Stehlampe", "euros": 25 }, { "name": "Warmweiße LED-Birne", "euros": 5 }],
+          "buyAfter": 1
+        },
+        {
+          "title": "Eine Wand in deiner Farbe",
+          "effect": "Eine einzige Wand reicht, damit das Zimmer anders wirkt. Zur Miete musst du kräftige Farben beim Auszug oft hell überstreichen.",
+          "steps": [
+            { "text": "Breite und Höhe der Wand messen, danach richtet sich die Farbmenge", "minutes": 5 },
+            { "text": "Möbel abrücken und den Boden mit Folie abdecken", "minutes": 15 },
+            { "text": "Ränder und Steckdosen abkleben", "minutes": 15 },
+            { "text": "Fenster auf und die Ränder mit dem Pinsel vorstreichen", "minutes": 15 },
+            { "text": "Fläche mit der Rolle streichen", "minutes": 15 },
+            { "text": "Ganz trocknen lassen. Scheint die alte Farbe durch, noch einmal streichen", "minutes": 30 },
+            { "text": "Klebeband langsam abziehen", "minutes": 10 },
+            { "text": "Möbel zurückstellen, wenn alles trocken ist", "minutes": 15 }
+          ],
+          "buys": [{ "name": "Wandfarbe", "euros": 30 }, { "name": "Rolle und Pinsel", "euros": 12 }, { "name": "Folie und Klebeband", "euros": 8 }],
+          "buyAfter": 1,
+          "paint": true
+        }
+      ]
+    },
+    {
+      "kind": "bedroom",
+      "name": "Schlafzimmer",
+      "ideas": [
+        {
+          "title": "Lieblingsbettwäsche aufziehen",
+          "effect": "Heute Abend legst du dich in etwas, das du magst.",
+          "steps": [
+            { "text": "Die Bettwäsche heraussuchen, die du am liebsten hast", "minutes": 3 },
+            { "text": "Kissen beziehen", "minutes": 5 },
+            { "text": "Decke beziehen", "minutes": 10 }
+          ]
+        },
+        {
+          "title": "Kleine Lampe ans Bett",
+          "effect": "Zum Ausmachen musst du nicht noch mal aufstehen.",
+          "steps": [
+            { "text": "Eine kleine Lampe aus einem anderen Zimmer holen", "minutes": 5 },
+            { "text": "Neben das Bett stellen, sodass du den Schalter im Liegen erreichst", "minutes": 5 }
+          ]
+        },
+        {
+          "title": "Ein Stuhl für Getragenes",
+          "effect": "Was du noch mal anziehst, hat einen Platz, und das Bett bleibt frei.",
+          "steps": [
+            { "text": "Einen Stuhl aus einem anderen Zimmer holen", "minutes": 3 },
+            { "text": "Neben den Schrank stellen", "minutes": 2 }
+          ]
+        },
+        {
+          "title": "Handy lädt auf der Kommode",
+          "effect": "Abends liegt es nicht mit im Bett.",
+          "steps": [
+            { "text": "Eine Steckdose suchen, von der du den Wecker noch gut hörst", "minutes": 3 },
+            { "text": "Ladekabel dorthin legen", "minutes": 2 }
+          ]
+        },
+        {
+          "title": "Tuch vor den hellen Spalt",
+          "effect": "Die Straßenlaterne scheint nicht mehr bis ins Bett.",
+          "steps": [
+            { "text": "Abends schauen, wo Licht hereinkommt", "minutes": 2 },
+            { "text": "Ein dunkles Tuch suchen", "minutes": 5 },
+            { "text": "Mit Wäscheklammern am Vorhang festmachen", "minutes": 5 }
+          ]
+        },
+        {
+          "title": "Bett umstellen",
+          "effect": "Vom Kissen aus hast du dann einen anderen Blick.",
+          "steps": [
+            { "text": "Mit Schritten abmessen, ob Tür, Schrank und Heizung frei bleiben", "minutes": 5 },
+            { "text": "Nachttisch und Lampe zur Seite stellen", "minutes": 5 },
+            { "text": "Bett schieben, zu zweit geht es leichter", "minutes": 10 },
+            { "text": "Nachttisch und Lampe wieder ans Bett stellen", "minutes": 5 }
+          ]
+        },
+        {
+          "title": "Warmes Licht zum Einschlafen",
+          "effect": "Abends ist es gelblich statt weiß im Zimmer.",
+          "steps": [
+            { "text": "Lampe ausschalten, abkühlen lassen und nachsehen, welche Birne passt", "minutes": 5 },
+            { "text": "Stecker ziehen, bei der Deckenlampe die Sicherung ausschalten", "minutes": 3 },
+            { "text": "Birne wechseln, wenn die alte kalt ist", "minutes": 5 }
+          ],
+          "buys": [{ "name": "Warmweiße LED-Birne", "euros": 5 }],
+          "buyAfter": 1
+        },
+        {
+          "title": "Kleiner Teppich vors Bett",
+          "effect": "Morgens stehst du zuerst auf etwas Weichem.",
+          "steps": [
+            { "text": "Platz vor dem Bett messen", "minutes": 3 },
+            { "text": "Rutschmatte hinlegen, Bettvorleger darauf", "minutes": 5 }
+          ],
+          "buys": [{ "name": "Bettvorleger", "euros": 25 }, { "name": "Rutschmatte", "euros": 5 }],
+          "buyAfter": 1
+        },
+        {
+          "title": "Rollo zum Einklemmen",
+          "effect": "Morgens bleibt es dunkel, bis du aufstehst.",
+          "steps": [
+            { "text": "Fensterflügel messen, Breite und Höhe", "minutes": 5 },
+            { "text": "Rollo an den Flügel klemmen", "minutes": 15 }
+          ],
+          "buys": [{ "name": "Klemmrollo zum Abdunkeln", "euros": 25 }],
+          "buyAfter": 1
+        }
+      ]
+    },
+    {
+      "kind": "kitchen",
+      "name": "Küche",
+      "ideas": [
+        {
+          "title": "Ein Platz für Kaffee und Tee",
+          "effect": "Morgens musst du nichts zusammensuchen.",
+          "steps": [
+            { "text": "Eine Ecke auf der Arbeitsfläche aussuchen, nicht direkt am Herd", "minutes": 2 },
+            { "text": "Tasse, Löffel und Kaffee oder Tee dorthin stellen", "minutes": 5 }
+          ]
+        },
+        {
+          "title": "Stuhl ans Küchenfenster",
+          "effect": "Ein Platz für die erste Tasse am Tag, mit Licht und Aussicht.",
+          "steps": [
+            { "text": "Vor dem Fenster Platz machen", "minutes": 5 },
+            { "text": "Einen Stuhl hinstellen, die Heizung bleibt frei", "minutes": 2 }
+          ]
+        },
+        {
+          "title": "Postkarten an den Kühlschrank",
+          "effect": "Beim Milchholen siehst du jemanden oder etwas, das du magst.",
+          "steps": [
+            { "text": "Postkarten, Fotos oder Eintrittskarten zusammensuchen", "minutes": 10 },
+            { "text": "Mit Magneten festmachen", "minutes": 5 }
+          ]
+        },
+        {
+          "title": "Nudeln und Reis in Gläser",
+          "effect": "Du siehst gleich, was noch da ist.",
+          "steps": [
+            { "text": "Zwei leere Schraubgläser spülen und über Nacht offen trocknen lassen", "minutes": 5 },
+            { "text": "Sind sie innen ganz trocken, Nudeln und Reis einfüllen", "minutes": 5 },
+            { "text": "Kochzeit auf einen Zettel schreiben und ankleben", "minutes": 3 }
+          ]
+        },
+        {
+          "title": "Lieblingstassen nach vorn",
+          "effect": "Du greifst ohne Suchen zu der, die du magst.",
+          "steps": [
+            { "text": "Drei Lieblingstassen aus dem Schrank holen", "minutes": 5 },
+            { "text": "Die anderen nach hinten schieben, die drei nach vorn stellen", "minutes": 5 }
+          ]
+        },
+        {
+          "title": "Kleine Lampe in die Küche",
+          "effect": "Für ein Glas Wasser am Abend muss nicht alles hell sein.",
+          "steps": [
+            { "text": "Eine kleine Lampe aus einem anderen Zimmer holen", "minutes": 5 },
+            { "text": "Aufs Regal oder die Fensterbank stellen, weg von Herd und Spüle", "minutes": 3 }
+          ]
+        },
+        {
+          "title": "Basilikum auf die Fensterbank",
+          "effect": "Etwas Grünes, das du auch essen kannst.",
+          "steps": [
+            { "text": "Einen Untersetzer suchen und ans Fenster stellen", "minutes": 3 },
+            { "text": "Topf daraufstellen und einmal gießen", "minutes": 2 }
+          ],
+          "buys": [{ "name": "Topf Basilikum", "euros": 3 }],
+          "buyAfter": 1
+        },
+        {
+          "title": "Neue Geschirrtücher",
+          "effect": "Ein kleines Stück Farbe, das du jeden Tag in der Hand hast.",
+          "steps": [
+            { "text": "Eins dorthin hängen, wo du es siehst", "minutes": 2 }
+          ],
+          "buys": [{ "name": "Zwei Geschirrtücher", "euros": 10 }],
+          "buyAfter": 0
+        },
+        {
+          "title": "Hakenleiste für Tassen",
+          "effect": "Im Schrank wird Platz frei, und die Tassen hängen griffbereit.",
+          "steps": [
+            { "text": "Bei Miete zuerst bei der Vermietung fragen, ob du bohren darfst", "minutes": 5 },
+            { "text": "Eine Stelle suchen, nie über, unter oder neben Steckdose, Schalter oder Wasserhahn", "minutes": 5 },
+            { "text": "Bohrmaschine und Leitungssucher ausleihen", "minutes": 15 },
+            { "text": "Die Stelle mit dem Leitungssucher prüfen. Zeigt er etwas an oder bist du unsicher: nicht bohren", "minutes": 5 },
+            { "text": "Leiste dort gerade anhalten und Löcher anzeichnen", "minutes": 5 },
+            { "text": "Bohren, Leiste mit Dübeln anschrauben und Tassen aufhängen", "minutes": 15 }
+          ],
+          "buys": [{ "name": "Hakenleiste mit Schrauben und Dübeln für deine Wand", "euros": 14 }],
+          "buyAfter": 4,
+          "drill": true
+        }
+      ]
+    },
+    {
+      "kind": "bath",
+      "name": "Bad",
+      "ideas": [
+        {
+          "title": "Hocker neben die Dusche",
+          "effect": "Handtuch und Kleidung liegen in Reichweite.",
+          "steps": [
+            { "text": "Einen Hocker suchen, der auch mal nass werden darf", "minutes": 5 },
+            { "text": "So hinstellen, dass du nicht darüber steigen musst", "minutes": 2 }
+          ]
+        },
+        {
+          "title": "Handtücher in einer Farbe nach vorn",
+          "effect": "Das Bad wirkt ruhiger, und du hast nichts gekauft.",
+          "steps": [
+            { "text": "Handtücher heraussuchen, die zusammenpassen", "minutes": 5 },
+            { "text": "Diese aufhängen, die anderen in den Schrank legen", "minutes": 5 }
+          ]
+        },
+        {
+          "title": "Schöner Becher für die Zahnbürste",
+          "effect": "Morgens und abends hast du etwas Hübsches vor dir.",
+          "steps": [
+            { "text": "In der Küche einen Becher aussuchen, der nicht aus Glas ist", "minutes": 3 },
+            { "text": "Zahnbürste und Zahnpasta hineinstellen", "minutes": 2 }
+          ]
+        },
+        {
+          "title": "Musik beim Duschen",
+          "effect": "Mit einem Lied geht es oft leichter los.",
+          "steps": [
+            { "text": "Einen trockenen Platz fürs Handy suchen, ohne Ladekabel", "minutes": 2 },
+            { "text": "Eine kurze Liste mit Liedern zusammenstellen", "minutes": 10 }
+          ]
+        },
+        {
+          "title": "Farn ans Badfenster",
+          "effect": "Farne mögen es feucht und sehen beim Zähneputzen gut aus.",
+          "steps": [
+            { "text": "Einen Platz am Fenster frei machen", "minutes": 3 },
+            { "text": "Farn aus einem anderen Zimmer holen und hinstellen", "minutes": 5 }
+          ]
+        },
+        {
+          "title": "Haken dort, wo du ihn brauchst",
+          "effect": "Das Handtuch hängt gleich neben der Dusche.",
+          "steps": [
+            { "text": "Eine glatte Stelle neben der Dusche aussuchen, am besten auf Fliesen", "minutes": 2 },
+            { "text": "Die Stelle abwischen und trocknen lassen", "minutes": 5 },
+            { "text": "Haken fest andrücken und bis morgen nichts daran hängen", "minutes": 3 }
+          ],
+          "buys": [{ "name": "Klebehaken", "euros": 6 }],
+          "buyAfter": 1
+        },
+        {
+          "title": "Weiche Badematte",
+          "effect": "Nach dem Duschen stehst du warm.",
+          "steps": [
+            { "text": "Platz vor der Dusche messen, die Tür muss noch aufgehen", "minutes": 3 },
+            { "text": "Matte hinlegen", "minutes": 2 }
+          ],
+          "buys": [{ "name": "Rutschfeste Badematte", "euros": 15 }],
+          "buyAfter": 1
+        },
+        {
+          "title": "Anderer Duschvorhang",
+          "effect": "Die größte Fläche im Bad sieht danach anders aus.",
+          "steps": [
+            { "text": "Höhe und Breite vom alten messen", "minutes": 3 },
+            { "text": "Alten Vorhang abnehmen", "minutes": 5 },
+            { "text": "Neuen einhängen", "minutes": 10 }
+          ],
+          "buys": [{ "name": "Duschvorhang", "euros": 18 }],
+          "buyAfter": 1
+        }
+      ]
+    },
+    {
+      "kind": "hall",
+      "name": "Flur",
+      "ideas": [
+        {
+          "title": "Schale für den Schlüssel",
+          "effect": "Er liegt immer an derselben Stelle.",
+          "steps": [
+            { "text": "Eine Schale oder einen kleinen Teller aussuchen", "minutes": 3 },
+            { "text": "Neben die Haustür stellen und den Schlüssel gleich hineinlegen", "minutes": 2 }
+          ]
+        },
+        {
+          "title": "Hocker zum Schuheanziehen",
+          "effect": "Im Sitzen geht es leichter, auch wenn es schnell gehen muss.",
+          "steps": [
+            { "text": "Einen Hocker oder Stuhl aus einem anderen Zimmer holen", "minutes": 5 },
+            { "text": "Neben die Schuhe stellen, der Weg zur Tür bleibt frei", "minutes": 2 }
+          ]
+        },
+        {
+          "title": "Spiegel gegenüber vom Licht",
+          "effect": "Er wirft das Licht zurück, und der Flur wird heller.",
+          "steps": [
+            { "text": "Einen Spiegel aus einem anderen Zimmer holen", "minutes": 5 },
+            { "text": "Auf eine Kommode stellen und so anlehnen, dass er nicht rutscht", "minutes": 5 }
+          ]
+        },
+        {
+          "title": "Nur die Jacken von jetzt",
+          "effect": "An der Garderobe greifst du gleich zur richtigen.",
+          "steps": [
+            { "text": "Jacken abnehmen, die gerade zu warm oder zu dünn sind", "minutes": 5 },
+            { "text": "In den Schrank hängen", "minutes": 5 }
+          ]
+        },
+        {
+          "title": "Karte innen an die Wohnungstür",
+          "effect": "Das siehst du als Letztes, bevor du rausgehst.",
+          "steps": [
+            { "text": "Eine Postkarte oder ein Foto aussuchen", "minutes": 5 },
+            { "text": "Auf Augenhöhe mit Kreppband ankleben, das geht wieder ab", "minutes": 2 }
+          ]
+        },
+        {
+          "title": "Lampe auf die Kommode",
+          "effect": "Abends kommst du in ein warmes Licht nach Hause.",
+          "steps": [
+            { "text": "Eine kleine Lampe aus einem anderen Zimmer holen", "minutes": 5 },
+            { "text": "Auf die Kommode stellen, das Kabel hinten entlang", "minutes": 3 }
+          ]
+        },
+        {
+          "title": "Licht, das von allein angeht",
+          "effect": "Mit vollen Händen musst du keinen Schalter suchen.",
+          "steps": [
+            { "text": "Eine glatte Stelle aussuchen. Auf Raufaser reißt der Kleber die Tapete mit ab", "minutes": 3 },
+            { "text": "Batterien einlegen und testen", "minutes": 3 },
+            { "text": "Klebestelle abwischen, trocknen lassen und Licht andrücken", "minutes": 5 }
+          ],
+          "buys": [{ "name": "Klebelicht mit Bewegungsmelder", "euros": 12 }, { "name": "Batterien", "euros": 4 }],
+          "buyAfter": 1
+        },
+        {
+          "title": "Neue Fußmatte",
+          "effect": "Das Erste, was du beim Heimkommen siehst.",
+          "steps": [
+            { "text": "Platz messen, die Tür muss darüber passen", "minutes": 3 },
+            { "text": "Hinlegen", "minutes": 2 }
+          ],
+          "buys": [{ "name": "Rutschfeste Fußmatte", "euros": 15 }],
+          "buyAfter": 1
+        },
+        {
+          "title": "Hakenleiste neben der Tür",
+          "effect": "Jacke und Tasche haben einen Platz, wenn du hereinkommst.",
+          "steps": [
+            { "text": "Bei Miete zuerst bei der Vermietung fragen, ob du bohren darfst", "minutes": 5 },
+            { "text": "Eine Stelle suchen, nie über, unter oder neben Steckdose oder Schalter", "minutes": 5 },
+            { "text": "Bohrmaschine und Leitungssucher ausleihen", "minutes": 15 },
+            { "text": "Die Stelle mit dem Leitungssucher prüfen. Zeigt er etwas an oder bist du unsicher: nicht bohren", "minutes": 5 },
+            { "text": "Leiste dort gerade anhalten und Löcher anzeichnen", "minutes": 5 },
+            { "text": "Bohren, Dübel setzen, Leiste anschrauben", "minutes": 15 }
+          ],
+          "buys": [{ "name": "Hakenleiste mit Schrauben und Dübeln für deine Wand", "euros": 18 }],
+          "buyAfter": 4,
+          "drill": true
+        }
+      ]
+    },
+    {
+      "kind": "desk",
+      "name": "Arbeitsplatz",
+      "ideas": [
+        {
+          "title": "Tisch seitlich ans Fenster",
+          "effect": "Das Tageslicht kommt von der Seite und blendet nicht im Bildschirm.",
+          "steps": [
+            { "text": "Prüfen, ob die Kabel bis dorthin reichen", "minutes": 5 },
+            { "text": "Tisch leer machen", "minutes": 10 },
+            { "text": "Tisch schieben, die Heizung bleibt frei", "minutes": 10 },
+            { "text": "Alles wieder hinstellen", "minutes": 10 }
+          ]
+        },
+        {
+          "title": "Bildschirm höher stellen",
+          "effect": "Du musst nicht mehr nach unten schauen.",
+          "steps": [
+            { "text": "Zwei dicke, gleich große Bücher suchen", "minutes": 5 },
+            { "text": "Unter den Bildschirm legen und prüfen, ob er fest steht", "minutes": 5 }
+          ]
+        },
+        {
+          "title": "Kabel zusammenbinden",
+          "effect": "Unter dem Tisch haben deine Füße wieder Platz.",
+          "steps": [
+            { "text": "Haargummis oder ein Stück Schnur suchen", "minutes": 5 },
+            { "text": "Kabel locker bündeln, ohne sie zu knicken", "minutes": 10 }
+          ]
+        },
+        {
+          "title": "Etwas Schönes neben den Bildschirm",
+          "effect": "Zwischendurch schaust du auf etwas anderes als auf Text.",
+          "steps": [
+            { "text": "Ein Foto, eine Pflanze oder ein Fundstück aussuchen", "minutes": 5 },
+            { "text": "Dorthin stellen, wo du beim Aufschauen hinsiehst", "minutes": 2 }
+          ]
+        },
+        {
+          "title": "Kissen auf den Schreibtischstuhl",
+          "effect": "Langes Sitzen drückt weniger.",
+          "steps": [
+            { "text": "Ein flaches Kissen aussuchen", "minutes": 3 },
+            { "text": "Auflegen und die Stuhlhöhe anpassen", "minutes": 2 }
+          ]
+        },
+        {
+          "title": "Ein Becher für alle Stifte",
+          "effect": "Du findest einen, wenn du einen brauchst.",
+          "steps": [
+            { "text": "Eine Tasse aussuchen, die du nicht mehr benutzt", "minutes": 3 },
+            { "text": "Stifte ausprobieren, die guten hineinstellen", "minutes": 10 }
+          ]
+        },
+        {
+          "title": "Große Unterlage",
+          "effect": "Der Tisch fühlt sich wärmer an, und die Maus gleitet besser.",
+          "steps": [
+            { "text": "Tisch messen", "minutes": 3 },
+            { "text": "Unterlage hinlegen, Tastatur und Maus darauf", "minutes": 5 }
+          ],
+          "buys": [{ "name": "Schreibtischunterlage", "euros": 15 }],
+          "buyAfter": 1
+        },
+        {
+          "title": "Eigene Lampe für den Tisch",
+          "effect": "Du siehst, was du tust, auch wenn es draußen früh dunkel wird.",
+          "steps": [
+            { "text": "Nachsehen, ob am Tisch noch eine Steckdose frei ist", "minutes": 2 },
+            { "text": "Lampe hinstellen, als Rechtshänder links, als Linkshänder rechts", "minutes": 5 },
+            { "text": "So drehen, dass sie nicht blendet", "minutes": 2 }
+          ],
+          "buys": [{ "name": "Schreibtischlampe", "euros": 20 }],
+          "buyAfter": 1
+        },
+        {
+          "title": "Brett über dem Tisch",
+          "effect": "Auf dem Tisch wird Platz frei, ohne dass etwas verschwindet.",
+          "steps": [
+            { "text": "Bei Miete zuerst bei der Vermietung fragen, ob du bohren darfst", "minutes": 5 },
+            { "text": "Eine Stelle suchen, nie über, unter oder neben Steckdose oder Schalter", "minutes": 5 },
+            { "text": "Bohrmaschine und Leitungssucher ausleihen", "minutes": 15 },
+            { "text": "Die Stelle mit dem Leitungssucher prüfen. Zeigt er etwas an oder bist du unsicher: nicht bohren", "minutes": 5 },
+            { "text": "Brett dort gerade anhalten und Löcher anzeichnen", "minutes": 10 },
+            { "text": "Bohren, Brett mit Dübeln anschrauben und nur Leichtes daraufstellen", "minutes": 15 }
+          ],
+          "buys": [{ "name": "Wandregal mit Schrauben und Dübeln für deine Wand", "euros": 20 }],
+          "buyAfter": 4,
+          "drill": true
+        }
+      ]
+    },
+    {
+      "kind": "balcony",
+      "name": "Balkon",
+      "ideas": [
+        {
+          "title": "Ein Stuhl für draußen",
+          "effect": "Für fünf Minuten Luft musst du nicht aus dem Haus.",
+          "steps": [
+            { "text": "Einen Stuhl nehmen, der etwas Regen verträgt", "minutes": 5 },
+            { "text": "An die Hauswand stellen, mit Abstand zum Geländer", "minutes": 2 }
+          ]
+        },
+        {
+          "title": "Decke neben die Balkontür",
+          "effect": "Dann geht es auch, wenn es draußen kühl ist.",
+          "steps": [
+            { "text": "Eine warme Decke aussuchen", "minutes": 3 },
+            { "text": "Neben die Tür legen, sodass du sie im Vorbeigehen greifst", "minutes": 2 }
+          ]
+        },
+        {
+          "title": "Sitzplatz in die Sonne",
+          "effect": "Du bekommst Licht ab, auch wenn du nur kurz sitzt.",
+          "steps": [
+            { "text": "An einem hellen Tag schauen, wo die Sonne hinkommt", "minutes": 5 },
+            { "text": "Stuhl dorthin stellen, mit Abstand zum Geländer", "minutes": 5 }
+          ]
+        },
+        {
+          "title": "Eine Kiste als Tisch",
+          "effect": "Tasse und Buch müssen nicht auf den Boden.",
+          "steps": [
+            { "text": "Eine feste Kiste suchen", "minutes": 5 },
+            { "text": "Umgedreht neben den Stuhl an die Hauswand stellen, mit Abstand zum Geländer", "minutes": 3 }
+          ]
+        },
+        {
+          "title": "Schuhe an die Balkontür",
+          "effect": "Du bist schneller draußen, und die Füße bleiben trocken.",
+          "steps": [
+            { "text": "Ein altes Paar aussuchen, in das du einfach hineinschlüpfst", "minutes": 3 },
+            { "text": "Innen neben die Tür stellen", "minutes": 2 }
+          ]
+        },
+        {
+          "title": "Ein Topf, der jetzt blüht",
+          "effect": "Du siehst ihn auch von drinnen.",
+          "steps": [
+            { "text": "Einen Untersetzer suchen und auf den Boden ans Fenster stellen, nicht ans Geländer", "minutes": 5 },
+            { "text": "Topf daraufstellen und gießen", "minutes": 5 }
+          ],
+          "buys": [{ "name": "Blühende Pflanze der Jahreszeit", "euros": 6 }],
+          "buyAfter": 1
+        },
+        {
+          "title": "Lichterkette mit Solar",
+          "effect": "Sie lädt tagsüber und geht abends von allein an.",
+          "steps": [
+            { "text": "Messen, wie lang das Geländer ist", "minutes": 2 },
+            { "text": "Innen am Geländer festbinden, nach außen hängt nichts", "minutes": 10 },
+            { "text": "Solarteil innen befestigen und in die Sonne drehen", "minutes": 2 }
+          ],
+          "buys": [{ "name": "Solar-Lichterkette für draußen", "euros": 15 }],
+          "buyAfter": 1
+        },
+        {
+          "title": "Teppich für draußen",
+          "effect": "Barfuß rausgehen wird angenehmer.",
+          "steps": [
+            { "text": "Fläche messen, der Abfluss bleibt frei und die Tür muss darüber passen", "minutes": 3 },
+            { "text": "Teppich ausrollen", "minutes": 5 }
+          ],
+          "buys": [{ "name": "Outdoor-Teppich", "euros": 25 }],
+          "buyAfter": 1
+        }
+      ]
+    },
+    {
+      "kind": "other",
+      "name": "Anderer Raum",
+      "ideas": [
+        {
+          "title": "Ein Möbelstück an eine andere Wand",
+          "effect": "Es kostet nichts und lässt sich zurückschieben.",
+          "steps": [
+            { "text": "Ein leichtes Möbelstück aussuchen", "minutes": 3 },
+            { "text": "Den neuen Platz frei machen, Tür und Heizung bleiben frei", "minutes": 5 },
+            { "text": "Schieben und kurz schauen, ob es dir gefällt", "minutes": 5 }
+          ]
+        },
+        {
+          "title": "Ein Platz zum Hinsetzen",
+          "effect": "Du bleibst eher mal kurz da.",
+          "steps": [
+            { "text": "Einen Stuhl oder Hocker aus einem anderen Zimmer holen", "minutes": 5 },
+            { "text": "Dorthin stellen, wo es am hellsten ist", "minutes": 3 }
+          ]
+        },
+        {
+          "title": "Zweites Licht statt Deckenlampe",
+          "effect": "Eine kleine Lampe macht den Raum abends ruhiger.",
+          "steps": [
+            { "text": "Eine kleine Lampe aus einem anderen Zimmer holen", "minutes": 5 },
+            { "text": "In die Ecke stellen, die abends dunkel ist", "minutes": 5 }
+          ]
+        },
+        {
+          "title": "Drei Lieblingsdinge auf Augenhöhe",
+          "effect": "Du siehst sie, sobald du hereinkommst.",
+          "steps": [
+            { "text": "Drei Dinge aussuchen, die du gern ansiehst", "minutes": 5 },
+            { "text": "Gegenüber der Tür hinstellen", "minutes": 5 }
+          ]
+        },
+        {
+          "title": "Tuch über die Kommode",
+          "effect": "Ein Stück Stoff, und die Kommode sieht anders aus.",
+          "steps": [
+            { "text": "Ein Tuch oder einen großen Schal aussuchen", "minutes": 5 },
+            { "text": "Auflegen und glatt ziehen", "minutes": 3 }
+          ]
+        },
+        {
+          "title": "Eine Grünlilie",
+          "effect": "Sie verträgt es, wenn du mal nicht ans Gießen denkst.",
+          "steps": [
+            { "text": "Einen hellen Platz frei machen", "minutes": 3 },
+            { "text": "Pflanze mit Untersetzer hinstellen und gießen", "minutes": 5 }
+          ],
+          "buys": [{ "name": "Grünlilie mit Topf", "euros": 9 }],
+          "buyAfter": 1
+        },
+        {
+          "title": "Licht ohne Kabel",
+          "effect": "Praktisch, wo keine Steckdose ist.",
+          "steps": [
+            { "text": "Eine glatte Stelle aussuchen. Auf Raufaser reißt der Kleber die Tapete mit ab", "minutes": 3 },
+            { "text": "Batterien einlegen und testen", "minutes": 3 },
+            { "text": "Klebestelle abwischen, trocknen lassen und Licht andrücken", "minutes": 5 }
+          ],
+          "buys": [{ "name": "Klebelicht", "euros": 8 }, { "name": "Batterien", "euros": 4 }],
+          "buyAfter": 1
+        },
+        {
+          "title": "Ein großes Poster",
+          "effect": "Eine leere Wand bekommt etwas zum Hinsehen, ganz ohne Nagel.",
+          "steps": [
+            { "text": "Eine glatte Stelle messen. Auf Raufaser reißen Klebestreifen die Tapete mit ab", "minutes": 3 },
+            { "text": "Mit den Klebestreifen aufhängen, zu zweit wird es gerade", "minutes": 10 }
+          ],
+          "buys": [{ "name": "Poster", "euros": 14 }, { "name": "Ablösbare Klebestreifen", "euros": 5 }],
+          "buyAfter": 1
+        }
+      ]
+    }
+  ]
+}

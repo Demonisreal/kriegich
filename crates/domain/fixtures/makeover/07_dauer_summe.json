@@ -1,0 +1,12 @@
+{
+  "fall": "5 + 5 + 5",
+  "call": "about_minutes",
+  "args": {
+    "minutes": [
+      5,
+      5,
+      5
+    ]
+  },
+  "expect": 15
+}

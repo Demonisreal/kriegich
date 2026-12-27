@@ -1,0 +1,6 @@
+{
+  "fall": "ab Werk, 500 s",
+  "call": "minutes",
+  "args": { "length": "short", "parts": ["shower", "teeth", "skin", "hair"] },
+  "expect": 8
+}

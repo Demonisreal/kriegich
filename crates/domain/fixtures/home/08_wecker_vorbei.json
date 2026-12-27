@@ -1,0 +1,11 @@
+{
+  "fall": "Der Wecker hat schon geklingelt",
+  "call": "points",
+  "args": {
+    "now": "2026-12-26T12:00",
+    "wakes": ["2026-12-26T11:59"],
+    "lead_min": 20,
+    "evening_min": null
+  },
+  "expect": []
+}

@@ -1,0 +1,11 @@
+{
+  "fall": "Der Beginn ist vorbei, der Wecker noch nicht",
+  "call": "points",
+  "args": {
+    "now": "2026-12-26T12:00",
+    "wakes": ["2026-12-26T12:10"],
+    "lead_min": 20,
+    "evening_min": null
+  },
+  "expect": [["morning", "2026-12-26T11:50", "2026-12-26T12:10", 100, 2700]]
+}

@@ -1,0 +1,6 @@
+{
+  "fall": "kurz einseifen statt einseifen",
+  "call": "round",
+  "args": { "length": "short", "parts": ["shower", "teeth", "skin", "hair"] },
+  "expect": ["bath-rinse", "bath-soap-short", "bath-dry", "bath-teeth", "bath-face", "bath-deo", "bath-comb"]
+}

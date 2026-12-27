@@ -1,0 +1,18 @@
+{
+  "fall": "Dunkler wird es erst am Abend danach",
+  "call": "trial",
+  "args": {
+    "now": "2026-12-26T12:00",
+    "wake": "2026-12-27T21:00"
+  },
+  "expect": {
+    "example": false,
+    "rows": [
+      ["start", "2026-12-27T20:40", 1],
+      ["half", "2026-12-27T20:50", 50],
+      ["wake", "2026-12-27T21:00", 100],
+      ["leave", null, 0],
+      ["dim", "2026-12-28T20:00", 40]
+    ]
+  }
+}

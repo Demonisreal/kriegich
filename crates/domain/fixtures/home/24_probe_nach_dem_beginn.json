@@ -1,0 +1,18 @@
+{
+  "fall": "Um 06:45 gilt der nächste Tag",
+  "call": "trial",
+  "args": {
+    "now": "2026-12-26T06:45",
+    "wake": null
+  },
+  "expect": {
+    "example": true,
+    "rows": [
+      ["start", "2026-12-27T06:40", 1],
+      ["half", "2026-12-27T06:50", 50],
+      ["wake", "2026-12-27T07:00", 100],
+      ["leave", null, 0],
+      ["dim", "2026-12-27T20:00", 40]
+    ]
+  }
+}

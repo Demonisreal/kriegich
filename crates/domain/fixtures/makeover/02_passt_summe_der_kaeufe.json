@@ -1,0 +1,34 @@
+{
+  "fall": "Zweimal 12 € sind über 20 €",
+  "call": "fits",
+  "args": {
+    "ideas": [
+      {
+        "id": "regal",
+        "minutes": [
+          10
+        ],
+        "buys": [
+          1200,
+          1200
+        ]
+      },
+      {
+        "id": "genau",
+        "minutes": [
+          10
+        ],
+        "buys": [
+          1200,
+          800
+        ]
+      }
+    ],
+    "limits": {
+      "cents": 2000
+    }
+  },
+  "expect": [
+    "genau"
+  ]
+}

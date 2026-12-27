@@ -1,0 +1,6 @@
+{
+  "fall": "ohne Schritte",
+  "call": "minutes",
+  "args": { "steps": [], "length": "long", "parts": ["shower", "teeth", "skin", "hair"] },
+  "expect": 0
+}

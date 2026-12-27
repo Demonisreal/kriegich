@@ -1,0 +1,6 @@
+{
+  "fall": "ab Werk, ohne Duschen",
+  "call": "round",
+  "args": { "length": "short", "parts": ["teeth", "skin", "hair"] },
+  "expect": ["bath-teeth", "bath-face", "bath-deo", "bath-comb"]
+}

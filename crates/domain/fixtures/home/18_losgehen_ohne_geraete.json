@@ -1,0 +1,8 @@
+{
+  "fall": "Ohne Geräte passiert nichts",
+  "call": "leave",
+  "args": {
+    "devices": []
+  },
+  "expect": []
+}

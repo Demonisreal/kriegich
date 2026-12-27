@@ -1,0 +1,14 @@
+{
+  "fall": "61 wird 1 Stunde",
+  "call": "about_minutes",
+  "args": {
+    "minutes": [
+      15,
+      15,
+      15,
+      15,
+      1
+    ]
+  },
+  "expect": 60
+}

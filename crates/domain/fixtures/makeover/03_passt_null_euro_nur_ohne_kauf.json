@@ -1,0 +1,50 @@
+{
+  "fall": "0 €: nur ohne Kauf",
+  "call": "fits",
+  "args": {
+    "ideas": [
+      {
+        "id": "stehlampe",
+        "minutes": [
+          10
+        ],
+        "buys": [
+          2500
+        ]
+      },
+      {
+        "id": "bild",
+        "minutes": [
+          10,
+          10
+        ],
+        "buys": [
+          1200
+        ]
+      },
+      {
+        "id": "sessel",
+        "minutes": [
+          5,
+          5,
+          5
+        ],
+        "buys": []
+      },
+      {
+        "id": "decke",
+        "minutes": [
+          5
+        ],
+        "buys": []
+      }
+    ],
+    "limits": {
+      "cents": 0
+    }
+  },
+  "expect": [
+    "sessel",
+    "decke"
+  ]
+}

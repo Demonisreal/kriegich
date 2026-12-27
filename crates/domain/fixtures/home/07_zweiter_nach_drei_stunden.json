@@ -1,0 +1,14 @@
+{
+  "fall": "Genau drei Stunden später gibt es wieder Licht",
+  "call": "points",
+  "args": {
+    "now": "2026-12-26T12:00",
+    "wakes": ["2026-12-27T07:00", "2026-12-27T10:00"],
+    "lead_min": 20,
+    "evening_min": null
+  },
+  "expect": [
+    ["morning", "2026-12-27T06:40", "2026-12-27T07:00", 100, 2700],
+    ["morning", "2026-12-27T09:40", "2026-12-27T10:00", 100, 2700]
+  ]
+}

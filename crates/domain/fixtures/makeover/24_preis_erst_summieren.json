@@ -1,0 +1,12 @@
+{
+  "fall": "Dreimal 3,40 €: 10,20 € und nicht 9",
+  "call": "about_euros",
+  "args": {
+    "buys": [
+      340,
+      340,
+      340
+    ]
+  },
+  "expect": 10
+}

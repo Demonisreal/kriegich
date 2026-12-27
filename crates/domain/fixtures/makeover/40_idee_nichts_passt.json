@@ -1,0 +1,22 @@
+{
+  "fall": "0 €, aber alles kostet",
+  "call": "pick",
+  "args": {
+    "ideas": [
+      {
+        "id": "x",
+        "minutes": [
+          5
+        ],
+        "buys": [
+          500
+        ]
+      }
+    ],
+    "limits": {
+      "cents": 0
+    },
+    "today": "2026-12-25"
+  },
+  "expect": null
+}

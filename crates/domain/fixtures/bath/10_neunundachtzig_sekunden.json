@@ -1,0 +1,10 @@
+{
+  "fall": "unter der Hälfte abgerundet",
+  "call": "minutes",
+  "args": {
+    "steps": [["bath-deo", "skin", 89, ["long"]]],
+    "length": "long",
+    "parts": ["shower", "teeth", "skin", "hair"]
+  },
+  "expect": 1
+}

@@ -1,0 +1,53 @@
+{
+  "fall": "Danach in der Reihenfolge weiter",
+  "call": "pick",
+  "args": {
+    "ideas": [
+      {
+        "id": "stehlampe",
+        "minutes": [
+          10
+        ],
+        "buys": [
+          2500
+        ]
+      },
+      {
+        "id": "bild",
+        "minutes": [
+          10,
+          10
+        ],
+        "buys": [
+          1200
+        ]
+      },
+      {
+        "id": "sessel",
+        "minutes": [
+          5,
+          5,
+          5
+        ],
+        "buys": []
+      },
+      {
+        "id": "decke",
+        "minutes": [
+          5
+        ],
+        "buys": []
+      }
+    ],
+    "limits": {
+      "cents": 10000
+    },
+    "today": "2026-12-26",
+    "hard": true,
+    "further": 1
+  },
+  "expect": {
+    "id": "sessel",
+    "next": 2
+  }
+}
