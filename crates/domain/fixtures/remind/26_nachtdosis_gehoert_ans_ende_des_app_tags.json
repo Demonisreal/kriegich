@@ -1,0 +1,43 @@
+{
+  "name": "Um 08:00 genommen, danach ab heute 00:30 und 09:00: die Einnahme deckt 09:00, die Nachtdosis um 00:30 gehört noch zu heute und kommt leise",
+  "input": {
+    "now": "2026-12-07T08:30",
+    "tz": "Europe/Berlin",
+    "day_start_min": 240,
+    "quiet_from_min": 1320,
+    "quiet_to_min": 480,
+    "first_day": "2026-12-07",
+    "reminders_on": true,
+    "tasks": [],
+    "meds": [
+      {
+        "id": "m",
+        "start": "2026-12-06",
+        "deleted_day": "2026-12-08",
+        "slots": [
+          {
+            "from": "2026-12-06",
+            "slots_min": [480]
+          },
+          {
+            "from": "2026-12-07",
+            "slots_min": [30, 540]
+          }
+        ],
+        "intakes": [
+          { "day": "2026-12-07", "slot_min": 540, "amount": 1, "taken_at": "2026-12-07T08:00" }
+        ],
+        "counts": [],
+        "per_intake": 1,
+        "warn_days": 7
+      }
+    ],
+    "meds_on": [
+      { "from": "2026-12-06", "on": true }
+    ]
+  },
+  "expect": [
+    { "at": "2026-12-07T20:00", "id": 340000, "kind": "Evening", "evening": true, "count": 1, "task_ids": [] },
+    { "at": "2026-12-08T00:30", "id": 340906, "kind": "MedQuiet", "evening": false, "count": 1, "task_ids": [] }
+  ]
+}

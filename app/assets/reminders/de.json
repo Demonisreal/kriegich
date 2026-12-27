@@ -1,0 +1,109 @@
+{
+  "task": [
+    {
+      "title": "Eine Aufgabe wartet auf dich.",
+      "body": "Ein kleiner Schritt reicht."
+    },
+    {
+      "title": "Zeit für deine Aufgabe.",
+      "body": "Fang einfach mit dem ersten Teil an."
+    },
+    {
+      "title": "Da steht noch etwas für heute.",
+      "body": "Schau kurz rein, wenn es passt."
+    },
+    {
+      "title": "Eine Aufgabe ist gerade dran.",
+      "body": "Fünf Minuten zählen auch."
+    }
+  ],
+  "followup": [
+    {
+      "title": "Heute ist noch etwas offen.",
+      "body": "Wenn du magst, geht es noch."
+    },
+    {
+      "title": "Eine Aufgabe ist noch übrig.",
+      "body": "Auch ein Teilschritt zählt."
+    },
+    {
+      "title": "Noch offen für heute.",
+      "body": "Kein Druck. Schau, ob heute noch was geht."
+    }
+  ],
+  "sparse": [
+    {
+      "title": "Kriegich ist noch da.",
+      "body": "Wenn du magst, fang mit einer kleinen Sache an."
+    },
+    {
+      "title": "Schön, wenn du mal reinschaust.",
+      "body": "Alles, was du geschafft hast, ist noch da."
+    },
+    {
+      "title": "Ein Schritt reicht heute.",
+      "body": "Du kannst jederzeit wieder einsteigen."
+    }
+  ],
+  "med": [
+    {
+      "title": "Schau kurz in Kriegich.",
+      "body": "Da wartet etwas auf dich."
+    },
+    {
+      "title": "Kurz reinschauen.",
+      "body": "Wenn es gerade passt."
+    },
+    {
+      "title": "Kriegich hat etwas für dich.",
+      "body": "Danach kurz abhaken."
+    }
+  ],
+  "medQuiet": [
+    {
+      "title": "Schau kurz in Kriegich.",
+      "body": "Leise, weil gerade Ruhezeit ist."
+    },
+    {
+      "title": "Kurz reinschauen.",
+      "body": "Wenn es gerade passt."
+    }
+  ],
+  "stock": [
+    {
+      "title": "Schau kurz in Kriegich.",
+      "body": "Da steht ein Hinweis für dich."
+    },
+    {
+      "title": "Ein Hinweis wartet.",
+      "body": "Wenn es gerade passt."
+    }
+  ],
+  "evening": [
+    {
+      "title": "Heute ist noch offen.",
+      "body": "Ein kleiner Schritt reicht. Oder nimm dir heute frei."
+    },
+    {
+      "title": "Heute ist noch offen.",
+      "body": "Geht heute nichts mehr? Tipp hier, dann klären wir das."
+    },
+    {
+      "title": "Heute ist noch offen.",
+      "body": "Ein Teil reicht schon für heute."
+    }
+  ],
+  "prep": [
+    {
+      "title": "Bald hast du einen Termin.",
+      "body": "Deine Liste zum Ansprechen ist bereit."
+    }
+  ],
+  "focus": [
+    {
+      "title": "Deine Zeit ist um.",
+      "body": "Kriegich hakt ab, sobald du die App öffnest."
+    }
+  ],
+  "more": "und {n} weitere"
+}

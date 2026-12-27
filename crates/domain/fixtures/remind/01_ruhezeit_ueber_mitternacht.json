@@ -1,0 +1,60 @@
+{
+  "name": "Ruhezeit 22-08: 07:00 rückt auf 08:00, 23:30 fiele in den nächsten App-Tag und entfällt, hartnäckig ab 20:00 endet um 21:30",
+  "input": {
+    "now": "2026-12-07T06:00",
+    "tz": "Europe/Berlin",
+    "day_start_min": 240,
+    "quiet_from_min": 1320,
+    "quiet_to_min": 480,
+    "first_day": "2026-12-07",
+    "reminders_on": true,
+    "tasks": [
+      {
+        "id": "a",
+        "level": "gentle",
+        "time_min": 420,
+        "facts": {
+          "rules": [
+            { "from_day": "2026-12-07", "rule": "daily" }
+          ],
+          "start_day": "2026-12-07",
+          "deleted_day": "2026-12-08",
+          "done": []
+        }
+      },
+      {
+        "id": "b",
+        "level": "gentle",
+        "time_min": 1410,
+        "facts": {
+          "rules": [
+            { "from_day": "2026-12-07", "rule": "daily" }
+          ],
+          "start_day": "2026-12-07",
+          "deleted_day": "2026-12-08",
+          "done": []
+        }
+      },
+      {
+        "id": "c",
+        "level": "persistent",
+        "time_min": 1200,
+        "facts": {
+          "rules": [
+            { "from_day": "2026-12-07", "rule": "daily" }
+          ],
+          "start_day": "2026-12-07",
+          "deleted_day": "2026-12-08",
+          "done": []
+        }
+      }
+    ]
+  },
+  "expect": [
+    { "at": "2026-12-07T08:00", "id": 340000, "kind": "Task", "evening": false, "count": 1, "task_ids": ["a"] },
+    { "at": "2026-12-07T20:00", "id": 340001, "kind": "Evening", "evening": true, "count": 2, "task_ids": ["c"] },
+    { "at": "2026-12-07T20:30", "id": 340002, "kind": "Task", "evening": false, "count": 1, "task_ids": ["c"] },
+    { "at": "2026-12-07T21:00", "id": 340003, "kind": "Task", "evening": false, "count": 1, "task_ids": ["c"] },
+    { "at": "2026-12-07T21:30", "id": 340004, "kind": "Task", "evening": false, "count": 1, "task_ids": ["c"] }
+  ]
+}

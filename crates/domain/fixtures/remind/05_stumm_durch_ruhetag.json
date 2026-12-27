@@ -1,0 +1,100 @@
+{
+  "name": "Token vom Sonntag, heute Ruhetag: heute nichts, morgen wieder",
+  "input": {
+    "now": "2026-12-07T08:00",
+    "tz": "Europe/Berlin",
+    "day_start_min": 240,
+    "quiet_from_min": 1320,
+    "quiet_to_min": 480,
+    "first_day": "2026-12-06",
+    "reminders_on": true,
+    "tasks": [
+      {
+        "id": "a",
+        "level": "gentle",
+        "time_min": 600,
+        "facts": {
+          "rules": [
+            { "from_day": "2026-12-07", "rule": "daily" }
+          ],
+          "start_day": "2026-12-07",
+          "deleted_day": "2026-12-09",
+          "done": []
+        }
+      },
+      {
+        "id": "x",
+        "level": "off",
+        "facts": {
+          "rules": [
+            { "from_day": "2026-12-06", "rule": "daily" }
+          ],
+          "start_day": "2026-12-06",
+          "deleted_day": "2026-12-07",
+          "done": [
+            { "day": "2026-12-06", "with_proof": true }
+          ]
+        }
+      },
+      {
+        "id": "b0",
+        "level": "off",
+        "facts": {
+          "rules": [
+            { "from_day": "2026-12-06", "rule": "once" }
+          ],
+          "start_day": "2026-12-06",
+          "done": [
+            { "day": "2026-12-06", "with_proof": true }
+          ]
+        }
+      },
+      {
+        "id": "b1",
+        "level": "off",
+        "facts": {
+          "rules": [
+            { "from_day": "2026-12-06", "rule": "once" }
+          ],
+          "start_day": "2026-12-06",
+          "done": [
+            { "day": "2026-12-06", "with_proof": true }
+          ]
+        }
+      },
+      {
+        "id": "b2",
+        "level": "off",
+        "facts": {
+          "rules": [
+            { "from_day": "2026-12-06", "rule": "once" }
+          ],
+          "start_day": "2026-12-06",
+          "done": [
+            { "day": "2026-12-06", "with_proof": true }
+          ]
+        }
+      },
+      {
+        "id": "b3",
+        "level": "off",
+        "facts": {
+          "rules": [
+            { "from_day": "2026-12-06", "rule": "once" }
+          ],
+          "start_day": "2026-12-06",
+          "done": [
+            { "day": "2026-12-06", "with_proof": true }
+          ]
+        }
+      }
+    ],
+    "events": [
+      { "kind": "rest", "for_day": "2026-12-07", "on_day": "2026-12-07", "seq": 1 }
+    ]
+  },
+  "expect": [
+    { "at": "2026-12-08T10:00", "id": 341000, "kind": "Task", "evening": false, "count": 1, "task_ids": ["a"] },
+    { "at": "2026-12-08T20:00", "id": 341001, "kind": "Evening", "evening": true, "count": 1, "task_ids": [] }
+  ]
+}

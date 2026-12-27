@@ -1,0 +1,19 @@
+{
+  "name": "Jetzt 23:00, Termin morgen 09:30: 21:59 ist vorbei, Prep um 08:00",
+  "input": {
+    "now": "2026-12-07T23:00",
+    "tz": "Europe/Berlin",
+    "day_start_min": 240,
+    "quiet_from_min": 1320,
+    "quiet_to_min": 480,
+    "first_day": "2026-12-07",
+    "reminders_on": true,
+    "tasks": [],
+    "preps": [
+      ["t", "2026-12-08T09:30"]
+    ]
+  },
+  "expect": [
+    { "at": "2026-12-08T08:00", "id": 341880, "kind": "Prep", "evening": false, "count": 1, "task_ids": ["t"] }
+  ]
+}

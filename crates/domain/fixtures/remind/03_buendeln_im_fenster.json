@@ -1,0 +1,72 @@
+{
+  "name": "Was in 30 Minuten nach dem frühesten Kandidaten liegt, kommt gebündelt, der Abendhinweis gibt die Art vor",
+  "input": {
+    "now": "2026-12-07T08:00",
+    "tz": "Europe/Berlin",
+    "day_start_min": 240,
+    "quiet_from_min": 1320,
+    "quiet_to_min": 480,
+    "first_day": "2026-12-07",
+    "reminders_on": true,
+    "tasks": [
+      {
+        "id": "a",
+        "level": "gentle",
+        "time_min": 540,
+        "facts": {
+          "rules": [
+            { "from_day": "2026-12-07", "rule": "daily" }
+          ],
+          "start_day": "2026-12-07",
+          "deleted_day": "2026-12-08",
+          "done": []
+        }
+      },
+      {
+        "id": "b",
+        "level": "normal",
+        "time_min": 560,
+        "facts": {
+          "rules": [
+            { "from_day": "2026-12-07", "rule": "daily" }
+          ],
+          "start_day": "2026-12-07",
+          "deleted_day": "2026-12-08",
+          "done": []
+        }
+      },
+      {
+        "id": "c",
+        "level": "gentle",
+        "time_min": 570,
+        "facts": {
+          "rules": [
+            { "from_day": "2026-12-07", "rule": "daily" }
+          ],
+          "start_day": "2026-12-07",
+          "deleted_day": "2026-12-08",
+          "done": []
+        }
+      },
+      {
+        "id": "d",
+        "level": "gentle",
+        "time_min": 1190,
+        "facts": {
+          "rules": [
+            { "from_day": "2026-12-07", "rule": "daily" }
+          ],
+          "start_day": "2026-12-07",
+          "deleted_day": "2026-12-08",
+          "done": []
+        }
+      }
+    ]
+  },
+  "expect": [
+    { "at": "2026-12-07T09:00", "id": 340000, "kind": "Task", "evening": false, "count": 2, "task_ids": ["a", "b"] },
+    { "at": "2026-12-07T09:30", "id": 340001, "kind": "Task", "evening": false, "count": 1, "task_ids": ["c"] },
+    { "at": "2026-12-07T19:00", "id": 340002, "kind": "Followup", "evening": false, "count": 1, "task_ids": ["b"] },
+    { "at": "2026-12-07T19:50", "id": 340003, "kind": "Evening", "evening": true, "count": 2, "task_ids": ["d"] }
+  ]
+}

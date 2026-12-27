@@ -1,0 +1,45 @@
+{
+  "name": "Fokus bis 14:32: der Ping kommt zum Ende, die andere Aufgabe erinnert wie immer, kein Abendhinweis",
+  "input": {
+    "now": "2026-12-07T14:00",
+    "tz": "Europe/Berlin",
+    "day_start_min": 240,
+    "quiet_from_min": 1320,
+    "quiet_to_min": 480,
+    "first_day": "2026-12-07",
+    "reminders_on": true,
+    "tasks": [
+      {
+        "id": "a",
+        "level": "gentle",
+        "time_min": 960,
+        "facts": {
+          "rules": [
+            { "from_day": "2026-12-07", "rule": "daily" }
+          ],
+          "start_day": "2026-12-07",
+          "deleted_day": "2026-12-08",
+          "done": []
+        }
+      },
+      {
+        "id": "b",
+        "level": "gentle",
+        "time_min": 1080,
+        "facts": {
+          "rules": [
+            { "from_day": "2026-12-07", "rule": "daily" }
+          ],
+          "start_day": "2026-12-07",
+          "deleted_day": "2026-12-08",
+          "done": []
+        }
+      }
+    ],
+    "focus": { "task_id": "a", "day": "2026-12-07", "ends_at": "2026-12-07T14:32" }
+  },
+  "expect": [
+    { "at": "2026-12-07T14:32", "id": 340888, "kind": "Focus", "evening": false, "count": 1, "task_ids": ["a"] },
+    { "at": "2026-12-07T18:00", "id": 340000, "kind": "Task", "evening": false, "count": 1, "task_ids": ["b"] }
+  ]
+}

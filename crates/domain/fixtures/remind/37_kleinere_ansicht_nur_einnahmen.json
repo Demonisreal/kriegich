@@ -1,0 +1,50 @@
+{
+  "name": "Drei Tage kleinere Ansicht: die Einnahme kommt, Aufgabe und Abendhinweis erst wieder am vierten Tag",
+  "input": {
+    "now": "2026-12-07T11:10",
+    "tz": "Europe/Berlin",
+    "day_start_min": 240,
+    "quiet_from_min": 1320,
+    "quiet_to_min": 480,
+    "first_day": "2026-12-07",
+    "reminders_on": true,
+    "tasks": [
+      {
+        "id": "a",
+        "level": "gentle",
+        "time_min": 720,
+        "facts": {
+          "rules": [
+            { "from_day": "2026-12-07", "rule": "daily" }
+          ],
+          "start_day": "2026-12-07",
+          "deleted_day": "2026-12-11",
+          "done": []
+        }
+      }
+    ],
+    "meds": [
+      {
+        "id": "m",
+        "start": "2026-12-07",
+        "deleted_day": "2026-12-08",
+        "slots": [
+          { "from": "2026-12-07", "slots_min": [540] }
+        ],
+        "intakes": [],
+        "counts": [],
+        "per_intake": 1,
+        "warn_days": 7
+      }
+    ],
+    "meds_on": [
+      { "from": "2026-12-07", "on": true }
+    ],
+    "small": ["2026-12-07", "2026-12-08", "2026-12-09"]
+  },
+  "expect": [
+    { "at": "2026-12-07T11:30", "id": 340905, "kind": "Med", "evening": false, "count": 1, "task_ids": [] },
+    { "at": "2026-12-10T12:00", "id": 343000, "kind": "Task", "evening": false, "count": 1, "task_ids": ["a"] },
+    { "at": "2026-12-10T20:00", "id": 343001, "kind": "Evening", "evening": true, "count": 1, "task_ids": [] }
+  ]
+}

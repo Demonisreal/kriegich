@@ -1,0 +1,17 @@
+{
+  "name": "Jetzt 13:00, Termin 14:00: 12:00 ist vorbei, kein Prep",
+  "input": {
+    "now": "2026-12-07T13:00",
+    "tz": "Europe/Berlin",
+    "day_start_min": 240,
+    "quiet_from_min": 1320,
+    "quiet_to_min": 480,
+    "first_day": "2026-12-07",
+    "reminders_on": true,
+    "tasks": [],
+    "preps": [
+      ["t", "2026-12-07T14:00"]
+    ]
+  },
+  "expect": []
+}

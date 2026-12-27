@@ -1,0 +1,32 @@
+{
+  "name": "Vom 07. auf den 09. verschoben, ab dem 10. gelöscht: Pings nur am 09.",
+  "input": {
+    "now": "2026-12-07T08:00",
+    "tz": "Europe/Berlin",
+    "day_start_min": 240,
+    "quiet_from_min": 1320,
+    "quiet_to_min": 480,
+    "first_day": "2026-12-07",
+    "reminders_on": true,
+    "tasks": [
+      {
+        "id": "a",
+        "level": "gentle",
+        "time_min": 600,
+        "facts": {
+          "rules": [
+            { "from_day": "2026-12-07", "rule": "once" }
+          ],
+          "start_day": "2026-12-07",
+          "deleted_day": "2026-12-10",
+          "done": [],
+          "aways": [["2026-12-07", "2026-12-09"]]
+        }
+      }
+    ]
+  },
+  "expect": [
+    { "at": "2026-12-09T10:00", "id": 342000, "kind": "Task", "evening": false, "count": 1, "task_ids": ["a"] },
+    { "at": "2026-12-09T20:00", "id": 342001, "kind": "Evening", "evening": true, "count": 1, "task_ids": [] }
+  ]
+}

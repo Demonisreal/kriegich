@@ -1,0 +1,82 @@
+{
+  "name": "Fenster 08:40 mit a und b rückt auf die Einnahme 09:00, Fenster 10:50 mit c auf ihr Nachfassen um 11:00",
+  "input": {
+    "now": "2026-12-07T08:00",
+    "tz": "Europe/Berlin",
+    "day_start_min": 240,
+    "quiet_from_min": 1320,
+    "quiet_to_min": 480,
+    "first_day": "2026-12-07",
+    "reminders_on": true,
+    "tasks": [
+      {
+        "id": "a",
+        "level": "gentle",
+        "time_min": 520,
+        "facts": {
+          "rules": [
+            { "from_day": "2026-12-07", "rule": "daily" }
+          ],
+          "start_day": "2026-12-07",
+          "deleted_day": "2026-12-08",
+          "done": []
+        }
+      },
+      {
+        "id": "b",
+        "level": "gentle",
+        "time_min": 530,
+        "facts": {
+          "rules": [
+            { "from_day": "2026-12-07", "rule": "daily" }
+          ],
+          "start_day": "2026-12-07",
+          "deleted_day": "2026-12-08",
+          "done": []
+        }
+      },
+      {
+        "id": "c",
+        "level": "gentle",
+        "time_min": 650,
+        "facts": {
+          "rules": [
+            { "from_day": "2026-12-07", "rule": "daily" }
+          ],
+          "start_day": "2026-12-07",
+          "deleted_day": "2026-12-08",
+          "done": []
+        }
+      }
+    ],
+    "meds": [
+      {
+        "id": "m",
+        "start": "2026-12-07",
+        "deleted_day": "2026-12-08",
+        "slots": [
+          {
+            "from": "2026-12-07",
+            "slots_min": [540]
+          }
+        ],
+        "intakes": [],
+        "counts": [],
+        "per_intake": 1,
+        "warn_days": 7
+      }
+    ],
+    "meds_on": [
+      { "from": "2026-12-07", "on": true }
+    ]
+  },
+  "expect": [
+    { "at": "2026-12-07T09:00", "id": 340900, "kind": "Med", "evening": false, "count": 3, "task_ids": ["a", "b"] },
+    { "at": "2026-12-07T09:30", "id": 340901, "kind": "Med", "evening": false, "count": 1, "task_ids": [] },
+    { "at": "2026-12-07T10:00", "id": 340902, "kind": "Med", "evening": false, "count": 1, "task_ids": [] },
+    { "at": "2026-12-07T10:30", "id": 340903, "kind": "Med", "evening": false, "count": 1, "task_ids": [] },
+    { "at": "2026-12-07T11:00", "id": 340904, "kind": "Med", "evening": false, "count": 2, "task_ids": ["c"] },
+    { "at": "2026-12-07T11:30", "id": 340905, "kind": "Med", "evening": false, "count": 1, "task_ids": [] },
+    { "at": "2026-12-07T20:00", "id": 340002, "kind": "Evening", "evening": true, "count": 1, "task_ids": [] }
+  ]
+}

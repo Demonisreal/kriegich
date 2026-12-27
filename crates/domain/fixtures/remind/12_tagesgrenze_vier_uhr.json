@@ -1,0 +1,32 @@
+{
+  "name": "00:30 gehört noch zum Montag, 01:00 ist der letzte Ping des Montags, die ID kommt aus dem App-Tag",
+  "input": {
+    "now": "2026-12-08T00:30",
+    "tz": "Europe/Berlin",
+    "day_start_min": 240,
+    "quiet_from_min": 120,
+    "quiet_to_min": 600,
+    "first_day": "2026-12-07",
+    "reminders_on": true,
+    "tasks": [
+      {
+        "id": "a",
+        "level": "gentle",
+        "time_min": 60,
+        "facts": {
+          "rules": [
+            { "from_day": "2026-12-07", "rule": "daily" }
+          ],
+          "start_day": "2026-12-07",
+          "deleted_day": "2026-12-09",
+          "done": []
+        }
+      }
+    ]
+  },
+  "expect": [
+    { "at": "2026-12-08T01:00", "id": 340001, "kind": "Task", "evening": false, "count": 1, "task_ids": ["a"] },
+    { "at": "2026-12-08T20:00", "id": 341000, "kind": "Evening", "evening": true, "count": 1, "task_ids": [] },
+    { "at": "2026-12-09T01:00", "id": 341001, "kind": "Task", "evening": false, "count": 1, "task_ids": ["a"] }
+  ]
+}
