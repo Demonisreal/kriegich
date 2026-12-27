@@ -1,0 +1,6 @@
+{
+  "fall": "2.204 bei Ziel 2.200 ist nicht drüber",
+  "call": "day_sum",
+  "args": {"meals": [[1500, 1500, false], [704, 704, false]], "goal": 2200},
+  "expect": {"min": 2200, "max": 2200, "unknown": 0, "over": null}
+}

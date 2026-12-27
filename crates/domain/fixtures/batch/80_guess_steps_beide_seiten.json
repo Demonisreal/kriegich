@@ -1,0 +1,18 @@
+{
+  "fall": "Je Seite zählt doppelt, 1 / 2 Stunde sind 30 Minuten",
+  "call": "guess_steps",
+  "args": {
+    "text": "Pro Seite 4 Minuten braten.\nBeidseitig 4 Minuten braten.\nSchnitzel 3 bis 4 Minuten je Seite braten.\nBeidseitig insgesamt 8 Minuten braten.\nPro Seite 2 Minuten anbraten, dann 20 Minuten schmoren.\nVon beiden Seiten 5 Minuten braten.\n1 / 2 Stunde köcheln.\nJe nach Dicke 10 bis 15 Minuten köcheln.\n30 Minuten köcheln, nach 15 Minuten umrühren."
+  },
+  "expect": [
+    [8, 0, "plate", [], true],
+    [8, 0, "plate", [0], true],
+    [8, 0, "plate", [1], true],
+    [8, 0, "plate", [2], true, "missing"],
+    [2, 20, "plate", [3], true, "missing"],
+    [5, 0, "plate", [4], true, "missing"],
+    [1, 30, "plate", [5], true],
+    [1, 15, "plate", [6], true],
+    [1, 30, "plate", [7], true]
+  ]
+}

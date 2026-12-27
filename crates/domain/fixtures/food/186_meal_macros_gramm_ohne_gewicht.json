@@ -1,0 +1,6 @@
+{
+  "fall": "Gramm ohne Gewicht des Topfs, das Fett ist ohnehin unbekannt",
+  "call": "meal_macros",
+  "args": {"parts": [[500, [18, null, 0]]], "servings": 4, "share": 300, "kind": "grams"},
+  "expect": {"protein": "needs_weight", "fat": "unknown", "carbs": "needs_weight"}
+}

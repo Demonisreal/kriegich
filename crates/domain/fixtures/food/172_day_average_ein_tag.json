@@ -1,0 +1,6 @@
+{
+  "fall": "Ein einzelner Tag ist kein Schnitt",
+  "call": "day_average",
+  "args": {"days": [[2000, 2000, 0], [0, 0, 1]]},
+  "expect": null
+}

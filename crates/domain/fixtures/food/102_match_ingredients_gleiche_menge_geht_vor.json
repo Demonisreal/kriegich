@@ -1,0 +1,9 @@
+{
+  "fall": "Gleicher Name und gleiche Menge geht vor gleichem Namen",
+  "call": "match_ingredients",
+  "args": {
+    "old": [["1", "250 g Mehl", 250, "g", "Mehl", "g-a", 240], ["2", "300 g Mehl", 300, "g", "Mehl", "g-a", 300]],
+    "text": "300g Mehl\n250g Mehl"
+  },
+  "expect": [["2", "300g Mehl", 300, "g", "Mehl", "g-a", 300], ["1", "250g Mehl", 250, "g", "Mehl", "g-a", 240]]
+}

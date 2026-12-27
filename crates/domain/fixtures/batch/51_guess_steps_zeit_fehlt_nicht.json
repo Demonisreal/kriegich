@@ -1,0 +1,18 @@
+{
+  "fall": "Ohne Wartezeit gemeint, also keine Frage",
+  "call": "guess_steps",
+  "args": {
+    "text": "2 große Zwiebeln schneiden, dann 2 Eier dazu.\nZum Kochen bringen.\nDie Soße darf nicht mehr kochen.\nAuf Stufe 6 erhitzen.\nOfen auf 200 Grad vorheizen.\nNach etwa 10 bis 15 Minuten wenden.\nDen Käse im Kreis verteilen.\n30 Minuten backen, in den letzten Minuten Käse darauf.\n30 Minuten quellen lassen und alle paar Minuten umrühren."
+  },
+  "expect": [
+    [5, 0, null, [], true],
+    [5, 0, "plate", [0], true],
+    [5, 0, "plate", [1], true],
+    [5, 0, "plate", [2], true],
+    [2, 10, 200, [3], true],
+    [5, 0, null, [4], true],
+    [5, 0, null, [5], true],
+    [1, 30, 200, [6], true],
+    [1, 30, null, [7], true]
+  ]
+}

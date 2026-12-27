@@ -1,0 +1,13 @@
+{
+  "fall": "Die unveränderte Zeile behält ihren Eintrag, auch wenn eine geänderte davor steht",
+  "call": "match_ingredients",
+  "args": {
+    "old": [
+      ["1", "250 g Mehl", 250, "g", "Mehl", "g-mehl", 240],
+      ["2", "2-3 Zwiebeln", 2, "piece", "Zwiebeln", "g-zwiebel", 180],
+      ["3", "Salz", null, null, "Salz", null, null]
+    ],
+    "text": "100 g Mehl\n250 g Mehl"
+  },
+  "expect": [[null, "100 g Mehl", 100, "g", "Mehl", null, null], ["1", "250 g Mehl", 250, "g", "Mehl", "g-mehl", 240]]
+}

@@ -1,0 +1,6 @@
+{
+  "fall": "Ohne Bedarf bleibt es beim Halten",
+  "call": "aim_of",
+  "args": {"body": {"weight_kg": null, "height_cm": 180, "age": 30, "formula": "m", "activity": 1.4}, "goals": [2200]},
+  "expect": ["keep"]
+}

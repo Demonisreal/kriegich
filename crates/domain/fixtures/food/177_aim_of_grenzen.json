@@ -1,0 +1,6 @@
+{
+  "fall": "Das nächstliegende gilt, bis 150 daneben, in der Mitte Halten",
+  "call": "aim_of",
+  "args": {"body": {"weight_kg": 80, "height_cm": 180, "age": 30, "formula": "m", "activity": 1.4}, "goals": [2350, 2340, 2050, 2040, 2650, 2660, 2950, 2960]},
+  "expect": ["keep", "lose", "lose", "keep", "keep", "gain", "gain", "keep"]
+}

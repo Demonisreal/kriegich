@@ -1,0 +1,6 @@
+{
+  "fall": "Zwölf Stellen werden 13, mit 2 vorn sind sie vom Markt",
+  "call": "ean",
+  "args": {"codes": ["012345678905", "0012345678905", "212345678909", "012345678906", "012354678905"]},
+  "expect": ["0012345678905", "0012345678905", "store", "invalid", "invalid"]
+}

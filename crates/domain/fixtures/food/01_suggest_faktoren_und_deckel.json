@@ -1,0 +1,23 @@
+{
+  "fall": "Tage mal Geschmack, nie gegessen zählt 30, höchstens 60 Tage",
+  "call": "suggest",
+  "args": {
+    "today": "2026-12-22",
+    "effort": "cook",
+    "dishes": [["alt", "cook"], ["gern", "quick"], ["geht_so", "quick"], ["naja", "none"], ["neu", "none"]],
+    "meals": [
+      ["2026-09-01", "alt", null],
+      ["2026-12-02", "gern", 3],
+      ["2026-12-02", "geht_so", 2],
+      ["2026-12-02", "naja", 1]
+    ],
+    "plan": []
+  },
+  "expect": [
+    ["alt", "2026-09-01"],
+    ["gern", "2026-12-02"],
+    ["neu", null],
+    ["geht_so", "2026-12-02"],
+    ["naja", "2026-12-02"]
+  ]
+}

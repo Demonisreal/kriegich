@@ -1,0 +1,6 @@
+{
+  "fall": "300 bis 700 zählt als 600, das liegt drüber",
+  "call": "day_sum",
+  "args": {"meals": [[1800, 1800, false], [300, 700, false]], "goal": 2200},
+  "expect": {"min": 2400, "max": 2400, "unknown": 0, "over": 200}
+}

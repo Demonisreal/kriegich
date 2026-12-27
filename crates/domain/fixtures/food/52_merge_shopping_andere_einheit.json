@@ -1,0 +1,11 @@
+{
+  "fall": "Andere Einheit gibt eine zweite Zeile",
+  "call": "merge_shopping",
+  "args": {
+    "list": [["z1", "mehl", 250, "g", false]],
+    "needs": [["mehl", 2, "tbsp"], ["mehl", null, null]],
+    "dish_servings": 2,
+    "servings": 2
+  },
+  "expect": [[null, "mehl", 2, "tbsp"], [null, "mehl", null, null]]
+}

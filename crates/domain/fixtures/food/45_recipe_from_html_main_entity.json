@@ -1,0 +1,6 @@
+{
+  "fall": "Rezept nur mit Namen zählt nicht, das nächste ohne Namen schon",
+  "call": "recipe_from_html",
+  "args": {"page": "08_leeres_rezept_dann_main_entity.html"},
+  "expect": {"name": "", "servings": null, "ingredients": [], "steps": ["Backen."]}
+}

@@ -1,0 +1,6 @@
+{
+  "fall": "Der Tag mit einer Lücke zieht den Schnitt nicht herunter",
+  "call": "day_average",
+  "args": {"days": [[2000, 2000, 0], [460, 460, 1], [1800, 1800, 0]]},
+  "expect": [2, 1900, 1900]
+}

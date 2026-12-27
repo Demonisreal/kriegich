@@ -1,0 +1,49 @@
+{
+  "dishes": [
+    {"name": "Nudeln mit Soße", "steps": [
+      {"key": "22b68e6f2b77d7ec", "hands": 3, "wait": 10, "place": "plate", "needs": []},
+      {"key": "1fe1aac187d8be5f", "hands": 1, "wait": 5, "place": "plate", "needs": []},
+      {"key": "fa0a52cd6c0a41a4", "hands": 2, "wait": 0, "place": "none", "needs": [0, 1]},
+      {"key": "52037d7df08c5eba", "hands": 1, "wait": 0, "place": "none", "needs": [2]}
+    ]},
+    {"name": "Kartoffeln mit Quark", "steps": [
+      {"key": "5c9199031676d017", "hands": 4, "wait": 30, "place": "plate", "needs": []},
+      {"key": "0168c97201fe5259", "hands": 2, "wait": 0, "place": "none", "needs": []},
+      {"key": "86f762324b075db7", "hands": 3, "wait": 0, "place": "none", "needs": [1]},
+      {"key": "50058a19f6c1373f", "hands": 2, "wait": 0, "place": "none", "needs": [0, 2]}
+    ]},
+    {"name": "Linsensuppe", "steps": [
+      {"key": "5587b98117c5cdd8", "hands": 12, "wait": 0, "place": "none", "needs": []},
+      {"key": "04775059cfb5659d", "hands": 4, "wait": 0, "place": "plate", "needs": [0]},
+      {"key": "15b165823f88f3cd", "hands": 2, "wait": 6, "place": "plate", "needs": [1]},
+      {"key": "b4c3cff4ecb00739", "hands": 1, "wait": 15, "place": "plate", "needs": [2]},
+      {"key": "6f1647e390cb8ff9", "hands": 2, "wait": 25, "place": "plate", "needs": [3]},
+      {"key": "3550742cb7d5238c", "hands": 2, "wait": 0, "place": "none", "needs": [4]}
+    ]},
+    {"name": "Chili", "steps": [
+      {"key": "afaf49e9f419025b", "hands": 5, "wait": 0, "place": "none", "needs": []},
+      {"key": "5749d4cb83818b93", "hands": 8, "wait": 0, "place": "plate", "needs": [0]},
+      {"key": "b77f5d8b921a6b74", "hands": 3, "wait": 0, "place": "plate", "needs": [1]},
+      {"key": "ed71ca3b2b0fa28d", "hands": 4, "wait": 0, "place": "plate", "needs": [2]},
+      {"key": "1e58347fe9501df4", "hands": 1, "wait": 30, "place": "plate", "needs": [3]},
+      {"key": "2f7c50119cf6a58b", "hands": 3, "wait": 15, "place": "plate", "needs": [3]},
+      {"key": "1aa55400f656ad89", "hands": 2, "wait": 0, "place": "none", "needs": [4]}
+    ]},
+    {"name": "Gemüsepfanne mit Reis", "steps": [
+      {"key": "71fa3e44424dcadd", "hands": 3, "wait": 15, "place": "plate", "needs": []},
+      {"key": "bf291b2c94121ed5", "hands": 10, "wait": 0, "place": "none", "needs": []},
+      {"key": "d0f5b10593a46ea1", "hands": 2, "wait": 0, "place": "plate", "needs": [1]},
+      {"key": "e13d7959de5640ed", "hands": 5, "wait": 0, "place": "plate", "needs": [2]},
+      {"key": "ef5a80fcb1a87a2b", "hands": 8, "wait": 0, "place": "plate", "needs": [3]},
+      {"key": "144d078800bf9101", "hands": 1, "wait": 0, "place": "none", "needs": [0, 4]},
+      {"key": "7d229ebf4baad8f1", "hands": 0, "wait": 0, "place": "none", "needs": []}
+    ]},
+    {"name": "Ofengemüse", "steps": [
+      {"key": "1b9c6f253d434121", "hands": 2, "wait": 10, "place": "oven", "grad": 200, "needs": []},
+      {"key": "1c59be773762f4f1", "hands": 12, "wait": 0, "place": "none", "needs": []},
+      {"key": "0c0a97d404f76154", "hands": 3, "wait": 0, "place": "none", "needs": [1]},
+      {"key": "3d8bbc9581534165", "hands": 2, "wait": 45, "place": "oven", "grad": 200, "needs": [0, 2]},
+      {"key": "740d888e6d04c334", "hands": 0, "wait": 0, "place": "none", "needs": [3]}
+    ]}
+  ]
+}

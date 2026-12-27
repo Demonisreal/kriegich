@@ -1,0 +1,6 @@
+{
+  "fall": "Fehlt eine Menge, ist es ein Mindestwert",
+  "call": "meal_kcal",
+  "args": {"parts": [[1000, 200], [null, 100]], "servings": 4, "share": 1, "kind": "portion"},
+  "expect": {"min": 500, "max": 500, "at_least": true}
+}

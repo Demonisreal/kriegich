@@ -1,0 +1,11 @@
+{
+  "fall": "Was nicht schmeckte, bleibt draußen, solange es etwas anderes gibt",
+  "call": "food_row",
+  "args": {
+    "now": "2026-12-22T11:00:00+01:00",
+    "dishes": [["brot", "none"], ["toast", "none"]],
+    "meals": [["2026-12-20", "brot", 3], ["2026-12-10", "toast", 1], ["2026-12-11", "toast", 1]],
+    "quiet": true
+  },
+  "expect": {"idea": ["brot", "2026-12-20"]}
+}

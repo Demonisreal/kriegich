@@ -1,0 +1,13 @@
+{
+  "fall": "Zwei Portionen reichen nur zwei Tage",
+  "call": "share_out",
+  "args": {
+    "cooked": [[2, 2, 12]],
+    "days": 4,
+    "per_day": 1
+  },
+  "expect": {
+    "servings": [[0, 0, false], [1, 0, false]],
+    "splits": [[1, 1, 0, 0]]
+  }
+}

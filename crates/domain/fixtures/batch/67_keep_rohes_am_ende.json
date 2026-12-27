@@ -1,0 +1,9 @@
+{
+  "fall": "Quark und Schnittlauch kommen roh dazu",
+  "call": "keep",
+  "args": {
+    "name": "Kartoffeln mit Quark",
+    "ingredients": ["600 g Kartoffeln", "250 g Quark", "Schnittlauch"]
+  },
+  "expect": [["raw"], 1, null]
+}

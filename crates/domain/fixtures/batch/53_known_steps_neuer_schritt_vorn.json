@@ -1,0 +1,18 @@
+{
+  "fall": "Ein neuer Schritt vorn verschiebt die Nummern",
+  "call": "known_steps",
+  "args": {
+    "known": [
+      ["Zwiebeln schneiden.", [4, 0, null, []]],
+      ["Hackfleisch braten.", [9, 0, "plate", [0]]],
+      ["30 Minuten köcheln.", [2, 28, "plate", [1]]]
+    ],
+    "text": "Paprika waschen.\nZwiebeln schneiden.\nHackfleisch braten.\n30 Minuten köcheln."
+  },
+  "expect": [
+    [5, 0, null, [], true],
+    [4, 0, null, [0], false],
+    [9, 0, "plate", [1], false],
+    [2, 28, "plate", [2], false]
+  ]
+}

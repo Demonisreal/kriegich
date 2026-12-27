@@ -1,0 +1,6 @@
+{
+  "fall": "74 kg bei 200 cm, eigenes Ziel zwischen Ruheumsatz und Bedarf",
+  "call": "own_goal",
+  "args": {"wanted": 2000, "body": {"weight_kg": 74, "height_cm": 200, "age": 30, "formula": "m", "activity": 1.6}},
+  "expect": 2000
+}

@@ -1,0 +1,6 @@
+{
+  "fall": "Mehr als der ganze Topf",
+  "call": "meal_macros",
+  "args": {"parts": [[500, [18, 20, 0]], [250, [7, 0.6, 78]]], "servings": 4, "share": 1.5, "kind": "fraction"},
+  "expect": {"protein": "unknown", "fat": "unknown", "carbs": "unknown"}
+}

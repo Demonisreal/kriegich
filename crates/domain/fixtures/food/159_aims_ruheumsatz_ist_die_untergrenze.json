@@ -1,0 +1,6 @@
+{
+  "fall": "1.780 in Ruhe mal 1,1 sind 1.960, weniger als in Ruhe gibt es nicht",
+  "call": "aims",
+  "args": {"weight_kg": 80, "height_cm": 180, "age": 30, "formula": "m", "activity": 1.1},
+  "expect": [[1960, false], [1780, true], [2260, false]]
+}

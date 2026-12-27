@@ -1,0 +1,6 @@
+{
+  "fall": "Aktivität 0 ergibt keinen Bedarf von 0",
+  "call": "need",
+  "args": {"weight_kg": 80, "height_cm": 180, "age": 30, "formula": "m", "activity": 0},
+  "expect": {"rest": 1780, "daily": null, "floor": 1780, "goal": null}
+}

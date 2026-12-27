@@ -1,0 +1,6 @@
+{
+  "fall": "300 unter dem Bedarf war kein Abnehmen, das gibt es hier nicht",
+  "call": "aim_of",
+  "args": {"body": {"weight_kg": 59.9, "height_cm": 180, "age": 30, "formula": "m", "activity": 1.4}, "goals": [1920, 2520]},
+  "expect": ["keep", "gain"]
+}

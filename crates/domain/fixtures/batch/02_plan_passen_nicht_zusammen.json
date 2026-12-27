@@ -1,0 +1,24 @@
+{
+  "fall": "Alle 10 Minuten klingelt es, der andere Teig braucht 20 Minuten am Stück",
+  "call": "plan",
+  "args": {
+    "dishes": [
+      [[1, 10, "plate", []], [1, 10, "plate", [0]], [1, 10, "plate", [1]], [1, 0, null, [2]]],
+      [[20, 0, null, []]]
+    ]
+  },
+  "expect": {
+    "steps": [
+      [0, [0, 0], 1, 10],
+      [11, [0, 1], 1, 10],
+      [22, [0, 2], 1, 10, "off_at_bell"],
+      [33, [0, 3], 1, 0],
+      [34, "fill", 0, 5],
+      [39, [1, 0], 20, 0],
+      [59, "fill", 1, 5]
+    ],
+    "total": 64,
+    "hands": 34,
+    "apart": true
+  }
+}

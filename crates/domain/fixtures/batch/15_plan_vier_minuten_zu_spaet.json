@@ -1,0 +1,19 @@
+{
+  "fall": "Das Schneiden wartet, sonst stünde der Topf 4 Minuten",
+  "call": "plan",
+  "args": {
+    "dishes": [[[1, 10, "plate", []], [5, 0, null, [0]]], [[14, 0, null, []]]]
+  },
+  "expect": {
+    "steps": [
+      [0, [0, 0], 1, 10, "off_at_bell"],
+      [11, [0, 1], 5, 0],
+      [16, "fill", 0, 5],
+      [21, [1, 0], 14, 0],
+      [35, "fill", 1, 5]
+    ],
+    "total": 40,
+    "hands": 30,
+    "apart": true
+  }
+}

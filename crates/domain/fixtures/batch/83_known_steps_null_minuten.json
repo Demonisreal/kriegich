@@ -1,0 +1,19 @@
+{
+  "fall": "Gespeichert mit 0 Minuten: nur Hinweise und Überschriften dürfen das",
+  "call": "known_steps",
+  "args": {
+    "known": [
+      ["Für das Hähnchen:", [0, 0, null, []]],
+      ["Hähnchen braten.", [0, 0, null, [0]]],
+      ["Nudeln dazugeben.", [0, 0, null, [1]]],
+      ["Fertig, wenn der Käse braun ist.", [0, 0, null, [2]]]
+    ],
+    "text": "Für das Hähnchen:\nHähnchen braten.\nNudeln dazugeben.\nFertig, wenn der Käse braun ist."
+  },
+  "expect": [
+    [0, 0, null, [], false],
+    [0, 0, null, [0], false, "missing"],
+    [0, 0, null, [1], false, "missing"],
+    [0, 0, null, [2], false]
+  ]
+}

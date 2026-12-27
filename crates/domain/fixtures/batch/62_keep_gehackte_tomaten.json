@@ -1,0 +1,9 @@
+{
+  "fall": "Gehackte Tomaten sind kein Hack, Preiselbeeren kein Reis",
+  "call": "keep",
+  "args": {
+    "name": "Eintopf",
+    "ingredients": ["1 Dose gehackte Tomaten", "Preiselbeeren"]
+  },
+  "expect": [["cooked"], 2, 12]
+}

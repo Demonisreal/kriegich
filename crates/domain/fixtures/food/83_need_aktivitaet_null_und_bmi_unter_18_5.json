@@ -1,0 +1,6 @@
+{
+  "fall": "Untergrenze mit 1,4: 1.570 mal 1,4 = 2.198",
+  "call": "need",
+  "args": {"weight_kg": 59, "height_cm": 180, "age": 30, "formula": "m", "activity": 0},
+  "expect": {"rest": 1570, "daily": null, "floor": 2200, "goal": null}
+}

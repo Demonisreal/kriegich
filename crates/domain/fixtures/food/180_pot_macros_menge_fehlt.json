@@ -1,0 +1,6 @@
+{
+  "fall": "Ohne Menge fehlt die Zutat bei allen drei Werten",
+  "call": "pot_macros",
+  "args": {"parts": [[null, [18, 20, 0]], [250, [7, 0.6, 78]]]},
+  "expect": {"protein": [17.5, [0]], "fat": [1.5, [0]], "carbs": [195, [0]]}
+}

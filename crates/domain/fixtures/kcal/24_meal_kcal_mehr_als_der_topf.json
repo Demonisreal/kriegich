@@ -1,0 +1,6 @@
+{
+  "fall": "Mehr als der ganze Topf geht nicht",
+  "call": "meal_kcal",
+  "args": {"parts": [[1000, 200]], "servings": 4, "weight_g": 1500, "share": 1.5, "kind": "fraction"},
+  "expect": "unknown"
+}

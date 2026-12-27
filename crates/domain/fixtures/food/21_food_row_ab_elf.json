@@ -1,0 +1,10 @@
+{
+  "fall": "11:00 kommt der erste Vorschlag",
+  "call": "food_row",
+  "args": {
+    "now": "2026-12-22T11:00:00+01:00",
+    "dishes": [["brot", "none"], ["chili", "cook"]],
+    "meals": [["2026-12-02", "chili", 3]]
+  },
+  "expect": {"idea": ["brot", null]}
+}

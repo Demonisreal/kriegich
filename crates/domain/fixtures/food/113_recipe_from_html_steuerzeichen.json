@@ -1,0 +1,11 @@
+{
+  "fall": "Steuerzeichen und Zeichen, die die Leserichtung drehen, fallen heraus",
+  "call": "recipe_from_html",
+  "args": {"page": "09_steuerzeichen.html"},
+  "expect": {
+    "name": "Reispfanne mit Ei",
+    "servings": 2,
+    "ingredients": ["200 g Reis", "2 Eier"],
+    "steps": ["Reis kochen. Eier dazu.", "Mit Sojasoße[31m essen."]
+  }
+}

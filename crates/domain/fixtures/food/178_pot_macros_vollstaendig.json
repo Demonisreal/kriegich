@@ -1,0 +1,6 @@
+{
+  "fall": "Alle Werte bekannt",
+  "call": "pot_macros",
+  "args": {"parts": [[500, [18, 20, 0]], [250, [7, 0.6, 78]]]},
+  "expect": {"protein": [107.5, []], "fat": [101.5, []], "carbs": [195, []]}
+}

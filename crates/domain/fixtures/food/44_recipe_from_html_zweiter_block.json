@@ -1,0 +1,6 @@
+{
+  "fall": "Erster Block kaputt, zweiter in CDATA mit Umbruch im Text",
+  "call": "recipe_from_html",
+  "args": {"page": "07_erst_kaputt_dann_lesbar.html"},
+  "expect": {"name": "Brot mit Hummus", "servings": 1, "ingredients": ["2 Scheiben Brot", "50 g Hummus"], "steps": []}
+}

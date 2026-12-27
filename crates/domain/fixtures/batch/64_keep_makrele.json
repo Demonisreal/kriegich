@@ -1,0 +1,9 @@
+{
+  "fall": "Makrele ist Fisch",
+  "call": "keep",
+  "args": {
+    "name": "Pfanne",
+    "ingredients": ["2 Makrelen", "Kartoffeln"]
+  },
+  "expect": [["fish"], 1, 4]
+}

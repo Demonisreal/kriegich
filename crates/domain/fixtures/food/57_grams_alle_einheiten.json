@@ -1,0 +1,19 @@
+{
+  "fall": "Gramm je Einheit",
+  "call": "grams",
+  "args": {
+    "amounts": [
+      [250, "g", null],
+      [200, "ml", null],
+      [2, "tbsp", null],
+      [3, "tsp", null],
+      [2, "piece", 60],
+      [2, "piece", null],
+      [1, "pinch", 5],
+      [1, "pack", null],
+      [null, "g", null],
+      [3, null, null]
+    ]
+  },
+  "expect": [250, 200, 30, 15, 120, null, null, null, null, null]
+}

@@ -1,0 +1,11 @@
+{
+  "fall": "Salz steht schon da",
+  "call": "merge_shopping",
+  "args": {
+    "list": [["z1", "salz", null, null, false]],
+    "needs": [["salz", null, null]],
+    "dish_servings": 2,
+    "servings": 2
+  },
+  "expect": []
+}

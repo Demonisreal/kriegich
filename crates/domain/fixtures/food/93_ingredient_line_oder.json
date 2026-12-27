@@ -1,0 +1,6 @@
+{
+  "fall": "Zwei Angebote sind keine Zutat",
+  "call": "ingredient_line",
+  "args": {"lines": ["200 g oder 1 Dose Bohnen", "1 EL Oder 1 TL Öl"]},
+  "expect": [[null, null, "200 g oder 1 Dose Bohnen"], [null, null, "1 EL Oder 1 TL Öl"]]
+}

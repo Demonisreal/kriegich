@@ -1,0 +1,6 @@
+{
+  "fall": "Fehlt nur das Fett, bleiben die anderen beiden vollständig",
+  "call": "pot_macros",
+  "args": {"parts": [[500, [18, 20, 0]], [250, [7, null, 78]]]},
+  "expect": {"protein": [107.5, []], "fat": [100, [1]], "carbs": [195, []]}
+}

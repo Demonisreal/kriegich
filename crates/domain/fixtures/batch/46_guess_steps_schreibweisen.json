@@ -1,0 +1,15 @@
+{
+  "fall": "Überschrift, Stunden, 10-12 Min. und 180°C",
+  "call": "guess_steps",
+  "args": {
+    "text": "Für den Teig:\nMehl und Milch rühren\n1,5 Stunden im Kühlschrank ruhen lassen\n200 g Reis 10-12 Min. kochen\nNach 10 Minuten wenden\nEine halbe Stunde bei 180°C backen"
+  },
+  "expect": [
+    [0, 0, null, [], true],
+    [5, 0, null, [0], true],
+    [1, 90, null, [1], true],
+    [1, 12, "plate", [2], true, "rice"],
+    [5, 0, null, [3], true],
+    [1, 30, 180, [4], true]
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "fall": "1.700 bis 1.900 zählt als 1.850, das liegt über der Untergrenze 1.780",
+  "call": "day",
+  "args": {"meals": [[1700, 1900]], "wanted": 1000, "body": {"weight_kg": 80, "height_cm": 180, "age": 30, "formula": "m", "activity": 1.6}},
+  "expect": {"min": 1850, "max": 1850, "unknown": 0, "over": 70}
+}

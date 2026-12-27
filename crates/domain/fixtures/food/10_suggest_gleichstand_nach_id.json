@@ -1,0 +1,12 @@
+{
+  "fall": "Bei Gleichstand entscheidet die ID",
+  "call": "suggest",
+  "args": {
+    "today": "2026-12-22",
+    "effort": "cook",
+    "dishes": [["c", "none"], ["a", "none"], ["b", "none"]],
+    "meals": [["2026-11-22", "b", null]],
+    "plan": []
+  },
+  "expect": [["a", null], ["b", "2026-11-22"], ["c", null]]
+}

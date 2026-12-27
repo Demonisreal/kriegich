@@ -1,0 +1,12 @@
+{
+  "fall": "Höchstens 5 Minuten",
+  "call": "suggest",
+  "args": {
+    "today": "2026-12-22",
+    "effort": "quick",
+    "dishes": [["a", "cook"], ["b", "quick"], ["c", "none"]],
+    "meals": [],
+    "plan": []
+  },
+  "expect": [["b", null], ["c", null]]
+}

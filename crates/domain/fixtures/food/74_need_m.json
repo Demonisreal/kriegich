@@ -1,0 +1,6 @@
+{
+  "fall": "800 + 1.125 - 150 + 5 = 1.780, mal 1,6 = 2.848",
+  "call": "need",
+  "args": {"weight_kg": 80, "height_cm": 180, "age": 30, "formula": "m", "activity": 1.6},
+  "expect": {"rest": 1780, "daily": 2850, "floor": 1780, "goal": 2850}
+}

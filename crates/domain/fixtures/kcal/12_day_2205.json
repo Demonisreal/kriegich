@@ -1,0 +1,6 @@
+{
+  "fall": "2.205 bei Ziel 2.200 ist 10 drüber",
+  "call": "day",
+  "args": {"meals": [[2205, 2205]], "wanted": 2200, "body": {"weight_kg": 80, "height_cm": 180, "age": 30, "formula": "m", "activity": 1.6}},
+  "expect": {"min": 2210, "max": 2210, "unknown": 0, "over": 10}
+}

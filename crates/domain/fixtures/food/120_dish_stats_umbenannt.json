@@ -1,0 +1,21 @@
+{
+  "fall": "Ein umbenanntes Gericht steht einmal da, unter dem Namen von heute",
+  "call": "dish_stats",
+  "args": {
+    "from": "2026-11-22",
+    "today": "2026-12-22",
+    "dishes": [
+      ["chili", "Chili sin Carne", false]
+    ],
+    "meals": [
+      ["2026-12-01", "Chili", "chili", null],
+      ["2026-12-05", "Chili sin Carne", "chili", null]
+    ]
+  },
+  "expect": {
+    "often": [
+      ["Chili sin Carne", "chili", 2, "2026-12-05", 0, null, 1.0]
+    ],
+    "favorites": []
+  }
+}

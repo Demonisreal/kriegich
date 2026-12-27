@@ -1,0 +1,19 @@
+{
+  "fall": "Das ganze Wort geht vor einem, das nur so anfängt",
+  "call": "food_search",
+  "args": {
+    "table": [
+      ["A1", "Vollkornmehl", 330],
+      ["A2", "Mehl Weizen Type 405", 343],
+      ["A3", "Mehlbanane roh", 120],
+      ["A4", "Roggen Mehl", 320],
+      ["A5", "Mehl", 340],
+      ["A6", "Weizenmehl", 341],
+      ["A7", "Öl", 884],
+      ["A8", "Hackfleisch gemischt (Rind/Schwein) roh", 230]
+    ],
+    "everyday": [["Nudelsalat", "A8"], ["Nudel", "A5"]],
+    "text": "nudel"
+  },
+  "expect": [["A5", "Mehl", 340], ["A8", "Hackfleisch gemischt (Rind/Schwein) roh", 230]]
+}

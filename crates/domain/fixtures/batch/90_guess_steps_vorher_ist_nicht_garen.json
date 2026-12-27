@@ -1,0 +1,17 @@
+{
+  "fall": "Die Zeit fürs Vorheizen, Anbraten oder Kneten gilt nicht fürs Garen",
+  "call": "guess_steps",
+  "args": {
+    "text": "Gulasch 10 Minuten anbraten, Soße dazu und in den Ofen geben.\nOfen 10 Minuten vorheizen, Auflauf hineinstellen und goldbraun backen.\nReis 2 Minuten anschwitzen, Wasser dazu und ausquellen lassen.\nTeig 10 Minuten kneten, in den Ofen schieben.\nÖl 3 Minuten heiß werden lassen, Schnitzel darin goldbraun braten.\nFleisch 10 Minuten anbraten, Wasser dazu, Deckel drauf, bis es zart ist.\nOfen vorheizen, 30 Minuten backen.\nFleisch 5 Minuten anbraten, 200 ml Wasser dazu, 40 Minuten schmoren."
+  },
+  "expect": [
+    [1, 10, 200, [], true, "missing"],
+    [1, 10, 200, [0], true, "missing"],
+    [1, 2, null, [1], true, "rice", "missing"],
+    [1, 10, 200, [2], true, "missing"],
+    [3, 0, "plate", [3], true, "missing"],
+    [10, 0, "plate", [4], true, "missing"],
+    [1, 30, 200, [5], true],
+    [5, 40, "plate", [6], true]
+  ]
+}

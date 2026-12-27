@@ -1,0 +1,13 @@
+{
+  "fall": "Das Anbraten wartet, bis das Fleisch durchgezogen ist",
+  "call": "plan",
+  "args": {
+    "dishes": [[[2, 20, null, []], [4, 0, "plate", []], [3, 0, "plate", [0, 1]]]]
+  },
+  "expect": {
+    "steps": [[0, [0, 0], 2, 20], [22, [0, 1], 4, 0], [26, [0, 2], 3, 0, "off"], [29, "fill", 0, 10]],
+    "total": 39,
+    "hands": 19,
+    "apart": false
+  }
+}

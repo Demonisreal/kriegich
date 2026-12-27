@@ -1,0 +1,9 @@
+{
+  "fall": "Reis verkürzt auf einen Tag",
+  "call": "keep",
+  "args": {
+    "name": "Chili",
+    "ingredients": ["250 g Hackfleisch", "2 Zwiebeln", "150 g Reis"]
+  },
+  "expect": [["fat", "rice"], 1, 4]
+}

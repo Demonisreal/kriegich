@@ -1,0 +1,8 @@
+{
+  "fall": "Leerraum und Großschreibung ändern nichts, ein Punkt schon",
+  "call": "steps_key",
+  "args": {
+    "steps": ["Zwiebeln klein schneiden.", "  zwiebeln  KLEIN\nschneiden. ", "Zwiebeln klein schneiden"]
+  },
+  "expect": ["afaf49e9f419025b", "afaf49e9f419025b", "c479940c4ed51897"]
+}

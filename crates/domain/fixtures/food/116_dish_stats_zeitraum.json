@@ -1,0 +1,25 @@
+{
+  "fall": "Erster Tag und heute zählen, der Tag davor und morgen nicht",
+  "call": "dish_stats",
+  "args": {
+    "from": "2026-11-22",
+    "today": "2026-12-22",
+    "dishes": [
+      ["brot", "Brot", false],
+      ["chili", "Chili", false]
+    ],
+    "meals": [
+      ["2026-11-21", "Chili", "chili", 3],
+      ["2026-11-21", "Brot", "brot", 1],
+      ["2026-11-22", "Brot", "brot", 3],
+      ["2026-12-22", "Brot", "brot", 3],
+      ["2026-12-23", "Brot", "brot", 1]
+    ]
+  },
+  "expect": {
+    "often": [
+      ["Brot", "brot", 2, "2026-12-22", 2, 3, 1.0]
+    ],
+    "favorites": ["Brot"]
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "fall": "12,2 + 21,3 sind 34, auch wenn f32 knapp unter 33,5 liegt; gerundet wird erst die Summe",
+  "call": "day_macros",
+  "args": {
+    "meals": [
+      {"protein": [12.2, 12.2, false], "fat": [0.4, 0.4, false], "carbs": [1.2, 1.2, false]},
+      {"protein": [21.3, 21.3, false], "fat": [0.4, 0.4, false], "carbs": [1.2, 1.2, false]}
+    ]
+  },
+  "expect": {"protein": [34, 34, 0], "fat": [1, 1, 0], "carbs": [2, 2, 0]}
+}

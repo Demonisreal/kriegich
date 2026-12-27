@@ -1,0 +1,9 @@
+{
+  "fall": "Salat kommt nicht ins Gefrierfach",
+  "call": "keep",
+  "args": {
+    "name": "Nudelsalat",
+    "ingredients": ["500 g Hackfleisch", "3 Paprika"]
+  },
+  "expect": [["fat", "raw"], 1, null]
+}

@@ -1,0 +1,6 @@
+{
+  "fall": "Mit oder ohne Kalorien bleibt Fehlendes unbekannt",
+  "call": "known_macros",
+  "args": {"kcal100": null, "per100": [null, 2, null]},
+  "expect": {"protein": null, "fat": 2, "carbs": null}
+}

@@ -1,0 +1,6 @@
+{
+  "fall": "Nur das Fett ist ein Mindestwert",
+  "call": "meal_macros",
+  "args": {"parts": [[500, [18, 20, 0]], [250, [7, null, 78]]], "servings": 4, "share": 1, "kind": "portion"},
+  "expect": {"protein": [26.875, 26.875, false], "fat": [25, 25, true], "carbs": [48.75, 48.75, false]}
+}

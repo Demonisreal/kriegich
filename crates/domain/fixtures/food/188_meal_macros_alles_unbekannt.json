@@ -1,0 +1,6 @@
+{
+  "fall": "Kennt der Topf keinen Wert, ist die Mahlzeit unbekannt, nicht 0",
+  "call": "meal_macros",
+  "args": {"parts": [[500, [null, null, null]], [null, [18, 20, 0]]], "servings": 4, "share": 1, "kind": "portion"},
+  "expect": {"protein": "unknown", "fat": "unknown", "carbs": "unknown"}
+}

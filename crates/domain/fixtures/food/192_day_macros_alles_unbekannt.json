@@ -1,0 +1,6 @@
+{
+  "fall": "Zwei Mahlzeiten ohne einen Wert",
+  "call": "day_macros",
+  "args": {"meals": [{"protein": null, "fat": null, "carbs": null}, {"protein": null, "fat": null, "carbs": null}]},
+  "expect": {"protein": [0, 0, 2], "fat": [0, 0, 2], "carbs": [0, 0, 2]}
+}

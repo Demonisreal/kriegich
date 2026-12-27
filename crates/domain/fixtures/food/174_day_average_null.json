@@ -1,0 +1,6 @@
+{
+  "fall": "Nur Wasser eingetragen: der Tag zählt nicht als 0 mit",
+  "call": "day_average",
+  "args": {"days": [[0, 0, 0], [1800, 1800, 0], [2000, 2000, 0]]},
+  "expect": [2, 1900, 1900]
+}

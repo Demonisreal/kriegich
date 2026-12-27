@@ -1,0 +1,17 @@
+{
+  "fall": "HowToSection, der Abschnitt wird eine Zeile",
+  "call": "recipe_from_html",
+  "args": {"page": "03_how_to_section.html"},
+  "expect": {
+    "name": "Kartoffeln mit Quark",
+    "servings": 2,
+    "ingredients": ["500 g Kartoffeln", "250 g Quark", "Schnittlauch"],
+    "steps": [
+      "Kartoffeln:",
+      "Kartoffeln 20 Minuten kochen.",
+      "Quark:",
+      "Schnittlauch schneiden.",
+      "Unter den Quark rühren."
+    ]
+  }
+}

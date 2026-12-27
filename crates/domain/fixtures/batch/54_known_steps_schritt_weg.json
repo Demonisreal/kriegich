@@ -1,0 +1,13 @@
+{
+  "fall": "Der Schritt davor ist weg, es gilt der vorige",
+  "call": "known_steps",
+  "args": {
+    "known": [
+      ["Zwiebeln schneiden.", [4, 0, null, []]],
+      ["Hackfleisch braten.", [9, 0, "plate", [0]]],
+      ["30 Minuten köcheln.", [2, 28, "plate", [1]]]
+    ],
+    "text": "Zwiebeln schneiden.\n30 Minuten köcheln."
+  },
+  "expect": [[4, 0, null, [], false], [2, 28, "plate", [0], false]]
+}

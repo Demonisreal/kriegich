@@ -1,0 +1,6 @@
+{
+  "fall": "Auch 5 kg weniger nicht",
+  "call": "aim_of",
+  "args": {"body": {"weight_kg": 75, "height_cm": 180, "age": 30, "formula": "m", "activity": 1.4}, "goals": [2500, 2200, 2800]},
+  "expect": ["keep", "lose", "gain"]
+}

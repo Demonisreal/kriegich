@@ -1,0 +1,9 @@
+{
+  "fall": "Suppe ohne Fett",
+  "call": "keep",
+  "args": {
+    "name": "Linsensuppe",
+    "ingredients": ["150 g Linsen", "2 Möhren", "Gemüsebrühe"]
+  },
+  "expect": [["cooked"], 2, 12]
+}

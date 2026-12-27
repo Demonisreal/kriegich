@@ -1,0 +1,12 @@
+{
+  "fall": "Heute bis in 7 Tagen geplant fällt heraus, in 8 Tagen und gestern nicht",
+  "call": "suggest",
+  "args": {
+    "today": "2026-12-22",
+    "effort": "cook",
+    "dishes": [["a", "none"], ["b", "none"], ["c", "none"], ["d", "none"]],
+    "meals": [],
+    "plan": [["2026-12-22", "a"], ["2026-12-29", "b"], ["2026-12-30", "c"], ["2026-12-21", "d"]]
+  },
+  "expect": [["c", null], ["d", null]]
+}

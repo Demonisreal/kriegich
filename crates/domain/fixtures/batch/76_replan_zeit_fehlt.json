@@ -1,0 +1,24 @@
+{
+  "fall": "Auch unterwegs kein Plan, solange eine Zeit fehlt, selbst wenn der Schritt schon getippt ist",
+  "call": "replan",
+  "args": {
+    "dishes": [
+      [
+        [5, 0, null, []],
+        [8, 0, "plate", [0]],
+        [3, 0, "plate", [1]],
+        [4, 0, "plate", [2]],
+        [1, 30, "plate", [3]],
+        [3, 15, "plate", [3], 0, true],
+        [2, 0, null, [4, 5]]
+      ],
+      [[5, 0, null, []], [5, 0, "plate", [0], 0, "missing"], [3, 0, null, [1], 0, "missing"]]
+    ],
+    "done": [[1, 0, 0], [1, 1, 0]],
+    "filled": [],
+    "stretch": 0
+  },
+  "expect": {
+    "no_time": [[1, 1], [1, 2]]
+  }
+}

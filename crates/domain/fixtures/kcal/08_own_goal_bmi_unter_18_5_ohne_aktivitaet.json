@@ -1,0 +1,6 @@
+{
+  "fall": "59 kg bei 180 cm, Bedarf mit 1,4 gerechnet",
+  "call": "own_goal",
+  "args": {"wanted": 1800, "body": {"weight_kg": 59, "height_cm": 180, "age": 30, "formula": "m", "activity": null}},
+  "expect": 2200
+}

@@ -1,0 +1,25 @@
+{
+  "fall": "Mittags und abends vom selben Topf ist einmal, jede Bewertung zählt",
+  "call": "dish_stats",
+  "args": {
+    "from": "2026-11-22",
+    "today": "2026-12-22",
+    "dishes": [
+      ["chili", "Chili", false],
+      ["brot", "Brot", false]
+    ],
+    "meals": [
+      ["2026-12-20", "Chili", "chili", 3],
+      ["2026-12-20", "Chili", "chili", 3],
+      ["2026-12-21", "Chili", "chili", null],
+      ["2026-12-19", "Brot", "brot", null]
+    ]
+  },
+  "expect": {
+    "often": [
+      ["Chili", "chili", 2, "2026-12-21", 2, 3, 1.0],
+      ["Brot", "brot", 1, "2026-12-19", 0, null, 0.5]
+    ],
+    "favorites": ["Chili"]
+  }
+}

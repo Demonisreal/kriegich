@@ -1,0 +1,12 @@
+{
+  "fall": "100 Tage zählen wie 60: 45 Tage mal 3 gehen vor",
+  "call": "suggest",
+  "args": {
+    "today": "2026-12-22",
+    "effort": "cook",
+    "dishes": [["alt", "cook"], ["gern", "cook"]],
+    "meals": [["2026-09-13", "alt", null], ["2026-11-07", "gern", 3]],
+    "plan": []
+  },
+  "expect": [["gern", "2026-11-07"], ["alt", "2026-09-13"]]
+}

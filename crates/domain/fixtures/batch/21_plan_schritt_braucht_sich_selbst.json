@@ -1,0 +1,13 @@
+{
+  "fall": "Ein Schritt nennt sich selbst",
+  "call": "plan",
+  "args": {
+    "dishes": [[[5, 0, null, [0]]]]
+  },
+  "expect": {
+    "steps": [[0, [0, 0], 5, 0], [5, "fill", 0, 10]],
+    "total": 15,
+    "hands": 15,
+    "apart": false
+  }
+}

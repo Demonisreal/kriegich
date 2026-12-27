@@ -1,0 +1,18 @@
+{
+  "fall": "105 Minuten still, auch ohne die 45 fürs Schneiden eine Stunde",
+  "call": "replan",
+  "args": {
+    "dishes": [[[1, 0, null, []], [45, 0, null, [0]]]],
+    "done": [[0, 0, 0]],
+    "filled": [],
+    "stretch": 0,
+    "quiet": 105
+  },
+  "expect": {
+    "steps": [[0, [0, 1], 45, 0], [45, "fill", 0, 10]],
+    "total": 55,
+    "hands": 55,
+    "apart": false,
+    "long_break": true
+  }
+}

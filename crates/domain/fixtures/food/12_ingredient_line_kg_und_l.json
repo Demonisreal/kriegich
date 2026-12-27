@@ -1,0 +1,13 @@
+{
+  "fall": "kg wird zu g, l zu ml",
+  "call": "ingredient_line",
+  "args": {"lines": ["1 kg Kartoffeln", "1,5 kg Mehl", "½ l Milch", "0,25 Liter Sahne", "10 cl Rum", "2 dl Milch"]},
+  "expect": [
+    [1000, "g", "Kartoffeln"],
+    [1500, "g", "Mehl"],
+    [500, "ml", "Milch"],
+    [250, "ml", "Sahne"],
+    [100, "ml", "Rum"],
+    [200, "ml", "Milch"]
+  ]
+}

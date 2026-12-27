@@ -1,0 +1,11 @@
+{
+  "fall": "HowToStep, Portionen als Zahl",
+  "call": "recipe_from_html",
+  "args": {"page": "02_how_to_step.html"},
+  "expect": {
+    "name": "Linsensuppe",
+    "servings": 3,
+    "ingredients": ["200 g rote Linsen", "1 Zwiebel", "1 l Brühe"],
+    "steps": ["Zwiebel würfeln und anbraten.", "Linsen und Brühe dazu, 15 Minuten kochen.", "Abschmecken."]
+  }
+}

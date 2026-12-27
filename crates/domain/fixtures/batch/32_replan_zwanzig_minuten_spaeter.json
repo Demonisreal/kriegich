@@ -1,0 +1,43 @@
+{
+  "fall": "Die Dosen haben 20 Minuten länger gedauert",
+  "call": "replan",
+  "args": {
+    "dishes": [
+      [
+        [5, 0, null, []],
+        [8, 0, "plate", [0]],
+        [3, 0, "plate", [1]],
+        [4, 0, "plate", [2]],
+        [1, 30, "plate", [3]],
+        [3, 15, "plate", [3], 0, true],
+        [2, 0, null, [4, 5]]
+      ],
+      [
+        [12, 0, null, []],
+        [4, 0, "plate", [0]],
+        [2, 6, "plate", [1]],
+        [1, 15, "plate", [2]],
+        [2, 25, "plate", [3]],
+        [2, 0, null, [4]]
+      ]
+    ],
+    "done": [[1, 0, 0], [1, 1, 0], [1, 2, 0], [1, 3, 0], [0, 0, 0], [0, 1, 0], [0, 2, 0], [0, 3, 0]],
+    "filled": [],
+    "stretch": 35
+  },
+  "expect": {
+    "steps": [
+      [0, [1, 4], 2, 25, "off_at_bell"],
+      [2, [0, 4], 1, 30, "off_at_bell"],
+      [3, "break", 5],
+      [8, [0, 5], 3, 15, "off_at_bell"],
+      [27, [1, 5], 2, 0],
+      [29, "fill", 1, 5],
+      [34, [0, 6], 2, 0],
+      [36, "fill", 0, 5]
+    ],
+    "total": 41,
+    "hands": 20,
+    "apart": false
+  }
+}

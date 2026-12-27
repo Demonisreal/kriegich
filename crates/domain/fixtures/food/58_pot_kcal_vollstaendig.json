@@ -1,0 +1,6 @@
+{
+  "fall": "Alles bekannt",
+  "call": "pot_kcal",
+  "args": {"parts": [[500, 230], [250, 20]]},
+  "expect": {"kcal": 1200, "missing": []}
+}

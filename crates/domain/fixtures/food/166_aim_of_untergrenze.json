@@ -1,0 +1,6 @@
+{
+  "fall": "Am Anschlag: 1.500 kommt hier nur vom Abnehmen",
+  "call": "aim_of",
+  "args": {"body": {"weight_kg": 55, "height_cm": 165, "age": 30, "formula": "f", "activity": 1.4}, "goals": [1500, 1780]},
+  "expect": ["lose", "keep"]
+}

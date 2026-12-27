@@ -1,0 +1,6 @@
+{
+  "fall": "Spannen bleiben eine Spanne, auf Zehner gerundet",
+  "call": "day_average",
+  "args": {"days": [[1200, 1500, 0], [2000, 2000, 0], [1810, 1810, 0]]},
+  "expect": [3, 1670, 1770]
+}

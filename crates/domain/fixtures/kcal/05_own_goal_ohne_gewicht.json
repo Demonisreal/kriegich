@@ -1,0 +1,6 @@
+{
+  "fall": "Ohne Gewicht gilt 1.500",
+  "call": "own_goal",
+  "args": {"wanted": 800, "body": {"weight_kg": null, "height_cm": 180, "age": 30, "formula": "m", "activity": 1.6}},
+  "expect": 1500
+}

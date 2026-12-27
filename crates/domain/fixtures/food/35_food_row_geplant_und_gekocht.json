@@ -1,0 +1,12 @@
+{
+  "fall": "Nach dem Kochen ist der Plan erledigt",
+  "call": "food_row",
+  "args": {
+    "now": "2026-12-22T11:00:00+01:00",
+    "dishes": [["brot", "none"], ["chili", "cook"]],
+    "meals": [["2026-12-02", "chili", 3]],
+    "plan": [["2026-12-22", "chili"]],
+    "pots": [["2026-12-22", "chili"]]
+  },
+  "expect": {"idea": ["brot", null]}
+}

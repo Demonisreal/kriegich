@@ -1,0 +1,6 @@
+{
+  "fall": "59,9 kg bei 180 cm: 18,49",
+  "call": "need",
+  "args": {"weight_kg": 59.9, "height_cm": 180, "age": 30, "formula": "m", "activity": 1.6},
+  "expect": {"rest": 1580, "daily": 2530, "floor": 2530, "goal": 2530}
+}

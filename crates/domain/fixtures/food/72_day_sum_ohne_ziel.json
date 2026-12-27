@@ -1,0 +1,6 @@
+{
+  "fall": "Ohne Ziel gibt es kein Drüber",
+  "call": "day_sum",
+  "args": {"meals": [[5000, 5000, false]], "goal": null},
+  "expect": {"min": 5000, "max": 5000, "unknown": 0, "over": null}
+}

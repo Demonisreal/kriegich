@@ -1,0 +1,6 @@
+{
+  "fall": "74 kg bei 200 cm: 18,5",
+  "call": "need",
+  "args": {"weight_kg": 74, "height_cm": 200, "age": 30, "formula": "m", "activity": 1.6},
+  "expect": {"rest": 1850, "daily": 2960, "floor": 1850, "goal": 2960}
+}

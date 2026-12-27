@@ -1,0 +1,18 @@
+{
+  "fall": "Nach dem Hackfleisch jetzt aus, beim Topf erst wenn es klingelt",
+  "call": "plan",
+  "args": {
+    "dishes": [[[8, 0, "plate", []], [2, 12, "plate", []], [1, 0, null, [0, 1]]]]
+  },
+  "expect": {
+    "steps": [
+      [0, [0, 1], 2, 12, "off_at_bell"],
+      [2, [0, 0], 8, 0, "off"],
+      [14, [0, 2], 1, 0],
+      [15, "fill", 0, 10]
+    ],
+    "total": 25,
+    "hands": 21,
+    "apart": false
+  }
+}

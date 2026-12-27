@@ -1,0 +1,17 @@
+{
+  "fall": "Aus „2 Dosen“ werden „3 Dosen“: dieselbe Zutat, auch wenn sie noch „Dosen Tomaten“ heißt",
+  "call": "match_ingredients",
+  "args": {
+    "old": [
+      ["1", "2 Dosen Tomaten", 2, "piece", "Dosen Tomaten", "g-dosen", 800],
+      ["2", "2 Gläser Rotkohl", 2, "piece", "Gläser Rotkohl", "g-kohl", 700],
+      ["3", "3 Tomaten", 3, "piece", "Tomaten", "g-frisch", 240]
+    ],
+    "text": "3 Dosen Tomaten\n4 Tomaten\n2  Gläser Rotkohl"
+  },
+  "expect": [
+    ["1", "3 Dosen Tomaten", 3, "pack", "Tomaten aus der Dose", "g-dosen", null],
+    ["3", "4 Tomaten", 4, "piece", "Tomaten", "g-frisch", null],
+    ["2", "2  Gläser Rotkohl", 2, "pack", "Rotkohl", "g-kohl", 700]
+  ]
+}

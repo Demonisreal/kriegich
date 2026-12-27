@@ -1,0 +1,15 @@
+{
+  "fall": "Nachschlagen über den Schlüssel, nur ganz",
+  "call": "food_macros",
+  "args": {
+    "table": [
+      ["A1", "Hackfleisch gemischt roh", 230, "18", "16.5", "0"],
+      ["A2", "Reis poliert, roh", 349, "7.4", "0.62", "77.7"],
+      ["A3", "Reisöl", 900, "TR", "100", "0"],
+      ["A4", "Reiswaffel", 0, "0", "-", "0"],
+      ["A5", "Reisbrei", 120]
+    ],
+    "keys": ["A1", "A9", "A", "a1", ""]
+  },
+  "expect": [["A1", 230, [18, 16.5, 0]], null, null, null, null]
+}

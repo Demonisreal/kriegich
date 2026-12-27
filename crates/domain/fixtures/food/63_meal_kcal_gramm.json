@@ -1,0 +1,6 @@
+{
+  "fall": "300 g von 1.500 g fertigem Essen",
+  "call": "meal_kcal",
+  "args": {"parts": [[1000, 200]], "servings": 4, "share": 300, "kind": "grams", "weight_g": 1500},
+  "expect": {"min": 400, "max": 400, "at_least": false}
+}

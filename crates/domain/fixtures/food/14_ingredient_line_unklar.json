@@ -1,0 +1,50 @@
+{
+  "fall": "Was nicht sicher ist, bleibt ganz als Name stehen",
+  "call": "ingredient_line",
+  "args": {
+    "lines": [
+      "1.000 g Mehl",
+      "2 x 400 g Tomaten",
+      "3,5% Milch",
+      "2 % Milch",
+      "4-Korn-Flocken",
+      "250g-Packung Mozzarella",
+      "1 EL",
+      "500 g",
+      "7",
+      "1 gr. Zwiebel",
+      "1 gehäufter EL Mehl",
+      "200 g + 50 g Zucker",
+      "200 g bis 250 g Mehl",
+      "1/0 TL Salz",
+      "0 g Zucker",
+      "2 400-g-Dosen Mais",
+      "3 oder 4 Eier",
+      "etwas Öl",
+      "-",
+      "½"
+    ]
+  },
+  "expect": [
+    [null, null, "1.000 g Mehl"],
+    [null, null, "2 x 400 g Tomaten"],
+    [null, null, "3,5% Milch"],
+    [null, null, "2 % Milch"],
+    [null, null, "4-Korn-Flocken"],
+    [null, null, "250g-Packung Mozzarella"],
+    [null, null, "1 EL"],
+    [null, null, "500 g"],
+    [null, null, "7"],
+    [null, null, "1 gr. Zwiebel"],
+    [null, null, "1 gehäufter EL Mehl"],
+    [null, null, "200 g + 50 g Zucker"],
+    [null, null, "200 g bis 250 g Mehl"],
+    [null, null, "1/0 TL Salz"],
+    [null, null, "0 g Zucker"],
+    [null, null, "2 400-g-Dosen Mais"],
+    [null, null, "3 oder 4 Eier"],
+    [null, null, "etwas Öl"],
+    [null, null, "-"],
+    [null, null, "½"]
+  ]
+}

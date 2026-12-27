@@ -1,0 +1,6 @@
+{
+  "fall": "600 + 1.031,25 - 200 - 161 = 1.270,25, aufgerundet, Untergrenze 1.500",
+  "call": "need",
+  "args": {"weight_kg": 60, "height_cm": 165, "age": 40, "formula": "f", "activity": 1.4},
+  "expect": {"rest": 1280, "daily": 1780, "floor": 1500, "goal": 1780}
+}

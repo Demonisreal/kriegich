@@ -1,0 +1,22 @@
+{
+  "fall": "Ofen oder Garen ohne Zeit ist nie nur 5 Minuten Arbeit",
+  "call": "guess_steps",
+  "args": {
+    "text": "Hähnchen gar braten.\nKartoffeln weichkochen.\nMit Käse überbacken.\nHähnchenschenkel im Ofen knusprig braten.\nAuf 75 Grad Kerntemperatur bringen.\nForm in den Ofen schieben.\nIn der Mikrowelle warm machen.\nBohnen einweichen.\nKoche die Nudeln.\nZwiebeln anbraten.\nWenn die Milch fast kocht, Grieß einrühren.\nAus dem Ofen holen.\nKeine Zeit zum Nudeln kochen? Brot geht auch."
+  },
+  "expect": [
+    [5, 0, "plate", [], true, "missing"],
+    [5, 0, "plate", [0], true, "missing"],
+    [5, 0, null, [1], true, "missing"],
+    [5, 0, 200, [2], true, "missing"],
+    [5, 0, null, [3], true, "missing"],
+    [5, 0, 200, [4], true, "missing"],
+    [5, 0, null, [5], true, "missing"],
+    [5, 0, null, [6], true, "missing"],
+    [5, 0, null, [7], true, "missing"],
+    [5, 0, "plate", [8], true],
+    [5, 0, null, [9], true, "missing"],
+    [5, 0, null, [10], true],
+    [5, 0, null, [11], true]
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "fall": "Herd und Ofen zugleich, 72 statt 119",
+  "call": "totals",
+  "args": {
+    "dishes": [
+      [
+        [5, 0, null, []],
+        [8, 0, "plate", [0]],
+        [3, 0, "plate", [1]],
+        [4, 0, "plate", [2]],
+        [1, 30, "plate", [3]],
+        [3, 15, "plate", [3], 0, true],
+        [2, 0, null, [4, 5]]
+      ],
+      [
+        [1, 10, 200, []],
+        [12, 0, null, []],
+        [3, 0, null, [1]],
+        [1, 20, 200, [0, 2]],
+        [1, 20, 200, [3]],
+        [1, 0, null, [4]]
+      ]
+    ]
+  },
+  "expect": {
+    "alone": 119,
+    "total": 82,
+    "hands": 55,
+    "clash": false
+  }
+}

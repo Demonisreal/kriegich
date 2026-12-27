@@ -1,0 +1,175 @@
+{
+  "dishes": [
+    {"name": "Brot mit Käse", "effort": "none", "ingredients": ["Brot", "Käse", "Butter"],
+      "steps": [
+        "Brot mit Butter bestreichen und Käse darauflegen."
+      ]
+    },
+    {"name": "Müsli mit Milch", "effort": "none", "ingredients": ["80 g Müsli", "200 ml Milch"],
+      "steps": [
+        "Müsli in eine Schüssel geben und die Milch darübergießen."
+      ]
+    },
+    {"name": "Brot mit Hummus", "effort": "none", "ingredients": ["Brot", "Hummus", "Gurke"],
+      "steps": [
+        "Gurke waschen und in Scheiben schneiden.",
+        "Brot mit Hummus bestreichen und die Gurke darauflegen."
+      ]
+    },
+    {"name": "Joghurt mit Obst", "effort": "none", "ingredients": ["200 g Joghurt", "Äpfel"],
+      "steps": [
+        "Äpfel waschen und klein schneiden.",
+        "Joghurt in eine Schüssel geben und die Äpfel darauf."
+      ]
+    },
+    {"name": "Banane und Nüsse", "effort": "none", "ingredients": ["Bananen", "Nüsse"],
+      "steps": [
+        "Bananen schälen und mit einer Handvoll Nüsse essen."
+      ]
+    },
+    {"name": "Knäckebrot mit Frischkäse", "effort": "none", "ingredients": ["Knäckebrot", "Frischkäse"],
+      "steps": [
+        "Knäckebrot mit Frischkäse bestreichen."
+      ]
+    },
+    {"name": "Toast mit Marmelade", "effort": "none", "ingredients": ["Toast", "Marmelade", "Butter"],
+      "steps": [
+        "Toast im Toaster rösten.",
+        "Mit Butter und Marmelade bestreichen."
+      ]
+    },
+    {"name": "Fertiger Salat", "effort": "none", "ingredients": ["1 Packung Salat", "Dressing"],
+      "steps": [
+        "Salat aus der Packung in eine Schüssel geben.",
+        "Dressing darüber und mischen."
+      ]
+    },
+    {"name": "Zwieback mit Honig", "effort": "none", "ingredients": ["Zwieback", "Honig"],
+      "steps": [
+        "Honig auf den Zwieback streichen."
+      ]
+    },
+    {"name": "Haferflocken über Nacht", "effort": "none", "ingredients": ["60 g Haferflocken", "150 ml Milch", "Rosinen"],
+      "steps": [
+        "Haferflocken, Milch und Rosinen in einem Glas mit Deckel verrühren.",
+        "Über Nacht in den Kühlschrank stellen.",
+        "Morgens umrühren und kalt essen."
+      ]
+    },
+    {"name": "Rührei mit Brot", "effort": "quick", "ingredients": ["3 Eier", "Butter", "Brot", "Salz"],
+      "steps": [
+        "Eier mit etwas Salz in einer Tasse verquirlen.",
+        "Butter in einer Pfanne auf mittlerer Hitze schmelzen.",
+        "Eier hineingießen und langsam mit dem Pfannenwender schieben.",
+        "Fertig, wenn nichts mehr flüssig ist. Mit Brot essen."
+      ]
+    },
+    {"name": "Tiefkühlpizza", "effort": "quick", "ingredients": ["1 Tiefkühlpizza"],
+      "steps": [
+        "Ofen nach Packung vorheizen.",
+        "Pizza nach Packung backen, bis der Rand braun und der Käse geschmolzen ist."
+      ]
+    },
+    {"name": "Dosensuppe", "effort": "quick", "ingredients": ["Dosensuppe", "Brot"],
+      "steps": [
+        "Suppe in einen Topf geben. Steht es auf der Dose, Wasser dazugeben.",
+        "Auf mittlerer Hitze unter Rühren etwa 5 Minuten erhitzen, bis sie dampft und blubbert.",
+        "Mit Brot essen."
+      ]
+    },
+    {"name": "Porridge", "effort": "quick", "ingredients": ["50 g Haferflocken", "250 ml Milch", "Zimt"],
+      "steps": [
+        "Haferflocken und Milch in einen kleinen Topf geben.",
+        "Auf mittlerer Hitze unter Rühren aufkochen.",
+        "Auf niedriger Stufe 3 bis 5 Minuten weiterrühren, bis es dick und cremig ist.",
+        "Zimt darüberstreuen."
+      ]
+    },
+    {"name": "Wrap mit Käse", "effort": "quick", "ingredients": ["2 Wraps", "Käse", "Salat"],
+      "steps": [
+        "Salat waschen und trocken schütteln.",
+        "Käse und Salat auf die Wraps legen.",
+        "Unten einschlagen und fest aufrollen."
+      ]
+    },
+    {"name": "Tiefkühlgemüse mit Reis", "effort": "quick", "ingredients": ["1 Packung Tiefkühlgemüse", "1 Packung Express-Reis", "Butter", "Salz"],
+      "steps": [
+        "Tiefkühlgemüse nach Packung in der Pfanne oder Mikrowelle garen.",
+        "Express-Reis nach Packung erhitzen.",
+        "Beides mischen und mit Butter und Salz würzen."
+      ]
+    },
+    {"name": "Nudeln mit Soße", "effort": "cook", "ingredients": ["250 g Nudeln", "Tomatensoße", "Käse", "Salz"],
+      "steps": [
+        "Nudeln in Salzwasser nach Packung kochen.",
+        "Tomatensoße in einem kleinen Topf auf mittlerer Hitze 5 Minuten erwärmen und umrühren.",
+        "Nudeln abgießen und mit der Soße mischen.",
+        "Käse darüberstreuen."
+      ]
+    },
+    {"name": "Kartoffeln mit Quark", "effort": "cook", "ingredients": ["600 g Kartoffeln", "250 g Quark", "Schnittlauch", "Salz"],
+      "steps": [
+        "Kartoffeln waschen und mit Schale in Salzwasser 20 bis 30 Minuten kochen, bis ein Messer leicht hineingeht.",
+        "Schnittlauch klein schneiden.",
+        "Quark mit Schnittlauch und Salz verrühren. Ist er zu fest, einen Schluck Wasser dazugeben.",
+        "Kartoffeln abgießen und mit dem Quark essen."
+      ]
+    },
+    {"name": "Linsensuppe", "effort": "cook", "ingredients": ["150 g Linsen", "2 Möhren", "2 Zwiebeln", "2 Kartoffeln", "Gemüsebrühe", "Öl", "Salz", "Pfeffer"],
+      "steps": [
+        "Zwiebeln, Möhren und Kartoffeln schälen und klein würfeln.",
+        "Öl in einem Topf auf mittlerer Hitze heiß machen und die Zwiebeln 3 Minuten anbraten.",
+        "Linsen und etwa 800 ml Gemüsebrühe dazugeben und aufkochen.",
+        "Auf niedriger Stufe mit Deckel 15 Minuten köcheln.",
+        "Möhren und Kartoffeln dazugeben und noch 20 bis 25 Minuten köcheln, bis alles weich ist.",
+        "Mit Salz und Pfeffer abschmecken."
+      ]
+    },
+    {"name": "Chili", "effort": "cook", "ingredients": ["250 g Hackfleisch", "1 Packung Kidneybohnen aus der Dose", "1 Packung Tomaten aus der Dose", "2 Zwiebeln", "150 g Reis", "Öl", "Salz", "Pfeffer", "Paprikapulver"],
+      "steps": [
+        "Zwiebeln klein schneiden.",
+        "Öl in einem Topf auf hoher Stufe heiß machen und das Hackfleisch krümelig braten.",
+        "Zwiebeln und Paprikapulver dazugeben und kurz mitbraten.",
+        "Tomaten aus der Dose dazugeben. Kidneybohnen abgießen, abspülen und auch dazugeben.",
+        "Auf niedriger Stufe 30 Minuten köcheln und ab und zu umrühren. Vom Hackfleisch ist dann nichts mehr rosa.",
+        "Währenddessen den Reis nach Packung kochen.",
+        "Chili mit Salz und Pfeffer abschmecken."
+      ]
+    },
+    {"name": "Gemüsepfanne mit Reis", "effort": "cook", "ingredients": ["150 g Reis", "1 Paprika", "1 Zucchini", "2 Möhren", "Sojasoße", "Öl"],
+      "steps": [
+        "Reis nach Packung kochen.",
+        "Möhren schälen und in dünne Scheiben schneiden. Paprika und Zucchini in Stücke schneiden.",
+        "Öl in einer großen Pfanne auf mittlerer bis hoher Hitze heiß machen.",
+        "Möhren 5 Minuten braten.",
+        "Paprika und Zucchini dazugeben und noch 6 bis 8 Minuten braten, bis alles weich, aber noch bissfest ist.",
+        "Sojasoße darübergeben und mit dem Reis essen.",
+        "Schneller geht es mit Express-Reis."
+      ]
+    },
+    {"name": "Ofengemüse", "effort": "cook", "ingredients": ["500 g Kartoffeln", "2 Möhren", "1 Paprika", "Olivenöl", "Salz"],
+      "steps": [
+        "Ofen auf 200 Grad Ober-/Unterhitze vorheizen.",
+        "Kartoffeln waschen und Möhren schälen. Alles in etwa gleich große Stücke schneiden, die Paprika auch.",
+        "Auf einem Blech mit Olivenöl und Salz mischen und nebeneinander verteilen.",
+        "35 bis 45 Minuten backen und nach der Hälfte wenden.",
+        "Fertig, wenn die Kartoffeln weich sind und die Ränder braun werden."
+      ]
+    }
+  ],
+  "food": ["Brot", "Milch", "Eier", "Butter", "Käse", "Joghurt", "Äpfel", "Bananen", "Nudeln", "Reis", "Kartoffeln", "Zwiebeln", "Möhren", "Tomaten", "Gurke", "Paprika", "Haferflocken", "Müsli", "Hackfleisch", "Hähnchen", "Tomatensoße", "Tiefkühlgemüse", "Tiefkühlpizza", "Kaffee", "Tee", "Mineralwasser", "Salz", "Öl"],
+  "household": ["Klopapier", "Taschentücher", "Zahnpasta", "Shampoo", "Duschgel", "Spülmittel", "Waschmittel", "Müllbeutel", "Küchenrolle", "Deo", "Zahnbürste", "Handseife", "Spülmaschinentabs", "Schwämme", "WC-Reiniger", "Backpapier", "Alufolie"],
+  "aisles": {
+    "produce": ["Äpfel", "Birnen", "Bananen", "Trauben", "Orangen", "Zitronen", "Kartoffeln", "Zwiebeln", "Knoblauch", "Möhren", "Tomaten", "Gurke", "Paprika", "Zucchini", "Aubergine", "Salat", "Spinat", "Brokkoli", "Blumenkohl", "Rosenkohl", "Kohlrabi", "Lauch", "Sellerie", "Bohnen", "Grüne Bohnen", "Buschbohnen", "Stangenbohnen", "Brechbohnen", "Prinzessbohnen", "Dicke Bohnen", "Erbsen", "Petersilie", "Schnittlauch", "Suppengrün"],
+    "bread": ["Brot", "Brötchen", "Baguette", "Toast", "Wraps", "Knäckebrot", "Zwieback"],
+    "chilled": ["Milch", "Eier", "Butter", "Margarine", "Käse", "Joghurt", "Quark", "Frischkäse", "Sahne", "Schmand", "Feta", "Mozzarella", "Hummus", "Tofu", "Lachs"],
+    "meat": ["Hackfleisch", "Hähnchen", "Putenbrust", "Schnitzel", "Gulasch", "Kotelett", "Bratwurst", "Bratwürste", "Würstchen", "Schinken", "Speck", "Salami"],
+    "pantry": ["Nudeln", "Reis", "Express-Reis", "Couscous", "Linsen", "Kichererbsen", "Kidneybohnen", "Kidneybohnen aus der Dose", "Mais", "Tomaten aus der Dose", "Dosensuppe", "Tomatensoße", "Tomatenmark", "Mehl", "Zucker", "Rosinen", "Backpulver", "Speisestärke", "Öl", "Olivenöl", "Essig", "Dressing", "Salz", "Pfeffer", "Paprikapulver", "Currypulver", "Oregano", "Zimt", "Gemüsebrühe", "Sojasoße", "Ketchup", "Senf", "Oliven"],
+    "breakfast": ["Haferflocken", "Müsli", "Kaffee", "Tee", "Kakao", "Marmelade", "Honig", "Haltbare Milch"],
+    "snacks": ["Müsliriegel", "Nüsse", "Schokolade", "Kekse", "Chips"],
+    "drinks": ["Mineralwasser", "Apfelsaft", "Limonade"],
+    "drugstore": ["Taschentücher", "Feuchttücher", "Zahnpasta", "Shampoo", "Duschgel", "Deo", "Zahnbürste", "Handseife", "Zahnseide", "Spülung", "Gesichtscreme", "Bodylotion", "Rasierklingen", "Haarwachs", "Wattestäbchen"],
+    "household": ["Klopapier", "Spülmittel", "Waschmittel", "Müllbeutel", "Küchenrolle", "Spülmaschinentabs", "Schwämme", "WC-Reiniger", "Backpapier", "Alufolie"],
+    "frozen": ["Tiefkühlgemüse", "Tiefkühlpizza", "Blattspinat", "Pommes", "Fischstäbchen", "Speiseeis"]
+  }
+}

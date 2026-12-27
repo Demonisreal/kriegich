@@ -1,0 +1,6 @@
+{
+  "fall": "Führen mehrere zum selben Ziel, gilt Halten",
+  "call": "aim_of",
+  "args": {"body": {"weight_kg": 45, "height_cm": 150, "age": 80, "formula": "f", "activity": 1.4}, "goals": [1500]},
+  "expect": ["keep"]
+}

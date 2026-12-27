@@ -1,0 +1,6 @@
+{
+  "fall": "Nichts eingetragen",
+  "call": "day_sum",
+  "args": {"meals": [], "goal": 2200},
+  "expect": {"min": 0, "max": 0, "unknown": 0, "over": null}
+}

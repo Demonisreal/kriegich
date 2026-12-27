@@ -1,0 +1,11 @@
+{
+  "fall": "Rezept in @graph, „1 Schüssel“ sind keine Portionen",
+  "call": "recipe_from_html",
+  "args": {"page": "04_graph.html"},
+  "expect": {
+    "name": "Tomatensalat",
+    "servings": null,
+    "ingredients": ["4 Tomaten", "2 EL Olivenöl"],
+    "steps": ["Tomaten schneiden.", "Öl darüber geben."]
+  }
+}

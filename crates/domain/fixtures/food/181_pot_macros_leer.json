@@ -1,0 +1,6 @@
+{
+  "fall": "Topf ohne Zutaten",
+  "call": "pot_macros",
+  "args": {"parts": []},
+  "expect": {"protein": [null, []], "fat": [null, []], "carbs": [null, []]}
+}

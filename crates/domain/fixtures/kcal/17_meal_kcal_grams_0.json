@@ -1,0 +1,6 @@
+{
+  "fall": "Nichts davon gegessen sind 0, nicht unbekannt",
+  "call": "meal_kcal",
+  "args": {"parts": [[1000, 200]], "servings": 4, "weight_g": 1500, "share": 0, "kind": "grams"},
+  "expect": [0, 0, false]
+}

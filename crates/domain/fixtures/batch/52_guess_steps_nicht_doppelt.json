@@ -1,0 +1,15 @@
+{
+  "fall": "Umluft in Klammern und Insgesamt zählen nicht dazu",
+  "call": "guess_steps",
+  "args": {
+    "text": "Bei 200 Grad 30 Minuten (Umluft 25 Minuten) backen.\nInsgesamt 40 Minuten köcheln, erst 10 Minuten offen, dann 30 Minuten mit Deckel.\n10 Minuten anbraten, insgesamt 40 Minuten schmoren.\nNudeln kochen (10 Minuten).\n30 Minuten backen, bei Umluft 25 Minuten.\n20 Minuten oder im Schnellkochtopf 8 Minuten garen."
+  },
+  "expect": [
+    [1, 30, 200, [], true],
+    [1, 40, "plate", [0], true],
+    [5, 40, "plate", [1], true],
+    [1, 10, "plate", [2], true],
+    [1, 55, 200, [3], true, "missing"],
+    [1, 28, null, [4], true, "missing"]
+  ]
+}

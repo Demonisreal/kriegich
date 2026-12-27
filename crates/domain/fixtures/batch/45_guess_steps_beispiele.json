@@ -1,0 +1,14 @@
+{
+  "fall": "Köcheln wartet, Braten ist Arbeit, von der Spanne zählt 25",
+  "call": "guess_steps",
+  "args": {
+    "text": "Ofen auf 200 Grad vorheizen.\nAuf niedriger Stufe 30 Minuten köcheln.\n20 bis 25 Minuten backen.\nEtwa 8 Minuten braten und ab und zu wenden.\nMit Salz würzen."
+  },
+  "expect": [
+    [2, 10, 200, [], true],
+    [1, 30, "plate", [0], true],
+    [1, 25, 200, [1], true],
+    [8, 0, "plate", [2], true],
+    [5, 0, null, [3], true]
+  ]
+}

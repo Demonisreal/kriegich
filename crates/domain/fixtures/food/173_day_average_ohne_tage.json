@@ -1,0 +1,6 @@
+{
+  "fall": "Nichts eingetragen, kein Schnitt",
+  "call": "day_average",
+  "args": {"days": []},
+  "expect": null
+}

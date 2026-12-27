@@ -1,0 +1,6 @@
+{
+  "fall": "Kennt der Topf keinen Nährwert, ist auch die Mahlzeit unbekannt",
+  "call": "meal_kcal",
+  "args": {"parts": [[null, null], [100, null]], "servings": 4, "share": 300, "kind": "grams"},
+  "expect": "unknown"
+}

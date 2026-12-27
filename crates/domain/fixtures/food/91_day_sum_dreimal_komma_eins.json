@@ -1,0 +1,6 @@
+{
+  "fall": "735,1 + 735,1 + 734,8 sind 2.205, auch wenn f32 knapp darunter liegt",
+  "call": "day_sum",
+  "args": {"meals": [[735.1, 735.1, false], [735.1, 735.1, false], [734.8, 734.8, false]], "goal": 2200},
+  "expect": {"min": 2210, "max": 2210, "unknown": 0, "over": 10}
+}

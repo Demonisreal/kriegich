@@ -1,0 +1,6 @@
+{
+  "fall": "Ein Tag nur mit 0 kcal zählt auch hier nicht",
+  "call": "macro_average",
+  "args": {"days": [[[100, 100, 0], [50, 50, 0], [0, 0, 0]], [[100, 100, 0], [50, 50, 0], [200, 200, 0]], [[0, 0, 0], [0, 0, 0], [0, 0, 0]]]},
+  "expect": {"protein": [2, 100, 100], "fat": [2, 50, 50], "carbs": [2, 100, 100]}
+}

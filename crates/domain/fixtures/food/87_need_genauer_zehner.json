@@ -1,0 +1,6 @@
+{
+  "fall": "1.775 mal 1,6 sind genau 2.840, nicht 2.850",
+  "call": "need",
+  "args": {"weight_kg": 80, "height_cm": 180, "age": 31, "formula": "m", "activity": 1.6},
+  "expect": {"rest": 1780, "daily": 2840, "floor": 1780, "goal": 2840}
+}

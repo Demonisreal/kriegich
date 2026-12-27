@@ -1,0 +1,27 @@
+{
+  "fall": "Ohne Gericht zählt der Name, egal wie getippt; das spätere Gericht nimmt ihn mit",
+  "call": "dish_stats",
+  "args": {
+    "from": "2026-11-22",
+    "today": "2026-12-22",
+    "dishes": [
+      ["chili", "Chili sin Carne", false],
+      ["pizza", "Pizza", false]
+    ],
+    "meals": [
+      ["2026-12-18", "chili  SIN carne", null, 3],
+      ["2026-12-19", "Chili sin Carne", "chili", 2],
+      ["2026-12-10", "pizza", null, null],
+      ["2026-12-12", "Döner", null, null],
+      ["2026-12-14", "döner", null, null]
+    ]
+  },
+  "expect": {
+    "often": [
+      ["Chili sin Carne", "chili", 2, "2026-12-19", 2, 3, 1.0],
+      ["döner", null, 2, "2026-12-14", 0, null, 1.0],
+      ["Pizza", "pizza", 1, "2026-12-10", 0, null, 0.5]
+    ],
+    "favorites": ["Chili sin Carne"]
+  }
+}

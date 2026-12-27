@@ -1,0 +1,19 @@
+{
+  "fall": "Nach zwei Schritten zu 15 Minuten eine Pause",
+  "call": "plan",
+  "args": {
+    "dishes": [[[15, 0, null, []], [15, 0, null, [0]], [15, 0, null, [1]]]]
+  },
+  "expect": {
+    "steps": [
+      [0, [0, 0], 15, 0],
+      [15, [0, 1], 15, 0],
+      [30, "break", 5],
+      [35, [0, 2], 15, 0],
+      [50, "fill", 0, 10]
+    ],
+    "total": 60,
+    "hands": 55,
+    "apart": false
+  }
+}

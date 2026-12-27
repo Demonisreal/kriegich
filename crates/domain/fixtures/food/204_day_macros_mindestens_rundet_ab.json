@@ -1,0 +1,11 @@
+{
+  "fall": "19,6 g und etwas Unbekanntes sind mindestens 19 g; ganz bekannt sind es etwa 20 g",
+  "call": "day_macros",
+  "args": {
+    "meals": [
+      {"protein": [19.6, 19.6, false], "fat": [19.6, 19.6, false], "carbs": [12.7, 12.7, true]},
+      {"protein": null, "fat": [0, 0, false], "carbs": [21.3, 21.3, false]}
+    ]
+  },
+  "expect": {"protein": [19, 20, 1], "fat": [20, 20, 0], "carbs": [34, 34, 1]}
+}

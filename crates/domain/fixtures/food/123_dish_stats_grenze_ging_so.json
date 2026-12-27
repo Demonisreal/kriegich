@@ -1,0 +1,51 @@
+{
+  "fall": "Eine schlechte Bewertung macht aus zwanzig „ging so“ kein „eher nicht“; ab 1,5 ging so, 1,4 ist eher nicht",
+  "call": "dish_stats",
+  "args": {
+    "from": "2026-11-22",
+    "today": "2026-12-22",
+    "dishes": [
+      ["oft", "oft", false],
+      ["genau", "genau", false],
+      ["drunter", "drunter", false]
+    ],
+    "meals": [
+      ["2026-12-01", "oft", "oft", 2],
+      ["2026-12-02", "oft", "oft", 2],
+      ["2026-12-03", "oft", "oft", 2],
+      ["2026-12-04", "oft", "oft", 2],
+      ["2026-12-05", "oft", "oft", 2],
+      ["2026-12-06", "oft", "oft", 2],
+      ["2026-12-07", "oft", "oft", 2],
+      ["2026-12-08", "oft", "oft", 2],
+      ["2026-12-09", "oft", "oft", 2],
+      ["2026-12-10", "oft", "oft", 2],
+      ["2026-12-11", "oft", "oft", 2],
+      ["2026-12-12", "oft", "oft", 2],
+      ["2026-12-13", "oft", "oft", 2],
+      ["2026-12-14", "oft", "oft", 2],
+      ["2026-12-15", "oft", "oft", 2],
+      ["2026-12-16", "oft", "oft", 2],
+      ["2026-12-17", "oft", "oft", 2],
+      ["2026-12-18", "oft", "oft", 2],
+      ["2026-12-19", "oft", "oft", 2],
+      ["2026-12-20", "oft", "oft", 2],
+      ["2026-12-21", "oft", "oft", 1],
+      ["2026-12-01", "genau", "genau", 2],
+      ["2026-12-02", "genau", "genau", 1],
+      ["2026-12-01", "drunter", "drunter", 2],
+      ["2026-12-02", "drunter", "drunter", 2],
+      ["2026-12-03", "drunter", "drunter", 1],
+      ["2026-12-04", "drunter", "drunter", 1],
+      ["2026-12-05", "drunter", "drunter", 1]
+    ]
+  },
+  "expect": {
+    "often": [
+      ["oft", "oft", 21, "2026-12-21", 21, 2, 1.0],
+      ["drunter", "drunter", 5, "2026-12-05", 5, 1, 0.23809523809523808],
+      ["genau", "genau", 2, "2026-12-02", 2, 2, 0.09523809523809523]
+    ],
+    "favorites": ["oft", "genau", "drunter"]
+  }
+}

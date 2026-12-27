@@ -1,0 +1,6 @@
+{
+  "fall": "Hier gibt es Abnehmen wieder",
+  "call": "aims",
+  "args": {"weight_kg": 60, "height_cm": 180, "age": 30, "formula": "m", "activity": 1.4},
+  "expect": [[2220, false], [1920, false], [2520, false]]
+}

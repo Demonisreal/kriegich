@@ -1,0 +1,6 @@
+{
+  "fall": "Menge fehlt an Stelle 1, Nährwert an Stelle 2",
+  "call": "pot_kcal",
+  "args": {"parts": [[500, 230], [null, 300], [100, null]]},
+  "expect": {"kcal": 1150, "missing": [1, 2]}
+}

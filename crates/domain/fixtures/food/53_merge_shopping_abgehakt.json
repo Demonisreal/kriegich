@@ -1,0 +1,6 @@
+{
+  "fall": "Zu Abgehaktem kommt nichts dazu",
+  "call": "merge_shopping",
+  "args": {"list": [["z1", "mehl", 250, "g", true]], "needs": [["mehl", 100, "g"]], "dish_servings": 2, "servings": 2},
+  "expect": [[null, "mehl", 100, "g"]]
+}

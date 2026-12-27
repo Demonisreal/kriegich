@@ -1,0 +1,6 @@
+{
+  "fall": "Gespeichert sind 1.000, rot wird es trotzdem erst über 1.500",
+  "call": "day",
+  "args": {"meals": [[1400, 1400]], "wanted": 1000, "body": {"weight_kg": null, "height_cm": null, "age": null, "formula": null, "activity": null}},
+  "expect": {"min": 1400, "max": 1400, "unknown": 0, "over": null}
+}

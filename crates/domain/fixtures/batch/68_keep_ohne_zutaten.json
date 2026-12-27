@@ -1,0 +1,9 @@
+{
+  "fall": "Ohne Zutaten gilt die kürzeste Frist",
+  "call": "keep",
+  "args": {
+    "name": "Bunter Topf",
+    "ingredients": []
+  },
+  "expect": [[], 1, null]
+}

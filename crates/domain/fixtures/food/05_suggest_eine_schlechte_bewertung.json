@@ -1,0 +1,12 @@
+{
+  "fall": "Eine schlechte Bewertung sperrt nicht",
+  "call": "suggest",
+  "args": {
+    "today": "2026-12-22",
+    "effort": "cook",
+    "dishes": [["chili", "cook"]],
+    "meals": [["2026-12-10", "chili", 1], ["2026-12-11", "chili", null]],
+    "plan": []
+  },
+  "expect": [["chili", "2026-12-11"]]
+}

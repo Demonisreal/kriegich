@@ -1,0 +1,27 @@
+{
+  "fall": "Gelöscht bleibt der Name ohne Weg zum Gericht; neu angelegt zählt beides zusammen",
+  "call": "dish_stats",
+  "args": {
+    "from": "2026-11-22",
+    "today": "2026-12-22",
+    "dishes": [
+      ["alt", "Suppe", true],
+      ["neu", "suppe", false],
+      ["weg", "Auflauf", true]
+    ],
+    "meals": [
+      ["2026-12-01", "Suppe", "alt", null],
+      ["2026-12-08", "suppe", "neu", null],
+      ["2026-12-09", "Suppe", "alt", null],
+      ["2026-12-02", "Auflauf", "weg", null],
+      ["2026-12-03", "Auflauf", "weg", null]
+    ]
+  },
+  "expect": {
+    "often": [
+      ["suppe", "neu", 3, "2026-12-09", 0, null, 1.0],
+      ["Auflauf", null, 2, "2026-12-03", 0, null, 0.6666666666666666]
+    ],
+    "favorites": []
+  }
+}

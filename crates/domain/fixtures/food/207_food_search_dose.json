@@ -1,0 +1,12 @@
+{
+  "fall": "Eine Dose davor stört die Suche nicht",
+  "call": "food_search",
+  "args": {
+    "table": [
+      ["B1", "Bohnen weiß Konserve", 90],
+      ["B2", "Brokkoli roh", 34]
+    ],
+    "text": "Dose Bohnen"
+  },
+  "expect": [["B1", "Bohnen weiß Konserve", 90]]
+}

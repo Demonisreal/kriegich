@@ -1,0 +1,14 @@
+{
+  "fall": "Zeiten in einem Schritt zählen zusammen, über 60 Minuten wird gewartet",
+  "call": "guess_steps",
+  "args": {
+    "text": "1 Stunde und 30 Minuten schmoren.\n10 Minuten kochen, dann 20 Minuten köcheln.\n90 Minuten braten.\n5 Minuten anbraten, dann 20 Minuten schmoren.\nBei 200 Grad 30 Minuten backen, nach 15 Minuten wenden."
+  },
+  "expect": [
+    [1, 90, "plate", [], true],
+    [1, 30, "plate", [0], true],
+    [60, 30, "plate", [1], true],
+    [5, 20, "plate", [2], true],
+    [1, 30, 200, [3], true]
+  ]
+}

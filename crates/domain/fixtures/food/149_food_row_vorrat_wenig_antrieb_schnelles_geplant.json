@@ -1,0 +1,13 @@
+{
+  "fall": "Fünf Minuten sind noch kein Kochen",
+  "call": "food_row",
+  "args": {
+    "now": "2026-12-22T12:00:00+01:00",
+    "dishes": [["curry", "cook"], ["toast", "quick"]],
+    "meals": [],
+    "drive": 2,
+    "plan": [["2026-12-22", "toast"]],
+    "stash": [["suppe", "food", "freezer", 1, "2026-12-01"]]
+  },
+  "expect": {"planned": "toast"}
+}

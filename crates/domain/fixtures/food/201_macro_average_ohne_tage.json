@@ -1,0 +1,6 @@
+{
+  "fall": "Ohne Tage kein Schnitt",
+  "call": "macro_average",
+  "args": {"days": []},
+  "expect": {"protein": null, "fat": null, "carbs": null}
+}

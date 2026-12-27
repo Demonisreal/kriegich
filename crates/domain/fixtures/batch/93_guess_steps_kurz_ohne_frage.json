@@ -1,0 +1,18 @@
+{
+  "fall": "Kurze Handgriffe fragt die App nicht ab",
+  "call": "guess_steps",
+  "args": {
+    "text": "Zwiebeln dazugeben und kurz mitbraten.\nTomatenmark kurz mitrösten.\nMilch in einem Topf oder in der Mikrowelle warm machen.\nBrötchen kurz aufbacken.\nGrill draußen aufstellen.\nEine halbe Stunde vor Ende Kartoffeln schälen und 25 Minuten kochen.\nHähnchen kurz braten.\nBrötchen im Ofen aufbacken.\nZwiebeln mitbraten, bis sie weich sind."
+  },
+  "expect": [
+    [5, 0, "plate", [], true],
+    [5, 0, null, [0], true],
+    [5, 0, "plate", [1], true],
+    [5, 0, null, [2], true],
+    [5, 0, null, [3], true],
+    [5, 25, "plate", [4], true],
+    [5, 0, "plate", [5], true, "missing"],
+    [5, 0, 200, [6], true, "missing"],
+    [5, 0, "plate", [7], true, "missing"]
+  ]
+}

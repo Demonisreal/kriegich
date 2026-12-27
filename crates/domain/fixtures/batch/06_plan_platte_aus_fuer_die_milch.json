@@ -1,0 +1,18 @@
+{
+  "fall": "Die warme Milch wartet auf die Kartoffeln",
+  "call": "plan",
+  "args": {
+    "dishes": [[[8, 25, "plate", []], [2, 0, "plate", []], [4, 0, null, [0, 1]]]]
+  },
+  "expect": {
+    "steps": [
+      [0, [0, 0], 8, 25, "off_at_bell"],
+      [8, [0, 1], 2, 0, "off"],
+      [33, [0, 2], 4, 0],
+      [37, "fill", 0, 10]
+    ],
+    "total": 47,
+    "hands": 24,
+    "apart": false
+  }
+}

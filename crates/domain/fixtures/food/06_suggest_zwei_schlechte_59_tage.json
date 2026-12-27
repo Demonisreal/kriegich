@@ -1,0 +1,12 @@
+{
+  "fall": "Zwei schlechte Bewertungen, die letzte 59 Tage her",
+  "call": "suggest",
+  "args": {
+    "today": "2026-12-22",
+    "effort": "cook",
+    "dishes": [["chili", "cook"]],
+    "meals": [["2026-10-01", "chili", 1], ["2026-10-24", "chili", 1]],
+    "plan": []
+  },
+  "expect": []
+}

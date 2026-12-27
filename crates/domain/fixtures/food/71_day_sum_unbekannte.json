@@ -1,0 +1,6 @@
+{
+  "fall": "Ohne Kalorien und mit fehlender Menge zählen als unbekannt",
+  "call": "day_sum",
+  "args": {"meals": [null, [500, 500, true], [300, 300, false]], "goal": 2200},
+  "expect": {"min": 800, "max": 800, "unknown": 2, "over": null}
+}

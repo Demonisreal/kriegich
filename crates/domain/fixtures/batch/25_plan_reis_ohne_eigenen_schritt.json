@@ -1,0 +1,19 @@
+{
+  "fall": "Reis steht nur in den Zutaten, dann zählt jeder Topf",
+  "call": "plan",
+  "args": {
+    "dishes": [[[3, 15, "plate", []], [1, 60, "plate", []], [2, 0, null, [0, 1]]]],
+    "rice": 0
+  },
+  "expect": {
+    "steps": [
+      [0, [0, 1], 1, 60, "off_at_bell"],
+      [15, [0, 0], 3, 15, "off_at_bell"],
+      [61, [0, 2], 2, 0],
+      [63, "fill", 0, 10]
+    ],
+    "total": 73,
+    "hands": 16,
+    "apart": false
+  }
+}

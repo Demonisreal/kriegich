@@ -1,0 +1,13 @@
+{
+  "fall": "Schälen vorher ist Arbeit, unter Rühren auch",
+  "call": "guess_steps",
+  "args": {
+    "text": "Kartoffeln schälen und 25 Minuten kochen.\nUnter Rühren 3 Minuten kochen.\n10 Minuten ohne Hitze ziehen lassen.\n30 Minuten köcheln und ab und zu umrühren."
+  },
+  "expect": [
+    [5, 25, "plate", [], true],
+    [3, 0, "plate", [0], true],
+    [1, 10, null, [1], true],
+    [1, 30, "plate", [2], true]
+  ]
+}

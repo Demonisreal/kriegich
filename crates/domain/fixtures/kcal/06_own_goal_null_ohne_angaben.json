@@ -1,0 +1,6 @@
+{
+  "fall": "0 ist kein Ziel",
+  "call": "own_goal",
+  "args": {"wanted": 0, "body": {"weight_kg": null, "height_cm": null, "age": null, "formula": null, "activity": null}},
+  "expect": 1500
+}

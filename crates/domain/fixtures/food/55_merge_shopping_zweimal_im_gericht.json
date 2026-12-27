@@ -1,0 +1,11 @@
+{
+  "fall": "Zweimal dieselbe Zutat im Gericht ergibt eine Zeile",
+  "call": "merge_shopping",
+  "args": {
+    "list": [["z1", "butter", 50, "g", false]],
+    "needs": [["butter", 20, "g"], ["butter", 30, "g"], ["ei", 1, "piece"], ["ei", 1, "piece"]],
+    "dish_servings": 2,
+    "servings": 2
+  },
+  "expect": [["z1", "butter", 100, "g"], [null, "ei", 2, "piece"]]
+}

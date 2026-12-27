@@ -1,0 +1,16 @@
+{
+  "fall": "Ein Teil, ein Vergleich oder je Kilo ist nicht die ganze Zeit, also Zeit fehlt",
+  "call": "guess_steps",
+  "args": {
+    "text": "Nach 25 Minuten wenden und weitere 50 Minuten braten.\nDie ersten 10 Minuten zugedeckt, dann 20 Minuten köcheln.\nPro Kilo 40 Minuten schmoren.\nPfannkuchen je 2 Minuten braten.\n3 Minuten weniger als angegeben kochen.\n30 Minuten bis 1 Stunde köcheln.\nNudeln abgießen, vorher 10 Minuten kochen, dann schmoren."
+  },
+  "expect": [
+    [50, 0, "plate", [], true, "missing"],
+    [1, 20, "plate", [0], true, "missing"],
+    [1, 40, "plate", [1], true, "missing"],
+    [2, 0, "plate", [2], true, "missing"],
+    [1, 3, "plate", [3], true, "missing"],
+    [1, 90, "plate", [4], true, "missing"],
+    [1, 10, "plate", [5], true, "missing"]
+  ]
+}

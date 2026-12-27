@@ -1,0 +1,19 @@
+{
+  "fall": "Eine Platte: der fertige Topf muss runter, bevor der zweite drankommt",
+  "call": "plan",
+  "args": {
+    "dishes": [[[1, 10, "plate", []], [1, 10, "plate", []], [2, 0, null, [0, 1]]]],
+    "plates": 1
+  },
+  "expect": {
+    "steps": [
+      [0, [0, 0], 1, 10, "off_at_bell"],
+      [11, [0, 1], 1, 10, "off_at_bell"],
+      [22, [0, 2], 2, 0],
+      [24, "fill", 0, 10]
+    ],
+    "total": 34,
+    "hands": 14,
+    "apart": false
+  }
+}

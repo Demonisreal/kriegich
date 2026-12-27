@@ -1,0 +1,6 @@
+{
+  "fall": "60 kg bei 180 cm: 18,52, die Untergrenze ist der Ruheumsatz",
+  "call": "need",
+  "args": {"weight_kg": 60, "height_cm": 180, "age": 30, "formula": "m", "activity": 1.6},
+  "expect": {"rest": 1580, "daily": 2530, "floor": 1580, "goal": 2530}
+}

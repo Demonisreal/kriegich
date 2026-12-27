@@ -1,0 +1,6 @@
+{
+  "fall": "Vier Portionen aus einem Rezept für zwei",
+  "call": "merge_shopping",
+  "args": {"list": [], "needs": [["mehl", 250, "g"], ["salz", null, null]], "dish_servings": 2, "servings": 4},
+  "expect": [[null, "mehl", 500, "g"], [null, "salz", null, null]]
+}

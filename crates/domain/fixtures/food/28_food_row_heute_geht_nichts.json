@@ -1,0 +1,13 @@
+{
+  "fall": "Sofort und trotz anderer Zeile ein Vorschlag ohne Kochen",
+  "call": "food_row",
+  "args": {
+    "now": "2026-12-22T07:00:00+01:00",
+    "dishes": [["brot", "none"], ["chili", "cook"]],
+    "meals": [["2026-12-02", "chili", 3]],
+    "quiet": true,
+    "others_visible": true,
+    "plan": [["2026-12-22", "chili"]]
+  },
+  "expect": {"idea": ["brot", null]}
+}

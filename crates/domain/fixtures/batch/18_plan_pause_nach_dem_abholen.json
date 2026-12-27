@@ -1,0 +1,21 @@
+{
+  "fall": "Erst den Topf abholen, dann Pause",
+  "call": "plan",
+  "args": {
+    "dishes": [[[1, 24, "plate", []], [5, 0, null, [0]]], [[23, 0, null, []], [7, 0, null, [0]]]]
+  },
+  "expect": {
+    "steps": [
+      [0, [0, 0], 1, 24, "off_at_bell"],
+      [1, [1, 0], 23, 0],
+      [25, [0, 1], 5, 0],
+      [30, "fill", 0, 5],
+      [35, "break", 5],
+      [40, [1, 1], 7, 0],
+      [47, "fill", 1, 5]
+    ],
+    "total": 52,
+    "hands": 46,
+    "apart": false
+  }
+}

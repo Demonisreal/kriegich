@@ -1,0 +1,13 @@
+{
+  "fall": "So lange wie vorher und die andere Seite haben keine eigene Zahl",
+  "call": "guess_steps",
+  "args": {
+    "text": "30 Minuten mit Deckel köcheln, danach nochmal so lange.\nErst die eine Seite 5 Minuten braten, dann die andere.\n5 Minuten braten, andere Seite genauso lange.\nAuf der einen Seite 5 Minuten, auf der anderen 3 Minuten braten."
+  },
+  "expect": [
+    [1, 30, "plate", [], true, "missing"],
+    [5, 0, "plate", [0], true, "missing"],
+    [5, 0, "plate", [1], true, "missing"],
+    [8, 0, "plate", [2], true]
+  ]
+}

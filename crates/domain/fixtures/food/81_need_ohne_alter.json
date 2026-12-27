@@ -1,0 +1,6 @@
+{
+  "fall": "Ohne Alter kein Ruheumsatz",
+  "call": "need",
+  "args": {"weight_kg": 80, "height_cm": 180, "age": null, "formula": "m", "activity": 1.6},
+  "expect": {"rest": null, "daily": null, "floor": 1500, "goal": null}
+}

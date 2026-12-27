@@ -1,0 +1,6 @@
+{
+  "fall": "Anderthalb von vier Portionen",
+  "call": "meal_kcal",
+  "args": {"parts": [[1000, 200]], "servings": 4, "share": 1.5, "kind": "portion"},
+  "expect": {"min": 750, "max": 750, "at_least": false}
+}

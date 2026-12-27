@@ -1,0 +1,6 @@
+{
+  "fall": "Salz: 0 kcal, also von jedem 0 g",
+  "call": "known_macros",
+  "args": {"kcal100": 0, "per100": [null, 2, null]},
+  "expect": {"protein": 0, "fat": 2, "carbs": 0}
+}

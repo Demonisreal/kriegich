@@ -1,0 +1,10 @@
+{
+  "fall": "0 Minuten am Herd gibt es nicht, 0 Minuten ohne Ort ist ein Hinweis",
+  "call": "plan",
+  "args": {
+    "dishes": [[[5, 0, null, []], [0, 0, "plate", [0]], [0, 0, null, [1]]]]
+  },
+  "expect": {
+    "no_time": [[0, 1]]
+  }
+}

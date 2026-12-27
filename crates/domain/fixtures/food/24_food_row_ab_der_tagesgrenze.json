@@ -1,0 +1,10 @@
+{
+  "fall": "04:00 beginnt der neue Tag ohne Vorschlag",
+  "call": "food_row",
+  "args": {
+    "now": "2026-12-23T04:00:00+01:00",
+    "dishes": [["brot", "none"], ["chili", "cook"]],
+    "meals": [["2026-12-02", "chili", 3]]
+  },
+  "expect": null
+}

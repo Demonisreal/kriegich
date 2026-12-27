@@ -1,0 +1,9 @@
+{
+  "fall": "Zander ist Fisch",
+  "call": "keep",
+  "args": {
+    "name": "Zander mit Kartoffeln",
+    "ingredients": ["400 g Zanderfilet", "Kartoffeln"]
+  },
+  "expect": [["fish"], 1, 4]
+}

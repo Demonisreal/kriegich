@@ -1,0 +1,6 @@
+{
+  "fall": "Topf ohne Zutaten ist unbekannt, nicht 0",
+  "call": "meal_kcal",
+  "args": {"parts": [], "servings": 4, "share": 1, "kind": "portion"},
+  "expect": "unknown"
+}

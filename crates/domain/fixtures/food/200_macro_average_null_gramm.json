@@ -1,0 +1,6 @@
+{
+  "fall": "Ein Tag mit 0 g ist ein bekannter Tag",
+  "call": "macro_average",
+  "args": {"days": [[[50, 50, 0], [20, 20, 0], [0, 0, 0]], [[50, 50, 0], [0, 0, 1], [31, 31, 0]]]},
+  "expect": {"protein": [2, 50, 50], "fat": null, "carbs": [2, 16, 16]}
+}

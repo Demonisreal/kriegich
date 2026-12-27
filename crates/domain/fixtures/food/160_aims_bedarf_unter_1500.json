@@ -1,0 +1,6 @@
+{
+  "fall": "Auch Halten und Zunehmen gehen nie unter 1.500",
+  "call": "aims",
+  "args": {"weight_kg": 45, "height_cm": 150, "age": 80, "formula": "f", "activity": 1.4},
+  "expect": [[1500, true], [1500, true], [1500, true]]
+}

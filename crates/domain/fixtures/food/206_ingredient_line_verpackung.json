@@ -1,0 +1,48 @@
+{
+  "fall": "Dose, Glas und Beutel sind Packungen, Flaschen zählen als Stück, ohne Zahl davor eine",
+  "call": "ingredient_line",
+  "args": {
+    "lines": [
+      "Dose Bohnen",
+      "2 Dosen Tomaten",
+      "1 Dose Tomaten, stückig",
+      "1 Dose (400 g) Tomaten",
+      "1 Dose Dosentomaten",
+      "Tomaten aus der Dose",
+      "1 Packung Tomaten aus der Dose",
+      "Packung Nudeln",
+      "Glas Hühnerfond",
+      "2 Gläser Rotkohl",
+      "Flasche Ketchup",
+      "3 Flaschen Wasser",
+      "1 Beutel Reis",
+      "Dose",
+      "1 Dose",
+      "Dosensuppe",
+      "Beutel für den Müll",
+      "Dose oder Glas Bohnen",
+      "1 kleine Dose Mais"
+    ]
+  },
+  "expect": [
+    [1, "pack", "Bohnen aus der Dose"],
+    [2, "pack", "Tomaten aus der Dose"],
+    [1, "pack", "Tomaten aus der Dose, stückig"],
+    [1, "pack", "(400 g) Tomaten aus der Dose"],
+    [1, "pack", "Dosentomaten"],
+    [null, null, "Tomaten aus der Dose"],
+    [1, "pack", "Tomaten aus der Dose"],
+    [1, "pack", "Nudeln"],
+    [1, "pack", "Hühnerfond"],
+    [2, "pack", "Rotkohl"],
+    [1, "piece", "Ketchup"],
+    [3, "piece", "Wasser"],
+    [1, "pack", "Reis"],
+    [null, null, "Dose"],
+    [1, "piece", "Dose"],
+    [null, null, "Dosensuppe"],
+    [null, null, "Beutel für den Müll"],
+    [null, null, "Dose oder Glas Bohnen"],
+    [1, "piece", "kleine Dose Mais"]
+  ]
+}

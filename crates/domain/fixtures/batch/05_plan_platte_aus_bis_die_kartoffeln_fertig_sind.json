@@ -1,0 +1,28 @@
+{
+  "fall": "Die Pfanne ist lange vor den Kartoffeln fertig",
+  "call": "plan",
+  "args": {
+    "dishes": [
+      [
+        [2, 60, 200, []],
+        [8, 0, "plate", []],
+        [1, 10, "plate", [1]],
+        [1, 0, "plate", [2]],
+        [3, 0, null, [0, 3]]
+      ]
+    ]
+  },
+  "expect": {
+    "steps": [
+      [0, [0, 0], 2, 60],
+      [2, [0, 1], 8, 0],
+      [10, [0, 2], 1, 10],
+      [21, [0, 3], 1, 0, "off"],
+      [62, [0, 4], 3, 0],
+      [65, "fill", 0, 10]
+    ],
+    "total": 75,
+    "hands": 25,
+    "apart": false
+  }
+}

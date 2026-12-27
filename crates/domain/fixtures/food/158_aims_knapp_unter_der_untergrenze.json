@@ -1,0 +1,6 @@
+{
+  "fall": "1.780 weniger 300 wären 1.480",
+  "call": "aims",
+  "args": {"weight_kg": 55, "height_cm": 165, "age": 30, "formula": "f", "activity": 1.4},
+  "expect": [[1780, false], [1500, true], [2080, false]]
+}

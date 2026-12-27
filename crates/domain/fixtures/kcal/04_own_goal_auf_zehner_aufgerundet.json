@@ -1,0 +1,6 @@
+{
+  "fall": "2.201 wird 2.210",
+  "call": "own_goal",
+  "args": {"wanted": 2201, "body": {"weight_kg": 80, "height_cm": 180, "age": 30, "formula": "m", "activity": 1.6}},
+  "expect": 2210
+}

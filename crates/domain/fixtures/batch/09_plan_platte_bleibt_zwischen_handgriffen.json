@@ -1,0 +1,31 @@
+{
+  "fall": "Drei Töpfe köcheln, die Pfanne steht zwischen zwei Handgriffen: keine Platte für den fünften",
+  "call": "plan",
+  "args": {
+    "dishes": [
+      [[1, 60, "plate", []]],
+      [[1, 60, "plate", []]],
+      [[1, 60, "plate", []]],
+      [[3, 0, "plate", []], [2, 0, "plate", [0]]],
+      [[4, 0, "plate", []]]
+    ]
+  },
+  "expect": {
+    "steps": [
+      [0, [0, 0], 1, 60, "off_at_bell"],
+      [1, [1, 0], 1, 60, "off_at_bell"],
+      [2, [2, 0], 1, 60, "off_at_bell"],
+      [3, [3, 0], 3, 0],
+      [6, [3, 1], 2, 0, "off"],
+      [8, "fill", 3, 2],
+      [10, [4, 0], 4, 0, "off"],
+      [14, "fill", 4, 2],
+      [61, "fill", 0, 2],
+      [63, "fill", 1, 2],
+      [65, "fill", 2, 2]
+    ],
+    "total": 67,
+    "hands": 22,
+    "apart": false
+  }
+}

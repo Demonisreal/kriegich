@@ -1,0 +1,6 @@
+{
+  "fall": "Gewicht 0 ist kein Gewicht",
+  "call": "meal_kcal",
+  "args": {"parts": [[1000, 200]], "servings": 4, "share": 300, "kind": "grams", "weight_g": 0},
+  "expect": "needs_weight"
+}

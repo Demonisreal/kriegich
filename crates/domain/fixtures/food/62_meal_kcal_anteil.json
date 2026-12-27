@@ -1,0 +1,6 @@
+{
+  "fall": "Ein Viertel vom Topf",
+  "call": "meal_kcal",
+  "args": {"parts": [[1000, 200]], "servings": 4, "share": 0.25, "kind": "fraction"},
+  "expect": {"min": 500, "max": 500, "at_least": false}
+}

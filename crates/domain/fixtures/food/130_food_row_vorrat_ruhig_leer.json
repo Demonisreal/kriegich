@@ -1,0 +1,12 @@
+{
+  "fall": "„Heute geht nichts“ ohne Vorrat",
+  "call": "food_row",
+  "args": {
+    "now": "2026-12-22T12:00:00+01:00",
+    "dishes": [["brot", "none"], ["curry", "cook"]],
+    "meals": [],
+    "quiet": true,
+    "stash": []
+  },
+  "expect": {"idea": ["brot", null]}
+}

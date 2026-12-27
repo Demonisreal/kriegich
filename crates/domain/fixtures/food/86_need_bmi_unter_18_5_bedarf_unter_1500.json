@@ -1,0 +1,6 @@
+{
+  "fall": "40 kg bei 150 cm: Bedarf 1.227, vorgeschlagen wird die Untergrenze",
+  "call": "need",
+  "args": {"weight_kg": 40, "height_cm": 150, "age": 60, "formula": "f", "activity": 1.4},
+  "expect": {"rest": 880, "daily": 1230, "floor": 1500, "goal": 1500}
+}

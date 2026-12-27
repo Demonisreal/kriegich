@@ -1,0 +1,9 @@
+{
+  "fall": "Risotto zählt wie Reis",
+  "call": "keep",
+  "args": {
+    "name": "Risotto",
+    "ingredients": ["Gemüsebrühe", "Zwiebeln"]
+  },
+  "expect": [["rice"], 1, 4]
+}

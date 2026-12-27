@@ -1,0 +1,11 @@
+{
+  "fall": "Kein Eintrag zum Antrieb",
+  "call": "food_row",
+  "args": {
+    "now": "2026-12-22T12:00:00+01:00",
+    "dishes": [["brot", "none"], ["curry", "cook"]],
+    "meals": [],
+    "stash": [["suppe", "food", "freezer", 1, "2026-12-01"]]
+  },
+  "expect": {"idea": ["brot", null]}
+}

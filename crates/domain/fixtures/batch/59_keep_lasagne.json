@@ -1,0 +1,9 @@
+{
+  "fall": "Hackfleisch und Käse",
+  "call": "keep",
+  "args": {
+    "name": "Lasagne",
+    "ingredients": ["400 g Hackfleisch", "150 g Käse"]
+  },
+  "expect": [["fat"], 2, 4]
+}

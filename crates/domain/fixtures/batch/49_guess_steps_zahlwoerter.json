@@ -1,0 +1,21 @@
+{
+  "fall": "Zahlwörter, Brüche und Viertelstunden",
+  "call": "guess_steps",
+  "args": {
+    "text": "Zehn Minuten kochen.\nZwei Stunden schmoren.\n1½ Stunden schmoren.\nEine Viertelstunde köcheln.\nDreiviertelstunde backen.\nFünfundvierzig Minuten köcheln.\n1 1/2 Stunden köcheln.\nAnderthalb Stunden köcheln.\nZwei bis drei Minuten kochen.\n10 Minuten kochen, dann 20 köcheln.\n1:30 Stunden köcheln.\n30 Sekunden kochen."
+  },
+  "expect": [
+    [1, 10, "plate", [], true],
+    [1, 120, "plate", [0], true],
+    [1, 90, "plate", [1], true],
+    [1, 15, "plate", [2], true],
+    [1, 45, null, [3], true],
+    [1, 45, "plate", [4], true],
+    [1, 90, "plate", [5], true],
+    [1, 90, "plate", [6], true],
+    [1, 3, "plate", [7], true],
+    [1, 30, "plate", [8], true],
+    [1, 90, "plate", [9], true],
+    [1, 1, "plate", [10], true]
+  ]
+}

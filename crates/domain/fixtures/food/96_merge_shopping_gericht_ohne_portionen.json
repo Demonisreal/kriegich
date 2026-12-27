@@ -1,0 +1,6 @@
+{
+  "fall": "Gericht mit null Portionen ergibt keine Zeile",
+  "call": "merge_shopping",
+  "args": {"list": [], "needs": [["mehl", 250, "g"]], "dish_servings": 0, "servings": 2},
+  "expect": []
+}

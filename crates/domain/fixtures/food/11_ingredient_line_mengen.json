@@ -1,0 +1,36 @@
+{
+  "fall": "Komma, Brüche und Einheiten",
+  "call": "ingredient_line",
+  "args": {
+    "lines": [
+      "1 ½ EL Öl",
+      "250 g Mehl",
+      "Salz",
+      "250g Mehl",
+      "1,5 TL Zimt",
+      "1/2 TL Natron",
+      "1 1/2 Zitronen",
+      "½ Zitrone",
+      "1 Prise Salz",
+      "2 Pck. Backpulver",
+      "2 Stück Butterkekse",
+      "  3   Eier ",
+      "1 Dose Tomaten"
+    ]
+  },
+  "expect": [
+    [1.5, "tbsp", "Öl"],
+    [250, "g", "Mehl"],
+    [null, null, "Salz"],
+    [250, "g", "Mehl"],
+    [1.5, "tsp", "Zimt"],
+    [0.5, "tsp", "Natron"],
+    [1.5, "piece", "Zitronen"],
+    [0.5, "piece", "Zitrone"],
+    [1, "pinch", "Salz"],
+    [2, "pack", "Backpulver"],
+    [2, "piece", "Butterkekse"],
+    [3, "piece", "Eier"],
+    [1, "pack", "Tomaten aus der Dose"]
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "fall": "700 Minuten Warten passt nie",
+  "call": "fit",
+  "args": {
+    "dishes": [[[1, 700, null, []]]],
+    "load": "much"
+  },
+  "expect": {
+    "no_time": [[0, 0]]
+  }
+}

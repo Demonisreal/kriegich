@@ -1,0 +1,6 @@
+{
+  "fall": "Bei 1.780 ist Schluss, nicht erst bei 1.500",
+  "call": "own_goal",
+  "args": {"wanted": 1500, "body": {"weight_kg": 80, "height_cm": 180, "age": 30, "formula": "m", "activity": 1.6}},
+  "expect": 1780
+}

@@ -1,0 +1,12 @@
+{
+  "fall": "Schnitt 2,5 ist gern: 14 Tage mal 3 geht vor 20 Tage mal 2",
+  "call": "suggest",
+  "args": {
+    "today": "2026-12-22",
+    "effort": "cook",
+    "dishes": [["gern", "cook"], ["ohne", "cook"]],
+    "meals": [["2026-12-01", "gern", 2], ["2026-12-08", "gern", 3], ["2026-12-02", "ohne", null]],
+    "plan": []
+  },
+  "expect": [["gern", "2026-12-08"], ["ohne", "2026-12-02"]]
+}

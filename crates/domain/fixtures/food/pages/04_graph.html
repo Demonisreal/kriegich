@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Testküche</title>
+<script>if (1 < 2) { console.log("kein Rezept"); }</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "WebSite", "name": "Testküche" },
+    { "@type": "BreadcrumbList", "itemListElement": [{ "@type": "ListItem", "name": "Rezepte" }] },
+    {
+      "@type": "https://schema.org/Recipe",
+      "name": "Tomatensalat",
+      "recipeYield": "1 Schüssel",
+      "recipeIngredient": ["4 Tomaten", "2 EL Olivenöl"],
+      "recipeInstructions": ["Tomaten schneiden.", "Öl darüber geben."]
+    }
+  ]
+}
+</script>
+</head>
+<body><p>Hier steht sonst nichts.</p></body>
+</html>

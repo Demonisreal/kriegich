@@ -1,0 +1,12 @@
+{
+  "fall": "Vor 3 Tagen gegessen fällt heraus, vor 4 Tagen nicht",
+  "call": "suggest",
+  "args": {
+    "today": "2026-12-22",
+    "effort": "cook",
+    "dishes": [["a", "none"], ["b", "none"], ["c", "none"]],
+    "meals": [["2026-12-19", "a", 3], ["2026-12-18", "b", 3], ["2026-12-22", "c", null]],
+    "plan": []
+  },
+  "expect": [["b", "2026-12-18"]]
+}

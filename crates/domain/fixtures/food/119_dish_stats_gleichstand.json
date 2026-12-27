@@ -1,0 +1,29 @@
+{
+  "fall": "Gleich oft: das jüngere zuerst, am selben Tag nach dem Namen; bei „am liebsten“ genauso",
+  "call": "dish_stats",
+  "args": {
+    "from": "2026-11-22",
+    "today": "2026-12-22",
+    "dishes": [
+      ["1", "Zwiebelkuchen", false],
+      ["2", "Apfelmus", false],
+      ["3", "Milchreis", false]
+    ],
+    "meals": [
+      ["2026-12-10", "Zwiebelkuchen", "1", 3],
+      ["2026-12-11", "Zwiebelkuchen", "1", 3],
+      ["2026-12-10", "Apfelmus", "2", 3],
+      ["2026-12-11", "Apfelmus", "2", 3],
+      ["2026-12-10", "Milchreis", "3", 3],
+      ["2026-12-12", "Milchreis", "3", 3]
+    ]
+  },
+  "expect": {
+    "often": [
+      ["Milchreis", "3", 2, "2026-12-12", 2, 3, 1.0],
+      ["Apfelmus", "2", 2, "2026-12-11", 2, 3, 1.0],
+      ["Zwiebelkuchen", "1", 2, "2026-12-11", 2, 3, 1.0]
+    ],
+    "favorites": ["Milchreis", "Apfelmus", "Zwiebelkuchen"]
+  }
+}

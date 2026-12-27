@@ -1,0 +1,23 @@
+{
+  "fall": "200 und 180 Grad gehen nur nacheinander, 105 statt 104",
+  "call": "totals",
+  "args": {
+    "dishes": [
+      [
+        [1, 10, 200, []],
+        [12, 0, null, []],
+        [3, 0, null, [1]],
+        [1, 20, 200, [0, 2]],
+        [1, 20, 200, [3]],
+        [1, 0, null, [4]]
+      ],
+      [[1, 10, 180, []], [8, 0, null, []], [1, 25, 180, [0, 1]], [1, 0, null, [2]]]
+    ]
+  },
+  "expect": {
+    "alone": 104,
+    "total": 115,
+    "hands": 40,
+    "clash": true
+  }
+}

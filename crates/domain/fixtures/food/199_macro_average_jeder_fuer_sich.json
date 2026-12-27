@@ -1,0 +1,6 @@
+{
+  "fall": "Jeder Wert hat seine eigenen Tage, ein Tag mit Lücke zählt nur für ihn nicht",
+  "call": "macro_average",
+  "args": {"days": [[[60, 60, 0], [40, 50, 0], [200, 200, 0]], [[71, 71, 0], [30, 30, 1], [100, 140, 0]], [[80, 80, 0], [60, 60, 0], [90, 90, 2]]]},
+  "expect": {"protein": [3, 70, 70], "fat": [2, 50, 55], "carbs": [2, 150, 170]}
+}

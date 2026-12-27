@@ -1,0 +1,19 @@
+{
+  "fall": "Bis, sobald, wenn und lassen ohne Zeit werden gefragt, kurze Handgriffe nicht",
+  "call": "guess_steps",
+  "args": {
+    "text": "Fleisch butterzart werden lassen.\nKartoffeln aufsetzen und abgießen, sobald sie weich sind.\nRisotto unter Rühren aufgießen, bis der Reis cremig ist.\nReis nach Packungsanleitung zubereiten.\nLinsen einrühren, bis sie weich sind.\nÖl heiß werden lassen.\nZwiebeln anbraten, bis sie braun sind.\nMehl und Milch verrühren, bis keine Klümpchen mehr da sind.\nBei mittlerer bis hoher Hitze 3 bis 4 EL Öl verteilen.\nTeig 5 Minuten kneten, bis er glatt ist."
+  },
+  "expect": [
+    [5, 0, null, [], true, "missing"],
+    [5, 0, null, [0], true, "missing"],
+    [5, 0, null, [1], true, "rice", "missing"],
+    [5, 0, null, [2], true, "rice", "missing"],
+    [5, 0, null, [3], true, "missing"],
+    [5, 0, null, [4], true],
+    [5, 0, "plate", [5], true],
+    [5, 0, null, [6], true],
+    [5, 0, "plate", [7], true],
+    [5, 0, null, [8], true]
+  ]
+}

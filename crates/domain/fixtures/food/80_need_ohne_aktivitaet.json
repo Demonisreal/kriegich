@@ -1,0 +1,6 @@
+{
+  "fall": "Ohne Aktivität fällt die Untergrenze nicht unter den Ruheumsatz: 1.200 + 1.187,5 - 150 + 5",
+  "call": "need",
+  "args": {"weight_kg": 120, "height_cm": 190, "age": 30, "formula": "m", "activity": null},
+  "expect": {"rest": 2250, "daily": null, "floor": 2250, "goal": null}
+}

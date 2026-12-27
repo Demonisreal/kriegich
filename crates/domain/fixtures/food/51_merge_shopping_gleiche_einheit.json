@@ -1,0 +1,11 @@
+{
+  "fall": "Gleiche Zutat mit gleicher Einheit wird zusammengezählt",
+  "call": "merge_shopping",
+  "args": {
+    "list": [["z1", "mehl", 250, "g", false]],
+    "needs": [["mehl", 100, "g"], ["ei", 2, "piece"]],
+    "dish_servings": 2,
+    "servings": 2
+  },
+  "expect": [["z1", "mehl", 350, "g"], [null, "ei", 2, "piece"]]
+}

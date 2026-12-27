@@ -1,0 +1,9 @@
+{
+  "fall": "Gehacktes ist Hackfleisch",
+  "call": "keep",
+  "args": {
+    "name": "Frikadellen",
+    "ingredients": ["500 g Gehacktes", "gehackte Zwiebeln"]
+  },
+  "expect": [["fat"], 2, 4]
+}

@@ -1,0 +1,13 @@
+{
+  "fall": "Vom Salat gehen nur zwei Tage, zwei Portionen sind zu viel",
+  "call": "share_out",
+  "args": {
+    "cooked": [[4, 1, null]],
+    "days": 4,
+    "per_day": 1
+  },
+  "expect": {
+    "servings": [[0, 0, false], [1, 0, false]],
+    "splits": [[1, 1, 0, 2]]
+  }
+}

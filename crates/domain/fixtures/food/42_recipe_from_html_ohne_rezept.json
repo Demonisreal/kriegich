@@ -1,0 +1,6 @@
+{
+  "fall": "Eine Übersicht mit Rezepten ist kein Rezept",
+  "call": "recipe_from_html",
+  "args": {"page": "05_ohne_rezept.html"},
+  "expect": null
+}

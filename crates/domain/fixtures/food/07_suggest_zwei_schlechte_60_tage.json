@@ -1,0 +1,12 @@
+{
+  "fall": "Zwei schlechte Bewertungen, die letzte 60 Tage her, kommt mit Faktor 1 wieder",
+  "call": "suggest",
+  "args": {
+    "today": "2026-12-22",
+    "effort": "cook",
+    "dishes": [["chili", "cook"], ["neu", "none"]],
+    "meals": [["2026-10-01", "chili", 1], ["2026-10-23", "chili", 1]],
+    "plan": []
+  },
+  "expect": [["chili", "2026-10-23"], ["neu", null]]
+}

@@ -1,0 +1,13 @@
+{
+  "fall": "Sa Chili, So und Mo Linsensuppe, Di Chili aus dem Gefrierfach",
+  "call": "share_out",
+  "args": {
+    "cooked": [[4, 1, 4], [4, 2, 12]],
+    "days": 4,
+    "per_day": 1
+  },
+  "expect": {
+    "servings": [[0, 0, false], [1, 1, false], [2, 1, false], [3, 0, true]],
+    "splits": [[1, 0, 3, 0], [0, 2, 2, 0]]
+  }
+}

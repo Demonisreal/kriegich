@@ -1,0 +1,46 @@
+{
+  "fall": "Reis erst bei Minute 71 statt 51: Linsen klingeln weiter bei 72, Chili bei 78",
+  "call": "replan",
+  "args": {
+    "dishes": [
+      [
+        [5, 0, null, []],
+        [8, 0, "plate", [0]],
+        [3, 0, "plate", [1]],
+        [4, 0, "plate", [2]],
+        [1, 30, "plate", [3]],
+        [3, 15, "plate", [3], 0, true],
+        [2, 0, null, [4, 5]]
+      ],
+      [
+        [12, 0, null, []],
+        [4, 0, "plate", [0]],
+        [2, 6, "plate", [1]],
+        [1, 15, "plate", [2]],
+        [2, 25, "plate", [3]],
+        [2, 0, null, [4]]
+      ]
+    ],
+    "done": [
+      [1, 0, 0],
+      [1, 1, 0],
+      [1, 2, 0],
+      [1, 3, 0],
+      [0, 0, 0],
+      [0, 1, 0],
+      [0, 2, 0],
+      [0, 3, 0],
+      [1, 4, 1],
+      [0, 4, 7],
+      [0, 5, 15]
+    ],
+    "filled": [],
+    "stretch": 30
+  },
+  "expect": {
+    "steps": [[1, [1, 5], 2, 0], [3, "fill", 1, 5], [15, [0, 6], 2, 0], [17, "fill", 0, 5]],
+    "total": 22,
+    "hands": 14,
+    "apart": false
+  }
+}

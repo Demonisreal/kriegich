@@ -1,0 +1,30 @@
+{
+  "fall": "Der fünfte Topf wartet auf eine Platte",
+  "call": "plan",
+  "args": {
+    "dishes": [
+      [[1, 20, "plate", []]],
+      [[1, 20, "plate", []]],
+      [[1, 20, "plate", []]],
+      [[1, 20, "plate", []]],
+      [[1, 20, "plate", []]]
+    ]
+  },
+  "expect": {
+    "steps": [
+      [0, [0, 0], 1, 20, "off_at_bell"],
+      [1, [1, 0], 1, 20, "off_at_bell"],
+      [2, [2, 0], 1, 20, "off_at_bell"],
+      [3, [3, 0], 1, 20, "off_at_bell"],
+      [21, "fill", 0, 2],
+      [23, "fill", 1, 2],
+      [25, "fill", 2, 2],
+      [27, "fill", 3, 2],
+      [29, [4, 0], 1, 20, "off_at_bell"],
+      [50, "fill", 4, 2]
+    ],
+    "total": 52,
+    "hands": 15,
+    "apart": false
+  }
+}

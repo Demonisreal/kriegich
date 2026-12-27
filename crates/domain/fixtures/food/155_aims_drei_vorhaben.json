@@ -1,0 +1,6 @@
+{
+  "fall": "Halten, abnehmen, zunehmen: 300 weniger oder mehr als der Bedarf",
+  "call": "aims",
+  "args": {"weight_kg": 80, "height_cm": 180, "age": 30, "formula": "m", "activity": 1.4},
+  "expect": [[2500, false], [2200, false], [2800, false]]
+}

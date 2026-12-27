@@ -1,0 +1,11 @@
+{
+  "fall": "Aus jeder Spanne wird eine Zahl, drei Viertel nach oben",
+  "call": "day_macros",
+  "args": {
+    "meals": [
+      {"protein": [20, 20, false], "fat": [10, 10, false], "carbs": [60, 60, false]},
+      {"protein": [15, 35, false], "fat": [20, 45, false], "carbs": [40, 41, false]}
+    ]
+  },
+  "expect": {"protein": [50, 50, 0], "fat": [49, 49, 0], "carbs": [101, 101, 0]}
+}

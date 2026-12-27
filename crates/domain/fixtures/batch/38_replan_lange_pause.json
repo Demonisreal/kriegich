@@ -1,0 +1,28 @@
+{
+  "fall": "Seit zwei Stunden klingelt nichts mehr und niemand hat getippt",
+  "call": "replan",
+  "args": {
+    "dishes": [
+      [
+        [5, 0, null, []],
+        [8, 0, "plate", [0]],
+        [3, 0, "plate", [1]],
+        [4, 0, "plate", [2]],
+        [1, 30, "plate", [3]],
+        [3, 15, "plate", [3], 0, true],
+        [2, 0, null, [4, 5]]
+      ]
+    ],
+    "done": [[0, 0, 0], [0, 1, 0], [0, 2, 0], [0, 3, 0], [0, 4, 0], [0, 5, 0]],
+    "filled": [],
+    "stretch": 30,
+    "quiet": 120
+  },
+  "expect": {
+    "steps": [[0, [0, 6], 2, 0], [2, "fill", 0, 10]],
+    "total": 12,
+    "hands": 12,
+    "apart": false,
+    "long_break": true
+  }
+}

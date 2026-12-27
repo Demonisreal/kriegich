@@ -1,0 +1,6 @@
+{
+  "fall": "Mindestens 10 % nach beiden Seiten, auf ganze Gramm nach außen",
+  "call": "photo_grams",
+  "args": {"seen": [[20, 20], [15, 45], [30, 20], [0, 0], [1, 1]]},
+  "expect": [[18, 22, false], [15, 45, false], [20, 30, false], [0, 0, false], [0, 2, false]]
+}

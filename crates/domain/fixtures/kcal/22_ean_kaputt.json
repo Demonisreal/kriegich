@@ -1,0 +1,6 @@
+{
+  "fall": "Prüfziffer, Buchstaben, Leerzeichen, fremde Ziffern, zu lang",
+  "call": "ean",
+  "args": {"codes": ["96385075", "2012345678904", "O36000291452", "03600029145X", " 036000291452", "4006381 33393", "９６３８", "٩٦٣٨٥٠", "-96385074", "04006381333931", "4444444444444444444444444444444444444444"]},
+  "expect": ["invalid", "invalid", "invalid", "invalid", "invalid", "invalid", "invalid", "invalid", "invalid", "invalid", "invalid"]
+}

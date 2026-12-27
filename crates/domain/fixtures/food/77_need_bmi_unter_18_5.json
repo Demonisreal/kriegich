@@ -1,0 +1,6 @@
+{
+  "fall": "59 kg bei 180 cm: 18,2, die Untergrenze ist der volle Bedarf",
+  "call": "need",
+  "args": {"weight_kg": 59, "height_cm": 180, "age": 30, "formula": "m", "activity": 1.6},
+  "expect": {"rest": 1570, "daily": 2520, "floor": 2520, "goal": 2520}
+}

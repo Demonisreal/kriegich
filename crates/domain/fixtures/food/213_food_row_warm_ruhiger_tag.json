@@ -1,0 +1,14 @@
+{
+  "fall": "Nur warm machen geht auch bei „Heute geht nichts“, vor dem Vorrat",
+  "call": "food_row",
+  "args": {
+    "now": "2026-12-22T12:00:00+01:00",
+    "dishes": [["brot", "none"], ["chili", "cook"]],
+    "meals": [],
+    "plan": [["2026-12-22", "chili"]],
+    "quiet": true,
+    "ready": [["chili", "2026-12-20", 2]],
+    "stash": [["suppe", "food", "freezer", 1, "2026-12-01"]]
+  },
+  "expect": {"warm": "chili"}
+}

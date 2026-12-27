@@ -1,0 +1,12 @@
+{
+  "fall": "Topf mit fehlendem Fett und Topf ohne Gewicht",
+  "call": "day_macros",
+  "args": {
+    "meals": [{"protein": [10, 10, false], "fat": [10, 10, false], "carbs": [10, 10, false]}],
+    "pots": [
+      {"parts": [[500, [18, 20, 0]], [250, [7, null, 78]]], "servings": 4, "share": 2, "kind": "portion"},
+      {"parts": [[500, [18, 20, 0]], [250, [7, 0.6, 78]]], "servings": 4, "share": 300, "kind": "grams"}
+    ]
+  },
+  "expect": {"protein": [63, 64, 1], "fat": [60, 60, 2], "carbs": [107, 108, 1]}
+}

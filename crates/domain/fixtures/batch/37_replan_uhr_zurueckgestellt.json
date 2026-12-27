@@ -1,0 +1,26 @@
+{
+  "fall": "Laut Uhr noch 500 Minuten, das Chili köchelt aber höchstens 30",
+  "call": "replan",
+  "args": {
+    "dishes": [
+      [
+        [5, 0, null, []],
+        [8, 0, "plate", [0]],
+        [3, 0, "plate", [1]],
+        [4, 0, "plate", [2]],
+        [1, 30, "plate", [3]],
+        [3, 15, "plate", [3], 0, true],
+        [2, 0, null, [4, 5]]
+      ]
+    ],
+    "done": [[0, 0, 0], [0, 1, 0], [0, 2, 0], [0, 3, 0], [0, 4, 500], [0, 5, 0]],
+    "filled": [],
+    "stretch": 0
+  },
+  "expect": {
+    "steps": [[30, [0, 6], 2, 0], [32, "fill", 0, 10]],
+    "total": 42,
+    "hands": 12,
+    "apart": false
+  }
+}

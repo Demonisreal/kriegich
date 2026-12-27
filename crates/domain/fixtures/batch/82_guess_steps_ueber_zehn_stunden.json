@@ -1,0 +1,12 @@
+{
+  "fall": "Mehr als 600 Minuten passen in keinen Kochtag, genau 600 schon",
+  "call": "guess_steps",
+  "args": {
+    "text": "Teig 12 Stunden ruhen lassen.\n24 Stunden im Kühlschrank ziehen lassen.\n10 Stunden schmoren."
+  },
+  "expect": [
+    [1, 600, null, [], true, "missing"],
+    [1, 600, null, [0], true, "missing"],
+    [1, 600, "plate", [1], true]
+  ]
+}

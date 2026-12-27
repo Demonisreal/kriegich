@@ -1,0 +1,6 @@
+{
+  "fall": "Anderthalb von vier Portionen",
+  "call": "meal_macros",
+  "args": {"parts": [[500, [18, 20, 0]], [250, [7, 0.6, 78]]], "servings": 4, "share": 1.5, "kind": "portion"},
+  "expect": {"protein": [40.3125, 40.3125, false], "fat": [38.0625, 38.0625, false], "carbs": [73.125, 73.125, false]}
+}

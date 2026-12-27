@@ -1,0 +1,11 @@
+{
+  "fall": "Schritte als Text mit HTML, fremde Kalorien bleiben draußen",
+  "call": "recipe_from_html",
+  "args": {"page": "01_text.html"},
+  "expect": {
+    "name": "Pfannkuchen & Apfelmus",
+    "servings": 4,
+    "ingredients": ["250 g Mehl", "½ l Milch", "3 Eier", "1 Prise Salz"],
+    "steps": ["Alles glatt rühren.", "In wenig Butter ausbacken.", "Mit Apfelmus essen."]
+  }
+}

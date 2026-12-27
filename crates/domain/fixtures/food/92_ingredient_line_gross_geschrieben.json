@@ -1,0 +1,6 @@
+{
+  "fall": "Großschreibung ändert nichts",
+  "call": "ingredient_line",
+  "args": {"lines": ["2 Gr. Zwiebeln", "2 X 400 g Tomaten", "3 Oder 4 Eier"]},
+  "expect": [[null, null, "2 Gr. Zwiebeln"], [null, null, "2 X 400 g Tomaten"], [null, null, "3 Oder 4 Eier"]]
+}

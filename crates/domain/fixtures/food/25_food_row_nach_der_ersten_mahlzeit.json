@@ -1,0 +1,10 @@
+{
+  "fall": "Nach der ersten Mahlzeit nichts mehr",
+  "call": "food_row",
+  "args": {
+    "now": "2026-12-22T11:00:00+01:00",
+    "dishes": [["brot", "none"], ["chili", "cook"]],
+    "meals": [["2026-12-22", null, null]]
+  },
+  "expect": null
+}

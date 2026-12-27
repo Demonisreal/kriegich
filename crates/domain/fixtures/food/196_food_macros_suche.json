@@ -1,0 +1,20 @@
+{
+  "fall": "Spuren zählen als 0 g, ein Strich und eine Zeile ohne Spalten als unbekannt",
+  "call": "food_macros",
+  "args": {
+    "table": [
+      ["A1", "Hackfleisch gemischt roh", 230, "18", "16.5", "0"],
+      ["A2", "Reis poliert, roh", 349, "7.4", "0.62", "77.7"],
+      ["A3", "Reisöl", 900, "TR", "100", "0"],
+      ["A4", "Reiswaffel", 0, "0", "-", "0"],
+      ["A5", "Reisbrei", 120]
+    ],
+    "text": "reis"
+  },
+  "expect": [
+    ["A3", 900, [0, 100, 0]],
+    ["A5", 120, [null, null, null]],
+    ["A4", 0, [0, null, 0]],
+    ["A2", 349, [7.4, 0.62, 77.7]]
+  ]
+}

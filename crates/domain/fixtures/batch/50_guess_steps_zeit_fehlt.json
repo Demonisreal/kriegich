@@ -1,0 +1,21 @@
+{
+  "fall": "Nicht sicher lesbar heißt Zeit fehlt, die App fragt",
+  "call": "guess_steps",
+  "args": {
+    "text": "Nudeln 10 kochen.\nReis nach Packung kochen.\nEin paar Minuten köcheln.\nÜber Nacht in den Kühlschrank.\nInsgesamt 40, erst 10, dann 30.\n5 Minuten anbraten, dann köcheln.\n1 Stunde schmoren, dann 20 köcheln.\nVon allen Seiten 4 Minuten braten.\n10-minütig köcheln.\nTeig ruhen lassen.\nZwei und eine halbe Stunde schmoren.\nDrei viertel Stunde schmoren."
+  },
+  "expect": [
+    [5, 0, "plate", [], true, "missing"],
+    [5, 0, "plate", [0], true, "rice", "missing"],
+    [5, 0, "plate", [1], true, "missing"],
+    [5, 0, null, [2], true, "missing"],
+    [5, 0, null, [3], true, "missing"],
+    [5, 0, "plate", [4], true, "missing"],
+    [1, 60, "plate", [5], true, "missing"],
+    [4, 0, "plate", [6], true, "missing"],
+    [5, 0, "plate", [7], true, "missing"],
+    [5, 0, null, [8], true, "missing"],
+    [1, 30, "plate", [9], true, "missing"],
+    [1, 15, "plate", [10], true, "missing"]
+  ]
+}

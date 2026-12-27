@@ -1,0 +1,11 @@
+{
+  "fall": "Gibt es nur Gesperrtes, dann das",
+  "call": "food_row",
+  "args": {
+    "now": "2026-12-22T11:00:00+01:00",
+    "dishes": [["toast", "none"], ["chili", "cook"]],
+    "meals": [["2026-12-10", "toast", 1], ["2026-12-11", "toast", 1]],
+    "quiet": true
+  },
+  "expect": {"idea": ["toast", "2026-12-11"]}
+}

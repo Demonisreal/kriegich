@@ -1,0 +1,11 @@
+{
+  "fall": "Gegessen ohne Topf erledigt den Plan auch",
+  "call": "food_row",
+  "args": {
+    "now": "2026-12-22T11:00:00+01:00",
+    "dishes": [["brot", "none"], ["chili", "cook"]],
+    "meals": [["2026-12-22", "chili", null]],
+    "plan": [["2026-12-22", "chili"]]
+  },
+  "expect": null
+}

@@ -1,0 +1,6 @@
+{
+  "fall": "0 g sind ein Wert, kein Wert ist keiner",
+  "call": "pot_macros",
+  "args": {"parts": [[100, [0, null, 0]]]},
+  "expect": {"protein": [0, []], "fat": [null, [0]], "carbs": [0, []]}
+}

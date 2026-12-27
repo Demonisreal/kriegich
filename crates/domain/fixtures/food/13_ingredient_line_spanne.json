@@ -1,0 +1,12 @@
+{
+  "fall": "Von bis nimmt den kleineren Wert",
+  "call": "ingredient_line",
+  "args": {"lines": ["2-3 Zwiebeln", "2 – 3 EL Öl", "3 bis 2 Eier", "½-1 TL Salz", "1-1,5 kg Kartoffeln"]},
+  "expect": [
+    [2, "piece", "Zwiebeln"],
+    [2, "tbsp", "Öl"],
+    [2, "piece", "Eier"],
+    [0.5, "tsp", "Salz"],
+    [1000, "g", "Kartoffeln"]
+  ]
+}

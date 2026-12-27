@@ -1,0 +1,13 @@
+{
+  "fall": "Überschriften dauern nichts und halten die Reihenfolge",
+  "call": "plan",
+  "args": {
+    "dishes": [[[0, 0, null, []], [3, 0, null, [0]], [0, 0, null, [1]], [5, 0, null, [2]]]]
+  },
+  "expect": {
+    "steps": [[0, [0, 1], 3, 0], [3, [0, 3], 5, 0], [8, "fill", 0, 10]],
+    "total": 18,
+    "hands": 18,
+    "apart": false
+  }
+}

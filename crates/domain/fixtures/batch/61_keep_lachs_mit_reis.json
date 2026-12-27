@@ -1,0 +1,9 @@
+{
+  "fall": "Fisch und Reis",
+  "call": "keep",
+  "args": {
+    "name": "Fischpfanne",
+    "ingredients": ["300 g Lachs", "150 g Reis"]
+  },
+  "expect": [["rice", "fish"], 1, 4]
+}

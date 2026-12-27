@@ -1,0 +1,6 @@
+{
+  "fall": "Abgebrochenes JSON",
+  "call": "recipe_from_html",
+  "args": {"page": "06_kaputtes_json.html"},
+  "expect": null
+}

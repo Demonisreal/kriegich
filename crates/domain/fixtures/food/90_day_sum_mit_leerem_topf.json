@@ -1,0 +1,10 @@
+{
+  "fall": "Mahlzeit aus einem leeren Topf macht aus der Summe ein „mindestens“",
+  "call": "day_sum",
+  "args": {
+    "meals": [[500, 500, false]],
+    "pots": [{"parts": [], "servings": 2, "share": 1, "kind": "portion"}],
+    "goal": 2200
+  },
+  "expect": {"min": 500, "max": 500, "unknown": 1, "over": null}
+}

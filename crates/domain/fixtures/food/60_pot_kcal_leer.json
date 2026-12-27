@@ -1,0 +1,6 @@
+{
+  "fall": "Topf ohne Zutaten",
+  "call": "pot_kcal",
+  "args": {"parts": []},
+  "expect": {"kcal": null, "missing": []}
+}
