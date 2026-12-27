@@ -1,0 +1,26 @@
+{
+  "fall": "für Weihnachten Besorgtes zählt nicht zum Geburtstag",
+  "call": "spent",
+  "args": {
+    "person": "a",
+    "occasion": "birthday",
+    "on": "2027-01-14",
+    "gifts": [
+      {
+        "for": "a",
+        "state": "got",
+        "cents": 3500,
+        "occasion": "christmas",
+        "feast_day": "2026-12-24"
+      },
+      {
+        "for": "a",
+        "state": "got",
+        "occasion": "birthday",
+        "cents": 1000,
+        "feast_day": "2027-01-14"
+      }
+    ]
+  },
+  "expect": 1000
+}

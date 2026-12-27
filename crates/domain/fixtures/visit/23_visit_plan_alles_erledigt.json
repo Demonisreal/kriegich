@@ -1,0 +1,13 @@
+{
+  "fall": "keine Schritte mehr offen",
+  "call": "visit_plan",
+  "args": {
+    "at": "2027-01-16",
+    "today": "2027-01-15",
+    "load": "much",
+    "must_only": false,
+    "busy": [],
+    "steps": []
+  },
+  "expect": { "steps": [], "spare": [] }
+}

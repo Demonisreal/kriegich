@@ -1,0 +1,6 @@
+{
+  "fall": "erst im Jahr darauf",
+  "call": "next_date",
+  "args": { "month": 2, "day": 29, "today": "2027-03-01" },
+  "expect": "2028-02-29"
+}

@@ -1,0 +1,10 @@
+{
+  "fall": "ohne Datum besorgt versorgt keinen Anlass",
+  "call": "hint",
+  "args": {
+    "today": "2027-01-10",
+    "people": [{ "id": "a", "birthday": [1, 14], "christmas": true }],
+    "gifts": [{ "for": "a", "state": "got" }]
+  },
+  "expect": { "people": ["a"], "occasion": "birthday", "on": "2027-01-14", "ideas": 0 }
+}

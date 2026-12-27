@@ -1,0 +1,6 @@
+{
+  "fall": "80 echte Minuten über die Umstellung",
+  "call": "begin_at",
+  "args": { "at": "2027-03-28T03:30:00+02:00", "minutes": 65 },
+  "expect": "2027-03-28T01:10:00+01:00"
+}

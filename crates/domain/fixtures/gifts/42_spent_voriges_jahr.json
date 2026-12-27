@@ -1,0 +1,19 @@
+{
+  "fall": "nur dieses Datum",
+  "call": "spent",
+  "args": {
+    "person": "a",
+    "occasion": "christmas",
+    "on": "2026-12-24",
+    "gifts": [
+      {
+        "for": "a",
+        "state": "given",
+        "occasion": "christmas",
+        "feast_day": "2025-12-24",
+        "cents": 2500
+      }
+    ]
+  },
+  "expect": 0
+}

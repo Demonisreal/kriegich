@@ -1,0 +1,13 @@
+{
+  "fall": "danach Weihnachten, das Besorgte zählt nur zum Geburtstag",
+  "call": "hint",
+  "args": {
+    "today": "2026-12-10",
+    "people": [
+      { "id": "a", "birthday": [12, 24], "christmas": true },
+      { "id": "b", "christmas": true }
+    ],
+    "gifts": [{ "for": "a", "state": "got", "occasion": "birthday", "feast_day": "2026-12-24" }]
+  },
+  "expect": { "people": ["a", "b"], "occasion": "christmas", "on": "2026-12-24", "ideas": 0 }
+}

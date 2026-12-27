@@ -1,0 +1,27 @@
+{
+  "fall": "das Nötige verteilt sich, sonst nichts",
+  "call": "visit_plan",
+  "args": {
+    "at": "2027-01-16",
+    "today": "2027-01-12",
+    "load": "much",
+    "must_only": false,
+    "busy": [
+      ["2027-01-12", 240],
+      ["2027-01-13", 240],
+      ["2027-01-14", 240],
+      ["2027-01-15", 240],
+      ["2027-01-16", 240]
+    ],
+    "serve": "nothing"
+  },
+  "expect": {
+    "steps": [
+      ["2027-01-14", "Platz zum Sitzen freiräumen"],
+      ["2027-01-15", "Bad kurz putzen"],
+      ["2027-01-16", "Müll rausbringen"],
+      ["2027-01-16", "Lüften"]
+    ],
+    "spare": ["Staubsaugen", "Küche aufräumen", "Flur freiräumen", "Frisches Handtuch hinhängen"]
+  }
+}

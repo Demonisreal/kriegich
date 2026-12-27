@@ -1,0 +1,24 @@
+{
+  "fall": "vor dem ersten Fenster steht nichts an",
+  "call": "visit_plan",
+  "args": {
+    "at": "2027-01-16",
+    "today": "2026-12-26",
+    "load": "some",
+    "must_only": false,
+    "busy": [],
+    "serve": "coffee"
+  },
+  "expect": {
+    "steps": [
+      ["2027-01-13", "Einkaufen"],
+      ["2027-01-14", "Platz zum Sitzen freiräumen"],
+      ["2027-01-15", "Bad kurz putzen"],
+      ["2027-01-15", "Müll rausbringen"],
+      ["2027-01-15", "Flur freiräumen"],
+      ["2027-01-16", "Lüften"],
+      ["2027-01-16", "Küche aufräumen"]
+    ],
+    "spare": ["Staubsaugen", "Frisches Handtuch hinhängen"]
+  }
+}

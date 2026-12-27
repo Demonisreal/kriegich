@@ -1,0 +1,6 @@
+{
+  "fall": "kein Monat",
+  "call": "next_date",
+  "args": { "month": 13, "day": 1, "today": "2026-12-22" },
+  "expect": null
+}

@@ -1,0 +1,6 @@
+{
+  "fall": "andere Sache gewünscht",
+  "call": "chore_today",
+  "args": { "planned": [["C", 20]], "drive": 3, "off": false, "done_today": false, "skipped": ["C"] },
+  "expect": null
+}

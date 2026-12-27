@@ -1,0 +1,14 @@
+{
+  "fall": "F ist in dieser Woche nicht dran",
+  "call": "week_plan",
+  "args": {
+    "today": "2026-12-27",
+    "load": "much",
+    "free": "Sun",
+    "busy": [],
+    "chores": [{"id": "F", "due": "2027-01-20", "minutes": 20}],
+    "dishes": [],
+    "planned": []
+  },
+  "expect": { "from": "2026-12-28", "to": "2027-01-03", "entries": [] }
+}

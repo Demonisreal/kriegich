@@ -1,0 +1,10 @@
+{
+  "fall": "nie auf verschenkt gestellt, dieses Jahr ist offen",
+  "call": "hint",
+  "args": {
+    "today": "2027-01-10",
+    "people": [{ "id": "a", "birthday": [1, 14], "christmas": true }],
+    "gifts": [{ "for": "a", "state": "got", "occasion": "birthday", "feast_day": "2026-01-14" }]
+  },
+  "expect": { "people": ["a"], "occasion": "birthday", "on": "2027-01-14", "ideas": 0 }
+}

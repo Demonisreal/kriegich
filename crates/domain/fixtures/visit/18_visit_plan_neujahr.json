@@ -1,0 +1,26 @@
+{
+  "fall": "Schritte liegen im alten Jahr",
+  "call": "visit_plan",
+  "args": {
+    "at": "2027-01-01",
+    "today": "2026-12-28",
+    "load": "much",
+    "must_only": false,
+    "busy": [],
+    "serve": "coffee"
+  },
+  "expect": {
+    "steps": [
+      ["2026-12-29", "Einkaufen"],
+      ["2026-12-30", "Platz zum Sitzen freiräumen"],
+      ["2026-12-30", "Staubsaugen"],
+      ["2026-12-31", "Bad kurz putzen"],
+      ["2026-12-31", "Müll rausbringen"],
+      ["2026-12-31", "Küche aufräumen"],
+      ["2026-12-31", "Flur freiräumen"],
+      ["2026-12-31", "Frisches Handtuch hinhängen"],
+      ["2027-01-01", "Lüften"]
+    ],
+    "spare": []
+  }
+}

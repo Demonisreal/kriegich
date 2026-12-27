@@ -1,0 +1,10 @@
+{
+  "fall": "am 24. noch für Weihnachten, der Geburtstag ist offen",
+  "call": "hint",
+  "args": {
+    "today": "2026-12-24",
+    "people": [{ "id": "a", "birthday": [1, 14], "christmas": true }],
+    "gifts": [{ "for": "a", "state": "got", "occasion": "christmas", "feast_day": "2026-12-24" }]
+  },
+  "expect": { "people": ["a"], "occasion": "birthday", "on": "2027-01-14", "ideas": 0 }
+}

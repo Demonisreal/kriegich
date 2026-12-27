@@ -1,0 +1,14 @@
+{
+  "fall": "Gerichte vor und nach der Woche zählen nicht mit",
+  "call": "week_plan",
+  "args": {
+    "today": "2026-12-27",
+    "load": "little",
+    "free": "Sun",
+    "busy": [],
+    "chores": [],
+    "dishes": ["Chili", "Linsensuppe", "Curry"],
+    "planned": ["2026-12-26", "2027-01-04"]
+  },
+  "expect": { "from": "2026-12-28", "to": "2027-01-03", "entries": [["2026-12-28", "dish", "Chili"]] }
+}

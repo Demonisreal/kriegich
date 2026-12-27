@@ -1,0 +1,19 @@
+{
+  "fall": "zählt noch zu heute",
+  "call": "spent",
+  "args": {
+    "person": "a",
+    "occasion": "birthday",
+    "on": "2027-01-14",
+    "gifts": [
+      {
+        "for": "a",
+        "state": "got",
+        "cents": 3500,
+        "occasion": "birthday",
+        "feast_day": "2027-01-14"
+      }
+    ]
+  },
+  "expect": 3500
+}

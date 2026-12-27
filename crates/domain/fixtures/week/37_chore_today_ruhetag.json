@@ -1,0 +1,6 @@
+{
+  "fall": "der Tag ist aus",
+  "call": "chore_today",
+  "args": { "planned": [["A", 5]], "drive": 3, "off": true, "done_today": false, "skipped": [] },
+  "expect": null
+}

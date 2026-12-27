@@ -1,0 +1,6 @@
+{
+  "fall": "Geburtstag an Silvester",
+  "call": "cards",
+  "args": { "today": "2027-01-01", "people": [{ "id": "a", "birthday": [12, 31] }] },
+  "expect": [{ "id": "a", "next": ["birthday", "2027-12-31"] }]
+}

@@ -1,0 +1,18 @@
+{
+  "fall": "gleich lange dran: kleinere id zuerst",
+  "call": "week_plan",
+  "args": {
+    "today": "2026-12-27",
+    "load": "some",
+    "free": "Sun",
+    "busy": [],
+    "chores": [{"id": "b", "due": "2026-12-20", "minutes": 5}, {"id": "a", "due": "2026-12-20", "minutes": 5}],
+    "dishes": [],
+    "planned": []
+  },
+  "expect": {
+    "from": "2026-12-28",
+    "to": "2027-01-03",
+    "entries": [["2026-12-28", "chore", "a"], ["2026-12-31", "chore", "b"]]
+  }
+}

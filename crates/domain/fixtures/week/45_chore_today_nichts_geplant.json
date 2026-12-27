@@ -1,0 +1,6 @@
+{
+  "fall": "dann fragt die App household::pick",
+  "call": "chore_today",
+  "args": { "planned": [], "drive": 3, "off": false, "done_today": false, "skipped": [] },
+  "expect": null
+}

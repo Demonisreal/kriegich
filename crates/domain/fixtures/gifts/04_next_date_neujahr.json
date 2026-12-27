@@ -1,0 +1,6 @@
+{
+  "fall": "Silvester auf Neujahr",
+  "call": "next_date",
+  "args": { "month": 1, "day": 1, "today": "2026-12-31" },
+  "expect": "2027-01-01"
+}

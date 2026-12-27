@@ -1,0 +1,9 @@
+{
+  "fall": "quietUntil erreicht das Datum",
+  "call": "hint",
+  "args": {
+    "today": "2027-01-05",
+    "people": [{ "id": "a", "birthday": [1, 14], "quiet_until": "2027-01-14" }]
+  },
+  "expect": null
+}

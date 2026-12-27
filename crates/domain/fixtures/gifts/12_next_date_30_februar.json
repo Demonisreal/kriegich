@@ -1,0 +1,6 @@
+{
+  "fall": "den Tag gibt es nie",
+  "call": "next_date",
+  "args": { "month": 2, "day": 30, "today": "2026-12-22" },
+  "expect": null
+}

@@ -1,0 +1,30 @@
+{
+  "fall": "ein Gericht steht schon da, B ist erst am Sonntag dran",
+  "call": "week_plan",
+  "args": {
+    "today": "2026-12-22",
+    "load": "some",
+    "free": "Sun",
+    "busy": [],
+    "chores": [
+      { "id": "A", "due": "2026-12-21", "minutes": 5 },
+      { "id": "B", "due": "2026-12-27", "minutes": 5 },
+      { "id": "C", "due": "2026-12-15", "minutes": 20 },
+      { "id": "D", "due": "2026-12-10", "minutes": 10 },
+      { "id": "E", "due": "2026-12-30", "minutes": 15 },
+      { "id": "F", "due": "2027-01-20", "minutes": 20 }
+    ],
+    "dishes": ["Chili", "Linsensuppe", "Curry"],
+    "planned": ["2026-12-23"]
+  },
+  "expect": {
+    "from": "2026-12-22",
+    "to": "2026-12-27",
+    "entries": [
+      ["2026-12-22", "chore", "D"],
+      ["2026-12-22", "dish", "Chili"],
+      ["2026-12-23", "chore", "C"],
+      ["2026-12-24", "chore", "A"]
+    ]
+  }
+}

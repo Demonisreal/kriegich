@@ -1,0 +1,6 @@
+{
+  "fall": "2100 ist kein Schaltjahr",
+  "call": "next_date",
+  "args": { "month": 2, "day": 29, "today": "2099-12-01" },
+  "expect": "2100-02-28"
+}

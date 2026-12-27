@@ -1,0 +1,6 @@
+{
+  "fall": "heute ist schon eine abgehakt",
+  "call": "chore_today",
+  "args": { "planned": [["A", 5], ["C", 20]], "drive": 3, "off": false, "done_today": true, "skipped": [] },
+  "expect": null
+}

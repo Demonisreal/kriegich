@@ -1,0 +1,12 @@
+{
+  "fall": "erst der Geburtstag",
+  "call": "hint",
+  "args": {
+    "today": "2026-12-10",
+    "people": [
+      { "id": "a", "birthday": [12, 24], "christmas": true },
+      { "id": "b", "christmas": true }
+    ]
+  },
+  "expect": { "people": ["a"], "occasion": "birthday", "on": "2026-12-24", "ideas": 0 }
+}

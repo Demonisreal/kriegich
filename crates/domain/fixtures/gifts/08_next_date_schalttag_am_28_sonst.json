@@ -1,0 +1,6 @@
+{
+  "fall": "heute",
+  "call": "next_date",
+  "args": { "month": 2, "day": 29, "today": "2027-02-28" },
+  "expect": "2027-02-28"
+}

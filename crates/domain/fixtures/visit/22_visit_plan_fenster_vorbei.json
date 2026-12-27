@@ -1,0 +1,13 @@
+{
+  "fall": "nötig kommt heute, das andere unter Luft",
+  "call": "visit_plan",
+  "args": {
+    "at": "2027-01-16",
+    "today": "2027-01-15",
+    "load": "much",
+    "must_only": false,
+    "busy": [],
+    "steps": [["Teig", 20, true, 3, 2], ["Deko", 5, false, 3, 2]]
+  },
+  "expect": { "steps": [["2027-01-15", "Teig"]], "spare": ["Deko"] }
+}

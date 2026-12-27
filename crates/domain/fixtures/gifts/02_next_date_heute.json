@@ -1,0 +1,6 @@
+{
+  "fall": "am Tag selbst",
+  "call": "next_date",
+  "args": { "month": 1, "day": 14, "today": "2027-01-14" },
+  "expect": "2027-01-14"
+}

@@ -1,0 +1,14 @@
+{
+  "fall": "C passt nicht in den kurzen Montag, der bleibt frei",
+  "call": "week_plan",
+  "args": {
+    "today": "2026-12-27",
+    "load": "some",
+    "free": "Sun",
+    "busy": [["2026-12-28", 130]],
+    "chores": [{"id": "C", "due": "2026-12-15", "minutes": 20}],
+    "dishes": [],
+    "planned": []
+  },
+  "expect": { "from": "2026-12-28", "to": "2027-01-03", "entries": [] }
+}

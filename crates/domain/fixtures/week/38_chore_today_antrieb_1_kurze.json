@@ -1,0 +1,6 @@
+{
+  "fall": "fünf Minuten gehen auch bei kaum Antrieb",
+  "call": "chore_today",
+  "args": { "planned": [["A", 5]], "drive": 1, "off": false, "done_today": false, "skipped": [] },
+  "expect": "A"
+}

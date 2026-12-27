@@ -1,0 +1,23 @@
+{
+  "fall": "nur das Nötigste, auch keine Luft",
+  "call": "visit_plan",
+  "args": {
+    "at": "2027-01-16",
+    "today": "2027-01-12",
+    "load": "some",
+    "must_only": true,
+    "busy": [],
+    "serve": "meal"
+  },
+  "expect": {
+    "steps": [
+      ["2027-01-13", "Einkaufen"],
+      ["2027-01-14", "Platz zum Sitzen freiräumen"],
+      ["2027-01-15", "Bad kurz putzen"],
+      ["2027-01-15", "Müll rausbringen"],
+      ["2027-01-16", "Kochen"],
+      ["2027-01-16", "Lüften"]
+    ],
+    "spare": []
+  }
+}

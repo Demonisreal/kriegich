@@ -1,0 +1,14 @@
+{
+  "fall": "ohne Minuten zählt 20, das passt genau",
+  "call": "week_plan",
+  "args": {
+    "today": "2026-12-27",
+    "load": "some",
+    "free": "Sun",
+    "busy": [],
+    "chores": [{"id": "X", "due": "2026-12-20", "minutes": null}],
+    "dishes": [],
+    "planned": []
+  },
+  "expect": { "from": "2026-12-28", "to": "2027-01-03", "entries": [["2026-12-28", "chore", "X"]] }
+}

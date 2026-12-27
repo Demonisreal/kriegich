@@ -1,0 +1,6 @@
+{
+  "fall": "Besuch um halb eins, Anfang am alten Tag",
+  "call": "begin_at",
+  "args": { "at": "2027-01-17T00:30:00+01:00", "minutes": 65 },
+  "expect": "2027-01-16T23:10:00+01:00"
+}

@@ -1,0 +1,6 @@
+{
+  "fall": "das letzte Mal",
+  "call": "hint",
+  "args": { "today": "2027-01-13", "people": [{ "id": "a", "birthday": [1, 14] }] },
+  "expect": { "people": ["a"], "occasion": "birthday", "on": "2027-01-14", "ideas": 0 }
+}

@@ -1,0 +1,6 @@
+{
+  "fall": "bei wenig Antrieb die kurze",
+  "call": "chore_today",
+  "args": { "planned": [["C", 20], ["A", 5]], "drive": 2, "off": false, "done_today": false, "skipped": [] },
+  "expect": "A"
+}

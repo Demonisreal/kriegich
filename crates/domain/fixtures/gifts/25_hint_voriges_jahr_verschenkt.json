@@ -1,0 +1,10 @@
+{
+  "fall": "zählt nicht für dieses",
+  "call": "hint",
+  "args": {
+    "today": "2026-12-10",
+    "people": [{ "id": "a", "christmas": true }],
+    "gifts": [{ "for": "a", "state": "given", "occasion": "christmas", "feast_day": "2025-12-24" }]
+  },
+  "expect": { "people": ["a"], "occasion": "christmas", "on": "2026-12-24", "ideas": 0 }
+}

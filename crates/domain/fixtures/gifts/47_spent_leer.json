@@ -1,0 +1,6 @@
+{
+  "fall": "nichts eingetragen",
+  "call": "spent",
+  "args": { "person": "a", "occasion": "birthday", "on": "2027-01-14", "gifts": [] },
+  "expect": 0
+}

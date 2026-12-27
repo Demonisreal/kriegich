@@ -1,0 +1,19 @@
+{
+  "fall": "ohne Anlass verschenkt zählt nirgends",
+  "call": "spent",
+  "args": {
+    "person": "a",
+    "occasion": "birthday",
+    "on": "2026-12-24",
+    "gifts": [
+      {
+        "for": "a",
+        "state": "given",
+        "occasion": "other",
+        "feast_day": "2026-12-24",
+        "cents": 1500
+      }
+    ]
+  },
+  "expect": 0
+}

@@ -1,0 +1,9 @@
+{
+  "fall": "21 Tage",
+  "call": "hint",
+  "args": {
+    "today": "2026-12-03",
+    "people": [{ "id": "a", "christmas": true }, { "id": "b", "christmas": true }]
+  },
+  "expect": { "people": ["a", "b"], "occasion": "christmas", "on": "2026-12-24", "ideas": 0 }
+}

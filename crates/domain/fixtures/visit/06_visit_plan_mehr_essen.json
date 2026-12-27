@@ -1,0 +1,27 @@
+{
+  "fall": "vier Tage vorher, alles passt",
+  "call": "visit_plan",
+  "args": {
+    "at": "2027-01-16",
+    "today": "2027-01-12",
+    "load": "much",
+    "must_only": false,
+    "busy": [],
+    "serve": "meal"
+  },
+  "expect": {
+    "steps": [
+      ["2027-01-13", "Einkaufen"],
+      ["2027-01-14", "Platz zum Sitzen freiräumen"],
+      ["2027-01-14", "Staubsaugen"],
+      ["2027-01-15", "Bad kurz putzen"],
+      ["2027-01-15", "Müll rausbringen"],
+      ["2027-01-15", "Küche aufräumen"],
+      ["2027-01-15", "Flur freiräumen"],
+      ["2027-01-15", "Frisches Handtuch hinhängen"],
+      ["2027-01-16", "Kochen"],
+      ["2027-01-16", "Lüften"]
+    ],
+    "spare": []
+  }
+}

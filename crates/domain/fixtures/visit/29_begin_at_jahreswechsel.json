@@ -1,0 +1,6 @@
+{
+  "fall": "Anfang noch im alten Jahr",
+  "call": "begin_at",
+  "args": { "at": "2027-01-01T00:30:00+01:00", "minutes": 20 },
+  "expect": "2026-12-31T23:55:00+01:00"
+}

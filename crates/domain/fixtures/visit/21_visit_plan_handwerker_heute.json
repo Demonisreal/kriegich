@@ -1,0 +1,17 @@
+{
+  "fall": "beide heute",
+  "call": "visit_plan",
+  "args": {
+    "at": "2027-01-16",
+    "today": "2027-01-16",
+    "load": "little",
+    "must_only": false,
+    "busy": [],
+    "serve": "nothing",
+    "repair": true
+  },
+  "expect": {
+    "steps": [["2027-01-16", "Platz zum Arbeiten freiräumen"], ["2027-01-16", "Lüften"]],
+    "spare": []
+  }
+}

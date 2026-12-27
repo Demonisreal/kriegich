@@ -1,0 +1,13 @@
+{
+  "fall": "besorgt oder schon verschenkt",
+  "call": "hint",
+  "args": {
+    "today": "2026-12-10",
+    "people": [{ "id": "a", "christmas": true }, { "id": "b", "christmas": true }],
+    "gifts": [
+      { "for": "a", "state": "got", "occasion": "christmas", "feast_day": "2026-12-24" },
+      { "for": "b", "state": "given", "occasion": "christmas", "feast_day": "2026-12-24" }
+    ]
+  },
+  "expect": null
+}

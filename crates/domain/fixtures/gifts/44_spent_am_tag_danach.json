@@ -1,0 +1,26 @@
+{
+  "fall": "fürs nächste Jahr Besorgtes zählt erst dort",
+  "call": "spent",
+  "args": {
+    "person": "a",
+    "occasion": "birthday",
+    "on": "2028-01-14",
+    "gifts": [
+      {
+        "for": "a",
+        "state": "got",
+        "cents": 3500,
+        "occasion": "birthday",
+        "feast_day": "2028-01-14"
+      },
+      {
+        "for": "a",
+        "state": "given",
+        "occasion": "birthday",
+        "feast_day": "2027-01-14",
+        "cents": 1000
+      }
+    ]
+  },
+  "expect": 3500
+}

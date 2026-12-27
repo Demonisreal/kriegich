@@ -1,0 +1,16 @@
+{
+  "fall": "ohne Kochen",
+  "call": "steps_for",
+  "args": { "serve": "coffee", "repair": false },
+  "expect": [
+    ["Einkaufen", 45, true, 3, 1],
+    ["Platz zum Sitzen freiräumen", 10, true, 2, 0],
+    ["Bad kurz putzen", 10, true, 1, 0],
+    ["Müll rausbringen", 5, true, 1, 0],
+    ["Staubsaugen", 15, false, 2, 1],
+    ["Küche aufräumen", 15, false, 1, 0],
+    ["Flur freiräumen", 5, false, 1, 0],
+    ["Frisches Handtuch hinhängen", 5, false, 1, 0],
+    ["Lüften", 5, true, 0, 0]
+  ]
+}

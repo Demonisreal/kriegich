@@ -1,0 +1,12 @@
+{
+  "fall": "dann die zweite",
+  "call": "chore_today",
+  "args": {
+    "planned": [["C", 20], ["A", 5]],
+    "drive": 4,
+    "off": false,
+    "done_today": false,
+    "skipped": ["C"]
+  },
+  "expect": "A"
+}

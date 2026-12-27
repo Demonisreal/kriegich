@@ -1,0 +1,6 @@
+{
+  "fall": "kein Hinweis mehr",
+  "call": "hint",
+  "args": { "today": "2027-01-14", "people": [{ "id": "a", "birthday": [1, 14] }] },
+  "expect": null
+}

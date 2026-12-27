@@ -1,0 +1,12 @@
+{
+  "fall": "Geburtstag abgelehnt, Weihnachten kommt trotzdem",
+  "call": "hint",
+  "args": {
+    "today": "2026-12-10",
+    "people": [
+      { "id": "a", "birthday": [12, 15], "quiet_until": "2026-12-15" },
+      { "id": "b", "christmas": true }
+    ]
+  },
+  "expect": { "people": ["b"], "occasion": "christmas", "on": "2026-12-24", "ideas": 0 }
+}

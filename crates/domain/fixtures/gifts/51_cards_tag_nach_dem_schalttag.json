@@ -1,0 +1,6 @@
+{
+  "fall": "am 1. März 2027 ist der 28. Februar vorbei",
+  "call": "cards",
+  "args": { "today": "2027-03-01", "people": [{ "id": "a", "birthday": [2, 29] }] },
+  "expect": [{ "id": "a", "next": ["birthday", "2028-02-29"] }]
+}

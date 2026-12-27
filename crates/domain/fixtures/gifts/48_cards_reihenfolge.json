@@ -1,0 +1,23 @@
+{
+  "fall": "das nächste Datum zuerst, gleiche nach ID, ohne Datum hinten",
+  "call": "cards",
+  "args": {
+    "today": "2026-12-22",
+    "people": [
+      { "id": "e" },
+      { "id": "d", "birthday": [1, 14] },
+      { "id": "c", "birthday": [1, 14] },
+      { "id": "b", "birthday": [4, 31] },
+      { "id": "a", "birthday": [6, 1] },
+      { "id": "f", "birthday": [6, 1], "christmas": true }
+    ]
+  },
+  "expect": [
+    { "id": "f", "next": ["christmas", "2026-12-24"] },
+    { "id": "c", "next": ["birthday", "2027-01-14"] },
+    { "id": "d", "next": ["birthday", "2027-01-14"] },
+    { "id": "a", "next": ["birthday", "2027-06-01"] },
+    { "id": "b", "next": null },
+    { "id": "e", "next": null }
+  ]
+}

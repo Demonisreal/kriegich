@@ -1,0 +1,6 @@
+{
+  "fall": "ohne Minuten gilt sie nicht als kurz",
+  "call": "chore_today",
+  "args": { "planned": [["X", null]], "drive": 2, "off": false, "done_today": false, "skipped": [] },
+  "expect": null
+}

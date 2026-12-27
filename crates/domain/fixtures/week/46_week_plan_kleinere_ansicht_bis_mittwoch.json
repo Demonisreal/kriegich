@@ -1,0 +1,27 @@
+{
+  "fall": "kleinere Ansicht von Montag bis Mittwoch: weder Sachen noch Kochen an diesen Tagen",
+  "call": "week_plan",
+  "args": {
+    "today": "2026-12-28",
+    "quiet": true,
+    "load": "some",
+    "free": "Sun",
+    "busy": [],
+    "chores": [
+      { "id": "A", "due": "2026-12-21", "minutes": 5 },
+      { "id": "B", "due": "2026-12-27", "minutes": 5 }
+    ],
+    "dishes": ["Chili"],
+    "planned": [],
+    "small": ["2026-12-28", "2026-12-29", "2026-12-30"]
+  },
+  "expect": {
+    "from": "2026-12-29",
+    "to": "2027-01-03",
+    "entries": [
+      ["2026-12-31", "chore", "A"],
+      ["2026-12-31", "dish", "Chili"],
+      ["2027-01-01", "chore", "B"]
+    ]
+  }
+}

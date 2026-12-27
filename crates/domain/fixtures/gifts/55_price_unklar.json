@@ -1,0 +1,18 @@
+{
+  "fall": "lieber nachfragen als raten",
+  "call": "price",
+  "args": [
+    "",
+    "€",
+    ",99",
+    "14,",
+    "14,999",
+    "1.500",
+    "1.500,00",
+    "-5",
+    "+5",
+    "etwa 20",
+    "99999999999999999999"
+  ],
+  "expect": [null, null, null, null, null, null, null, null, null, null, null]
+}

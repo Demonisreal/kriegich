@@ -1,0 +1,6 @@
+{
+  "fall": "bei mittlerem Antrieb egal",
+  "call": "chore_today",
+  "args": { "planned": [["X", null]], "drive": 3, "off": false, "done_today": false, "skipped": [] },
+  "expect": "X"
+}

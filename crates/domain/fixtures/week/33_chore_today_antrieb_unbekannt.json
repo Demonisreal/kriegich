@@ -1,0 +1,6 @@
+{
+  "fall": "ohne Eintrag gilt das Geplante",
+  "call": "chore_today",
+  "args": { "planned": [["C", 20]], "drive": null, "off": false, "done_today": false, "skipped": [] },
+  "expect": "C"
+}

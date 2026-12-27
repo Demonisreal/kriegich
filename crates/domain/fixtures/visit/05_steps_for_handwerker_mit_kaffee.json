@@ -1,0 +1,6 @@
+{
+  "fall": "bei Handwerkern zählt nicht, was es gibt",
+  "call": "steps_for",
+  "args": { "serve": "coffee", "repair": true },
+  "expect": [["Platz zum Arbeiten freiräumen", 10, true, 1, 0], ["Lüften", 5, true, 0, 0]]
+}

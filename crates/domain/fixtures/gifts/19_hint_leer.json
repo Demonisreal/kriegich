@@ -1,0 +1,6 @@
+{
+  "fall": "niemand eingetragen",
+  "call": "hint",
+  "args": { "today": "2026-12-22", "people": [] },
+  "expect": null
+}

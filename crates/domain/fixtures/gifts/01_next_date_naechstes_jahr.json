@@ -1,0 +1,6 @@
+{
+  "fall": "14. Januar vom 22. Dezember aus",
+  "call": "next_date",
+  "args": { "month": 1, "day": 14, "today": "2026-12-22" },
+  "expect": "2027-01-14"
+}

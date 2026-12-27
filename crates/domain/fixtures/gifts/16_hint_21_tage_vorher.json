@@ -1,0 +1,10 @@
+{
+  "fall": "ab hier",
+  "call": "hint",
+  "args": {
+    "today": "2026-12-24",
+    "people": [{ "id": "a", "birthday": [1, 14] }],
+    "gifts": [{ "for": "a", "state": "idea" }, { "for": "a", "state": "idea" }]
+  },
+  "expect": { "people": ["a"], "occasion": "birthday", "on": "2027-01-14", "ideas": 2 }
+}

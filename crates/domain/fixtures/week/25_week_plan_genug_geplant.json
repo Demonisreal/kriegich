@@ -1,0 +1,14 @@
+{
+  "fall": "mehr Gerichte geplant als vorgeschlagen würden",
+  "call": "week_plan",
+  "args": {
+    "today": "2026-12-27",
+    "load": "some",
+    "free": "Sun",
+    "busy": [],
+    "chores": [{"id": "D", "due": "2026-12-10", "minutes": 10}],
+    "dishes": ["Chili", "Linsensuppe", "Curry"],
+    "planned": ["2026-12-28", "2026-12-29", "2026-12-30"]
+  },
+  "expect": { "from": "2026-12-28", "to": "2027-01-03", "entries": [["2026-12-28", "chore", "D"]] }
+}

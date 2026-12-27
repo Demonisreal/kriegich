@@ -1,0 +1,12 @@
+{
+  "fall": "heute Geburtstag steht vorn",
+  "call": "cards",
+  "args": {
+    "today": "2027-01-14",
+    "people": [{ "id": "a", "birthday": [1, 15] }, { "id": "b", "birthday": [1, 14] }]
+  },
+  "expect": [
+    { "id": "b", "next": ["birthday", "2027-01-14"] },
+    { "id": "a", "next": ["birthday", "2027-01-15"] }
+  ]
+}

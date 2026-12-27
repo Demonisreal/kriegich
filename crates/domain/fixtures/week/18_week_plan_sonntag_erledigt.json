@@ -1,0 +1,15 @@
+{
+  "fall": "heute erledigt ändert an der neuen Woche nichts",
+  "call": "week_plan",
+  "args": {
+    "today": "2026-12-27",
+    "load": "some",
+    "free": "Sun",
+    "busy": [],
+    "chores": [{"id": "D", "due": "2026-12-10", "minutes": 10}],
+    "dishes": [],
+    "planned": [],
+    "done_today": true
+  },
+  "expect": { "from": "2026-12-28", "to": "2027-01-03", "entries": [["2026-12-28", "chore", "D"]] }
+}

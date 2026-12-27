@@ -1,0 +1,15 @@
+{
+  "fall": "nach Weihnachten zählt das nächste Jahr",
+  "call": "cards",
+  "args": {
+    "today": "2026-12-25",
+    "people": [
+      { "id": "a", "birthday": [1, 14], "christmas": true },
+      { "id": "b", "birthday": [12, 24], "christmas": true }
+    ]
+  },
+  "expect": [
+    { "id": "a", "next": ["birthday", "2027-01-14"] },
+    { "id": "b", "next": ["birthday", "2027-12-24"] }
+  ]
+}

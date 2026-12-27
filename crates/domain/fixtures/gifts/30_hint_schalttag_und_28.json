@@ -1,0 +1,9 @@
+{
+  "fall": "2027 fallen beide zusammen",
+  "call": "hint",
+  "args": {
+    "today": "2027-02-10",
+    "people": [{ "id": "a", "birthday": [2, 29] }, { "id": "b", "birthday": [2, 28] }]
+  },
+  "expect": { "people": ["a", "b"], "occasion": "birthday", "on": "2027-02-28", "ideas": 0 }
+}

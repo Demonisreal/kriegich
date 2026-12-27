@@ -1,0 +1,34 @@
+{
+  "fall": "höchstens sechs, die letzten beiden fehlen einfach",
+  "call": "week_plan",
+  "args": {
+    "today": "2026-12-27",
+    "load": "much",
+    "free": null,
+    "busy": [],
+    "chores": [
+      { "id": "S1", "due": "2026-12-01", "minutes": 5 },
+      { "id": "S2", "due": "2026-12-02", "minutes": 5 },
+      { "id": "S3", "due": "2026-12-03", "minutes": 5 },
+      { "id": "S4", "due": "2026-12-04", "minutes": 5 },
+      { "id": "S5", "due": "2026-12-05", "minutes": 5 },
+      { "id": "S6", "due": "2026-12-06", "minutes": 5 },
+      { "id": "S7", "due": "2026-12-07", "minutes": 5 },
+      { "id": "S8", "due": "2026-12-08", "minutes": 5 }
+    ],
+    "dishes": [],
+    "planned": []
+  },
+  "expect": {
+    "from": "2026-12-28",
+    "to": "2027-01-03",
+    "entries": [
+      ["2026-12-28", "chore", "S1"],
+      ["2026-12-29", "chore", "S2"],
+      ["2026-12-30", "chore", "S3"],
+      ["2026-12-31", "chore", "S4"],
+      ["2027-01-01", "chore", "S5"],
+      ["2027-01-02", "chore", "S6"]
+    ]
+  }
+}
