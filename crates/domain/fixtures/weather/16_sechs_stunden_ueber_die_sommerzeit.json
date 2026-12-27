@@ -1,0 +1,14 @@
+{
+  "name": "02:00 springt auf 03:00: von 00:30 bis 07:30 sind es 6 Stunden",
+  "input": {
+    "on": true,
+    "has_place": true,
+    "now": "2026-03-29T07:30:00+02:00",
+    "tz": "Europe/Berlin",
+    "code": 0,
+    "sun": [["2026-03-28T06:14:00+01:00", "2026-03-28T18:52:00+01:00"], ["2026-03-29T07:12:00+02:00", "2026-03-29T19:54:00+02:00"]],
+    "fetched_at": "2026-03-29T00:30:00+01:00",
+    "tried_at": "2026-03-29T00:30:00+01:00"
+  },
+  "expect": { "photo": "Sun", "motion": "Water", "may_fetch": true }
+}

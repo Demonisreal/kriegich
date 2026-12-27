@@ -1,0 +1,11 @@
+{
+  "fall": "10:00 minus 10, 25, 20, 45: Aufstehen 08:20",
+  "call": "steps",
+  "args": { "at": "2026-12-23T10:00:00+01:00", "way": 25, "ready": 45, "breakfast": 20, "buffer": 10 },
+  "expect": {
+    "start": "2026-12-23T08:20:00+01:00",
+    "breakfast": "2026-12-23T09:05:00+01:00",
+    "leave": "2026-12-23T09:25:00+01:00",
+    "from_bed": true
+  }
+}

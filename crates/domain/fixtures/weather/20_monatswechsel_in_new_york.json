@@ -1,0 +1,11 @@
+{
+  "name": "Derselbe Zeitpunkt ist in New York noch Winter",
+  "input": {
+    "on": true,
+    "has_place": false,
+    "now": "2027-03-01T00:30:00+01:00",
+    "tz": "America/New_York",
+    "sun": []
+  },
+  "expect": { "photo": "Winter", "motion": "Still", "may_fetch": false }
+}

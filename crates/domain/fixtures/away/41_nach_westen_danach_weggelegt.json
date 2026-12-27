@@ -1,0 +1,10 @@
+{
+  "fall": "ab dem 22. weggelegt, dann ist noch einmal der 21.: sie bleibt weggelegt",
+  "repeat": "once",
+  "start": "2026-12-20",
+  "aways": [["2026-12-20", "2026-12-22"], ["2026-12-22", null]],
+  "expect": {
+    "due": { "2026-12-21": "NotToday", "2026-12-22": "NotToday" },
+    "info": { "2026-12-21": [null, true] }
+  }
+}

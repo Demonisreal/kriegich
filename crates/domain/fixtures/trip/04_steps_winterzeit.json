@@ -1,0 +1,11 @@
+{
+  "fall": "02:45 Sommerzeit liegt vor 02:30 Winterzeit",
+  "call": "steps",
+  "args": { "at": "2026-10-25T04:00:00+01:00", "way": 60, "ready": 45, "breakfast": 0, "buffer": 30 },
+  "expect": {
+    "start": "2026-10-25T02:45:00+02:00",
+    "breakfast": null,
+    "leave": "2026-10-25T02:30:00+01:00",
+    "from_bed": true
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "name": "15,5 °C sind kühl, gerundet wird nicht",
+  "feel": 15.5,
+  "expect": "Cool"
+}

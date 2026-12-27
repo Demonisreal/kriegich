@@ -1,0 +1,9 @@
+{
+  "fall": "ab 08:20 steht etwas anderes auf der Karte",
+  "call": "extra",
+  "args": {
+    "now": "2026-12-24T08:20:00+01:00",
+    "trip": { "at": "2026-12-24T10:00:00+01:00", "way": 25, "ready": 45, "breakfast": 20, "buffer": 10 }
+  },
+  "expect": null
+}

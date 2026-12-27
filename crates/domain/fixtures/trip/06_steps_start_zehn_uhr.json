@@ -1,0 +1,11 @@
+{
+  "fall": "ab 10:00 heißt es Fertigmachen",
+  "call": "steps",
+  "args": { "at": "2026-12-23T11:00:00+01:00", "way": 30, "ready": 20, "breakfast": 0, "buffer": 10 },
+  "expect": {
+    "start": "2026-12-23T10:00:00+01:00",
+    "breakfast": null,
+    "leave": "2026-12-23T10:20:00+01:00",
+    "from_bed": false
+  }
+}

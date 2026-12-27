@@ -1,0 +1,15 @@
+{
+  "fall": "Montag der neuen Woche ist noch verschoben",
+  "repeat": { "per_week": 1 },
+  "start": "2026-12-01",
+  "aways": [["2026-12-23", "2026-12-29"]],
+  "expect": {
+    "due": {
+      "2026-12-22": "Open",
+      "2026-12-23": "NotToday",
+      "2026-12-27": "NotToday",
+      "2026-12-28": "NotToday",
+      "2026-12-29": "Open"
+    }
+  }
+}

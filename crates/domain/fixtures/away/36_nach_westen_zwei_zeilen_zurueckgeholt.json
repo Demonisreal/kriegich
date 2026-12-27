@@ -1,0 +1,14 @@
+{
+  "fall": "eine Zeile bis zum 22., eine ab dem 22., dann ist noch einmal der 21.: beide enden",
+  "repeat": "once",
+  "start": "2026-12-20",
+  "aways": [["2026-12-20", "2026-12-22"], ["2026-12-22", "2026-12-24"]],
+  "taps": [
+    { "fetch_back": { "on": "2026-12-21" } }
+  ],
+  "expect": {
+    "aways": [["2026-12-20", "2026-12-21"], ["2026-12-21", "2026-12-21"]],
+    "due": { "2026-12-20": "NotToday", "2026-12-21": "Open", "2026-12-22": "Open", "2026-12-23": "Open" },
+    "info": { "2026-12-21": [null, false] }
+  }
+}

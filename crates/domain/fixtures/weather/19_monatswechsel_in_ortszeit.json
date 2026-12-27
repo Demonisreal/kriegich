@@ -1,0 +1,11 @@
+{
+  "name": "00:30 am 1. März in Berlin ist in UTC noch Februar",
+  "input": {
+    "on": true,
+    "has_place": false,
+    "now": "2027-03-01T00:30:00+01:00",
+    "tz": "Europe/Berlin",
+    "sun": []
+  },
+  "expect": { "photo": "Spring", "motion": "Still", "may_fetch": false }
+}

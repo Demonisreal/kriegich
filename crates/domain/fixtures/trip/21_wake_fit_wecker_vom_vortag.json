@@ -1,0 +1,15 @@
+{
+  "fall": "07:00 am Vortag gehört nicht zu 01:15",
+  "call": "wake_fit",
+  "args": {
+    "trip": {
+      "at": "2026-03-29T04:30:00+02:00",
+      "way": 60,
+      "ready": 45,
+      "breakfast": 0,
+      "buffer": 30
+    },
+    "slots": [{ "at": "2026-03-28T07:00:00+01:00" }]
+  },
+  "expect": null
+}

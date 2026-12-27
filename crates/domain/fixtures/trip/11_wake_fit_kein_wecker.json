@@ -1,0 +1,15 @@
+{
+  "fall": "ohne Wecker",
+  "call": "wake_fit",
+  "args": {
+    "trip": {
+      "at": "2026-12-23T10:00:00+01:00",
+      "way": 25,
+      "ready": 45,
+      "breakfast": 20,
+      "buffer": 10
+    },
+    "slots": []
+  },
+  "expect": null
+}

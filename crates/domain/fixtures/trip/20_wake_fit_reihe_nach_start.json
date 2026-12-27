@@ -1,0 +1,15 @@
+{
+  "fall": "die ganze Reihe liegt nach 08:20",
+  "call": "wake_fit",
+  "args": {
+    "trip": {
+      "at": "2026-12-23T10:00:00+01:00",
+      "way": 25,
+      "ready": 45,
+      "breakfast": 20,
+      "buffer": 10
+    },
+    "slots": [{ "at": "2026-12-23T08:30:00+01:00", "count": 4 }]
+  },
+  "expect": { "late": "2026-12-23T08:30:00+01:00" }
+}

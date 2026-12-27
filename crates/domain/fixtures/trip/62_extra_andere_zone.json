@@ -1,0 +1,10 @@
+{
+  "fall": "der Kalendertag gilt am Ort",
+  "tz": "Pacific/Auckland",
+  "call": "extra",
+  "args": {
+    "now": "2026-12-23T12:00:00Z",
+    "trip": { "at": "2026-12-24T10:00:00+13:00", "way": 25, "ready": 45, "breakfast": 20, "buffer": 10 }
+  },
+  "expect": { "day": "2026-12-24", "time_min": 500, "too_close": false }
+}

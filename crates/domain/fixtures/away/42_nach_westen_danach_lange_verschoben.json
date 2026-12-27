@@ -1,0 +1,10 @@
+{
+  "fall": "die zweite Zeile endet erst nach über 90 Tagen",
+  "repeat": "once",
+  "start": "2026-12-20",
+  "aways": [["2026-12-20", "2026-12-22"], ["2026-12-22", "2027-06-01"]],
+  "expect": {
+    "due": { "2026-12-21": "NotToday", "2027-05-31": "NotToday", "2027-06-01": "Open" },
+    "info": { "2026-12-21": ["2027-06-01", false] }
+  }
+}

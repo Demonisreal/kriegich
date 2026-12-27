@@ -1,0 +1,11 @@
+{
+  "name": "Am Umstellungstag rechnet der Dienst schon Mitternacht in Winterzeit",
+  "day_weather": {
+    "now": "2026-10-25T10:30:00+01:00",
+    "tz": "Europe/Berlin",
+    "day": "2026-10-25",
+    "days": [["2026-10-25T01:00:00+02:00", 13.7, 7.4, 100], ["2026-10-26T00:00:00+01:00", 13.0, 7.2, 10]],
+    "fetched_at": "2026-10-25T10:00:00+01:00"
+  },
+  "expect": { "max": 13.7, "min": 7.4, "rain": true }
+}

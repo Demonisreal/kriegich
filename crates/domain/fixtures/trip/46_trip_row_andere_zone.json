@@ -1,0 +1,19 @@
+{
+  "fall": "18:00 in New York, los dort um 04:25",
+  "tz": "America/New_York",
+  "call": "trip_row",
+  "args": {
+    "now": "2026-12-22T18:00:00-05:00",
+    "trips": [
+      {
+        "id": "A",
+        "at": "2026-12-23T11:00:00+01:00",
+        "way": 25,
+        "ready": 45,
+        "breakfast": 20,
+        "buffer": 10
+      }
+    ]
+  },
+  "expect": { "id": "A", "leave": "2026-12-23T04:25:00-05:00", "tomorrow": true }
+}

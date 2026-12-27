@@ -1,0 +1,11 @@
+{
+  "fall": "ohne Ende, auch im nächsten Jahr",
+  "repeat": "once",
+  "start": "2026-12-21",
+  "taps": [{ "put_away": { "on": "2026-12-22" } }],
+  "expect": {
+    "aways": [["2026-12-22", null]],
+    "due": { "2026-12-21": "Open", "2026-12-22": "NotToday", "2027-06-01": "NotToday" },
+    "info": { "2026-12-21": [null, false], "2026-12-22": [null, true] }
+  }
+}

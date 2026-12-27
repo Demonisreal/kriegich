@@ -1,0 +1,13 @@
+{
+  "name": "Stand frisch, Code fehlt",
+  "input": {
+    "on": true,
+    "has_place": true,
+    "now": "2026-12-22T12:00:00+01:00",
+    "tz": "Europe/Berlin",
+    "sun": [["2026-12-22T08:16:00+01:00", "2026-12-22T16:24:00+01:00"], ["2026-12-23T08:17:00+01:00", "2026-12-23T16:25:00+01:00"]],
+    "fetched_at": "2026-12-22T11:30:00+01:00",
+    "tried_at": "2026-12-22T11:30:00+01:00"
+  },
+  "expect": { "photo": "Winter", "motion": "Still", "may_fetch": false }
+}

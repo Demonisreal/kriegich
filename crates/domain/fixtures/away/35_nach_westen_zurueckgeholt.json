@@ -1,0 +1,16 @@
+{
+  "fall": "am 22. verschoben, dann ist noch einmal der 21.: zurückgeholt ist sie an beiden Tagen dran",
+  "repeat": "once",
+  "start": "2026-12-21",
+  "aways": [["2026-12-22", "2026-12-24"]],
+  "taps": [{ "fetch_back": { "on": "2026-12-21" } }],
+  "expect": {
+    "aways": [["2026-12-21", "2026-12-21"]],
+    "due": {
+      "2026-12-21": "Open",
+      "2026-12-22": "Open",
+      "2026-12-24": "Open",
+      "2026-12-25": "Open"
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "fall": "diese Woche reicht es, weiter am Montag",
+  "repeat": { "per_week": 1 },
+  "start": "2026-12-01",
+  "done": ["2026-12-22"],
+  "aways": [["2026-12-21", "2026-12-24"]],
+  "expect": {
+    "due": {
+      "2026-12-22": "Done",
+      "2026-12-24": "NotToday",
+      "2026-12-27": "NotToday",
+      "2026-12-28": "Open"
+    },
+    "info": { "2026-12-22": ["2026-12-28", false], "2026-12-23": ["2026-12-28", false] }
+  }
+}

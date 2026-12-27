@@ -1,0 +1,267 @@
+{
+ "closure": [
+  {
+   "identifier": "2023-004527--vi-fbm.2027-01-04_22-00-00-000.devi-zus.2024-05-11_20-00-00-000_001.f.de73",
+   "icon": "250",
+   "isBlocked": "false",
+   "future": true,
+   "extent": "51.499676,7.479774,51.504747,7.466546",
+   "point": "51.499676,7.479774",
+   "startLcPosition": "101",
+   "impact": {
+    "lower": "Vogelsang-Nord",
+    "upper": "Ulmenhain",
+    "symbols": [
+     "SEPARATE",
+     "CLOSED",
+     "CLOSED",
+     "BORDER_RIGHT",
+     "CLOSED"
+    ]
+   },
+   "display_type": "CLOSURE",
+   "subtitle": " Hagen -> Dortmund",
+   "title": "A45 | Ulmenhain - Vogelsang-Nord",
+   "coordinate": {
+    "lat": 51.499676,
+    "long": 7.479774
+   },
+   "description": [
+    "Die Baustelle ist zu folgenden Zeiträumen gültig:",
+    "04.01.27 22:00 bis zum 05.01.27 05:00 Uhr.",
+    "(Ende der Gesamtmaßnahme: 09.01.30)",
+    "",
+    "A45: Hagen -> Dortmund, zwischen 2.5 km hinter AS Ulmenhain und 3.1 km vor AS Vogelsang-Nord",
+    "",
+    "Länge: konnte nicht ermittelt werden",
+    "",
+    "A45 - Ersatzneubau Kreuzungsbauwerk A1-A45 Westhofener Kreuz - AlD 4527"
+   ],
+   "routeRecommendation": [],
+   "footer": [],
+   "lorryParkingFeatureIcons": [],
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      7.479774,
+      51.499676
+     ],
+     [
+      7.477309,
+      51.500847
+     ],
+     [
+      7.473857,
+      51.502129
+     ],
+     [
+      7.470205,
+      51.503361
+     ],
+     [
+      7.466546,
+      51.504747
+     ]
+    ]
+   }
+  },
+  {
+   "identifier": "2026-065110--vi-fbm.2027-01-02_20-00-00-000.devi-zus.2027-01-02_20-00-00-000.de1",
+   "icon": "250",
+   "isBlocked": "false",
+   "future": true,
+   "extent": "49.340854,10.184881,49.456277,10.166939",
+   "point": "49.340854,10.184881",
+   "startLcPosition": "62",
+   "impact": {
+    "lower": "Ziegelbach",
+    "upper": "Weidenau",
+    "symbols": [
+     "CLOSED",
+     "CLOSED",
+     "SEPARATE",
+     "CLOSED",
+     "CLOSED"
+    ]
+   },
+   "display_type": "CLOSURE",
+   "subtitle": " Ulm -> Würzburg",
+   "title": "A7 | Weidenau - Ziegelbach",
+   "coordinate": {
+    "lat": 49.340854,
+    "long": 10.184881
+   },
+   "description": [
+    "Die Baustelle ist zu folgenden Zeiträumen gültig:",
+    "02.01.27 20:00 bis zum 03.01.27 05:00 Uhr.",
+    "(Ende der Gesamtmaßnahme: 03.01.27)",
+    "",
+    "A7: Ulm -> Würzburg, zwischen AS Weidenau und 9.2 km vor AS Ziegelbach",
+    "",
+    "Länge: konnte nicht ermittelt werden",
+    "",
+    "Bauwerksarbeiten"
+   ],
+   "routeRecommendation": [],
+   "footer": [],
+   "lorryParkingFeatureIcons": [],
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      10.184881,
+      49.340854
+     ],
+     [
+      10.17424,
+      49.368245
+     ],
+     [
+      10.158217,
+      49.403158
+     ],
+     [
+      10.172161,
+      49.433997
+     ],
+     [
+      10.166939,
+      49.456277
+     ]
+    ]
+   }
+  },
+  {
+   "identifier": "2026-065110--vi-fbm.2027-01-02_20-00-00-000.devi-zus.2027-01-02_20-00-00-000.de2",
+   "icon": "250",
+   "isBlocked": "false",
+   "future": true,
+   "extent": "49.466317,10.178772,49.3509,10.196717",
+   "point": "49.466317,10.178772",
+   "startLcPosition": "65",
+   "impact": {
+    "lower": "Weidenau",
+    "upper": "Ziegelbach",
+    "symbols": [
+     "CLOSED",
+     "CLOSED",
+     "SEPARATE",
+     "CLOSED",
+     "CLOSED"
+    ]
+   },
+   "display_type": "CLOSURE",
+   "subtitle": " Würzburg -> Ulm",
+   "title": "A7 | Ziegelbach - Weidenau",
+   "coordinate": {
+    "lat": 49.466317,
+    "long": 10.178772
+   },
+   "description": [
+    "Die Baustelle ist zu folgenden Zeiträumen gültig:",
+    "02.01.27 20:00 bis zum 03.01.27 05:00 Uhr.",
+    "(Ende der Gesamtmaßnahme: 03.01.27)",
+    "",
+    "A7: Würzburg -> Ulm, zwischen 9.2 km hinter AS Ziegelbach und AS Weidenau",
+    "",
+    "Länge: konnte nicht ermittelt werden",
+    "",
+    "Bauwerksarbeiten"
+   ],
+   "routeRecommendation": [],
+   "footer": [],
+   "lorryParkingFeatureIcons": [],
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      10.178772,
+      49.466317
+     ],
+     [
+      10.184429,
+      49.443282
+     ],
+     [
+      10.170042,
+      49.413189
+     ],
+     [
+      10.186057,
+      49.378149
+     ],
+     [
+      10.196717,
+      49.3509
+     ]
+    ]
+   }
+  },
+  {
+   "identifier": "2023-001968--vi-fbm.2026-05-26_05-00-00-000.devi-zus.2022-12-03_00-00-00-000.f_001.de229",
+   "icon": "448",
+   "isBlocked": "false",
+   "future": false,
+   "extent": "51.539921,9.782595,51.544569,9.778531",
+   "point": "51.539921,9.782595",
+   "startLcPosition": "1000",
+   "impact": {
+    "symbols": [
+     "SEPARATE",
+     "CLOSED",
+     "BORDER_RIGHT",
+     "CLOSED"
+    ]
+   },
+   "display_type": "CLOSURE_ENTRY_EXIT",
+   "subtitle": " AK Eichberg (aus Richtung Duisburg-Eichberg)",
+   "title": "A3 - Umbau AK Eichberg",
+   "startTimestamp": "2026-05-26T05:00:00+02:00",
+   "coordinate": {
+    "lat": 51.539921,
+    "long": 9.782595
+   },
+   "description": [
+    "Zeitraum dieser Bauphase:",
+    "Beginn: 26.05.26 um 05:00 Uhr",
+    "Ende: 31.12.26 um 23:45 Uhr",
+    "(Ende der Gesamtmaßnahme: 01.01.28)",
+    "",
+    "Auffahrt auf die A40: AK Eichberg (aus Richtung Duisburg-Eichberg)",
+    "",
+    "Länge: konnte nicht ermittelt werden",
+    "",
+    "A3 - Umbau AK Eichberg"
+   ],
+   "routeRecommendation": [],
+   "footer": [],
+   "lorryParkingFeatureIcons": [],
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      9.782595,
+      51.539921
+     ],
+     [
+      9.783024,
+      51.542036
+     ],
+     [
+      9.782611,
+      51.543095
+     ],
+     [
+      9.7807,
+      51.5438
+     ],
+     [
+      9.778531,
+      51.544569
+     ]
+    ]
+   }
+  }
+ ]
+}

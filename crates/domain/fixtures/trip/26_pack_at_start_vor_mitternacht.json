@@ -1,0 +1,6 @@
+{
+  "fall": "Termin am 1. Januar, Start am 31. Dezember",
+  "call": "pack_at",
+  "args": { "at": "2027-01-01T00:30:00+01:00", "way": 30, "ready": 45, "breakfast": 0, "buffer": 10 },
+  "expect": "2026-12-30T19:30:00+01:00"
+}

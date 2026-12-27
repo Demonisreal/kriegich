@@ -1,0 +1,14 @@
+{
+  "name": "02:xx gibt es doppelt: von 00:30 bis 05:30 sind es schon 6 Stunden, danach Herbst",
+  "input": {
+    "on": true,
+    "has_place": true,
+    "now": "2026-10-25T05:30:01+01:00",
+    "tz": "Europe/Berlin",
+    "code": 0,
+    "sun": [["2026-10-24T08:02:00+02:00", "2026-10-24T18:12:00+02:00"], ["2026-10-25T07:04:00+01:00", "2026-10-25T17:10:00+01:00"]],
+    "fetched_at": "2026-10-25T00:30:00+02:00",
+    "tried_at": "2026-10-25T00:30:00+02:00"
+  },
+  "expect": { "photo": "Autumn", "motion": "Still", "may_fetch": true }
+}

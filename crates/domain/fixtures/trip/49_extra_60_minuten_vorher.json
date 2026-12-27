@@ -1,0 +1,9 @@
+{
+  "fall": "die Sperrstunde ändert nichts",
+  "call": "extra",
+  "args": {
+    "now": "2026-12-24T07:20:00+01:00",
+    "trip": { "at": "2026-12-24T10:00:00+01:00", "way": 25, "ready": 45, "breakfast": 20, "buffer": 10 }
+  },
+  "expect": { "day": "2026-12-24", "time_min": 500, "too_close": false }
+}

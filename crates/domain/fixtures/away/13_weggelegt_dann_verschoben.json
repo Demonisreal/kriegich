@@ -1,0 +1,13 @@
+{
+  "fall": "bekommt doch ein Ende",
+  "repeat": "once",
+  "start": "2026-12-21",
+  "taps": [
+    { "put_away": { "on": "2026-12-21" } },
+    { "shift": { "on": "2026-12-23", "to": "2026-12-28" } }
+  ],
+  "expect": {
+    "aways": [["2026-12-21", "2026-12-28"]],
+    "due": { "2026-12-23": "NotToday", "2026-12-27": "NotToday", "2026-12-28": "Open" }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "fall": "beim Losgehen ist es zu spät",
+  "call": "wake_fit",
+  "args": {
+    "trip": {
+      "at": "2026-12-23T10:00:00+01:00",
+      "way": 25,
+      "ready": 45,
+      "breakfast": 20,
+      "buffer": 10
+    },
+    "slots": [{ "at": "2026-12-23T09:25:00+01:00" }]
+  },
+  "expect": null
+}

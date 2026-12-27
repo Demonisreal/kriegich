@@ -1,0 +1,11 @@
+{
+  "fall": "Termin 00:30 am Neujahrstag, Start noch im alten Jahr",
+  "call": "steps",
+  "args": { "at": "2027-01-01T00:30:00+01:00", "way": 30, "ready": 45, "breakfast": 0, "buffer": 10 },
+  "expect": {
+    "start": "2026-12-31T23:05:00+01:00",
+    "breakfast": null,
+    "leave": "2026-12-31T23:50:00+01:00",
+    "from_bed": false
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "fall": "wieder dran am Mittwoch",
+  "repeat": "once",
+  "start": "2026-12-21",
+  "taps": [
+    { "shift": { "on": "2026-12-21", "to": "2026-12-23" } },
+    { "put_away": { "on": "2026-12-22" } },
+    "undo"
+  ],
+  "expect": {
+    "aways": [["2026-12-21", "2026-12-23"]],
+    "due": { "2026-12-22": "NotToday", "2026-12-23": "Open" }
+  }
+}

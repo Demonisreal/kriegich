@@ -1,0 +1,523 @@
+{
+ "warning": [
+  {
+   "identifier": "NLSB_2026_000001--vi-gen.2026-12-15_09-24-01-791.de0",
+   "icon": "101",
+   "isBlocked": "false",
+   "future": false,
+   "extent": "48.927949,12.802279,48.811932,13.049803",
+   "point": "48.927949,12.802279",
+   "startLcPosition": "28",
+   "display_type": "WARNING",
+   "subtitle": " Nürnberg -> Passau",
+   "title": "A3 | Ahornfeld - Birkengrund",
+   "startTimestamp": "2026-12-15T10:20:00+01:00",
+   "coordinate": {
+    "lat": 48.927949,
+    "long": 12.802279
+   },
+   "description": [
+    "Beginn: 15.12.26 um 10:20 Uhr",
+    "",
+    "",
+    "A3: Nürnberg -> Passau, zwischen 0.4 km hinter Ahornfeld und Birkengrund",
+    " ",
+    "Ereignisnummer: NLSB_2026_000001"
+   ],
+   "routeRecommendation": [],
+   "footer": [],
+   "lorryParkingFeatureIcons": [],
+   "source": "eva",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      12.802279,
+      48.927949
+     ],
+     [
+      12.858348,
+      48.897049
+     ],
+     [
+      12.931494,
+      48.867692
+     ],
+     [
+      12.998878,
+      48.83219
+     ],
+     [
+      13.049803,
+      48.811932
+     ]
+    ]
+   }
+  },
+  {
+   "identifier": "NLW_2026_000002--vi-hind.2026-12-25_01-59-01-072.de0",
+   "icon": "101",
+   "isBlocked": "false",
+   "future": false,
+   "extent": "50.121361,8.368494,50.109379,8.415068",
+   "point": "50.121361,8.368494",
+   "startLcPosition": "163",
+   "display_type": "WARNING",
+   "subtitle": " Köln -> Frankfurt",
+   "title": "A3 | Dreieichen - Erlenbach-Süd",
+   "startTimestamp": "2026-12-24T18:39:00+01:00",
+   "coordinate": {
+    "lat": 50.121361,
+    "long": 8.368494
+   },
+   "description": [
+    "Beginn: 24.12.26 um 18:39 Uhr",
+    "",
+    "",
+    "A3: Köln -> Frankfurt, zwischen 0.4 km hinter Dreieichen und 1.0 km vor AS Erlenbach-Süd",
+    " ",
+    "Ereignisnummer: NLW_2026_000002"
+   ],
+   "routeRecommendation": [],
+   "footer": [],
+   "lorryParkingFeatureIcons": [],
+   "source": "eva",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      8.368494,
+      50.121361
+     ],
+     [
+      8.382255,
+      50.117644
+     ],
+     [
+      8.398192,
+      50.113495
+     ],
+     [
+      8.406344,
+      50.111372
+     ],
+     [
+      8.415068,
+      50.109379
+     ]
+    ]
+   }
+  },
+  {
+   "identifier": "NLW_2026_000003--vi-hind.2026-12-25_02-02-01-483.de0",
+   "icon": "101",
+   "isBlocked": "false",
+   "future": false,
+   "extent": "50.466313,8.059971,50.386535,8.201947",
+   "point": "50.466313,8.059971",
+   "startLcPosition": "172",
+   "display_type": "WARNING",
+   "subtitle": " Köln -> Frankfurt",
+   "title": "A3 | Fuchsberg - Grünau-West",
+   "startTimestamp": "2026-09-09T14:43:00+02:00",
+   "coordinate": {
+    "lat": 50.466313,
+    "long": 8.059971
+   },
+   "description": [
+    "Beginn: 09.09.26 um 14:43 Uhr",
+    "",
+    "Ereignismeldung:",
+    "- Fahrbahnschäden",
+    "",
+    "A3: Köln -> Frankfurt, zwischen 1.0 km hinter AS Fuchsberg und 9.6 km vor AS Grünau-West",
+    " ",
+    "Ereignisnummer: NLW_2026_000003"
+   ],
+   "routeRecommendation": [],
+   "footer": [],
+   "lorryParkingFeatureIcons": [],
+   "source": "eva",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      8.059971,
+      50.466313
+     ],
+     [
+      8.119521,
+      50.445907
+     ],
+     [
+      8.147399,
+      50.428969
+     ],
+     [
+      8.18496,
+      50.412266
+     ],
+     [
+      8.201947,
+      50.386535
+     ]
+    ]
+   }
+  },
+  {
+   "identifier": "NLW_2026_000004--vi-hind.2026-12-25_02-02-01-594.de0",
+   "icon": "101",
+   "isBlocked": "false",
+   "future": false,
+   "extent": "50.708636,8.800087,50.71745,8.856934",
+   "point": "50.708636,8.800087",
+   "startLcPosition": "124",
+   "display_type": "WARNING",
+   "subtitle": " Frankfurt -> Kassel",
+   "title": "A5 | Haselried - Immental",
+   "startTimestamp": "2026-07-29T12:18:00+02:00",
+   "coordinate": {
+    "lat": 50.708636,
+    "long": 8.800087
+   },
+   "description": [
+    "Beginn: 29.07.26 um 12:18 Uhr",
+    "",
+    "Ereignismeldung:",
+    "- Fahrbahnschäden",
+    "",
+    "A5: Frankfurt -> Kassel, zwischen 1.7 km hinter AS Haselried und 1.2 km vor Immental",
+    " ",
+    "Ereignisnummer: NLW_2026_000004"
+   ],
+   "routeRecommendation": [],
+   "footer": [],
+   "lorryParkingFeatureIcons": [],
+   "source": "eva",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      8.800087,
+      50.708636
+     ],
+     [
+      8.804073,
+      50.710898
+     ],
+     [
+      8.812591,
+      50.712152
+     ],
+     [
+      8.838604,
+      50.712146
+     ],
+     [
+      8.856934,
+      50.71745
+     ]
+    ]
+   }
+  },
+  {
+   "identifier": "NLO_2026_000005--vi-zus.2026-12-25_02-01-01-403.de0",
+   "icon": "101",
+   "isBlocked": "false",
+   "future": false,
+   "extent": "51.378843,11.200644,51.378843,11.200644",
+   "point": "51.378843,11.200644",
+   "startLcPosition": "46",
+   "display_type": "WARNING",
+   "subtitle": " Erfurt -> Sangerhausen",
+   "title": "A71 | Kranichsee - Kranichsee",
+   "startTimestamp": "2026-12-18T16:25:00+01:00",
+   "coordinate": {
+    "lat": 51.378843,
+    "long": 11.200644
+   },
+   "description": [
+    "Beginn: 18.12.26 um 16:25 Uhr",
+    "",
+    "Ereignismeldung:",
+    "- Unfall",
+    "Vollsperrung",
+    "",
+    "A71: Erfurt -> Sangerhausen, 1.5 km vor Kranichsee, aus Richtung Lindenhöhe",
+    " ",
+    "Ereignisnummer: NLO_2026_000005"
+   ],
+   "routeRecommendation": [],
+   "footer": [],
+   "lorryParkingFeatureIcons": [],
+   "source": "eva",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      11.200644,
+      51.378843
+     ],
+     [
+      11.200644,
+      51.378843
+     ]
+    ]
+   }
+  },
+  {
+   "identifier": "NLSB_2026_000006--vi-gen.2026-12-25_02-02-01-354.de0",
+   "icon": "101",
+   "isBlocked": "false",
+   "future": false,
+   "extent": "47.929925,12.096732,47.926614,12.132035",
+   "point": "47.929925,12.096732",
+   "startLcPosition": "153",
+   "display_type": "WARNING",
+   "subtitle": " München -> Salzburg",
+   "title": "A8 | Mühlental - Neuwiesen",
+   "startTimestamp": "2026-12-09T09:15:00+01:00",
+   "coordinate": {
+    "lat": 47.929925,
+    "long": 12.096732
+   },
+   "description": [
+    "Beginn: 09.12.26 um 09:15 Uhr",
+    "",
+    "",
+    "A8: München -> Salzburg, zwischen 2.4 km hinter AS Mühlental und 0.3 km vor Neuwiesen",
+    " ",
+    "Ereignisnummer: NLSB_2026_000006"
+   ],
+   "routeRecommendation": [],
+   "footer": [],
+   "lorryParkingFeatureIcons": [],
+   "source": "eva",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      12.096732,
+      47.929925
+     ],
+     [
+      12.100876,
+      47.929357
+     ],
+     [
+      12.120001,
+      47.927608
+     ],
+     [
+      12.124261,
+      47.927307
+     ],
+     [
+      12.132035,
+      47.926614
+     ]
+    ]
+   }
+  },
+  {
+   "identifier": "INRIX--vi-unf.2026-12-25_01-49-55-000.de0",
+   "icon": "101",
+   "isBlocked": "false",
+   "future": false,
+   "extent": "47.866558,12.140942,47.776341,12.201678",
+   "point": "47.866558,12.140942",
+   "startLcPosition": "10",
+   "display_type": "WARNING",
+   "subtitle": " Rosenheim -> Kiefersfelden",
+   "title": "A93 | Obertal - Kiefersfelden",
+   "startTimestamp": "2026-12-25T01:49:55Z",
+   "coordinate": {
+    "lat": 47.866558,
+    "long": 12.140942
+   },
+   "description": [
+    "Beginn: 25.12.26 um 02:49 Uhr",
+    "",
+    "Unfall, seit 25.12.2026, 01:49",
+    "A93: Rosenheim -> Kiefersfelden, zwischen 0.2 km hinter AS Obertal und 3.3 km vor AS Kiefersfelden",
+    "",
+    "Ereignismeldung:",
+    "- Unfall",
+    "- Gegenstand auf der Fahrbahn"
+   ],
+   "routeRecommendation": [],
+   "footer": [],
+   "lorryParkingFeatureIcons": [],
+   "source": "inrix",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      12.140942,
+      47.866558
+     ],
+     [
+      12.164472,
+      47.839451
+     ],
+     [
+      12.1761,
+      47.816624
+     ],
+     [
+      12.193922,
+      47.796268
+     ],
+     [
+      12.201678,
+      47.776341
+     ]
+    ]
+   }
+  },
+  {
+   "identifier": "INRIX--vi-zus.2026-12-25_02-06-04-000.de0",
+   "icon": "101",
+   "isBlocked": "false",
+   "future": false,
+   "extent": "51.509271,9.662811,51.448501,9.584426",
+   "point": "51.509271,9.662811",
+   "startLcPosition": "1000",
+   "display_type": "WARNING",
+   "subtitle": " Kassel -> Hannover",
+   "title": "A7 | Verkehrsmeldung",
+   "startTimestamp": "2026-12-25T02:06:04Z",
+   "abnormalTrafficType": "UNSPECIFIED_ABNORMAL_TRAFFIC",
+   "coordinate": {
+    "lat": 51.509271,
+    "long": 9.662811
+   },
+   "description": [
+    "Beginn: 25.12.26 um 03:06 Uhr",
+    "",
+    "Zusammengesetzte Verkehrsinformation, seit 25.12.2026, 02:06",
+    "Von A7: Kassel -> Hannover, 3.9 km vor Pappelhof, aus Richtung Quellbrunn; Abfahrt von der A7 in AS Rehbach; nach Auffahrt auf die A7: AS Rehbach (aus Richtung Herkulesblick)",
+    "",
+    "Ereignismeldung:",
+    "- Unfall"
+   ],
+   "routeRecommendation": [],
+   "footer": [],
+   "lorryParkingFeatureIcons": [],
+   "source": "inrix",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      9.662811,
+      51.509271
+     ],
+     [
+      9.699256,
+      51.538192
+     ],
+     [
+      9.733813,
+      51.542958
+     ],
+     [
+      9.790267,
+      51.536258
+     ],
+     [
+      9.754325,
+      51.548081
+     ],
+     [
+      9.707418,
+      51.538506
+     ],
+     [
+      9.675792,
+      51.51401
+     ],
+     [
+      9.583287,
+      51.449816
+     ],
+     [
+      9.585185,
+      51.448553
+     ],
+     [
+      9.584426,
+      51.448501
+     ]
+    ]
+   }
+  },
+  {
+   "identifier": "INRIX--vi-zus.2026-12-25_02-56-03-000.de0",
+   "icon": "101",
+   "isBlocked": "false",
+   "future": false,
+   "extent": "53.378839,14.022011,53.334603,13.966731",
+   "point": "53.378839,14.022011",
+   "startLcPosition": "19",
+   "display_type": "WARNING",
+   "subtitle": " Kreuz Uckermark -> Berliner Ring",
+   "title": "A11 | Steinfurt-Ost - Tannrode",
+   "startTimestamp": "2026-12-25T02:56:03Z",
+   "delayTimeValue": "1",
+   "abnormalTrafficType": "UNSPECIFIED_ABNORMAL_TRAFFIC",
+   "coordinate": {
+    "lat": 53.378839,
+    "long": 14.022011
+   },
+   "description": [
+    "Beginn: 25.12.26 um 03:56 Uhr",
+    "",
+    "Zusammengesetzte Verkehrsinformation, seit 25.12.2026, 02:56",
+    "A11: Kreuz Uckermark -> Berliner Ring, zwischen 0.3 km hinter AS Steinfurt-Ost und 7.1 km vor AS Tannrode",
+    "",
+    "Ereignismeldung:",
+    "- Unfall",
+    "- Einsatzfahrzeuge",
+    "- vorsichtig fahren",
+    "- Reisezeitverlust: 1 Minuten"
+   ],
+   "routeRecommendation": [],
+   "footer": [],
+   "lorryParkingFeatureIcons": [],
+   "source": "inrix",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      14.022011,
+      53.378839
+     ],
+     [
+      13.998043,
+      53.363693
+     ],
+     [
+      13.992762,
+      53.36037
+     ],
+     [
+      13.985026,
+      53.354461
+     ],
+     [
+      13.970515,
+      53.33946
+     ],
+     [
+      13.966731,
+      53.334603
+     ],
+     [
+      13.966731,
+      53.334603
+     ]
+    ]
+   }
+  }
+ ]
+}

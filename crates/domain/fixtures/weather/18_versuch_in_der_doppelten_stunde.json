@@ -1,0 +1,14 @@
+{
+  "name": "02:30 MESZ und 02:30 MEZ liegen eine Stunde auseinander",
+  "input": {
+    "on": true,
+    "has_place": true,
+    "now": "2026-10-25T02:30:00+01:00",
+    "tz": "Europe/Berlin",
+    "code": 0,
+    "sun": [["2026-10-24T08:02:00+02:00", "2026-10-24T18:12:00+02:00"], ["2026-10-25T07:04:00+01:00", "2026-10-25T17:10:00+01:00"]],
+    "fetched_at": "2026-10-25T02:30:00+02:00",
+    "tried_at": "2026-10-25T02:30:00+02:00"
+  },
+  "expect": { "photo": "Night", "motion": "Stars", "may_fetch": true }
+}

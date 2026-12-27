@@ -1,0 +1,6 @@
+{
+  "fall": "Vorabend ist der 29. Februar",
+  "call": "pack_at",
+  "args": { "at": "2028-03-01T10:00:00+01:00", "way": 25, "ready": 45, "breakfast": 20, "buffer": 10 },
+  "expect": "2028-02-29T19:30:00+01:00"
+}

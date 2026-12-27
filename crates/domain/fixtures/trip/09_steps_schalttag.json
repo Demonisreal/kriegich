@@ -1,0 +1,11 @@
+{
+  "fall": "Termin am 1. März, los am 29. Februar",
+  "call": "steps",
+  "args": { "at": "2028-03-01T00:20:00+01:00", "way": 20, "ready": 30, "breakfast": 0, "buffer": 10 },
+  "expect": {
+    "start": "2028-02-29T23:20:00+01:00",
+    "breakfast": null,
+    "leave": "2028-02-29T23:50:00+01:00",
+    "from_bed": false
+  }
+}

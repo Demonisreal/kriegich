@@ -1,0 +1,9 @@
+{
+  "fall": "31.10.2027, Start in der zweiten 02:40, die erste ist vorbei",
+  "call": "extra",
+  "args": {
+    "now": "2027-10-31T02:10:00+01:00",
+    "trip": { "at": "2027-10-31T04:20:00+01:00", "way": 25, "ready": 45, "breakfast": 20, "buffer": 10 }
+  },
+  "expect": { "day": "2027-10-31", "time_min": 160, "too_close": true }
+}

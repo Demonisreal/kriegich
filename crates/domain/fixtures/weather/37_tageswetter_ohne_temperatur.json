@@ -1,0 +1,11 @@
+{
+  "name": "Fehlen die Temperaturen, bleibt der Regen",
+  "day_weather": {
+    "now": "2026-12-22T12:00:00+01:00",
+    "tz": "Europe/Berlin",
+    "day": "2026-12-22",
+    "days": [["2026-12-22T00:00:00+01:00", null, null, 90]],
+    "fetched_at": "2026-12-22T11:30:00+01:00"
+  },
+  "expect": { "max": null, "min": null, "rain": true }
+}

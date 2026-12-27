@@ -1,0 +1,26 @@
+{
+  "fall": "der erste ist los, der zweite rückt nach",
+  "call": "trip_row",
+  "args": {
+    "now": "2026-12-23T09:30:00+01:00",
+    "trips": [
+      {
+        "id": "A",
+        "at": "2026-12-23T15:00:00+01:00",
+        "way": 25,
+        "ready": 45,
+        "breakfast": 20,
+        "buffer": 10
+      },
+      {
+        "id": "B",
+        "at": "2026-12-23T10:00:00+01:00",
+        "way": 25,
+        "ready": 45,
+        "breakfast": 20,
+        "buffer": 10
+      }
+    ]
+  },
+  "expect": { "id": "A", "leave": "2026-12-23T14:25:00+01:00", "tomorrow": false }
+}

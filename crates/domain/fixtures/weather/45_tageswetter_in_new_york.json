@@ -1,0 +1,11 @@
+{
+  "name": "In New York ist noch der 22., in UTC schon der 23.",
+  "day_weather": {
+    "now": "2026-12-22T21:30:00-05:00",
+    "tz": "America/New_York",
+    "day": "2026-12-22",
+    "days": [["2026-12-22T00:00:00-05:00", 3.0, -4.0, 0], ["2026-12-23T00:00:00-05:00", 1.0, -6.0, 70]],
+    "fetched_at": "2026-12-22T21:00:00-05:00"
+  },
+  "expect": { "max": 3.0, "min": -4.0, "rain": false }
+}

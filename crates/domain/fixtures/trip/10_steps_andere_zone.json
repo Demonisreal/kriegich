@@ -1,0 +1,12 @@
+{
+  "fall": "09:20 in Berlin sind 03:20 in New York",
+  "tz": "America/New_York",
+  "call": "steps",
+  "args": { "at": "2026-12-23T11:00:00+01:00", "way": 25, "ready": 45, "breakfast": 20, "buffer": 10 },
+  "expect": {
+    "start": "2026-12-23T03:20:00-05:00",
+    "breakfast": "2026-12-23T04:05:00-05:00",
+    "leave": "2026-12-23T04:25:00-05:00",
+    "from_bed": true
+  }
+}
