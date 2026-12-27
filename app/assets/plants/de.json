@@ -1,0 +1,20 @@
+{"arten":[
+{"name": "Monstera", "botanisch": "Monstera deliciosa", "sommer": 7, "winter": 14, "licht": "hell", "toxic": {"cat": "yes", "dog": "yes", "human": "yes"}},
+{"name": "Efeutute", "botanisch": "Epipremnum aureum", "sommer": 7, "winter": 14, "licht": "hell bis halbschattig", "toxic": {"cat": "yes", "dog": "yes", "human": "yes"}},
+{"name": "Einblatt", "botanisch": "Spathiphyllum", "sommer": 5, "winter": 8, "licht": "hell bis halbschattig", "toxic": {"cat": "yes", "dog": "yes", "human": "yes"}},
+{"name": "Grünlilie", "botanisch": "Chlorophytum comosum", "sommer": 6, "winter": 10, "licht": "hell", "toxic": {"cat": "no", "dog": "no", "human": "no"}},
+{"name": "Bogenhanf", "botanisch": "Dracaena trifasciata", "sommer": 14, "winter": 30, "licht": "hell bis schattig", "toxic": {"cat": "yes", "dog": "yes", "human": "yes"}},
+{"name": "Glücksfeder", "botanisch": "Zamioculcas zamiifolia", "sommer": 14, "winter": 30, "licht": "hell bis schattig", "toxic": {"cat": "yes", "dog": "yes", "human": "yes"}},
+{"name": "Philodendron", "botanisch": "Philodendron hederaceum", "sommer": 7, "winter": 14, "licht": "hell", "toxic": {"cat": "yes", "dog": "yes", "human": "yes"}},
+{"name": "Calathea", "botanisch": "Calathea", "sommer": 5, "winter": 8, "licht": "hell, keine direkte Sonne", "toxic": {"cat": "no", "dog": "no", "human": "no"}},
+{"name": "Pilea", "botanisch": "Pilea peperomioides", "sommer": 7, "winter": 12, "licht": "hell", "toxic": {"cat": "no", "dog": "no", "human": "no"}},
+{"name": "Drachenbaum", "botanisch": "Dracaena marginata", "sommer": 8, "winter": 14, "licht": "hell", "toxic": {"cat": "yes", "dog": "yes", "human": "yes"}},
+{"name": "Gummibaum", "botanisch": "Ficus elastica", "sommer": 8, "winter": 14, "licht": "hell", "toxic": {"cat": "yes", "dog": "yes", "human": "yes"}},
+{"name": "Orchidee", "botanisch": "Phalaenopsis", "sommer": 7, "winter": 10, "licht": "hell, keine Mittagssonne", "toxic": {"cat": "no", "dog": "no", "human": "no"}},
+{"name": "Kaktus", "botanisch": "Cactaceae", "sommer": 14, "winter": 42, "licht": "sonnig", "toxic": {"cat": "unknown", "dog": "unknown", "human": "unknown"}},
+{"name": "Aloe vera", "botanisch": "Aloe vera", "sommer": 14, "winter": 28, "licht": "sonnig", "toxic": {"cat": "yes", "dog": "yes", "human": "yes"}},
+{"name": "Geldbaum", "botanisch": "Crassula ovata", "sommer": 14, "winter": 28, "licht": "sonnig", "toxic": {"cat": "yes", "dog": "yes", "human": "yes"}},
+{"name": "Yucca", "botanisch": "Yucca gigantea", "sommer": 10, "winter": 21, "licht": "sonnig", "toxic": {"cat": "yes", "dog": "yes", "human": "yes"}},
+{"name": "Efeu", "botanisch": "Hedera helix", "sommer": 5, "winter": 8, "licht": "halbschattig", "toxic": {"cat": "yes", "dog": "yes", "human": "yes"}},
+{"name": "Basilikum", "botanisch": "Ocimum basilicum", "sommer": 2, "winter": 2, "licht": "sonnig", "toxic": {"cat": "no", "dog": "no", "human": "unknown"}}
+]}

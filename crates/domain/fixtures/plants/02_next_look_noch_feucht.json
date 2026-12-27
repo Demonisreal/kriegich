@@ -1,0 +1,13 @@
+{
+  "fall": "14 / 4 = 3 Tage später",
+  "call": "next_look",
+  "args": {
+    "today": "2026-12-24",
+    "plant": ["monstera", 7, 14, "2026-09-01"],
+    "log": [
+      ["monstera", "2026-12-10", "watered"],
+      ["monstera", "2026-12-24", "moist"]
+    ]
+  },
+  "expect": { "on": "2026-12-27", "every": 14 }
+}

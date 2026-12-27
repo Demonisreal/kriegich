@@ -1,0 +1,10 @@
+{
+  "fall": "Noch keine Pflanze angelegt",
+  "call": "to_feel",
+  "args": {
+    "today": "2026-12-22",
+    "plants": [],
+    "log": []
+  },
+  "expect": { "shown": [], "more": 0 }
+}

@@ -1,0 +1,12 @@
+{
+  "fall": "Am 31.10. gegossen, im November gilt weiter der Sommerwert",
+  "call": "next_look",
+  "args": {
+    "today": "2026-11-03",
+    "plant": ["monstera", 7, 14, "2026-09-01"],
+    "log": [
+      ["monstera", "2026-10-31", "watered"]
+    ]
+  },
+  "expect": { "on": "2026-11-07", "every": 7 }
+}

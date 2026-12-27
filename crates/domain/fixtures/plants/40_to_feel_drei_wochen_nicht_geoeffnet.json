@@ -1,0 +1,16 @@
+{
+  "fall": "Lange weg ergibt dieselbe Liste wie am ersten Tag",
+  "call": "to_feel",
+  "args": {
+    "today": "2027-01-14",
+    "plants": [
+      ["a", 7, 14, "2026-09-01"],
+      ["b", 7, 14, "2026-09-01"]
+    ],
+    "log": [
+      ["a", "2026-12-10", "watered"],
+      ["b", "2026-12-09", "watered"]
+    ]
+  },
+  "expect": { "shown": ["b", "a"], "more": 0 }
+}

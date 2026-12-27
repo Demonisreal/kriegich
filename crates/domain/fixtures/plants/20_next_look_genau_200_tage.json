@@ -1,0 +1,15 @@
+{
+  "fall": "Der erste Gießtag liegt gerade noch in den 200 Tagen",
+  "call": "next_look",
+  "args": {
+    "today": "2027-10-01",
+    "plant": ["monstera", 40, 60, "2026-09-01"],
+    "log": [
+      ["monstera", "2027-03-16", "watered"],
+      ["monstera", "2027-05-20", "watered"],
+      ["monstera", "2027-07-25", "watered"],
+      ["monstera", "2027-10-01", "watered"]
+    ]
+  },
+  "expect": { "on": "2027-12-06", "every": 66 }
+}

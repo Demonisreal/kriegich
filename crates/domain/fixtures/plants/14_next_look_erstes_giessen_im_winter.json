@@ -1,0 +1,13 @@
+{
+  "fall": "Ab dem 1.11. gilt der Winterwert",
+  "call": "next_look",
+  "args": {
+    "today": "2026-11-01",
+    "plant": ["monstera", 7, 14, "2026-09-01"],
+    "log": [
+      ["monstera", "2026-10-25", "watered"],
+      ["monstera", "2026-11-01", "watered"]
+    ]
+  },
+  "expect": { "on": "2026-11-15", "every": 14 }
+}

@@ -1,0 +1,13 @@
+{
+  "fall": "7 / 4 wäre ein Tag, es bleiben zwei",
+  "call": "next_look",
+  "args": {
+    "today": "2027-06-08",
+    "plant": ["monstera", 7, 14, "2026-09-01"],
+    "log": [
+      ["monstera", "2027-06-01", "watered"],
+      ["monstera", "2027-06-08", "moist"]
+    ]
+  },
+  "expect": { "on": "2027-06-10", "every": 7 }
+}

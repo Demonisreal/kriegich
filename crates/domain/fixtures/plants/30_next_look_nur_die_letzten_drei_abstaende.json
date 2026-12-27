@@ -1,0 +1,16 @@
+{
+  "fall": "Abstände 28, 10, 12, 14: der erste zählt nicht mehr",
+  "call": "next_look",
+  "args": {
+    "today": "2027-01-04",
+    "plant": ["monstera", 7, 14, "2026-09-01"],
+    "log": [
+      ["monstera", "2026-11-01", "watered"],
+      ["monstera", "2026-11-29", "watered"],
+      ["monstera", "2026-12-09", "watered"],
+      ["monstera", "2026-12-21", "watered"],
+      ["monstera", "2027-01-04", "watered"]
+    ]
+  },
+  "expect": { "on": "2027-01-16", "every": 12 }
+}

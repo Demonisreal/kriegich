@@ -1,0 +1,14 @@
+{
+  "fall": "Foto und „Sieht nicht gut aus“ ändern nichts",
+  "call": "next_look",
+  "args": {
+    "today": "2026-12-22",
+    "plant": ["monstera", 7, 14, "2026-09-01"],
+    "log": [
+      ["monstera", "2026-12-10", "watered"],
+      ["monstera", "2026-12-20", "photo"],
+      ["monstera", "2026-12-21", "trouble"]
+    ]
+  },
+  "expect": { "on": "2026-12-24", "every": 14 }
+}

@@ -1,0 +1,9 @@
+{
+  "fall": "„Heute“",
+  "call": "first_watered",
+  "args": {
+    "when": "today",
+    "today": "2026-12-22"
+  },
+  "expect": "2026-12-22"
+}

@@ -1,0 +1,9 @@
+{
+  "fall": "„Weiß ich nicht“ ergibt keinen Gießtag",
+  "call": "first_watered",
+  "args": {
+    "when": "unknown",
+    "today": "2026-12-22"
+  },
+  "expect": null
+}

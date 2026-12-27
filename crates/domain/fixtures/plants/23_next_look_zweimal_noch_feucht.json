@@ -1,0 +1,14 @@
+{
+  "fall": "Es zählt das letzte Fühlen",
+  "call": "next_look",
+  "args": {
+    "today": "2026-12-27",
+    "plant": ["monstera", 7, 14, "2026-09-01"],
+    "log": [
+      ["monstera", "2026-12-10", "watered"],
+      ["monstera", "2026-12-24", "moist"],
+      ["monstera", "2026-12-27", "moist"]
+    ]
+  },
+  "expect": { "on": "2026-12-30", "every": 14 }
+}

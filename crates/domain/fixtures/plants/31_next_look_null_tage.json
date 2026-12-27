@@ -1,0 +1,12 @@
+{
+  "fall": "Ein Abstand von 0 zählt als ein Tag",
+  "call": "next_look",
+  "args": {
+    "today": "2026-12-22",
+    "plant": ["monstera", 0, 0, "2026-09-01"],
+    "log": [
+      ["monstera", "2026-12-22", "watered"]
+    ]
+  },
+  "expect": { "on": "2026-12-23", "every": 1 }
+}

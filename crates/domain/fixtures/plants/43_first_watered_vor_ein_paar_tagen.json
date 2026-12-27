@@ -1,0 +1,9 @@
+{
+  "fall": "„Vor ein paar Tagen“ sind drei, auch über Neujahr",
+  "call": "first_watered",
+  "args": {
+    "when": "few_days",
+    "today": "2027-01-02"
+  },
+  "expect": "2026-12-30"
+}

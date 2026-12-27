@@ -1,0 +1,12 @@
+{
+  "fall": "Der 29.2. ist noch Winter",
+  "call": "next_look",
+  "args": {
+    "today": "2028-02-29",
+    "plant": ["monstera", 7, 14, "2026-09-01"],
+    "log": [
+      ["monstera", "2028-02-29", "watered"]
+    ]
+  },
+  "expect": { "on": "2028-03-14", "every": 14 }
+}

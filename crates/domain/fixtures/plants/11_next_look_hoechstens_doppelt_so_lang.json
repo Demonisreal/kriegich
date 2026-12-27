@@ -1,0 +1,15 @@
+{
+  "fall": "Alle 30 Tage gegossen, das Doppelte von 14 ist die Grenze",
+  "call": "next_look",
+  "args": {
+    "today": "2027-01-30",
+    "plant": ["monstera", 7, 14, "2026-09-01"],
+    "log": [
+      ["monstera", "2026-11-01", "watered"],
+      ["monstera", "2026-12-01", "watered"],
+      ["monstera", "2026-12-31", "watered"],
+      ["monstera", "2027-01-30", "watered"]
+    ]
+  },
+  "expect": { "on": "2027-02-27", "every": 28 }
+}

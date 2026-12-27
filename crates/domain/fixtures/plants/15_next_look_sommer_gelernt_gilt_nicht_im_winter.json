@@ -1,0 +1,16 @@
+{
+  "fall": "Im Sommer alle 10 Tage, im Winter wieder der Grundwert",
+  "call": "next_look",
+  "args": {
+    "today": "2026-11-12",
+    "plant": ["monstera", 7, 14, "2026-09-01"],
+    "log": [
+      ["monstera", "2026-10-01", "watered"],
+      ["monstera", "2026-10-11", "watered"],
+      ["monstera", "2026-10-21", "watered"],
+      ["monstera", "2026-10-31", "watered"],
+      ["monstera", "2026-11-12", "watered"]
+    ]
+  },
+  "expect": { "on": "2026-11-26", "every": 14 }
+}

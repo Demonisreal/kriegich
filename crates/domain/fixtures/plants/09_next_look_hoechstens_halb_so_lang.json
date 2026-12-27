@@ -1,0 +1,15 @@
+{
+  "fall": "Alle 3 Tage gegossen, die Hälfte von 14 ist die Grenze",
+  "call": "next_look",
+  "args": {
+    "today": "2026-12-10",
+    "plant": ["monstera", 7, 14, "2026-09-01"],
+    "log": [
+      ["monstera", "2026-12-01", "watered"],
+      ["monstera", "2026-12-04", "watered"],
+      ["monstera", "2026-12-07", "watered"],
+      ["monstera", "2026-12-10", "watered"]
+    ]
+  },
+  "expect": { "on": "2026-12-17", "every": 7 }
+}

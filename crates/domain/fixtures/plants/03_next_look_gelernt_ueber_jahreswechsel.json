@@ -1,0 +1,15 @@
+{
+  "fall": "Abstände 18, 20, 18, der mittlere ist 18",
+  "call": "next_look",
+  "args": {
+    "today": "2026-12-28",
+    "plant": ["monstera", 7, 14, "2026-09-01"],
+    "log": [
+      ["monstera", "2026-11-01", "watered"],
+      ["monstera", "2026-11-19", "watered"],
+      ["monstera", "2026-12-09", "watered"],
+      ["monstera", "2026-12-27", "watered"]
+    ]
+  },
+  "expect": { "on": "2027-01-14", "every": 18 }
+}

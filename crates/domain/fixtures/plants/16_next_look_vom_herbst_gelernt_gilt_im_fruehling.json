@@ -1,0 +1,17 @@
+{
+  "fall": "Drei Sommerabstände vor dem Winter liegen noch in den 200 Tagen",
+  "call": "next_look",
+  "args": {
+    "today": "2027-03-01",
+    "plant": ["monstera", 7, 14, "2026-09-01"],
+    "log": [
+      ["monstera", "2026-10-01", "watered"],
+      ["monstera", "2026-10-11", "watered"],
+      ["monstera", "2026-10-21", "watered"],
+      ["monstera", "2026-10-31", "watered"],
+      ["monstera", "2026-12-20", "watered"],
+      ["monstera", "2027-03-01", "watered"]
+    ]
+  },
+  "expect": { "on": "2027-03-11", "every": 10 }
+}

@@ -1,0 +1,12 @@
+{
+  "fall": "Nie gegossen, aber feucht: ein Viertel vom Winterwert",
+  "call": "next_look",
+  "args": {
+    "today": "2026-12-22",
+    "plant": ["monstera", 7, 14, "2026-12-22"],
+    "log": [
+      ["monstera", "2026-12-22", "moist"]
+    ]
+  },
+  "expect": { "on": "2026-12-25", "every": 14 }
+}

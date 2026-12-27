@@ -1,0 +1,17 @@
+{
+  "fall": "Eben gefühlt, a steht erst in drei Tagen wieder da",
+  "call": "to_feel",
+  "args": {
+    "today": "2026-12-24",
+    "plants": [
+      ["a", 7, 14, "2026-09-01"],
+      ["b", 7, 14, "2026-09-01"]
+    ],
+    "log": [
+      ["a", "2026-12-10", "watered"],
+      ["b", "2026-12-10", "watered"],
+      ["a", "2026-12-24", "moist"]
+    ]
+  },
+  "expect": { "shown": ["b"], "more": 0 }
+}
