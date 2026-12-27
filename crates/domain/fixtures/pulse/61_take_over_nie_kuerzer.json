@@ -1,0 +1,9 @@
+{
+  "fall": "am Rand der 30 Tage käme nur noch das kürzere",
+  "call": "take_over",
+  "args": {
+    "saved": [["a", "2026-12-22T15:10", "2026-12-22T16:00", "walk", false]],
+    "sessions": [["2026-12-22T15:10", "2026-12-22T15:30", 79]]
+  },
+  "expect": {"write": [], "gone": []}
+}

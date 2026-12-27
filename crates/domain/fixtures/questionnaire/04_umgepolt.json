@@ -1,0 +1,31 @@
+{
+  "fall": "Stufen 1-5, Frage 2 und 3 umgepolt: 1 + (6 - 5) + (6 - 2) + 3",
+  "definition": {
+    "id": "umgepolt",
+    "version": 1,
+    "rhythm_days": 14,
+    "options": [
+      { "value": 1, "label": "Stufe 1" },
+      { "value": 2, "label": "Stufe 2" },
+      { "value": 3, "label": "Stufe 3" },
+      { "value": 4, "label": "Stufe 4" },
+      { "value": 5, "label": "Stufe 5" }
+    ],
+    "items": [
+      { "id": "1", "text": "Frage 1" },
+      { "id": "2", "text": "Frage 2", "reverse": true },
+      { "id": "3", "text": "Frage 3", "reverse": true },
+      { "id": "4", "text": "Frage 4" }
+    ],
+    "scoring": { "kind": "sum" },
+    "range": [4, 20],
+    "bands": [],
+    "bands_source": null,
+    "safety": []
+  },
+  "call": "score",
+  "args": {
+    "values": { "1": 1, "2": 5, "3": 2, "4": 3 }
+  },
+  "expect": { "complete": true, "total": 9, "band": null }
+}

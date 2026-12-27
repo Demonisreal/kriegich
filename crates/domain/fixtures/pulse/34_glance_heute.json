@@ -1,0 +1,11 @@
+{
+  "fall": "heute etwa 76, letzte Nacht etwa 56, Stand 14:00",
+  "call": "glance",
+  "args": {
+    "now": "2026-12-21T14:20",
+    "nights": [["2026-12-21", "2026-12-20T23:40", "2026-12-21T06:50"]],
+    "naps": [],
+    "hours": [["2026-12-20T23:00", [70, 58, 56, 55, 54, 56, 60, 50, 75, 76, 77, 80, 74, 76, 78]]]
+  },
+  "expect": {"awake": 76, "asleep": 56, "until": "2026-12-21T14:00", "yesterday": null, "arrived": true}
+}

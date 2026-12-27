@@ -1,0 +1,11 @@
+{
+  "fall": "im März ist um 03:10 erst zwei Stunden nach Mitternacht",
+  "call": "glance",
+  "args": {
+    "now": "2027-03-28T03:10",
+    "nights": [["2027-03-27", "2027-03-26T23:00", "2027-03-27T07:00"]],
+    "naps": [],
+    "hours": [["2027-03-27T18:00", [78, 79, 67, 56, 55, 54]]]
+  },
+  "expect": {"awake": 79, "asleep": null, "until": "2027-03-27T20:00", "yesterday": null, "arrived": true}
+}

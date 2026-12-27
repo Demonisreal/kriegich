@@ -1,0 +1,14 @@
+{
+  "fall": "Laufzeit minus Position, angefangene Minuten zählen ganz",
+  "call": "minutes_left",
+  "args": {
+    "ticks": [
+      [25200000000, 0],
+      [25200000000, 6600000000],
+      [25200000000, 6599999999],
+      [25200000000, 6600000001],
+      [600000000, 599999999]
+    ]
+  },
+  "expect": [42, 31, 32, 31, 1]
+}

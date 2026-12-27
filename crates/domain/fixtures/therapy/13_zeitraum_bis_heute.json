@@ -1,0 +1,84 @@
+{
+  "fall": "Heute ist Montag Tag 22: die Wochenwerte haben heute schon, das Nachher-Fenster endet gestern",
+  "input": {
+    "first_day": "2026-11-02",
+    "today": "2026-11-23",
+    "from": "2026-11-16",
+    "tz": "Europe/Berlin",
+    "tasks": [],
+    "meds": [
+      {
+        "id": "m",
+        "start": "2026-11-02",
+        "slots": [
+          {
+            "from": "2026-11-02",
+            "slots_min": [480]
+          }
+        ],
+        "intakes": [],
+        "counts": [],
+        "per_intake": 1,
+        "warn_days": 7
+      }
+    ],
+    "moods": [
+      { "day": "2026-11-19", "mood": 3 },
+      { "day": "2026-11-20", "mood": 3 },
+      { "day": "2026-11-21", "mood": 3 },
+      { "day": "2026-11-22", "mood": 3 },
+      { "day": "2026-11-23", "mood": 3 }
+    ],
+    "sleep": [
+      { "day": "2026-11-23", "minutes": 420, "latency_min": 15, "rested": 2 }
+    ],
+    "side_effects": [
+      { "id": "e1", "med_id": "m", "day": "2026-11-22" },
+      { "id": "e2", "med_id": "m", "day": "2026-11-23" }
+    ],
+    "dose_changes": [
+      { "id": "c", "med_id": "m", "day": "2026-11-19" }
+    ],
+    "consumption": [
+      { "day": "2026-11-23", "kind": "alcohol", "amount": 2 }
+    ],
+    "symptoms": [
+      { "day": "2026-11-23", "kind": "stomach", "strength": 1 }
+    ],
+    "body": [
+      { "day": "2026-11-23", "appetite": 3, "weight_g": 80000 }
+    ],
+    "elevated": [
+      { "day": "2026-11-23", "yes": true }
+    ]
+  },
+  "to": "2026-11-23",
+  "expect": {
+    "dose": [
+      {
+        "change_id": "c",
+        "med_id": "m",
+        "day": "2026-11-19",
+        "before": { "mood": null, "mood_days": 0, "sleep_min": null, "sleep_days": 0, "side_effects": 0 },
+        "after": { "mood": 3.0, "mood_days": 4, "sleep_min": null, "sleep_days": 0, "side_effects": 1 },
+        "overlaps": []
+      }
+    ],
+    "consumption": [
+      { "start": "2026-11-16", "caffeine": null, "alcohol": null, "nicotine": null, "days": 0 },
+      { "start": "2026-11-23", "caffeine": null, "alcohol": 2, "nicotine": null, "days": 1 }
+    ],
+    "symptoms": [
+      { "start": "2026-11-23", "kind": "Stomach", "none": 0, "light": 1, "middle": 0, "strong": 0 }
+    ],
+    "body": [
+      { "start": "2026-11-16", "appetite": null, "weight_g": null },
+      { "start": "2026-11-23", "appetite": 3.0, "weight_g": 80000 }
+    ],
+    "sleep_diary": [
+      { "start": "2026-11-16", "latency_min": null, "rested": null },
+      { "start": "2026-11-23", "latency_min": 15, "rested": 2.0 }
+    ],
+    "elevated_days": 1
+  }
+}

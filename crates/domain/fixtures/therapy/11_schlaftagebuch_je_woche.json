@@ -1,0 +1,25 @@
+{
+  "fall": "Woche 1 zwei Nächte mit Tagebuch (20 und 35 min, Erholung 3 und 4) und eine ohne; Woche 2 ohne Tagebuch; Woche 3 ohne Erholung",
+  "input": {
+    "first_day": "2026-11-02",
+    "today": "2026-12-01",
+    "from": "2026-11-02",
+    "tz": "Europe/Berlin",
+    "tasks": [],
+    "sleep": [
+      { "day": "2026-11-02", "minutes": 420, "latency_min": 20, "rested": 3 },
+      { "day": "2026-11-03", "minutes": 400, "latency_min": 35, "rested": 4 },
+      { "day": "2026-11-04", "minutes": 480 },
+      { "day": "2026-11-09", "minutes": 400 },
+      { "day": "2026-11-16", "minutes": 410, "latency_min": 10, "rested": null }
+    ]
+  },
+  "to": "2026-11-22",
+  "expect": {
+    "sleep_diary": [
+      { "start": "2026-11-02", "latency_min": 28, "rested": 3.5 },
+      { "start": "2026-11-09", "latency_min": null, "rested": null },
+      { "start": "2026-11-16", "latency_min": 10, "rested": null }
+    ]
+  }
+}

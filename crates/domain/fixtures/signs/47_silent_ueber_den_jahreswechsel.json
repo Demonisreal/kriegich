@@ -1,0 +1,18 @@
+{
+  "fall": "fünf leere Tage bis Neujahr",
+  "input": {
+    "stats": {
+      "first_day": "2026-11-01",
+      "today": "2027-01-02",
+      "from": "2026-10-04",
+      "tz": "Europe/Berlin",
+      "tasks": [],
+      "moods": [{ "day": "2026-12-27", "drive": 3 }]
+    },
+    "traces": ["2026-12-27"],
+    "signs": [{ "id": "still", "kind": "silent", "days": 5, "from": "2026-11-01" }]
+  },
+  "need": 2,
+  "rest": 14,
+  "expect": { "notice": { "silent": { "id": "still", "days": 5 } } }
+}

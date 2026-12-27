@@ -1,0 +1,12 @@
+{
+  "fall": "was sich nicht überschneidet, kommt dazu",
+  "call": "merge_workouts",
+  "args": {
+    "phone": [["p", "2026-12-22T15:00", "2026-12-22T15:30", "walk", false]],
+    "saved": [["a", "2026-12-22T10:00", "2026-12-22T10:30", "walk", false]]
+  },
+  "expect": [
+    ["a", "2026-12-22", "2026-12-22T10:00", "2026-12-22T10:30", "walk", false],
+    ["p", "2026-12-22", "2026-12-22T15:00", "2026-12-22T15:30", "walk", false]
+  ]
+}

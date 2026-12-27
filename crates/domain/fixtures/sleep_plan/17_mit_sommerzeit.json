@@ -1,0 +1,15 @@
+{
+  "fall": "in der Nacht zum 28.03. fehlt eine Stunde",
+  "call": "base",
+  "args": {
+    "today": "2027-03-28",
+    "nights": [
+      {
+        "days": ["2027-03-24", "2027-03-25", "2027-03-26", "2027-03-27", "2027-03-28"],
+        "bed": "23:00",
+        "up": "08:00"
+      }
+    ]
+  },
+  "expect": { "med_up": "08:00", "med_bed": "23:00", "med_in_bed": 540, "floor": 540, "usual_up": "08:00" }
+}

@@ -1,0 +1,6 @@
+{
+  "fall": "23:16 bis 08:30 sind 554",
+  "call": "covers",
+  "args": { "plan": ["08:30", 555], "med_bed": "23:16" },
+  "expect": false
+}

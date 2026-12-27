@@ -1,0 +1,27 @@
+{
+  "fall": "Woche 1 an drei Tagen, davon einer mit 0 Tassen; Woche 2 ohne Eintrag; Woche 3 bis Tag 17, Tag 18 zählt nicht",
+  "input": {
+    "first_day": "2026-11-02",
+    "today": "2026-11-21",
+    "from": "2026-11-02",
+    "tz": "Europe/Berlin",
+    "tasks": [],
+    "consumption": [
+      { "day": "2026-11-03", "kind": "caffeine", "amount": 3 },
+      { "day": "2026-11-03", "kind": "alcohol", "amount": 1 },
+      { "day": "2026-11-05", "kind": "caffeine", "amount": 0 },
+      { "day": "2026-11-08", "kind": "nicotine", "amount": 10 },
+      { "day": "2026-11-16", "kind": "caffeine", "amount": 2 },
+      { "day": "2026-11-18", "kind": "caffeine", "amount": 4 },
+      { "day": "2026-11-19", "kind": "caffeine", "amount": 9 }
+    ]
+  },
+  "to": "2026-11-18",
+  "expect": {
+    "consumption": [
+      { "start": "2026-11-02", "caffeine": 3, "alcohol": 1, "nicotine": 10, "days": 3 },
+      { "start": "2026-11-09", "caffeine": null, "alcohol": null, "nicotine": null, "days": 0 },
+      { "start": "2026-11-16", "caffeine": 6, "alcohol": null, "nicotine": null, "days": 2 }
+    ]
+  }
+}

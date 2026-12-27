@@ -1,0 +1,14 @@
+{
+  "fall": "vor 10 Uhr könnte es noch Schlaf sein",
+  "call": "awake",
+  "args": {
+    "day": "2026-12-21",
+    "worn": {
+      "now": "2026-12-21T09:10",
+      "nights": [],
+      "naps": [],
+      "hours": [["2026-12-21T07:00", [54, 56]]]
+    }
+  },
+  "expect": null
+}

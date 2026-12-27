@@ -1,0 +1,24 @@
+{
+  "fall": "Wörter nur bei Stimmung 1 und 2, Do Stimmung 4 ohne Wort",
+  "input": {
+    "first_day": "2026-11-02",
+    "today": "2026-11-09",
+    "from": "2026-11-02",
+    "tz": "Europe/Berlin",
+    "tasks": [],
+    "moods": [
+      { "day": "2026-11-03", "mood": 1, "word": "leer" },
+      { "day": "2026-11-05", "mood": 4 },
+      { "day": "2026-11-07", "mood": 2, "word": "grau" }
+    ]
+  },
+  "monday": "2026-11-02",
+  "expect": {
+    "week_review": {
+      "statuses": ["Free", "Free", "Free", "Free", "Free", "Free", "Free"],
+      "done": 0,
+      "moods": [null, 1, null, 4, null, 2, null],
+      "good": null
+    }
+  }
+}

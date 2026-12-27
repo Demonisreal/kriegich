@@ -1,0 +1,11 @@
+{
+  "fall": "Null Minuten rechnen ohne Absturz",
+  "call": "tonight",
+  "args": {
+    "offers": [["a", "unseen", 5, []], ["b", "unseen", 6, []]],
+    "minutes": 0,
+    "mood": "any",
+    "turn": 0
+  },
+  "expect": ["a"]
+}

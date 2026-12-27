@@ -1,0 +1,70 @@
+{
+  "fall": "a ist an Tag 2, 3 und 4 erledigt, die Erledigung von Tag 5 zurückgenommen; b ist nie erledigt",
+  "input": {
+    "first_day": "2026-11-02",
+    "today": "2026-11-12",
+    "from": "2026-11-02",
+    "tz": "Europe/Berlin",
+    "tasks": [
+      {
+        "id": "a",
+        "facts": {
+          "rules": [
+            { "from_day": "2026-11-02", "rule": "daily" }
+          ],
+          "start_day": "2026-11-02",
+          "done": [
+            { "day": "2026-11-03" },
+            { "day": "2026-11-04" },
+            { "day": "2026-11-05" }
+          ]
+        },
+        "done_at": ["2026-11-03T10:00", "2026-11-04T10:00", "2026-11-05T10:00"],
+        "homework": true
+      },
+      {
+        "id": "b",
+        "facts": {
+          "rules": [
+            { "from_day": "2026-11-02", "rule": "daily" }
+          ],
+          "start_day": "2026-11-02",
+          "done": []
+        },
+        "done_at": [],
+        "homework": true
+      }
+    ],
+    "ratings": [
+      { "day": "2026-11-03", "task_id": "a", "mastery": 4, "pleasure": 4 },
+      { "day": "2026-11-04", "task_id": "a", "mastery": 4, "pleasure": 4 },
+      { "day": "2026-11-05", "task_id": "a", "mastery": 4, "pleasure": 4 },
+      { "day": "2026-11-06", "task_id": "a", "mastery": 10, "pleasure": 10 },
+      { "day": "2026-11-04", "task_id": "b", "mastery": 5, "pleasure": 5 }
+    ],
+    "task_notes": [
+      { "task_id": "a", "day": "2026-11-06" },
+      { "task_id": "a", "day": "2026-11-04" }
+    ]
+  },
+  "to": "2026-11-11",
+  "expect": {
+    "ratings": [
+      { "task_id": "a", "count": 3, "mastery": 4.0, "pleasure": 4.0 }
+    ],
+    "homework": [
+      {
+        "task_id": "a",
+        "done": 3,
+        "last_day": "2026-11-05",
+        "note_days": ["2026-11-04"]
+      },
+      {
+        "task_id": "b",
+        "done": 0,
+        "last_day": null,
+        "note_days": []
+      }
+    ]
+  }
+}

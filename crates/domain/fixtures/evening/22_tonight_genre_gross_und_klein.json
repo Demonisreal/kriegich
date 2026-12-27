@@ -1,0 +1,11 @@
+{
+  "fall": "Genres ohne Groß und Klein, auch mit Umlaut",
+  "call": "tonight",
+  "args": {
+    "offers": [["a", "unseen", 40, ["KOMÖDIE"]], ["b", "unseen", 40, ["comedy"]]],
+    "minutes": 45,
+    "mood": "funny",
+    "turn": 0
+  },
+  "expect": ["a", "b"]
+}

@@ -1,0 +1,9 @@
+{
+  "fall": "kein Satz statt einer Null",
+  "call": "this_week",
+  "args": {
+    "today": "2026-12-24",
+    "workouts": [["a", "2026-12-20T15:00", "2026-12-20T16:00", "walk", false]]
+  },
+  "expect": null
+}

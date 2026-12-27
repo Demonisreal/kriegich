@@ -1,0 +1,20 @@
+{
+  "fall": "3 Nächte mit 6 h, 7 h, 7 h 20: 406,7 wird 410",
+  "input": {
+    "first_day": "2026-11-02",
+    "today": "2026-11-09",
+    "from": "2026-11-02",
+    "tz": "Europe/Berlin",
+    "tasks": [],
+    "sleep": [
+      { "day": "2026-11-03", "minutes": 360 },
+      { "day": "2026-11-04", "minutes": 420 },
+      { "day": "2026-11-05", "minutes": 440 }
+    ]
+  },
+  "expect": {
+    "sleep_weeks": [
+      { "start": "2026-11-02", "minutes": 410, "days": 3 }
+    ]
+  }
+}

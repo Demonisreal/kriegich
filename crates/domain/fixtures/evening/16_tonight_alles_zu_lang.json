@@ -1,0 +1,11 @@
+{
+  "fall": "Nichts passt in die Zeit",
+  "call": "tonight",
+  "args": {
+    "offers": [["a", "resume", 60, []], ["b", "next_up", 45, []]],
+    "minutes": 20,
+    "mood": "any",
+    "turn": 0
+  },
+  "expect": []
+}

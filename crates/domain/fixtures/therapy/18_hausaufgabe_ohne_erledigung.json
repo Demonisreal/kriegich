@@ -1,0 +1,40 @@
+{
+  "fall": "Nur vor dem Zeitraum erledigt",
+  "input": {
+    "first_day": "2026-11-02",
+    "today": "2026-11-11",
+    "from": "2026-11-05",
+    "tz": "Europe/Berlin",
+    "tasks": [
+      {
+        "id": "a",
+        "facts": {
+          "rules": [
+            { "from_day": "2026-11-02", "rule": "daily" }
+          ],
+          "start_day": "2026-11-02",
+          "done": [
+            { "day": "2026-11-03" },
+            { "day": "2026-11-04" }
+          ]
+        },
+        "done_at": ["2026-11-03T10:00", "2026-11-04T10:00"],
+        "homework": true
+      }
+    ],
+    "task_notes": [
+      { "task_id": "a", "day": "2026-11-04" }
+    ]
+  },
+  "to": "2026-11-11",
+  "expect": {
+    "homework": [
+      {
+        "task_id": "a",
+        "done": 0,
+        "last_day": null,
+        "note_days": []
+      }
+    ]
+  }
+}

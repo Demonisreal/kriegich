@@ -1,0 +1,14 @@
+{
+  "fall": "Grenze 1,5 erreicht, eine halbe mehr liegt darüber",
+  "meds": [
+    {
+      "id": "a",
+      "max_in_24h": 1.5,
+      "intakes": [["2026-12-22T08:00+01:00", 1], ["2026-12-22T12:00+01:00", 0.5]]
+    }
+  ],
+  "med": "a",
+  "now": "2026-12-22T12:00+01:00",
+  "add": ["2026-12-22T13:00+01:00", 0.5],
+  "expect": { "as_needed": { "last": "2026-12-22T12:00+01:00", "pieces": 1.5, "reached": true }, "over": true }
+}

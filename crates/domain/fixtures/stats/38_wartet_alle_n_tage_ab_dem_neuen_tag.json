@@ -1,0 +1,35 @@
+{
+  "fall": "Alle 3 Tage: der 05. auf den 09. verschoben und da erledigt, danach dreimal liegen geblieben",
+  "input": {
+    "first_day": "2026-11-02",
+    "today": "2026-12-07",
+    "from": "2026-11-02",
+    "tz": "Europe/Berlin",
+    "tasks": [
+      {
+        "id": "a",
+        "facts": {
+          "rules": [
+            { "from_day": "2026-11-02", "rule": { "every_n_days": 3 } }
+          ],
+          "start_day": "2026-11-02",
+          "done": [
+            { "day": "2026-11-02" },
+            { "day": "2026-11-09" },
+            { "day": "2026-11-16" },
+            { "day": "2026-11-23" },
+            { "day": "2026-11-30" },
+            { "day": "2026-12-03" }
+          ],
+          "aways": [["2026-11-05", "2026-11-09"]]
+        },
+        "done_at": ["2026-11-02T10:00", "2026-11-09T10:00", "2026-11-16T10:00", "2026-11-23T10:00", "2026-11-30T10:00", "2026-12-03T10:00"]
+      }
+    ]
+  },
+  "expect": {
+    "waits": [
+      { "task_id": "a", "due": 6, "left": 3 }
+    ]
+  }
+}

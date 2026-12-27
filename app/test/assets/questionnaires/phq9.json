@@ -1,0 +1,85 @@
+{
+  "id": "phq9",
+  "version": 1,
+  "title": "PHQ-9",
+  "about": "Form-Datei für PHQ-9.",
+  "intro": "Platzhalter für die Einleitung.",
+  "timeframe": "Platzhalter für den Zeitraum",
+  "source": {
+    "text": "Form-Datei, kein echter Wortlaut",
+    "url": "",
+    "page": ""
+  },
+  "rhythm_days": 14,
+  "options": [
+    {
+      "value": 0,
+      "label": "Stufe null"
+    },
+    {
+      "value": 1,
+      "label": "Stufe eins"
+    },
+    {
+      "value": 2,
+      "label": "Stufe zwei"
+    },
+    {
+      "value": 3,
+      "label": "Stufe drei"
+    }
+  ],
+  "items": [
+    {
+      "id": "1",
+      "text": "Platzhalter 1"
+    },
+    {
+      "id": "2",
+      "text": "Platzhalter 2"
+    },
+    {
+      "id": "3",
+      "text": "Platzhalter 3"
+    },
+    {
+      "id": "4",
+      "text": "Platzhalter 4"
+    },
+    {
+      "id": "5",
+      "text": "Platzhalter 5"
+    },
+    {
+      "id": "6",
+      "text": "Platzhalter 6"
+    },
+    {
+      "id": "7",
+      "text": "Platzhalter 7"
+    },
+    {
+      "id": "8",
+      "text": "Platzhalter 8"
+    },
+    {
+      "id": "9",
+      "text": "Platzhalter 9"
+    },
+    {
+      "id": "10",
+      "text": "Platzhalter 10",
+      "scored": false
+    }
+  ],
+  "scoring": {
+    "kind": "sum"
+  },
+  "range": [
+    0,
+    27
+  ],
+  "bands": [],
+  "bands_source": null,
+  "safety": [{ "item": "9", "min": 1 }]
+}

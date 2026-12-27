@@ -1,0 +1,96 @@
+{
+  "fall": "Die letzten 3 von 4: Tag 15 mit Version 1 ohne Punkte, Tag 29 beendet, Tag 43 abgebrochen mit Frage 9 erst 2, dann 0",
+  "definition": {
+    "id": "phq9",
+    "version": 2,
+    "rhythm_days": 14,
+    "options": [
+      { "value": 0, "label": "Stufe 0" },
+      { "value": 1, "label": "Stufe 1" },
+      { "value": 2, "label": "Stufe 2" },
+      { "value": 3, "label": "Stufe 3" }
+    ],
+    "items": [
+      { "id": "1", "text": "Frage 1" },
+      { "id": "2", "text": "Frage 2" },
+      { "id": "3", "text": "Frage 3" },
+      { "id": "4", "text": "Frage 4" },
+      { "id": "5", "text": "Frage 5" },
+      { "id": "6", "text": "Frage 6" },
+      { "id": "7", "text": "Frage 7" },
+      { "id": "8", "text": "Frage 8" },
+      { "id": "9", "text": "Frage 9" },
+      { "id": "10", "text": "Frage 10", "scored": false }
+    ],
+    "scoring": { "kind": "sum" },
+    "range": [0, 27],
+    "bands": [],
+    "bands_source": null,
+    "safety": [
+      { "item": "9", "min": 1 }
+    ]
+  },
+  "call": "pdf_rows",
+  "args": {
+    "answers": [
+      {
+        "day": "2026-12-14",
+        "version": 2,
+        "answers": { "1": 1, "2": 1, "3": 1, "4": 1, "5": 1, "6": 1, "7": 1, "8": 1, "9": 0 },
+        "complete": false,
+        "safety_max": 2
+      },
+      {
+        "day": "2026-11-02",
+        "version": 2,
+        "answers": { "1": 0, "2": 0, "3": 0, "4": 0, "5": 0, "6": 0, "7": 0, "8": 0, "9": 0, "10": 0 },
+        "complete": true,
+        "safety_max": null
+      },
+      {
+        "day": "2026-11-16",
+        "version": 1,
+        "answers": { "1": 1, "2": 1, "3": 1, "4": 1, "5": 1, "6": 1, "7": 1, "8": 1, "9": 1 },
+        "complete": true,
+        "safety_max": 1
+      },
+      {
+        "day": "2026-11-30",
+        "version": 2,
+        "answers": { "1": 1, "2": 1, "3": 1, "4": 1, "5": 1, "6": 1, "7": 1, "8": 1, "9": 0, "10": 1 },
+        "complete": true,
+        "safety_max": null
+      }
+    ],
+    "last": 3
+  },
+  "expect": [
+    {
+      "day": "2026-11-16",
+      "complete": true,
+      "total": null,
+      "band": null,
+      "safety": [
+        ["9", 1, 1]
+      ]
+    },
+    {
+      "day": "2026-11-30",
+      "complete": true,
+      "total": 8,
+      "band": null,
+      "safety": [
+        ["9", 0, 0]
+      ]
+    },
+    {
+      "day": "2026-12-14",
+      "complete": false,
+      "total": null,
+      "band": null,
+      "safety": [
+        ["9", 0, 2]
+      ]
+    }
+  ]
+}

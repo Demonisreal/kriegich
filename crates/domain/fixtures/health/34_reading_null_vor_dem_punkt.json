@@ -1,0 +1,8 @@
+{
+  "fall": "nur eine 0 davor ist klar",
+  "call": "reading",
+  "args": {
+    "raws": ["0.125", "0,125"]
+  },
+  "expect": [0.125, 0.125]
+}

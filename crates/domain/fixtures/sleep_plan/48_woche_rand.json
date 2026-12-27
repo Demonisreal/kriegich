@@ -1,0 +1,23 @@
+{
+  "fall": "der Tag davor und der achte zählen nicht",
+  "call": "week",
+  "args": {
+    "plan": ["08:00", 540],
+    "start": "2026-12-14",
+    "nights": [
+      { "days": ["2026-12-13", "2026-12-21"], "bed": "02:00", "up": "07:20" },
+      { "days": ["2026-12-14", "2026-12-20"], "bed": "23:00", "up": "08:00" }
+    ]
+  },
+  "expect": {
+    "nights": 2,
+    "own": 2,
+    "on_time": 2,
+    "below": 0,
+    "in_bed": 540,
+    "slept": 540,
+    "bad": 0,
+    "rested": null,
+    "note": "Thin"
+  }
+}

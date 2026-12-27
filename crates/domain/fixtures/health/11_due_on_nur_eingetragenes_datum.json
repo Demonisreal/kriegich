@@ -1,0 +1,8 @@
+{
+  "fall": "Aus dem Impfpass, ohne letztes Datum",
+  "call": "due_on",
+  "args": {
+    "checkup": ["fsme", null, null, "2027-05-03", null]
+  },
+  "expect": "2027-05-03"
+}

@@ -1,0 +1,8 @@
+{
+  "fall": "Kein letztes Datum",
+  "call": "due_on",
+  "args": {
+    "checkup": ["zahnarzt", null, 6, null, null]
+  },
+  "expect": null
+}

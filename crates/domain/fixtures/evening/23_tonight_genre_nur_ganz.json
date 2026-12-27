@@ -1,0 +1,11 @@
+{
+  "fall": "Ein Genre passt nur ganz, nicht als Teil eines Namens",
+  "call": "tonight",
+  "args": {
+    "offers": [["a", "unseen", 40, ["Tragikomödie"]], ["b", "unseen", 40, ["Action-Komödie"]]],
+    "minutes": 45,
+    "mood": "funny",
+    "turn": 0
+  },
+  "expect": []
+}

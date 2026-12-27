@@ -1,0 +1,14 @@
+{
+  "fall": "Lücken bleiben leer, über und unter der festen Höhe geht es am Rand entlang",
+  "call": "line",
+  "args": {
+    "day": "2026-12-21",
+    "worn": {
+      "now": "2027-12-01T12:10",
+      "nights": [],
+      "naps": [],
+      "hours": [["2026-12-21T04:00", [38, null, 170, 76]]]
+    }
+  },
+  "expect": [40, null, 160, 76, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null]
+}

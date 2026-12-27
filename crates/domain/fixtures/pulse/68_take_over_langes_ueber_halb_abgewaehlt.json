@@ -1,0 +1,15 @@
+{
+  "fall": "ein anderes gilt noch, das lange zählt",
+  "call": "take_over",
+  "args": {
+    "saved": [
+      ["a", "2026-12-22T10:00", "2026-12-22T10:30", "walk", false],
+      ["b", "2026-12-22T10:40", "2026-12-22T11:20", "walk", true]
+    ],
+    "sessions": [["2026-12-22T10:00", "2026-12-22T11:20", 79]]
+  },
+  "expect": {
+    "write": [["a", "2026-12-22", "2026-12-22T10:00", "2026-12-22T11:20", "walk", false]],
+    "gone": ["b"]
+  }
+}

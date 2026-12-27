@@ -1,0 +1,6 @@
+{
+  "fall": "eine Minute unter floor",
+  "call": "night",
+  "args": { "plan": ["08:00", 540], "day": "2026-12-15", "bed": "23:01", "up": "08:00" },
+  "expect": { "in_bed": 539, "up_for": "08:01", "on_time": false, "below": false }
+}

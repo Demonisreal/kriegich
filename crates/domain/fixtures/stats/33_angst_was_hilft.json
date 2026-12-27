@@ -1,0 +1,30 @@
+{
+  "fall": "Sechsmal „Bahn“, davon dreimal „Atmen“ mit 8 auf 5, 7 auf 4 und 6 auf 3",
+  "input": {
+    "first_day": "2026-11-02",
+    "today": "2026-11-09",
+    "from": "2026-11-02",
+    "tz": "Europe/Berlin",
+    "tasks": [],
+    "anxiety": [
+      { "at": "2026-11-02T09:00", "strength": 8, "trigger": "Bahn", "helped": "Atmen", "after": 5 },
+      { "at": "2026-11-03T09:00", "strength": 7, "trigger": "Bahn", "helped": "Atmen", "after": 4 },
+      { "at": "2026-11-04T09:00", "strength": 7, "trigger": "Bahn" },
+      { "at": "2026-11-05T09:00", "strength": 6, "trigger": "Bahn", "helped": "Atmen", "after": 3 },
+      { "at": "2026-11-06T09:00", "strength": 7, "trigger": "Bahn" },
+      { "at": "2026-11-07T09:00", "strength": 7, "trigger": "Bahn" }
+    ]
+  },
+  "expect": {
+    "anxiety": {
+      "count": 6,
+      "mean_strength": 7.0,
+      "triggers": [
+        { "word": "Bahn", "count": 6, "mean_strength": 7.0 }
+      ],
+      "helped": [
+        { "word": "Atmen", "count": 3, "mean_drop": 3.0 }
+      ]
+    }
+  }
+}

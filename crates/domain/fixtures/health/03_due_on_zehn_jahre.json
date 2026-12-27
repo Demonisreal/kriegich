@@ -1,0 +1,8 @@
+{
+  "fall": "Tetanus nach 120 Monaten",
+  "call": "due_on",
+  "args": {
+    "checkup": ["tetanus", "2017-03-02", 120, null, null]
+  },
+  "expect": "2027-03-02"
+}

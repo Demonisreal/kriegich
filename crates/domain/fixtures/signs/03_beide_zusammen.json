@@ -1,0 +1,40 @@
+{
+  "fall": "Schlaf auf 3 Tage gestellt",
+  "input": {
+    "stats": {
+      "first_day": "2026-11-01",
+      "today": "2026-12-22",
+      "from": "2026-09-23",
+      "tz": "Europe/Berlin",
+      "tasks": [],
+      "moods": [
+        { "day": "2026-12-15", "drive": 2 },
+        { "day": "2026-12-17", "drive": 1 },
+        { "day": "2026-12-18", "drive": 2 },
+        { "day": "2026-12-19", "drive": 3 },
+        { "day": "2026-12-21", "drive": 2 }
+      ],
+      "sleep": [
+        { "day": "2026-12-15", "minutes": 280 },
+        { "day": "2026-12-16", "minutes": 310 },
+        { "day": "2026-12-17", "minutes": 290 },
+        { "day": "2026-12-19", "minutes": 270 },
+        { "day": "2026-12-20", "minutes": 330 }
+      ]
+    },
+    "traces": [
+      "2026-12-15", "2026-12-16", "2026-12-17", "2026-12-18", "2026-12-19", "2026-12-20", "2026-12-21"
+    ],
+    "signs": [
+      { "id": "antrieb", "kind": "driveLow", "bound": 2, "days": 4, "from": "2026-11-01" },
+      { "id": "schlaf", "kind": "sleepShort", "bound": 300, "days": 3, "from": "2026-11-01" }
+    ]
+  },
+  "need": 2,
+  "rest": 14,
+  "expect": {
+    "notice": {
+      "together": [{ "id": "antrieb", "hits": 4, "entries": 5 }, { "id": "schlaf", "hits": 3, "entries": 5 }]
+    }
+  }
+}

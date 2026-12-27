@@ -1,0 +1,14 @@
+{
+  "fall": "zwei ganze Stunden sind zu wenig, 23 und 6 Uhr sind angeschnitten",
+  "call": "asleep",
+  "args": {
+    "day": "2026-12-21",
+    "worn": {
+      "now": "2027-12-01T12:10",
+      "nights": [["2026-12-21", "2026-12-20T23:40", "2026-12-21T06:50"]],
+      "naps": [],
+      "hours": [["2026-12-20T23:00", [50, 58, 56]], ["2026-12-21T06:00", [50]]]
+    }
+  },
+  "expect": null
+}

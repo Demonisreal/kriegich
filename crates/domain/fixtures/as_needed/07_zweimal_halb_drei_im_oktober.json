@@ -1,0 +1,14 @@
+{
+  "fall": "02:30 Sommerzeit und 02:30 Winterzeit: beide zählen",
+  "meds": [
+    {
+      "id": "a",
+      "max_in_24h": 2,
+      "intakes": [["2026-10-25T02:30+02:00", 1], ["2026-10-25T02:30+01:00", 1]]
+    }
+  ],
+  "med": "a",
+  "now": "2026-10-25T02:40+01:00",
+  "add": ["2026-10-25T02:40+01:00", 1],
+  "expect": { "as_needed": { "last": "2026-10-25T02:30+01:00", "pieces": 2, "reached": true }, "over": true }
+}

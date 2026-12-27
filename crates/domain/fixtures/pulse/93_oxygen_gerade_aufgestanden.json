@@ -1,0 +1,12 @@
+{
+  "fall": "die Nacht endet in der laufenden Stunde",
+  "call": "oxygen",
+  "args": {
+    "now": "2026-12-21T07:20",
+    "last": null,
+    "saved": [],
+    "nights": [["2026-12-21", "2026-12-20T23:40", "2026-12-21T07:10"]],
+    "readings": [["2026-12-21T02:10", 94], ["2026-12-21T07:05", 96]]
+  },
+  "expect": [["2026-12-21", 95]]
+}

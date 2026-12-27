@@ -1,0 +1,22 @@
+{
+  "fall": "2 Einträge mit Stichwort",
+  "input": {
+    "first_day": "2026-11-02",
+    "today": "2026-11-06",
+    "from": "2026-11-02",
+    "tz": "Europe/Berlin",
+    "tasks": [],
+    "anxiety": [
+      { "at": "2026-11-03T09:00", "strength": 6, "trigger": "Arbeit", "helped": "Atmen" },
+      { "at": "2026-11-04T10:00", "strength": 2, "trigger": "Bahn" }
+    ]
+  },
+  "expect": {
+    "anxiety": {
+      "count": 2,
+      "mean_strength": 4.0,
+      "triggers": [],
+      "helped": []
+    }
+  }
+}

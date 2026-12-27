@@ -1,0 +1,28 @@
+{
+  "fall": "30 Minuten zählen, 29 nicht; Wachliegen von der Uhr nie; Erholung 1 und 2",
+  "call": "week",
+  "args": {
+    "plan": ["08:00", 540],
+    "start": "2026-12-14",
+    "nights": [
+      { "days": ["2026-12-14"], "slept": 420, "latency": 30 },
+      { "days": ["2026-12-15"], "slept": 420, "latency": 29, "awake": 29 },
+      { "days": ["2026-12-16"], "slept": 420, "awake": 30 },
+      { "days": ["2026-12-17"], "slept": 420, "awake": 45, "watch": true },
+      { "days": ["2026-12-18"], "slept": 420, "rested": 2 },
+      { "days": ["2026-12-19"], "slept": 420, "rested": 3 },
+      { "days": ["2026-12-20"], "slept": 300, "diary": false, "awake": 45, "watch": true }
+    ]
+  },
+  "expect": {
+    "nights": 7,
+    "own": 0,
+    "on_time": 0,
+    "below": 0,
+    "in_bed": null,
+    "slept": 420,
+    "bad": 3,
+    "rested": 3,
+    "note": "Thin"
+  }
+}

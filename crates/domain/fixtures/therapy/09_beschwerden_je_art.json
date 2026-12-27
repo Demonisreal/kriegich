@@ -1,0 +1,29 @@
+{
+  "fall": "Woche 1 Kopf zweimal leicht, je einmal mittel und stark, Magen nur „keine“, Herzrasen stark; Woche 2 Zittern mittel; Tag 15 liegt danach",
+  "input": {
+    "first_day": "2026-11-02",
+    "today": "2026-11-21",
+    "from": "2026-11-02",
+    "tz": "Europe/Berlin",
+    "tasks": [],
+    "symptoms": [
+      { "day": "2026-11-02", "kind": "head", "strength": 1 },
+      { "day": "2026-11-03", "kind": "head", "strength": 1 },
+      { "day": "2026-11-04", "kind": "head", "strength": 2 },
+      { "day": "2026-11-05", "kind": "head", "strength": 3 },
+      { "day": "2026-11-03", "kind": "stomach", "strength": 0 },
+      { "day": "2026-11-06", "kind": "heart", "strength": 3 },
+      { "day": "2026-11-09", "kind": "tremor", "strength": 2 },
+      { "day": "2026-11-16", "kind": "head", "strength": 3 }
+    ]
+  },
+  "to": "2026-11-15",
+  "expect": {
+    "symptoms": [
+      { "start": "2026-11-02", "kind": "Head", "none": 0, "light": 2, "middle": 1, "strong": 1 },
+      { "start": "2026-11-02", "kind": "Stomach", "none": 1, "light": 0, "middle": 0, "strong": 0 },
+      { "start": "2026-11-02", "kind": "Heart", "none": 0, "light": 0, "middle": 0, "strong": 1 },
+      { "start": "2026-11-09", "kind": "Tremor", "none": 0, "light": 0, "middle": 1, "strong": 0 }
+    ]
+  }
+}

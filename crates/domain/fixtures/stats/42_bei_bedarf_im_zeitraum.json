@@ -1,0 +1,46 @@
+{
+  "fall": "Bei Bedarf zählt jede Einnahme im Zeitraum, zwei am selben Tag sind zwei, reicht der Bericht bis gestern, zählt heute wie im Verlauf mit",
+  "input": {
+    "first_day": "2026-11-02",
+    "today": "2026-11-06",
+    "from": "2026-11-03",
+    "tz": "Europe/Berlin",
+    "tasks": [],
+    "meds": [
+      {
+        "id": "m",
+        "start": "2026-11-02",
+        "as_needed": true,
+        "slots": [
+          { "from": "2026-11-02", "slots_min": [] }
+        ],
+        "intakes": [
+          { "day": "2026-11-02", "slot_min": 600, "amount": 1, "taken_at": "2026-11-02T10:00" },
+          { "day": "2026-11-03", "slot_min": 600, "amount": 1, "taken_at": "2026-11-03T10:00" },
+          { "day": "2026-11-03", "slot_min": 601, "amount": 2, "taken_at": "2026-11-03T10:00" },
+          { "day": "2026-11-05", "slot_min": 180, "amount": 0.5, "taken_at": "2026-11-06T03:00" },
+          { "day": "2026-11-06", "slot_min": 480, "amount": 1, "taken_at": "2026-11-06T08:00" }
+        ],
+        "per_intake": 1,
+        "warn_days": 7
+      },
+      {
+        "id": "leer",
+        "start": "2026-11-02",
+        "as_needed": true,
+        "slots": [],
+        "per_intake": 1,
+        "warn_days": 7
+      }
+    ],
+    "meds_on": [
+      { "from": "2026-11-02", "on": true }
+    ]
+  },
+  "to": "2026-11-05",
+  "expect": {
+    "adherence": [],
+    "as_needed": [{ "med_id": "m", "count": 4 }],
+    "report_as_needed": [{ "med_id": "m", "count": 4 }]
+  }
+}

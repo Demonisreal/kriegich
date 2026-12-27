@@ -1,0 +1,16 @@
+{
+  "fall": "ohne Einträge",
+  "call": "week",
+  "args": { "plan": ["08:00", 540], "start": "2026-12-14", "nights": [] },
+  "expect": {
+    "nights": 0,
+    "own": 0,
+    "on_time": 0,
+    "below": 0,
+    "in_bed": null,
+    "slept": null,
+    "bad": 0,
+    "rested": null,
+    "note": "Thin"
+  }
+}

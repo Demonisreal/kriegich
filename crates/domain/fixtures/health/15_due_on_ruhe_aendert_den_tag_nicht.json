@@ -1,0 +1,8 @@
+{
+  "fall": "Ruhe verschiebt nur die Meldung",
+  "call": "due_on",
+  "args": {
+    "checkup": ["zahnarzt", "2026-07-14", 6, null, "2027-02-09"]
+  },
+  "expect": "2027-01-14"
+}

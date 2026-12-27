@@ -1,0 +1,84 @@
+{
+  "fall": "Zeitraum Mittwoch Tag 10 bis Montag Tag 22: drei angeschnittene Wochen, nichts von Tag 9 und 23; n ist an Tag 5 abgesetzt und fehlt",
+  "input": {
+    "first_day": "2026-11-02",
+    "today": "2026-12-01",
+    "from": "2026-11-11",
+    "tz": "Europe/Berlin",
+    "tasks": [],
+    "meds": [
+      {
+        "id": "m",
+        "start": "2026-11-02",
+        "slots": [
+          {
+            "from": "2026-11-02",
+            "slots_min": [480]
+          }
+        ],
+        "intakes": [
+          { "day": "2026-11-13", "slot_min": 480, "amount": 1, "taken_at": "2026-11-13T08:00" }
+        ],
+        "counts": [],
+        "per_intake": 1,
+        "warn_days": 7
+      },
+      {
+        "id": "n",
+        "start": "2026-11-02",
+        "deleted_day": "2026-11-06",
+        "slots": [
+          {
+            "from": "2026-11-02",
+            "slots_min": [480]
+          }
+        ],
+        "intakes": [
+          { "day": "2026-11-04", "slot_min": 480, "amount": 1, "taken_at": "2026-11-04T08:00" }
+        ],
+        "counts": [],
+        "per_intake": 1,
+        "warn_days": 7
+      }
+    ],
+    "meds_on": [
+      { "from": "2026-11-02", "on": true }
+    ],
+    "sleep": [
+      { "day": "2026-11-10", "minutes": 600 },
+      { "day": "2026-11-11", "minutes": 400 },
+      { "day": "2026-11-22", "minutes": 420 },
+      { "day": "2026-11-23", "minutes": 430 },
+      { "day": "2026-11-24", "minutes": 100 }
+    ],
+    "side_effects": [
+      { "id": "e1", "med_id": "m", "day": "2026-11-10" },
+      { "id": "e2", "med_id": "m", "day": "2026-11-11" },
+      { "id": "e3", "med_id": "m", "day": "2026-11-23" },
+      { "id": "e4", "med_id": "m", "day": "2026-11-24" }
+    ],
+    "dose_changes": [
+      { "id": "c1", "med_id": "m", "day": "2026-11-10" },
+      { "id": "c2", "med_id": "m", "day": "2026-11-11" },
+      { "id": "c3", "med_id": "m", "day": "2026-11-24" }
+    ]
+  },
+  "to": "2026-11-23",
+  "expect": {
+    "psych": {
+      "meds": [
+        { "root_id": "m", "latest_id": "m" }
+      ],
+      "meds_more": 0,
+      "dose": ["c2"],
+      "dose_more": 0,
+      "sleep_weeks": [
+        { "start": "2026-11-09", "minutes": 400, "days": 1 },
+        { "start": "2026-11-16", "minutes": 420, "days": 1 },
+        { "start": "2026-11-23", "minutes": 430, "days": 1 }
+      ],
+      "effects": ["e2", "e3"],
+      "effects_more": 0
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "fall": "20 Minuten: 25 passen noch, 26 nicht mehr",
+  "call": "tonight",
+  "args": {
+    "offers": [["a", "unseen", 25, []], ["b", "unseen", 26, []]],
+    "minutes": 20,
+    "mood": "any",
+    "turn": 0
+  },
+  "expect": ["a"]
+}

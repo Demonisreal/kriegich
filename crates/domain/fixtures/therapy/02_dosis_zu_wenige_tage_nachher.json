@@ -1,0 +1,66 @@
+{
+  "fall": "Änderung an Tag 20, heute Tag 23: nachher nur Tag 20-22 mit 3 Werten, heute zählt nicht",
+  "input": {
+    "first_day": "2026-11-02",
+    "today": "2026-11-24",
+    "from": "2026-11-02",
+    "tz": "Europe/Berlin",
+    "tasks": [],
+    "meds": [
+      {
+        "id": "m",
+        "start": "2026-11-02",
+        "slots": [
+          {
+            "from": "2026-11-02",
+            "slots_min": [480]
+          }
+        ],
+        "intakes": [],
+        "counts": [],
+        "per_intake": 1,
+        "warn_days": 7
+      }
+    ],
+    "moods": [
+      { "day": "2026-11-17", "mood": 3 },
+      { "day": "2026-11-18", "mood": 3 },
+      { "day": "2026-11-19", "mood": 3 },
+      { "day": "2026-11-20", "mood": 3 },
+      { "day": "2026-11-21", "mood": 3 },
+      { "day": "2026-11-22", "mood": 3 },
+      { "day": "2026-11-23", "mood": 3 },
+      { "day": "2026-11-24", "mood": 3 }
+    ],
+    "sleep": [
+      { "day": "2026-11-17", "minutes": 420 },
+      { "day": "2026-11-18", "minutes": 420 },
+      { "day": "2026-11-19", "minutes": 420 },
+      { "day": "2026-11-20", "minutes": 420 },
+      { "day": "2026-11-21", "minutes": 420 },
+      { "day": "2026-11-22", "minutes": 420 },
+      { "day": "2026-11-23", "minutes": 420 },
+      { "day": "2026-11-24", "minutes": 420 }
+    ],
+    "side_effects": [
+      { "id": "e1", "med_id": "m", "day": "2026-11-23" },
+      { "id": "e2", "med_id": "m", "day": "2026-11-24" }
+    ],
+    "dose_changes": [
+      { "id": "c", "med_id": "m", "day": "2026-11-21" }
+    ]
+  },
+  "to": "2026-11-24",
+  "expect": {
+    "dose": [
+      {
+        "change_id": "c",
+        "med_id": "m",
+        "day": "2026-11-21",
+        "before": { "mood": 3.0, "mood_days": 4, "sleep_min": 420, "sleep_days": 4, "side_effects": 0 },
+        "after": { "mood": null, "mood_days": 3, "sleep_min": null, "sleep_days": 3, "side_effects": 1 },
+        "overlaps": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "fall": "Schon Gesehenes fehlt auch bei passendem Genre",
+  "call": "tonight",
+  "args": {
+    "offers": [["a", "seen", 40, ["Komödie"]]],
+    "minutes": 45,
+    "mood": "funny",
+    "turn": 0
+  },
+  "expect": []
+}

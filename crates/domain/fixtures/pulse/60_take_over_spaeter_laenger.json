@@ -1,0 +1,12 @@
+{
+  "fall": "dieselbe Zeile wird länger",
+  "call": "take_over",
+  "args": {
+    "saved": [["a", "2026-12-22T15:10", "2026-12-22T15:45", "walk", false]],
+    "sessions": [["2026-12-22T15:10", "2026-12-22T16:00", 79]]
+  },
+  "expect": {
+    "write": [["a", "2026-12-22", "2026-12-22T15:10", "2026-12-22T16:00", "walk", false]],
+    "gone": []
+  }
+}

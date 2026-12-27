@@ -1,0 +1,8 @@
+{
+  "fall": "Letztes Datum, aber kein Abstand",
+  "call": "due_on",
+  "args": {
+    "checkup": ["augenarzt", "2026-03-10", null, null, null]
+  },
+  "expect": null
+}

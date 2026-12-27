@@ -1,0 +1,72 @@
+{
+  "id": "gad7",
+  "version": 1,
+  "title": "GAD-7",
+  "about": "Form-Datei für GAD-7.",
+  "intro": "Platzhalter für die Einleitung.",
+  "timeframe": "Platzhalter für den Zeitraum",
+  "source": {
+    "text": "Form-Datei, kein echter Wortlaut",
+    "url": "",
+    "page": ""
+  },
+  "rhythm_days": 14,
+  "options": [
+    {
+      "value": 0,
+      "label": "Stufe null"
+    },
+    {
+      "value": 1,
+      "label": "Stufe eins"
+    },
+    {
+      "value": 2,
+      "label": "Stufe zwei"
+    },
+    {
+      "value": 3,
+      "label": "Stufe drei"
+    }
+  ],
+  "items": [
+    {
+      "id": "1",
+      "text": "Platzhalter 1"
+    },
+    {
+      "id": "2",
+      "text": "Platzhalter 2"
+    },
+    {
+      "id": "3",
+      "text": "Platzhalter 3"
+    },
+    {
+      "id": "4",
+      "text": "Platzhalter 4"
+    },
+    {
+      "id": "5",
+      "text": "Platzhalter 5"
+    },
+    {
+      "id": "6",
+      "text": "Platzhalter 6"
+    },
+    {
+      "id": "7",
+      "text": "Platzhalter 7"
+    }
+  ],
+  "scoring": {
+    "kind": "sum"
+  },
+  "range": [
+    0,
+    21
+  ],
+  "bands": [],
+  "bands_source": null,
+  "safety": []
+}

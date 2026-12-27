@@ -1,0 +1,16 @@
+{
+  "fall": "Median 540, Mittel 480: die kurze Nacht senkt floor nicht",
+  "call": "base",
+  "args": {
+    "today": "2026-12-22",
+    "nights": [
+      {
+        "days": ["2026-12-18", "2026-12-19", "2026-12-20", "2026-12-21"],
+        "bed": "23:00",
+        "up": "08:00"
+      },
+      { "days": ["2026-12-22"], "bed": "03:00", "up": "07:00" }
+    ]
+  },
+  "expect": { "med_up": "08:00", "med_bed": "23:00", "med_in_bed": 540, "floor": 540, "usual_up": "08:00" }
+}

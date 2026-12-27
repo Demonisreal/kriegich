@@ -1,0 +1,73 @@
+{
+  "id": "who5",
+  "version": 1,
+  "title": "WHO-5",
+  "about": "Form-Datei für WHO-5.",
+  "intro": "Platzhalter für die Einleitung.",
+  "timeframe": "Platzhalter für den Zeitraum",
+  "source": {
+    "text": "Form-Datei, kein echter Wortlaut",
+    "url": "",
+    "page": ""
+  },
+  "rhythm_days": 14,
+  "options": [
+    {
+      "value": 5,
+      "label": "Stufe fünf"
+    },
+    {
+      "value": 4,
+      "label": "Stufe vier"
+    },
+    {
+      "value": 3,
+      "label": "Stufe drei"
+    },
+    {
+      "value": 2,
+      "label": "Stufe zwei"
+    },
+    {
+      "value": 1,
+      "label": "Stufe eins"
+    },
+    {
+      "value": 0,
+      "label": "Stufe null"
+    }
+  ],
+  "items": [
+    {
+      "id": "1",
+      "text": "Platzhalter 1"
+    },
+    {
+      "id": "2",
+      "text": "Platzhalter 2"
+    },
+    {
+      "id": "3",
+      "text": "Platzhalter 3"
+    },
+    {
+      "id": "4",
+      "text": "Platzhalter 4"
+    },
+    {
+      "id": "5",
+      "text": "Platzhalter 5"
+    }
+  ],
+  "scoring": {
+    "kind": "sum_times",
+    "factor": 4
+  },
+  "range": [
+    0,
+    100
+  ],
+  "bands": [],
+  "bands_source": null,
+  "safety": []
+}

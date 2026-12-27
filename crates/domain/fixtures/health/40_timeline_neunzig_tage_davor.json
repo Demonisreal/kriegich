@@ -1,0 +1,19 @@
+{
+  "fall": "90 Tage vor dem ältesten Wert, nicht 91",
+  "call": "timeline",
+  "args": {
+    "values": [
+      ["2026-07-14", "42"],
+      ["2026-08-14", "40"]
+    ],
+    "changes": [
+      ["2026-04-14", "zu früh"],
+      ["2026-04-15", "gerade noch"]
+    ]
+  },
+  "expect": [
+    ["2026-08-14", "value", "40"],
+    ["2026-07-14", "value", "42"],
+    ["2026-04-15", "change", "gerade noch"]
+  ]
+}

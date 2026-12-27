@@ -1,0 +1,15 @@
+{
+  "fall": "die Stücke für den Puls enden mitten in der Nacht, der Sauerstoff kommt am ganzen Fenster entlang",
+  "call": "oxygen",
+  "args": {
+    "now": "2026-12-28T03:10",
+    "last": null,
+    "saved": [],
+    "nights": [
+      ["2026-12-21", "2026-12-20T23:40", "2026-12-21T06:50"],
+      ["2026-12-20", "2026-12-19T23:00", "2026-12-20T07:00"]
+    ],
+    "readings": [["2026-12-20T02:00", 96], ["2026-12-21T02:10", 94], ["2026-12-21T04:10", 96]]
+  },
+  "expect": [["2026-12-20", 96], ["2026-12-21", 95]]
+}

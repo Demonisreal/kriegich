@@ -1,0 +1,9 @@
+{
+  "fall": "der 28. Dezember gehört zur Woche vom 2. Januar",
+  "call": "this_week",
+  "args": {
+    "today": "2027-01-02",
+    "workouts": [["a", "2026-12-28T15:00", "2026-12-28T15:30", "walk", false]]
+  },
+  "expect": [1, 30]
+}

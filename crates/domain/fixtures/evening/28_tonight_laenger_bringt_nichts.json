@@ -1,0 +1,11 @@
+{
+  "fall": "Über der gewünschten Zeit gibt es keine Punkte mehr, dann zählt die ID",
+  "call": "tonight",
+  "args": {
+    "offers": [["b", "unseen", 50, []], ["a", "unseen", 45, []]],
+    "minutes": 45,
+    "mood": "any",
+    "turn": 0
+  },
+  "expect": ["a", "b"]
+}

@@ -1,0 +1,16 @@
+{
+  "fall": "03:30 genommen, um 08:00 wieder aufgenommen: zählt weiter",
+  "meds": [
+    {
+      "id": "a",
+      "deleted_day": "2026-12-22",
+      "max_in_24h": 2,
+      "intakes": [["2026-12-22T03:30+01:00", 1]]
+    },
+    { "id": "b", "restart_of": "a", "max_in_24h": 2, "intakes": [] }
+  ],
+  "med": "b",
+  "now": "2026-12-22T08:05+01:00",
+  "add": ["2026-12-22T08:05+01:00", 1.5],
+  "expect": { "as_needed": { "last": "2026-12-22T03:30+01:00", "pieces": 1, "reached": false }, "over": true }
+}

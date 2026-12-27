@@ -1,0 +1,10 @@
+{
+  "fall": "gleiche Stunde noch mal gelesen, nichts zu schreiben",
+  "call": "fresh_hours",
+  "args": {
+    "now": "2026-12-21T10:00",
+    "saved": [["2026-12-21T07:00", [72]]],
+    "quarters": [["2026-12-21T07:00", [70, 74]]]
+  },
+  "expect": []
+}

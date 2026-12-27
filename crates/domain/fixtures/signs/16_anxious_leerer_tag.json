@@ -1,0 +1,23 @@
+{
+  "fall": "leere Tage fehlen, Tage mit anderem Eintrag zählen dagegen: 4 von 5",
+  "input": {
+    "stats": {
+      "first_day": "2026-11-01",
+      "today": "2026-12-22",
+      "from": "2026-09-23",
+      "tz": "Europe/Berlin",
+      "tasks": [],
+      "anxiety": [
+        { "at": "2026-12-15T10:00", "strength": 6 },
+        { "at": "2026-12-17T10:00", "strength": 5 },
+        { "at": "2026-12-18T21:00", "strength": 8 },
+        { "at": "2026-12-21T09:00", "strength": 7 }
+      ]
+    },
+    "traces": ["2026-12-15", "2026-12-16", "2026-12-17", "2026-12-18", "2026-12-21"],
+    "signs": [{ "id": "angst", "kind": "anxious", "bound": 5, "days": 4, "from": "2026-11-01" }]
+  },
+  "need": 1,
+  "rest": 14,
+  "expect": { "notice": { "together": [{ "id": "angst", "hits": 4, "entries": 5 }] } }
+}

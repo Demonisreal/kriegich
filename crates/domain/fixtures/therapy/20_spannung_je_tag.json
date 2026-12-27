@@ -1,0 +1,28 @@
+{
+  "fall": "Zeitraum Tag 3-10: Tag 3 dreimal, der höchste Wert in der Mitte, Tag 5 einmal 0, Tag 10 zweimal gleich; Tag 2 und 11 liegen außerhalb",
+  "input": {
+    "first_day": "2026-11-02",
+    "today": "2026-11-12",
+    "from": "2026-11-04",
+    "tz": "Europe/Berlin",
+    "tasks": [],
+    "tension": [
+      { "day": "2026-11-11", "value": 70 },
+      { "day": "2026-11-04", "value": 40 },
+      { "day": "2026-11-04", "value": 90 },
+      { "day": "2026-11-04", "value": 60 },
+      { "day": "2026-11-03", "value": 100 },
+      { "day": "2026-11-06", "value": 0 },
+      { "day": "2026-11-11", "value": 70 },
+      { "day": "2026-11-12", "value": 100 }
+    ]
+  },
+  "to": "2026-11-11",
+  "expect": {
+    "tension": [
+      { "day": "2026-11-04", "max": 90, "count": 3 },
+      { "day": "2026-11-06", "max": 0, "count": 1 },
+      { "day": "2026-11-11", "max": 70, "count": 2 }
+    ]
+  }
+}

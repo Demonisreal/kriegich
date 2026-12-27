@@ -1,0 +1,17 @@
+{
+  "fall": "erster Tag am 19., genau drei leere Tage",
+  "input": {
+    "stats": {
+      "first_day": "2026-12-19",
+      "today": "2026-12-22",
+      "from": "2026-09-23",
+      "tz": "Europe/Berlin",
+      "tasks": []
+    },
+    "traces": [],
+    "signs": [{ "id": "still", "kind": "silent", "days": 3, "from": "2026-11-01" }]
+  },
+  "need": 2,
+  "rest": 14,
+  "expect": { "notice": { "silent": { "id": "still", "days": 3 } } }
+}

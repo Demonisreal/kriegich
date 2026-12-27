@@ -1,0 +1,15 @@
+{
+  "fall": "die Nacht zum 25.10. ist eine Stunde länger, Mittel 552",
+  "call": "base",
+  "args": {
+    "today": "2026-10-25",
+    "nights": [
+      {
+        "days": ["2026-10-21", "2026-10-22", "2026-10-23", "2026-10-24", "2026-10-25"],
+        "bed": "23:00",
+        "up": "08:00"
+      }
+    ]
+  },
+  "expect": { "med_up": "08:00", "med_bed": "23:00", "med_in_bed": 540, "floor": 555, "usual_up": "08:15" }
+}

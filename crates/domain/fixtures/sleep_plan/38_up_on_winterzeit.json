@@ -1,0 +1,6 @@
+{
+  "fall": "mit der doppelten Stunde bleibt es dabei",
+  "call": "up_on",
+  "args": { "plan": ["08:30", 555], "day": "2026-10-25" },
+  "expect": "08:30"
+}

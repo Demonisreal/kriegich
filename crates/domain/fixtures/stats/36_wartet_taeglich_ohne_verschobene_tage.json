@@ -1,0 +1,31 @@
+{
+  "fall": "04. bis 07. verschoben, am 05. trotzdem erledigt: drei Tage zählen nicht",
+  "input": {
+    "first_day": "2026-11-02",
+    "today": "2026-11-12",
+    "from": "2026-11-02",
+    "tz": "Europe/Berlin",
+    "tasks": [
+      {
+        "id": "a",
+        "facts": {
+          "rules": [
+            { "from_day": "2026-11-02", "rule": "daily" }
+          ],
+          "start_day": "2026-11-02",
+          "done": [
+            { "day": "2026-11-02" },
+            { "day": "2026-11-05" }
+          ],
+          "aways": [["2026-11-04", "2026-11-08"]]
+        },
+        "done_at": ["2026-11-02T10:00", "2026-11-05T10:00"]
+      }
+    ]
+  },
+  "expect": {
+    "waits": [
+      { "task_id": "a", "due": 7, "left": 5 }
+    ]
+  }
+}

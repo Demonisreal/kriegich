@@ -1,0 +1,12 @@
+{
+  "fall": "das Fenster beginnt mitten in der Nacht",
+  "call": "oxygen",
+  "args": {
+    "now": "2027-01-20T00:00",
+    "last": null,
+    "saved": [],
+    "nights": [["2026-12-21", "2026-12-20T23:40", "2026-12-21T06:50"]],
+    "readings": [["2026-12-21T01:10", 94], ["2026-12-21T02:10", 95]]
+  },
+  "expect": []
+}

@@ -1,0 +1,6 @@
+{
+  "fall": "Werte aus der Zukunft",
+  "call": "fresh_hours",
+  "args": {"now": "2026-12-21T09:00", "saved": [], "quarters": [["2026-12-21T12:00", [70, 70, 70, 70]]]},
+  "expect": []
+}

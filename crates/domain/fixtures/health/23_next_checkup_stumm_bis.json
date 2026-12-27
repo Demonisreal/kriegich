@@ -1,0 +1,9 @@
+{
+  "fall": "Bis zum 9. Februar ruhig, an dem Tag wieder da",
+  "call": "next_checkup",
+  "args": {
+    "all": [["zahnarzt", "2026-07-14", 6, null, "2027-02-09"]],
+    "days": ["2026-12-17", "2027-02-08", "2027-02-09", "2027-02-10"]
+  },
+  "expect": [null, null, "zahnarzt", "zahnarzt"]
+}

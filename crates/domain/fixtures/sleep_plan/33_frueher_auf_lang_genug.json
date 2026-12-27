@@ -1,0 +1,6 @@
+{
+  "fall": "früher ins Bett, 20 Minuten vor der Zeit auf",
+  "call": "night",
+  "args": { "plan": ["08:00", 540], "day": "2026-12-15", "bed": "22:30", "up": "07:40" },
+  "expect": { "in_bed": 550, "up_for": "08:00", "on_time": true, "below": false }
+}

@@ -1,0 +1,15 @@
+{
+  "fall": "auch am abgesetzten Eintrag stehen die Einnahmen",
+  "meds": [
+    {
+      "id": "a",
+      "deleted_day": "2026-12-22",
+      "max_in_24h": 2,
+      "intakes": [["2026-12-22T08:00+01:00", 1]]
+    }
+  ],
+  "med": "a",
+  "now": "2026-12-22T12:00+01:00",
+  "add": ["2026-12-22T12:00+01:00", 1],
+  "expect": { "as_needed": { "last": "2026-12-22T08:00+01:00", "pieces": 1, "reached": false }, "over": false }
+}

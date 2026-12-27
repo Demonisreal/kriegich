@@ -1,0 +1,26 @@
+{
+  "fall": "genau vier eigene Nächte reichen",
+  "call": "week",
+  "args": {
+    "plan": ["08:00", 540],
+    "start": "2026-12-14",
+    "nights": [
+      {
+        "days": ["2026-12-14", "2026-12-15", "2026-12-16", "2026-12-17"],
+        "bed": "23:00",
+        "up": "08:00"
+      }
+    ]
+  },
+  "expect": {
+    "nights": 4,
+    "own": 4,
+    "on_time": 4,
+    "below": 0,
+    "in_bed": 540,
+    "slept": 540,
+    "bad": 0,
+    "rested": null,
+    "note": "Plain"
+  }
+}

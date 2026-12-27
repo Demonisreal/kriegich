@@ -1,0 +1,14 @@
+{
+  "fall": "drei Stunden mit Lücken reichen",
+  "call": "asleep",
+  "args": {
+    "day": "2026-12-21",
+    "worn": {
+      "now": "2027-12-01T12:10",
+      "nights": [["2026-12-21", "2026-12-20T23:40", "2026-12-21T06:50"]],
+      "naps": [],
+      "hours": [["2026-12-21T00:00", [58, null, 55, null, 54]]]
+    }
+  },
+  "expect": 55
+}

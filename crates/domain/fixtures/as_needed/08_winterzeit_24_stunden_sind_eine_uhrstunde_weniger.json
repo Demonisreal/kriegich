@@ -1,0 +1,14 @@
+{
+  "fall": "Samstag 10:00, Sonntag 09:00 sind genau 24 Stunden",
+  "meds": [
+    {
+      "id": "a",
+      "max_in_24h": 1,
+      "intakes": [["2026-10-24T10:00+02:00", 1]]
+    }
+  ],
+  "med": "a",
+  "now": "2026-10-25T09:00+01:00",
+  "add": ["2026-10-25T08:59+01:00", 1],
+  "expect": { "as_needed": { "last": "2026-10-24T10:00+02:00", "pieces": 0, "reached": false }, "over": true }
+}

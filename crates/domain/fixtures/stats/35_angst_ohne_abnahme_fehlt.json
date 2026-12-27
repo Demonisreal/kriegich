@@ -1,0 +1,29 @@
+{
+  "fall": "„Tee“ gleicht sich aus, nach „Handy“ ist es stärker, „Musik“ hat nur zwei Einträge mit Stärke danach",
+  "input": {
+    "first_day": "2026-11-02",
+    "today": "2026-11-09",
+    "from": "2026-11-02",
+    "tz": "Europe/Berlin",
+    "tasks": [],
+    "anxiety": [
+      { "at": "2026-11-02T09:00", "strength": 5, "helped": "Tee", "after": 4 },
+      { "at": "2026-11-02T10:00", "strength": 5, "helped": "Tee", "after": 5 },
+      { "at": "2026-11-02T11:00", "strength": 5, "helped": "Tee", "after": 6 },
+      { "at": "2026-11-03T09:00", "strength": 5, "helped": "Handy", "after": 6 },
+      { "at": "2026-11-03T10:00", "strength": 5, "helped": "Handy", "after": 7 },
+      { "at": "2026-11-03T11:00", "strength": 5, "helped": "Handy", "after": 5 },
+      { "at": "2026-11-04T09:00", "strength": 5, "helped": "Musik", "after": 1 },
+      { "at": "2026-11-04T10:00", "strength": 5, "helped": "Musik", "after": 1 },
+      { "at": "2026-11-04T11:00", "strength": 5, "helped": "Musik" }
+    ]
+  },
+  "expect": {
+    "anxiety": {
+      "count": 9,
+      "mean_strength": 5.0,
+      "triggers": [],
+      "helped": []
+    }
+  }
+}

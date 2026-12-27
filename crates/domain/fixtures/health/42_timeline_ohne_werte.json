@@ -1,0 +1,11 @@
+{
+  "fall": "ohne Wert auch keine Änderung",
+  "call": "timeline",
+  "args": {
+    "values": [],
+    "changes": [
+      ["2026-07-15", "Mittel A begonnen"]
+    ]
+  },
+  "expect": []
+}

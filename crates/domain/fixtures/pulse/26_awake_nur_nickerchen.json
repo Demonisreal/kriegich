@@ -1,0 +1,14 @@
+{
+  "fall": "keine Nacht, das Nickerchen zählt trotzdem nicht zum Tag",
+  "call": "awake",
+  "args": {
+    "day": "2026-12-21",
+    "worn": {
+      "now": "2026-12-23T09:10",
+      "nights": [],
+      "naps": [["2026-12-21T13:00", "2026-12-21T14:00"]],
+      "hours": [["2026-12-21T09:00", [99, 70, 72, 74, 50, 76]]]
+    }
+  },
+  "expect": 73
+}

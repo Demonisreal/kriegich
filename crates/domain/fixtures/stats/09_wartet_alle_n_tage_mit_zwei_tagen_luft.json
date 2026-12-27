@@ -1,0 +1,35 @@
+{
+  "fall": "Alle 3 Tage: am Fälligkeitstag, 2 Tage danach, zweimal 3 Tage danach erledigt; die fünfte Fälligkeit (gestern) zählt noch nicht",
+  "input": {
+    "first_day": "2026-11-02",
+    "today": "2026-11-23",
+    "from": "2026-11-02",
+    "tz": "Europe/Berlin",
+    "tasks": [
+      {
+        "id": "a",
+        "facts": {
+          "rules": [
+            {
+              "from_day": "2026-11-02",
+              "rule": { "every_n_days": 3 }
+            }
+          ],
+          "start_day": "2026-11-02",
+          "done": [
+            { "day": "2026-11-02" },
+            { "day": "2026-11-07" },
+            { "day": "2026-11-13" },
+            { "day": "2026-11-19" }
+          ]
+        },
+        "done_at": ["2026-11-02T10:00", "2026-11-07T10:00", "2026-11-13T10:00", "2026-11-19T10:00"]
+      }
+    ]
+  },
+  "expect": {
+    "waits": [
+      { "task_id": "a", "due": 4, "left": 2 }
+    ]
+  }
+}

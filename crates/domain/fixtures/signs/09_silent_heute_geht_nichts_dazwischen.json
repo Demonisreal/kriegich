@@ -1,0 +1,24 @@
+{
+  "fall": "am 19. „Heute geht nichts“, 2 leere Tage in Folge",
+  "input": {
+    "stats": {
+      "first_day": "2026-11-01",
+      "today": "2026-12-22",
+      "from": "2026-09-23",
+      "tz": "Europe/Berlin",
+      "tasks": [],
+      "events": [{ "kind": "quiet", "for_day": "2026-12-19", "on_day": "2026-12-19", "seq": 1 }],
+      "moods": [{ "day": "2026-12-15", "drive": 2 }],
+      "sleep": [{ "day": "2026-12-15", "minutes": 280 }, { "day": "2026-12-16", "minutes": 310 }]
+    },
+    "traces": ["2026-12-15", "2026-12-16", "2026-12-19"],
+    "signs": [
+      { "id": "antrieb", "kind": "driveLow", "bound": 2, "days": 4, "from": "2026-11-01" },
+      { "id": "schlaf", "kind": "sleepShort", "bound": 300, "days": 3, "from": "2026-11-01" },
+      { "id": "still", "kind": "silent", "days": 5, "from": "2026-11-01" }
+    ]
+  },
+  "need": 2,
+  "rest": 14,
+  "expect": { "notice": null }
+}

@@ -1,0 +1,60 @@
+{
+  "fall": "Hausaufgabe a, gewöhnliche Aufgabe b und Aktivität s, je dreimal bewertet: b fehlt",
+  "input": {
+    "first_day": "2026-11-02",
+    "today": "2026-11-12",
+    "from": "2026-11-02",
+    "tz": "Europe/Berlin",
+    "tasks": [
+      {
+        "id": "a",
+        "facts": {
+          "rules": [
+            { "from_day": "2026-11-02", "rule": "daily" }
+          ],
+          "start_day": "2026-11-02",
+          "done": [
+            { "day": "2026-11-02" },
+            { "day": "2026-11-03" },
+            { "day": "2026-11-04" }
+          ]
+        },
+        "done_at": ["2026-11-02T10:00", "2026-11-03T10:00", "2026-11-04T10:00"],
+        "homework": true
+      },
+      {
+        "id": "b",
+        "facts": {
+          "rules": [
+            { "from_day": "2026-11-02", "rule": "daily" }
+          ],
+          "start_day": "2026-11-02",
+          "done": [
+            { "day": "2026-11-02" },
+            { "day": "2026-11-03" },
+            { "day": "2026-11-04" }
+          ]
+        },
+        "done_at": ["2026-11-02T10:00", "2026-11-03T10:00", "2026-11-04T10:00"]
+      }
+    ],
+    "ratings": [
+      { "day": "2026-11-02", "task_id": "a", "mastery": 6, "pleasure": 4 },
+      { "day": "2026-11-02", "task_id": "b", "mastery": 6, "pleasure": 4 },
+      { "day": "2026-11-02", "activity_id": "s", "mastery": 6, "pleasure": 4 },
+      { "day": "2026-11-03", "task_id": "a", "mastery": 6, "pleasure": 4 },
+      { "day": "2026-11-03", "task_id": "b", "mastery": 6, "pleasure": 4 },
+      { "day": "2026-11-03", "activity_id": "s", "mastery": 6, "pleasure": 4 },
+      { "day": "2026-11-04", "task_id": "a", "mastery": 6, "pleasure": 4 },
+      { "day": "2026-11-04", "task_id": "b", "mastery": 6, "pleasure": 4 },
+      { "day": "2026-11-04", "activity_id": "s", "mastery": 6, "pleasure": 4 }
+    ]
+  },
+  "to": "2026-11-11",
+  "expect": {
+    "ratings": [
+      { "task_id": "a", "count": 3, "mastery": 6.0, "pleasure": 4.0 },
+      { "activity_id": "s", "count": 3, "mastery": 6.0, "pleasure": 4.0 }
+    ]
+  }
+}

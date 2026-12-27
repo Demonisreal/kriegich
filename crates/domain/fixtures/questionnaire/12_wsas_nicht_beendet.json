@@ -1,0 +1,53 @@
+{
+  "fall": "Nach Frage 3 abgebrochen",
+  "definition": {
+    "id": "wsas",
+    "version": 1,
+    "rhythm_days": 14,
+    "options": [
+      { "value": 0, "label": "Stufe 0" },
+      { "value": 1, "label": "Stufe 1" },
+      { "value": 2, "label": "Stufe 2" },
+      { "value": 3, "label": "Stufe 3" },
+      { "value": 4, "label": "Stufe 4" },
+      { "value": 5, "label": "Stufe 5" },
+      { "value": 6, "label": "Stufe 6" },
+      { "value": 7, "label": "Stufe 7" },
+      { "value": 8, "label": "Stufe 8" }
+    ],
+    "items": [
+      { "id": "1", "text": "Frage 1" },
+      { "id": "2", "text": "Frage 2" },
+      { "id": "3", "text": "Frage 3" },
+      { "id": "4", "text": "Frage 4" },
+      { "id": "5", "text": "Frage 5" }
+    ],
+    "scoring": { "kind": "sum" },
+    "range": [0, 40],
+    "bands": [],
+    "bands_source": null,
+    "safety": []
+  },
+  "call": "pdf_rows",
+  "args": {
+    "answers": [
+      {
+        "day": "2026-11-02",
+        "version": 1,
+        "answers": { "1": 8, "2": 0, "3": 5 },
+        "complete": false,
+        "safety_max": null
+      }
+    ],
+    "last": 4
+  },
+  "expect": [
+    {
+      "day": "2026-11-02",
+      "complete": false,
+      "total": null,
+      "band": null,
+      "safety": []
+    }
+  ]
+}

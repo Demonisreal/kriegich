@@ -1,0 +1,15 @@
+{
+  "fall": "fünf Nächte zu je 3 Stunden: floor bleibt bei 7 Stunden",
+  "call": "base",
+  "args": {
+    "today": "2026-12-22",
+    "nights": [
+      {
+        "days": ["2026-12-18", "2026-12-19", "2026-12-20", "2026-12-21", "2026-12-22"],
+        "bed": "02:00",
+        "up": "05:00"
+      }
+    ]
+  },
+  "expect": { "med_up": "05:00", "med_bed": "02:00", "med_in_bed": 180, "floor": 420, "usual_up": "09:00" }
+}

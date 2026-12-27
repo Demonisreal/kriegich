@@ -1,0 +1,52 @@
+{
+  "fall": "Woche 1 drei Karten, an Tag 4 ohne Freude; Woche 2 ohne Karte; Woche 3 Drang nur „gehandelt“ ohne Wert; Tag 18 liegt danach",
+  "input": {
+    "first_day": "2026-11-02",
+    "today": "2026-11-21",
+    "from": "2026-11-02",
+    "tz": "Europe/Berlin",
+    "tasks": [],
+    "diary": [
+      {
+        "day": "2026-11-05",
+        "values": { "sadness": 2, "harm": 4 },
+        "acted": ["harm"]
+      },
+      {
+        "day": "2026-11-02",
+        "values": { "sadness": 5, "joy": 0, "harm": 0 },
+        "acted": []
+      },
+      {
+        "day": "2026-11-08",
+        "values": { "sadness": 3, "joy": 1, "harm": 1 },
+        "acted": ["harm"]
+      },
+      {
+        "day": "2026-11-16",
+        "values": { "joy": 4 },
+        "acted": ["harm"]
+      },
+      {
+        "day": "2026-11-18",
+        "values": { "joy": 5 },
+        "acted": []
+      },
+      {
+        "day": "2026-11-19",
+        "values": { "joy": 0, "harm": 5 },
+        "acted": ["harm"]
+      }
+    ]
+  },
+  "to": "2026-11-18",
+  "expect": {
+    "diary": [
+      { "start": "2026-11-02", "field_id": "harm", "mean": 1.67, "acted_days": 2 },
+      { "start": "2026-11-02", "field_id": "joy", "mean": 0.5, "acted_days": 0 },
+      { "start": "2026-11-02", "field_id": "sadness", "mean": 3.33, "acted_days": 0 },
+      { "start": "2026-11-16", "field_id": "harm", "mean": null, "acted_days": 1 },
+      { "start": "2026-11-16", "field_id": "joy", "mean": 4.5, "acted_days": 0 }
+    ]
+  }
+}

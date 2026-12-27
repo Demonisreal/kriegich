@@ -1,0 +1,33 @@
+{
+  "fall": "Frage 4 übersprungen, Frage 7 fehlt",
+  "definition": {
+    "id": "gad7",
+    "version": 1,
+    "rhythm_days": 14,
+    "options": [
+      { "value": 0, "label": "Stufe 0" },
+      { "value": 1, "label": "Stufe 1" },
+      { "value": 2, "label": "Stufe 2" },
+      { "value": 3, "label": "Stufe 3" }
+    ],
+    "items": [
+      { "id": "1", "text": "Frage 1" },
+      { "id": "2", "text": "Frage 2" },
+      { "id": "3", "text": "Frage 3" },
+      { "id": "4", "text": "Frage 4" },
+      { "id": "5", "text": "Frage 5" },
+      { "id": "6", "text": "Frage 6" },
+      { "id": "7", "text": "Frage 7" }
+    ],
+    "scoring": { "kind": "sum" },
+    "range": [0, 21],
+    "bands": [],
+    "bands_source": null,
+    "safety": []
+  },
+  "call": "score",
+  "args": {
+    "values": { "1": 3, "2": 3, "3": 3, "4": null, "5": 3, "6": 3 }
+  },
+  "expect": { "complete": false, "total": null, "band": null }
+}

@@ -1,0 +1,14 @@
+{
+  "fall": "Komödie mit „War & Politics“ ist nicht leicht",
+  "call": "tonight",
+  "args": {
+    "offers": [
+      ["a", "unseen", 40, ["Comedy", "War & Politics"]],
+      ["b", "unseen", 40, ["Comedy", "Drama"]]
+    ],
+    "minutes": 45,
+    "mood": "light",
+    "turn": 0
+  },
+  "expect": ["b"]
+}

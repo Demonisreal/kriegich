@@ -1,0 +1,93 @@
+{
+  "fall": "Zeitraum Tag 15-20, Änderung an Tag 15: das Vorher-Fenster liegt davor, nachher endet mit dem Zeitraum; die Änderung an Tag 10 hat kein eigenes Fenster, steht aber dabei",
+  "input": {
+    "first_day": "2026-11-02",
+    "today": "2026-12-11",
+    "from": "2026-11-16",
+    "tz": "Europe/Berlin",
+    "tasks": [],
+    "meds": [
+      {
+        "id": "m",
+        "start": "2026-11-02",
+        "slots": [
+          {
+            "from": "2026-11-02",
+            "slots_min": [480]
+          }
+        ],
+        "intakes": [],
+        "counts": [],
+        "per_intake": 1,
+        "warn_days": 7
+      },
+      {
+        "id": "n",
+        "start": "2026-11-02",
+        "slots": [
+          {
+            "from": "2026-11-02",
+            "slots_min": [480]
+          }
+        ],
+        "intakes": [],
+        "counts": [],
+        "per_intake": 1,
+        "warn_days": 7
+      }
+    ],
+    "moods": [
+      { "day": "2026-11-02", "mood": 2 },
+      { "day": "2026-11-03", "mood": 2 },
+      { "day": "2026-11-04", "mood": 2 },
+      { "day": "2026-11-05", "mood": 2 },
+      { "day": "2026-11-06", "mood": 2 },
+      { "day": "2026-11-07", "mood": 2 },
+      { "day": "2026-11-08", "mood": 2 },
+      { "day": "2026-11-09", "mood": 2 },
+      { "day": "2026-11-10", "mood": 2 },
+      { "day": "2026-11-11", "mood": 2 },
+      { "day": "2026-11-12", "mood": 2 },
+      { "day": "2026-11-13", "mood": 2 },
+      { "day": "2026-11-14", "mood": 2 },
+      { "day": "2026-11-15", "mood": 2 },
+      { "day": "2026-11-16", "mood": 4 },
+      { "day": "2026-11-17", "mood": 4 },
+      { "day": "2026-11-18", "mood": 4 },
+      { "day": "2026-11-19", "mood": 4 },
+      { "day": "2026-11-20", "mood": 4 },
+      { "day": "2026-11-21", "mood": 4 },
+      { "day": "2026-11-22", "mood": 4 },
+      { "day": "2026-11-23", "mood": 4 },
+      { "day": "2026-11-24", "mood": 4 },
+      { "day": "2026-11-25", "mood": 4 },
+      { "day": "2026-11-26", "mood": 4 },
+      { "day": "2026-11-27", "mood": 4 },
+      { "day": "2026-11-28", "mood": 4 },
+      { "day": "2026-11-29", "mood": 4 },
+      { "day": "2026-11-30", "mood": 4 },
+      { "day": "2026-12-01", "mood": 4 }
+    ],
+    "side_effects": [
+      { "id": "e1", "med_id": "m", "day": "2026-11-21" },
+      { "id": "e2", "med_id": "m", "day": "2026-11-22" }
+    ],
+    "dose_changes": [
+      { "id": "c1", "med_id": "n", "day": "2026-11-11" },
+      { "id": "c2", "med_id": "m", "day": "2026-11-16" }
+    ]
+  },
+  "to": "2026-11-21",
+  "expect": {
+    "dose": [
+      {
+        "change_id": "c2",
+        "med_id": "m",
+        "day": "2026-11-16",
+        "before": { "mood": 2.0, "mood_days": 14, "sleep_min": null, "sleep_days": 0, "side_effects": 0 },
+        "after": { "mood": 4.0, "mood_days": 6, "sleep_min": null, "sleep_days": 0, "side_effects": 1 },
+        "overlaps": ["c1"]
+      }
+    ]
+  }
+}

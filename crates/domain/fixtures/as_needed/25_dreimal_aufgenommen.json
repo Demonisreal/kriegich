@@ -1,0 +1,27 @@
+{
+  "fall": "alle drei Glieder, die Reihenfolge der Liste ist egal, 09:00 von gestern ist genau 24 Stunden alt",
+  "meds": [
+    {
+      "id": "c",
+      "restart_of": "b",
+      "max_in_24h": 4,
+      "intakes": [["2026-12-22T09:00+01:00", 1]]
+    },
+    {
+      "id": "a",
+      "deleted_day": "2026-12-21",
+      "intakes": [["2026-12-21T09:00+01:00", 1], ["2026-12-21T20:00+01:00", 1]]
+    },
+    {
+      "id": "b",
+      "deleted_day": "2026-12-22",
+      "restart_of": "a",
+      "max_in_24h": 9,
+      "intakes": [["2026-12-21T22:00+01:00", 0.5], ["2026-12-22T01:00+01:00", 1]]
+    }
+  ],
+  "med": "c",
+  "now": "2026-12-22T09:00+01:00",
+  "add": ["2026-12-22T09:00+01:00", 1],
+  "expect": { "as_needed": { "last": "2026-12-22T09:00+01:00", "pieces": 3.5, "reached": false }, "over": true }
+}

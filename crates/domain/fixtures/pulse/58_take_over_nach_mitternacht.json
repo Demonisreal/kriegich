@@ -1,0 +1,9 @@
+{
+  "fall": "halb eins gehört zum Tag davor",
+  "call": "take_over",
+  "args": {"saved": [], "sessions": [["2026-12-23T00:30", "2026-12-23T01:00", 79]]},
+  "expect": {
+    "write": [[null, "2026-12-22", "2026-12-23T00:30", "2026-12-23T01:00", "walk", false]],
+    "gone": []
+  }
+}

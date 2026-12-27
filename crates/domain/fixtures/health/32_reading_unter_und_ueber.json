@@ -1,0 +1,8 @@
+{
+  "fall": "kleiner und größer als",
+  "call": "reading",
+  "args": {
+    "raws": ["<0,5", "> 60", "< 5"]
+  },
+  "expect": [["below", 0.5], ["above", 60.0], ["below", 5.0]]
+}

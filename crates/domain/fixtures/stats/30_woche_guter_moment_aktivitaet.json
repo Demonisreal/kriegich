@@ -1,0 +1,26 @@
+{
+  "fall": "Woche ohne Wort; Spazieren Di 3→4, Do 2→4; Lesen Fr 3→3",
+  "input": {
+    "first_day": "2026-11-02",
+    "today": "2026-11-09",
+    "from": "2026-11-02",
+    "tz": "Europe/Berlin",
+    "tasks": [],
+    "activities": [
+      { "activity_id": "s", "day": "2026-11-03", "before": 3, "after": 4 },
+      { "activity_id": "s", "day": "2026-11-05", "before": 2, "after": 4 },
+      { "activity_id": "l", "day": "2026-11-06", "before": 3, "after": 3 }
+    ]
+  },
+  "monday": "2026-11-02",
+  "expect": {
+    "week_review": {
+      "statuses": ["Free", "Free", "Free", "Free", "Free", "Free", "Free"],
+      "done": 0,
+      "moods": [null, null, null, null, null, null, null],
+      "good": {
+        "activity": { "activity_id": "s", "day": "2026-11-05", "before": 2, "after": 4 }
+      }
+    }
+  }
+}

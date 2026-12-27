@@ -1,0 +1,6 @@
+{
+  "fall": "um neun sind für sieben Uhr zwei Viertel da",
+  "call": "fresh_hours",
+  "args": {"now": "2026-12-21T09:00", "saved": [], "quarters": [["2026-12-21T07:00", [70, 74]]]},
+  "expect": [["2026-12-21T07:00", 72]]
+}

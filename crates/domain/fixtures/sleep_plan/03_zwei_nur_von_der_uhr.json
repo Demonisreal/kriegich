@@ -1,0 +1,29 @@
+{
+  "fall": "von fünf Nächten sind zwei nur von der Uhr",
+  "call": "base",
+  "args": {
+    "today": "2026-12-22",
+    "nights": [
+      {
+        "days": ["2026-12-18"],
+        "bed": "23:10",
+        "up": "07:50",
+        "own": false,
+        "diary": false,
+        "watch": true
+      },
+      {
+        "days": ["2026-12-19"],
+        "bed": "23:10",
+        "up": "08:00",
+        "own": false,
+        "diary": false,
+        "watch": true
+      },
+      { "days": ["2026-12-20"], "bed": "23:05", "up": "08:05" },
+      { "days": ["2026-12-21"], "bed": "23:05", "up": "08:20" },
+      { "days": ["2026-12-22"], "bed": "23:30", "up": "09:30" }
+    ]
+  },
+  "expect": { "missing": 2 }
+}

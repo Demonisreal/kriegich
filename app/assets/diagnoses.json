@@ -1,0 +1,16 @@
+{
+  "diagnoses": [
+    { "key": "depression", "label": "Depression", "suggest": ["phq9", "who5", "wsas"] },
+    { "key": "gad", "label": "Generalisierte Angst", "suggest": ["gad7", "pss10"] },
+    { "key": "panic", "label": "Panikstörung", "suggest": ["phq_panic"] },
+    { "key": "social", "label": "Soziale Angst", "suggest": ["mini_spin"] },
+    { "key": "somatic", "label": "Körperliche Beschwerden", "suggest": ["phq15"] },
+    { "key": "alcohol", "label": "Alkohol", "suggest": ["audit_c"] },
+    { "key": "stress", "label": "Belastungs- oder Anpassungsstörung", "suggest": ["pss10"] },
+    { "key": "ptsd", "label": "PTBS", "suggest": ["pcl5"] },
+    { "key": "adhd", "label": "ADHS", "suggest": [] },
+    { "key": "ocd", "label": "Zwang", "suggest": [] },
+    { "key": "bipolar", "label": "Bipolar", "suggest": ["phq9"], "elevated": true },
+    { "key": "bpd", "label": "Borderline", "suggest": ["bsl23"], "dbt": true }
+  ]
+}

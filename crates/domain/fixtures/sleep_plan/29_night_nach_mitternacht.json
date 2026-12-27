@@ -1,0 +1,6 @@
+{
+  "fall": "nach Mitternacht, entsprechend später auf",
+  "call": "night",
+  "args": { "plan": ["08:00", 540], "day": "2026-12-15", "bed": "00:30", "up": "09:30" },
+  "expect": { "in_bed": 540, "up_for": "09:30", "on_time": true, "below": false }
+}

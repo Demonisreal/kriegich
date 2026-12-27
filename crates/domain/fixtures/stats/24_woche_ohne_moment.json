@@ -1,0 +1,23 @@
+{
+  "fall": "Keine Wörter; erster Tag Dienstag, heute Donnerstag",
+  "input": {
+    "first_day": "2026-11-03",
+    "today": "2026-11-05",
+    "from": "2026-11-03",
+    "tz": "Europe/Berlin",
+    "tasks": [],
+    "moods": [
+      { "day": "2026-11-03", "mood": 3 },
+      { "day": "2026-11-04", "mood": 4 }
+    ]
+  },
+  "monday": "2026-11-02",
+  "expect": {
+    "week_review": {
+      "statuses": [null, "Free", "Free", "Free", null, null, null],
+      "done": 0,
+      "moods": [null, 3, 4, null, null, null, null],
+      "good": null
+    }
+  }
+}

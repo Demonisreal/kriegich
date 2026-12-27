@@ -1,0 +1,11 @@
+{
+  "fall": "Angefangenes und nächste Folgen sind nichts Neues",
+  "call": "tonight",
+  "args": {
+    "offers": [["a", "resume", 40, []], ["b", "next_up", 40, []], ["c", "seen", 40, []]],
+    "minutes": 45,
+    "mood": "new",
+    "turn": 0
+  },
+  "expect": []
+}

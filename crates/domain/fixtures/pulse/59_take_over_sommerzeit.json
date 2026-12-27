@@ -1,0 +1,6 @@
+{
+  "fall": "von 01:58 bis 03:02 sind es vier Minuten",
+  "call": "take_over",
+  "args": {"saved": [], "sessions": [["2027-03-28T01:58", "2027-03-28T03:02", 79]]},
+  "expect": {"write": [], "gone": []}
+}

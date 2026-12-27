@@ -1,0 +1,9 @@
+{
+  "fall": "2 unter 300 Minuten, ein Tag genau 300",
+  "call": "praxis",
+  "args": {
+    "today": "2026-12-22",
+    "nights": [{"days": ["2026-12-16", "2026-12-19"], "slept": 299}, {"days": ["2026-12-22"], "slept": 300}]
+  },
+  "expect": []
+}

@@ -1,0 +1,28 @@
+{
+  "fall": "Ab der fünften Woche weggelegt: nur die vier davor zählen",
+  "input": {
+    "first_day": "2026-11-02",
+    "today": "2026-12-14",
+    "from": "2026-11-02",
+    "tz": "Europe/Berlin",
+    "tasks": [
+      {
+        "id": "a",
+        "facts": {
+          "rules": [
+            { "from_day": "2026-11-02", "rule": { "per_week": 1 } }
+          ],
+          "start_day": "2026-11-02",
+          "done": [],
+          "aways": [["2026-11-30", null]]
+        },
+        "done_at": []
+      }
+    ]
+  },
+  "expect": {
+    "waits": [
+      { "task_id": "a", "due": 4, "left": 4 }
+    ]
+  }
+}

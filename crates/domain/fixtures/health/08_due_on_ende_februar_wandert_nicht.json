@@ -1,0 +1,8 @@
+{
+  "fall": "Vom 28. Februar aus bleibt es der 28.",
+  "call": "due_on",
+  "args": {
+    "checkup": ["zahnarzt", "2027-02-28", 6, null, null]
+  },
+  "expect": "2027-08-28"
+}

@@ -1,0 +1,6 @@
+{
+  "fall": "in der Nacht zum 28.03. fehlt eine Stunde",
+  "call": "up_on",
+  "args": { "plan": ["08:30", 555], "day": "2027-03-28" },
+  "expect": "09:30"
+}

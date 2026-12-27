@@ -1,0 +1,11 @@
+{
+  "fall": "die Uhr kam erst um 18 Uhr an den Arm",
+  "call": "glance",
+  "args": {
+    "now": "2026-12-22T03:10",
+    "nights": [["2026-12-21", "2026-12-20T23:40", "2026-12-21T06:50"]],
+    "naps": [],
+    "hours": [["2026-12-21T18:00", [78, 80, 74, 56, 55, 54, 54, 55, 56]]]
+  },
+  "expect": {"awake": 79, "asleep": null, "until": "2026-12-21T20:00", "yesterday": null, "arrived": true}
+}

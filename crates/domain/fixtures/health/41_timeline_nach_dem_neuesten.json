@@ -1,0 +1,17 @@
+{
+  "fall": "was nach dem neuesten Wert kam, steht nicht da",
+  "call": "timeline",
+  "args": {
+    "values": [
+      ["2026-07-14", "42"]
+    ],
+    "changes": [
+      ["2026-07-15", "danach"],
+      ["2026-07-13", "davor"]
+    ]
+  },
+  "expect": [
+    ["2026-07-14", "value", "42"],
+    ["2026-07-13", "change", "davor"]
+  ]
+}

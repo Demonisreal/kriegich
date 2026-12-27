@@ -1,0 +1,86 @@
+{
+  "fall": "q1 Tag 1-9 (Tag 5 fehlt), abgesetzt an Tag 10, ab Tag 20 als q2 wieder aufgenommen: Pause Tag 10-19, Treue 13 von 14; die Nebenwirkung von q1 an Tag 9 zählt im Fenster von q2 mit",
+  "input": {
+    "first_day": "2026-11-02",
+    "today": "2026-11-26",
+    "from": "2026-11-02",
+    "tz": "Europe/Berlin",
+    "tasks": [],
+    "meds": [
+      {
+        "id": "q1",
+        "start": "2026-11-02",
+        "deleted_day": "2026-11-11",
+        "slots": [
+          {
+            "from": "2026-11-02",
+            "slots_min": [1260]
+          }
+        ],
+        "intakes": [
+          { "day": "2026-11-02", "slot_min": 1260, "amount": 1, "taken_at": "2026-11-02T21:00" },
+          { "day": "2026-11-03", "slot_min": 1260, "amount": 1, "taken_at": "2026-11-03T21:00" },
+          { "day": "2026-11-04", "slot_min": 1260, "amount": 1, "taken_at": "2026-11-04T21:00" },
+          { "day": "2026-11-05", "slot_min": 1260, "amount": 1, "taken_at": "2026-11-05T21:00" },
+          { "day": "2026-11-07", "slot_min": 1260, "amount": 1, "taken_at": "2026-11-07T21:00" },
+          { "day": "2026-11-08", "slot_min": 1260, "amount": 1, "taken_at": "2026-11-08T21:00" },
+          { "day": "2026-11-09", "slot_min": 1260, "amount": 1, "taken_at": "2026-11-09T21:00" },
+          { "day": "2026-11-10", "slot_min": 1260, "amount": 1, "taken_at": "2026-11-10T21:00" }
+        ],
+        "counts": [],
+        "per_intake": 1,
+        "warn_days": 7
+      },
+      {
+        "id": "q2",
+        "start": "2026-11-21",
+        "slots": [
+          {
+            "from": "2026-11-21",
+            "slots_min": [1260]
+          }
+        ],
+        "intakes": [
+          { "day": "2026-11-21", "slot_min": 1260, "amount": 1, "taken_at": "2026-11-21T21:00" },
+          { "day": "2026-11-22", "slot_min": 1260, "amount": 1, "taken_at": "2026-11-22T21:00" },
+          { "day": "2026-11-23", "slot_min": 1260, "amount": 1, "taken_at": "2026-11-23T21:00" },
+          { "day": "2026-11-24", "slot_min": 1260, "amount": 1, "taken_at": "2026-11-24T21:00" },
+          { "day": "2026-11-25", "slot_min": 1260, "amount": 1, "taken_at": "2026-11-25T21:00" }
+        ],
+        "counts": [],
+        "per_intake": 1,
+        "warn_days": 7,
+        "restart_of": "q1"
+      }
+    ],
+    "meds_on": [
+      { "from": "2026-11-02", "on": true }
+    ],
+    "side_effects": [
+      { "id": "e1", "med_id": "q1", "day": "2026-11-10" },
+      { "id": "e2", "med_id": "q2", "day": "2026-11-24" }
+    ],
+    "dose_changes": [
+      { "id": "c", "med_id": "q2", "day": "2026-11-23" }
+    ]
+  },
+  "to": "2026-11-26",
+  "expect": {
+    "dose": [
+      {
+        "change_id": "c",
+        "med_id": "q2",
+        "day": "2026-11-23",
+        "before": { "mood": null, "mood_days": 0, "sleep_min": null, "sleep_days": 0, "side_effects": 1 },
+        "after": { "mood": null, "mood_days": 0, "sleep_min": null, "sleep_days": 0, "side_effects": 1 },
+        "overlaps": []
+      }
+    ],
+    "pauses": [
+      { "root_id": "q1", "from": "2026-11-11", "to": "2026-11-20" }
+    ],
+    "adherence": [
+      { "med_id": "q1", "latest_id": "q2", "due": 14, "taken": 13 }
+    ]
+  }
+}

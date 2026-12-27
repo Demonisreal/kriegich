@@ -1,0 +1,8 @@
+{
+  "fall": "31. August plus sechs Monate vor einem Schalttag",
+  "call": "due_on",
+  "args": {
+    "checkup": ["zahnarzt", "2027-08-31", 6, null, null]
+  },
+  "expect": "2028-02-29"
+}

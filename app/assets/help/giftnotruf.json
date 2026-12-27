@@ -1,0 +1,98 @@
+[
+  {
+    "land": "Baden-Württemberg",
+    "key": "bw",
+    "stelle": "Vergiftungs-Informations-Zentrale Freiburg",
+    "nummer": "0761 19240"
+  },
+  {
+    "land": "Bayern",
+    "key": "by",
+    "stelle": "Giftnotruf München",
+    "nummer": "089 19240"
+  },
+  {
+    "land": "Berlin",
+    "key": "be",
+    "stelle": "Giftnotruf der Charité (Berlin)",
+    "nummer": "030 19240"
+  },
+  {
+    "land": "Brandenburg",
+    "key": "bb",
+    "stelle": "Giftnotruf der Charité (Berlin)",
+    "nummer": "030 19240"
+  },
+  {
+    "land": "Bremen",
+    "key": "hb",
+    "stelle": "Giftinformationszentrum-Nord (GIZ-Nord), Göttingen",
+    "nummer": "0551 19240"
+  },
+  {
+    "land": "Hamburg",
+    "key": "hh",
+    "stelle": "Giftinformationszentrum-Nord (GIZ-Nord), Göttingen",
+    "nummer": "0551 19240"
+  },
+  {
+    "land": "Hessen",
+    "key": "he",
+    "stelle": "Giftinformationszentrum Mainz",
+    "nummer": "06131 19240"
+  },
+  {
+    "land": "Mecklenburg-Vorpommern",
+    "key": "mv",
+    "stelle": "Giftnotruf Erfurt (GGIZ)",
+    "nummer": "0361 730 730"
+  },
+  {
+    "land": "Niedersachsen",
+    "key": "ni",
+    "stelle": "Giftinformationszentrum-Nord (GIZ-Nord), Göttingen",
+    "nummer": "0551 19240"
+  },
+  {
+    "land": "Nordrhein-Westfalen",
+    "key": "nw",
+    "stelle": "Informationszentrale gegen Vergiftungen Bonn",
+    "nummer": "0228 19240"
+  },
+  {
+    "land": "Rheinland-Pfalz",
+    "key": "rp",
+    "stelle": "Giftinformationszentrum Mainz",
+    "nummer": "06131 19240"
+  },
+  {
+    "land": "Saarland",
+    "key": "sl",
+    "stelle": "Giftinformationszentrum Mainz",
+    "nummer": "06131 19240"
+  },
+  {
+    "land": "Sachsen",
+    "key": "sn",
+    "stelle": "Giftnotruf Erfurt (GGIZ)",
+    "nummer": "0361 730 730"
+  },
+  {
+    "land": "Sachsen-Anhalt",
+    "key": "st",
+    "stelle": "Giftnotruf Erfurt (GGIZ)",
+    "nummer": "0361 730 730"
+  },
+  {
+    "land": "Schleswig-Holstein",
+    "key": "sh",
+    "stelle": "Giftinformationszentrum-Nord (GIZ-Nord), Göttingen",
+    "nummer": "0551 19240"
+  },
+  {
+    "land": "Thüringen",
+    "key": "th",
+    "stelle": "Giftnotruf Erfurt (GGIZ)",
+    "nummer": "0361 730 730"
+  }
+]

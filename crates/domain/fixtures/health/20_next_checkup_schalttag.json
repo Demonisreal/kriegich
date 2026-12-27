@@ -1,0 +1,9 @@
+{
+  "fall": "29. Februar plus ein Jahr",
+  "call": "next_checkup",
+  "args": {
+    "all": [["zahnarzt", "2024-02-29", 12, null, null]],
+    "days": ["2025-01-30", "2025-01-31"]
+  },
+  "expect": [null, "zahnarzt"]
+}

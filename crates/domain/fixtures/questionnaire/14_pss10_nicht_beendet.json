@@ -1,0 +1,54 @@
+{
+  "fall": "Alle Fragen beantwortet, aber nicht auf Fertig getippt",
+  "definition": {
+    "id": "pss10",
+    "version": 1,
+    "rhythm_days": 30,
+    "options": [
+      { "value": 0, "label": "Stufe 0" },
+      { "value": 1, "label": "Stufe 1" },
+      { "value": 2, "label": "Stufe 2" },
+      { "value": 3, "label": "Stufe 3" },
+      { "value": 4, "label": "Stufe 4" }
+    ],
+    "items": [
+      { "id": "1", "text": "Frage 1" },
+      { "id": "2", "text": "Frage 2" },
+      { "id": "3", "text": "Frage 3" },
+      { "id": "4", "text": "Frage 4", "reverse": true },
+      { "id": "5", "text": "Frage 5", "reverse": true },
+      { "id": "6", "text": "Frage 6" },
+      { "id": "7", "text": "Frage 7", "reverse": true },
+      { "id": "8", "text": "Frage 8", "reverse": true },
+      { "id": "9", "text": "Frage 9" },
+      { "id": "10", "text": "Frage 10" }
+    ],
+    "scoring": { "kind": "sum" },
+    "range": [0, 40],
+    "bands": [],
+    "bands_source": null,
+    "safety": []
+  },
+  "call": "pdf_rows",
+  "args": {
+    "answers": [
+      {
+        "day": "2026-11-02",
+        "version": 1,
+        "answers": { "1": 1, "2": 1, "3": 1, "4": 1, "5": 1, "6": 1, "7": 1, "8": 1, "9": 1, "10": 1 },
+        "complete": false,
+        "safety_max": null
+      }
+    ],
+    "last": 4
+  },
+  "expect": [
+    {
+      "day": "2026-11-02",
+      "complete": false,
+      "total": null,
+      "band": null,
+      "safety": []
+    }
+  ]
+}

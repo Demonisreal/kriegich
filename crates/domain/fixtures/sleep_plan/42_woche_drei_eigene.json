@@ -1,0 +1,20 @@
+{
+  "fall": "drei eigene Nächte sagen nichts, auch nicht bei drei kurzen",
+  "call": "week",
+  "args": {
+    "plan": ["08:00", 540],
+    "start": "2026-12-14",
+    "nights": [{"days": ["2026-12-14", "2026-12-15", "2026-12-16"], "bed": "02:00", "up": "07:20"}]
+  },
+  "expect": {
+    "nights": 3,
+    "own": 3,
+    "on_time": 0,
+    "below": 3,
+    "in_bed": 320,
+    "slept": 320,
+    "bad": 0,
+    "rested": null,
+    "note": "Thin"
+  }
+}

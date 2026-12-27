@@ -1,0 +1,8 @@
+{
+  "fall": "stehen beide da, trennt der Punkt die Tausender",
+  "call": "reading",
+  "args": {
+    "raws": ["1.200,5", "12.345.678,9"]
+  },
+  "expect": [1200.5, 12345678.9]
+}

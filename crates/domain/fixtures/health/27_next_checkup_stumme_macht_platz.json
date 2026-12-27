@@ -1,0 +1,9 @@
+{
+  "fall": "Der Zahnarzt ist ruhig, Tetanus nicht",
+  "call": "next_checkup",
+  "args": {
+    "all": [["zahnarzt", "2026-07-14", 6, null, "2027-02-09"], ["tetanus", "2017-03-02", 120, null, null]],
+    "days": ["2027-02-01", "2027-02-02", "2027-02-09"]
+  },
+  "expect": [null, "tetanus", "zahnarzt"]
+}

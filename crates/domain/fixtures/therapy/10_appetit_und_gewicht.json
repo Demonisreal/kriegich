@@ -1,0 +1,25 @@
+{
+  "fall": "Woche 1 Appetit 2 und 3, Gewicht an Tag 2 und 6; Woche 2 nur Appetit; Woche 3 leer; Tag 22 liegt danach",
+  "input": {
+    "first_day": "2026-11-02",
+    "today": "2026-12-01",
+    "from": "2026-11-02",
+    "tz": "Europe/Berlin",
+    "tasks": [],
+    "body": [
+      { "day": "2026-11-07", "appetite": 3, "weight_g": 81500 },
+      { "day": "2026-11-03", "appetite": 2, "weight_g": 82000 },
+      { "day": "2026-11-08", "appetite": null, "weight_g": null },
+      { "day": "2026-11-10", "appetite": 4, "weight_g": null },
+      { "day": "2026-11-23", "appetite": 1, "weight_g": 80000 }
+    ]
+  },
+  "to": "2026-11-22",
+  "expect": {
+    "body": [
+      { "start": "2026-11-02", "appetite": 2.5, "weight_g": 81500 },
+      { "start": "2026-11-09", "appetite": 4.0, "weight_g": null },
+      { "start": "2026-11-16", "appetite": null, "weight_g": null }
+    ]
+  }
+}

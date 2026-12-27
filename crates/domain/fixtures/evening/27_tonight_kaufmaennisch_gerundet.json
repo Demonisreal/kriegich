@@ -1,0 +1,11 @@
+{
+  "fall": "9 von 120 Minuten sind 1,5 und damit 2 Punkte, 14 auch 2, 8 nur 1",
+  "call": "tonight",
+  "args": {
+    "offers": [["a", "unseen", 8, []], ["b", "unseen", 9, []], ["c", "unseen", 14, []]],
+    "minutes": null,
+    "mood": "any",
+    "turn": 0
+  },
+  "expect": ["b", "c", "a"]
+}

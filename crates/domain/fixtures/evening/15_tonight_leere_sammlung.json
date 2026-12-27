@@ -1,0 +1,11 @@
+{
+  "fall": "Leere Sammlung, auch nach „Andere“",
+  "call": "tonight",
+  "args": {
+    "offers": [],
+    "minutes": 45,
+    "mood": "any",
+    "turn": 4
+  },
+  "expect": []
+}

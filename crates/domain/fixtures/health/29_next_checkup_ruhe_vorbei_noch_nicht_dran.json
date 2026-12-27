@@ -1,0 +1,9 @@
+{
+  "fall": "Ruhe vorbei, aber noch lange hin",
+  "call": "next_checkup",
+  "args": {
+    "all": [["zahnarzt", "2026-12-01", 6, null, "2026-12-10"]],
+    "days": ["2026-12-22"]
+  },
+  "expect": [null]
+}

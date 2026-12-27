@@ -1,0 +1,16 @@
+{
+  "fall": "am selben Tag der Wert vor der Änderung",
+  "call": "timeline",
+  "args": {
+    "values": [
+      ["2026-07-14", "42"]
+    ],
+    "changes": [
+      ["2026-07-14", "Mittel A begonnen"]
+    ]
+  },
+  "expect": [
+    ["2026-07-14", "value", "42"],
+    ["2026-07-14", "change", "Mittel A begonnen"]
+  ]
+}

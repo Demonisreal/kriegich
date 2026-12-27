@@ -1,0 +1,18 @@
+{
+  "fall": "ein Tag zu wenig",
+  "input": {
+    "stats": {
+      "first_day": "2026-11-01",
+      "today": "2026-12-22",
+      "from": "2026-09-23",
+      "tz": "Europe/Berlin",
+      "tasks": [],
+      "moods": [{ "day": "2026-12-16", "drive": 3 }, { "day": "2026-12-17", "drive": 2 }]
+    },
+    "traces": ["2026-12-16", "2026-12-17"],
+    "signs": [{ "id": "still", "kind": "silent", "days": 5, "from": "2026-11-01" }]
+  },
+  "need": 2,
+  "rest": 14,
+  "expect": { "notice": null }
+}

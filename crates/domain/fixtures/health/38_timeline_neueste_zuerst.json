@@ -1,0 +1,18 @@
+{
+  "fall": "die Änderung steht an ihrem Tag dazwischen",
+  "call": "timeline",
+  "args": {
+    "values": [
+      ["2026-01-10", "30 ng/ml"],
+      ["2026-07-14", "42 ng/ml"]
+    ],
+    "changes": [
+      ["2026-05-02", "Mittel A von 50 mg auf 100 mg"]
+    ]
+  },
+  "expect": [
+    ["2026-07-14", "value", "42 ng/ml"],
+    ["2026-05-02", "change", "Mittel A von 50 mg auf 100 mg"],
+    ["2026-01-10", "value", "30 ng/ml"]
+  ]
+}

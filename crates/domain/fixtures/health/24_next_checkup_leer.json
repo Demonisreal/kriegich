@@ -1,0 +1,9 @@
+{
+  "fall": "Nichts eingetragen",
+  "call": "next_checkup",
+  "args": {
+    "all": [],
+    "days": ["2026-12-22"]
+  },
+  "expect": [null]
+}

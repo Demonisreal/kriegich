@@ -1,0 +1,52 @@
+{
+  "fall": "Zeitraum Tag 2-10: Aufgabe a an Tag 2, 4 und 10, Aktivität s dreimal; Tag 1 und 11 liegen außerhalb",
+  "input": {
+    "first_day": "2026-11-02",
+    "today": "2026-11-12",
+    "from": "2026-11-03",
+    "tz": "Europe/Berlin",
+    "tasks": [
+      {
+        "id": "a",
+        "facts": {
+          "rules": [
+            { "from_day": "2026-11-02", "rule": "daily" }
+          ],
+          "start_day": "2026-11-02",
+          "done": [
+            { "day": "2026-11-02" },
+            { "day": "2026-11-03" },
+            { "day": "2026-11-04" },
+            { "day": "2026-11-05" },
+            { "day": "2026-11-06" },
+            { "day": "2026-11-07" },
+            { "day": "2026-11-08" },
+            { "day": "2026-11-09" },
+            { "day": "2026-11-10" },
+            { "day": "2026-11-11" },
+            { "day": "2026-11-12" }
+          ]
+        },
+        "done_at": ["2026-11-02T10:00", "2026-11-03T10:00", "2026-11-04T10:00", "2026-11-05T10:00", "2026-11-06T10:00", "2026-11-07T10:00", "2026-11-08T10:00", "2026-11-09T10:00", "2026-11-10T10:00", "2026-11-11T10:00", "2026-11-12T10:00"],
+        "homework": true
+      }
+    ],
+    "ratings": [
+      { "day": "2026-11-11", "task_id": "a", "mastery": 7, "pleasure": 3 },
+      { "day": "2026-11-02", "task_id": "a", "mastery": 10, "pleasure": 10 },
+      { "day": "2026-11-03", "task_id": "a", "mastery": 4, "pleasure": 2 },
+      { "day": "2026-11-05", "task_id": "a", "mastery": 5, "pleasure": 2 },
+      { "day": "2026-11-12", "task_id": "a", "mastery": 10, "pleasure": 10 },
+      { "day": "2026-11-04", "activity_id": "s", "mastery": 0, "pleasure": 9 },
+      { "day": "2026-11-06", "activity_id": "s", "mastery": 1, "pleasure": 8 },
+      { "day": "2026-11-07", "activity_id": "s", "mastery": 3, "pleasure": 10 }
+    ]
+  },
+  "to": "2026-11-11",
+  "expect": {
+    "ratings": [
+      { "task_id": "a", "count": 3, "mastery": 5.33, "pleasure": 2.33 },
+      { "activity_id": "s", "count": 3, "mastery": 1.33, "pleasure": 9.0 }
+    ]
+  }
+}

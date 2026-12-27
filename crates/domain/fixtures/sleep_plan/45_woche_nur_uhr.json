@@ -1,0 +1,37 @@
+{
+  "fall": "Uhrnächte zählen als Eintrag, nicht als Zeit im Bett",
+  "call": "week",
+  "args": {
+    "plan": ["08:00", 540],
+    "start": "2026-12-14",
+    "nights": [
+      {
+        "days": [
+          "2026-12-14",
+          "2026-12-15",
+          "2026-12-16",
+          "2026-12-17",
+          "2026-12-18",
+          "2026-12-19",
+          "2026-12-20"
+        ],
+        "bed": "23:00",
+        "up": "08:00",
+        "own": false,
+        "diary": false,
+        "watch": true
+      }
+    ]
+  },
+  "expect": {
+    "nights": 7,
+    "own": 0,
+    "on_time": 0,
+    "below": 0,
+    "in_bed": null,
+    "slept": 540,
+    "bad": 0,
+    "rested": null,
+    "note": "Thin"
+  }
+}

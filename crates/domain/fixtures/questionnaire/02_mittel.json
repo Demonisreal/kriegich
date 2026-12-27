@@ -1,0 +1,31 @@
+{
+  "fall": "Vier Fragen 0-4, Summe 7",
+  "definition": {
+    "id": "mittel",
+    "version": 1,
+    "rhythm_days": 14,
+    "options": [
+      { "value": 0, "label": "Stufe 0" },
+      { "value": 1, "label": "Stufe 1" },
+      { "value": 2, "label": "Stufe 2" },
+      { "value": 3, "label": "Stufe 3" },
+      { "value": 4, "label": "Stufe 4" }
+    ],
+    "items": [
+      { "id": "1", "text": "Frage 1" },
+      { "id": "2", "text": "Frage 2" },
+      { "id": "3", "text": "Frage 3" },
+      { "id": "4", "text": "Frage 4" }
+    ],
+    "scoring": { "kind": "mean" },
+    "range": [0, 4],
+    "bands": [],
+    "bands_source": null,
+    "safety": []
+  },
+  "call": "score",
+  "args": {
+    "values": { "1": 1, "2": 2, "3": 0, "4": 4 }
+  },
+  "expect": { "complete": true, "total": 1.75, "band": null }
+}

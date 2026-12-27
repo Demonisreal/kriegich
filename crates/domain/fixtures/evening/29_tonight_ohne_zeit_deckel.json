@@ -1,0 +1,11 @@
+{
+  "fall": "Ohne Obergrenze zählen höchstens 120 Minuten, kurze Sachen bleiben dabei",
+  "call": "tonight",
+  "args": {
+    "offers": [["c", "unseen", 5, []], ["b", "unseen", 240, []], ["a", "unseen", 120, []]],
+    "minutes": null,
+    "mood": "any",
+    "turn": 0
+  },
+  "expect": ["a", "b", "c"]
+}

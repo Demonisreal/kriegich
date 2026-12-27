@@ -1,0 +1,18 @@
+{
+  "fall": "Nach der letzten Gruppe geht es vorn weiter",
+  "call": "tonight",
+  "args": {
+    "offers": [
+      ["A", "next_up", 42, ["Drama"]],
+      ["B", "resume", 40, ["Krimi"]],
+      ["C", "unseen", 110, ["Drama"]],
+      ["D", "unseen", 49, ["Komödie", "Horror"]],
+      ["E", "unseen", 51, ["Comedy"]],
+      ["F", "seen", 30, ["Komödie"]]
+    ],
+    "minutes": null,
+    "mood": "any",
+    "turn": 2
+  },
+  "expect": ["B", "A", "C"]
+}

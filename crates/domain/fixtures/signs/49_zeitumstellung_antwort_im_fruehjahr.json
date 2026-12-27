@@ -1,0 +1,19 @@
+{
+  "fall": "Umstellung am 29.03., Antwort vor genau 14 Tagen",
+  "input": {
+    "stats": {
+      "first_day": "2026-02-01",
+      "today": "2026-04-01",
+      "from": "2026-01-01",
+      "tz": "Europe/Berlin",
+      "tasks": [],
+      "moods": [{ "day": "2026-03-26", "drive": 3 }]
+    },
+    "traces": ["2026-03-26"],
+    "signs": [{ "id": "still", "kind": "silent", "days": 5, "from": "2026-02-01" }]
+  },
+  "need": 2,
+  "rest": 14,
+  "last_answer": "2026-03-18",
+  "expect": { "notice": { "silent": { "id": "still", "days": 5 } } }
+}

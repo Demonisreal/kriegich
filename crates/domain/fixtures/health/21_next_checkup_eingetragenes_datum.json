@@ -1,0 +1,9 @@
+{
+  "fall": "Ein eingetragenes nächstes Datum gilt",
+  "call": "next_checkup",
+  "args": {
+    "all": [["zahnarzt", "2026-12-01", 6, "2027-01-14", null]],
+    "days": ["2026-12-16", "2026-12-17"]
+  },
+  "expect": [null, "zahnarzt"]
+}

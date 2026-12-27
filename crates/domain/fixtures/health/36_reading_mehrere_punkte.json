@@ -1,0 +1,8 @@
+{
+  "fall": "mehrere Punkte trennen nur saubere Dreiergruppen",
+  "call": "reading",
+  "args": {
+    "raws": ["1.200.000", "1.20.000", "1200.000,5", "0.125,5"]
+  },
+  "expect": [1200000.0, "text", "text", "text"]
+}

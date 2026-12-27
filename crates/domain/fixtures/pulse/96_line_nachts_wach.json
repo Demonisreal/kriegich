@@ -1,0 +1,14 @@
+{
+  "fall": "heute endet die Linie bei 20 Uhr, solange die Nacht fehlt",
+  "call": "line",
+  "args": {
+    "day": "2026-12-21",
+    "worn": {
+      "now": "2026-12-22T01:10",
+      "nights": [["2026-12-21", "2026-12-20T23:40", "2026-12-21T06:50"]],
+      "naps": [],
+      "hours": [["2026-12-21T18:00", [78, 80, 74, 56, 55, 54, 55]]]
+    }
+  },
+  "expect": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, 78, 80, null, null, null, null, null, null, null, null]
+}

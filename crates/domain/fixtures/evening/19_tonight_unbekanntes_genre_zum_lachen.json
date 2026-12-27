@@ -1,0 +1,11 @@
+{
+  "fall": "Unbekanntes Genre und Folge ohne Genre fehlen bei Zum Lachen",
+  "call": "tonight",
+  "args": {
+    "offers": [["western", "unseen", 40, ["Western"]], ["ohne", "next_up", 40, []]],
+    "minutes": 45,
+    "mood": "funny",
+    "turn": 0
+  },
+  "expect": []
+}

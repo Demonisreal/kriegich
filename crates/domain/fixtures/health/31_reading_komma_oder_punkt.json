@@ -1,0 +1,8 @@
+{
+  "fall": "Komma und Punkt trennen gleich gut",
+  "call": "reading",
+  "args": {
+    "raws": ["4,8", "4.8", "42", " 7 ", "1,200"]
+  },
+  "expect": [4.8, 4.8, 42.0, 7.0, 1.2]
+}

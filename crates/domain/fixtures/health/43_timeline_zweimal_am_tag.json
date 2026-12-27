@@ -1,0 +1,22 @@
+{
+  "fall": "zwei Werte am Tag bleiben in der Reihenfolge der Befunde",
+  "call": "timeline",
+  "args": {
+    "values": [
+      ["2026-07-14", "42"],
+      ["2026-01-10", "30"],
+      ["2026-07-14", "44"]
+    ],
+    "changes": [
+      ["2026-07-14", "erste"],
+      ["2026-07-14", "zweite"]
+    ]
+  },
+  "expect": [
+    ["2026-07-14", "value", "42"],
+    ["2026-07-14", "value", "44"],
+    ["2026-07-14", "change", "erste"],
+    ["2026-07-14", "change", "zweite"],
+    ["2026-01-10", "value", "30"]
+  ]
+}

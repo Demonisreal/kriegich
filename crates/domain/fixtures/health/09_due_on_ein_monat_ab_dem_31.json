@@ -1,0 +1,8 @@
+{
+  "fall": "31. Januar plus ein Monat",
+  "call": "due_on",
+  "args": {
+    "checkup": ["zahnarzt", "2026-01-31", 1, null, null]
+  },
+  "expect": "2026-02-28"
+}

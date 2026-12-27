@@ -1,0 +1,11 @@
+{
+  "fall": "Genau drei Angebote sind eine Gruppe, „Andere“ zeigt dieselben",
+  "call": "tonight",
+  "args": {
+    "offers": [["c", "unseen", 40, []], ["a", "unseen", 40, []], ["b", "unseen", 40, []]],
+    "minutes": 45,
+    "mood": "any",
+    "turn": 1
+  },
+  "expect": ["a", "b", "c"]
+}

@@ -1,0 +1,25 @@
+{
+  "fall": "Di Stimmung 5 ohne Wort, Do Stimmung 4 „Kino“",
+  "input": {
+    "first_day": "2026-11-02",
+    "today": "2026-11-09",
+    "from": "2026-11-02",
+    "tz": "Europe/Berlin",
+    "tasks": [],
+    "moods": [
+      { "day": "2026-11-03", "mood": 5 },
+      { "day": "2026-11-05", "mood": 4, "word": "Kino" }
+    ]
+  },
+  "monday": "2026-11-02",
+  "expect": {
+    "week_review": {
+      "statuses": ["Free", "Free", "Free", "Free", "Free", "Free", "Free"],
+      "done": 0,
+      "moods": [null, 5, null, 4, null, null, null],
+      "good": {
+        "word": { "day": "2026-11-05", "word": "Kino" }
+      }
+    }
+  }
+}

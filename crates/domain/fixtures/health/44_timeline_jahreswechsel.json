@@ -1,0 +1,17 @@
+{
+  "fall": "die 90 Tage reichen über den Jahreswechsel",
+  "call": "timeline",
+  "args": {
+    "values": [
+      ["2027-01-10", "30"]
+    ],
+    "changes": [
+      ["2026-10-12", "gerade noch"],
+      ["2026-10-11", "zu früh"]
+    ]
+  },
+  "expect": [
+    ["2027-01-10", "value", "30"],
+    ["2026-10-12", "change", "gerade noch"]
+  ]
+}

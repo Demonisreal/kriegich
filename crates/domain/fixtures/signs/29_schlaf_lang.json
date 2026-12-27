@@ -1,0 +1,23 @@
+{
+  "fall": "drei Nächte über 600 Minuten",
+  "input": {
+    "stats": {
+      "first_day": "2026-11-01",
+      "today": "2026-12-22",
+      "from": "2026-09-23",
+      "tz": "Europe/Berlin",
+      "tasks": [],
+      "sleep": [
+        { "day": "2026-12-15", "minutes": 601 },
+        { "day": "2026-12-16", "minutes": 700 },
+        { "day": "2026-12-18", "minutes": 600 },
+        { "day": "2026-12-21", "minutes": 640 }
+      ]
+    },
+    "traces": ["2026-12-15", "2026-12-16", "2026-12-18", "2026-12-21"],
+    "signs": [{ "id": "lang", "kind": "sleepLong", "bound": 600, "days": 3, "from": "2026-11-01" }]
+  },
+  "need": 1,
+  "rest": 14,
+  "expect": { "notice": { "together": [{ "id": "lang", "hits": 3, "entries": 4 }] } }
+}

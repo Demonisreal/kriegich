@@ -1,0 +1,21 @@
+{
+  "fall": "Woche A mit Stimmung 2 und 4, ein Tag nur mit Wort, vier Tage leer, Woche B ohne Eintrag",
+  "input": {
+    "first_day": "2026-11-02",
+    "today": "2026-11-15",
+    "from": "2026-11-02",
+    "tz": "Europe/Berlin",
+    "tasks": [],
+    "moods": [
+      { "day": "2026-11-03", "mood": 2, "drive": 3 },
+      { "day": "2026-11-06", "mood": 4, "word": "Sonne" },
+      { "day": "2026-11-07", "word": "müde" }
+    ]
+  },
+  "expect": {
+    "mood_weeks": [
+      { "start": "2026-11-02", "mood": 3.0, "drive": 3.0, "days": 2 },
+      { "start": "2026-11-09", "mood": null, "drive": null, "days": 0 }
+    ]
+  }
+}

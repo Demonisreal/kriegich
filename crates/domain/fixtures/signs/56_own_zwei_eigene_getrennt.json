@@ -1,0 +1,28 @@
+{
+  "fall": "jede Antwort zählt nur für ihr Zeichen",
+  "input": {
+    "stats": {
+      "first_day": "2026-11-01",
+      "today": "2026-12-22",
+      "from": "2026-09-23",
+      "tz": "Europe/Berlin",
+      "tasks": []
+    },
+    "traces": ["2026-12-16", "2026-12-17", "2026-12-19"],
+    "own": [
+      { "sign_id": "rueckzug", "day": "2026-12-16", "yes": false },
+      { "sign_id": "gruebeln", "day": "2026-12-16", "yes": true },
+      { "sign_id": "rueckzug", "day": "2026-12-17", "yes": false },
+      { "sign_id": "gruebeln", "day": "2026-12-17", "yes": true },
+      { "sign_id": "rueckzug", "day": "2026-12-19", "yes": false },
+      { "sign_id": "gruebeln", "day": "2026-12-19", "yes": true }
+    ],
+    "signs": [
+      { "id": "rueckzug", "kind": "own", "days": 3, "from": "2026-11-01" },
+      { "id": "gruebeln", "kind": "own", "days": 3, "from": "2026-11-01" }
+    ]
+  },
+  "need": 1,
+  "rest": 14,
+  "expect": { "notice": { "together": [{ "id": "gruebeln", "hits": 3, "entries": 3 }] } }
+}

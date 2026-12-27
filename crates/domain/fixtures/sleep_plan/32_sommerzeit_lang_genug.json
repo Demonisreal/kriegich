@@ -1,0 +1,6 @@
+{
+  "fall": "fehlende Stunde, dafür bis 09:00",
+  "call": "night",
+  "args": { "plan": ["08:00", 540], "day": "2027-03-28", "bed": "23:00", "up": "09:00" },
+  "expect": { "in_bed": 540, "up_for": "09:00", "on_time": true, "below": false }
+}
