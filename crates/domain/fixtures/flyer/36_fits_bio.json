@@ -1,0 +1,15 @@
+{
+  "fall": "Bio auf der Liste und kein Bio im Angebot",
+  "call": "fits",
+  "args": {
+    "pairs": [
+      ["Bio-Butter", {}, null],
+      ["Bio Butter", {"name": "Bio Butter", "raw": "Irische Butter", "brand": null}, null],
+      ["Bio Butter", {"name": "Bio-Butter", "raw": "Bio-Butter", "brand": null}, null],
+      ["Bio-Butter", {"name": "Bio-Butter", "raw": "Bio-Butter", "brand": null}, null],
+      ["Butter", {"name": "Butter", "raw": "Bio-Butter", "brand": null}, null],
+      ["Bio-Butter", {}, true]
+    ]
+  },
+  "expect": ["ask", "ask", "ask", "same", "same", "same"]
+}

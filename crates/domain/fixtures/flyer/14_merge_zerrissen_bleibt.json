@@ -1,0 +1,8 @@
+{
+  "fall": "Noch einmal gelesen bleibt es zerrissen",
+  "call": "merge",
+  "args": {
+    "offers": [{"cents": 149, "size": 250, "unit": "g", "trust": "torn"}, {"cents": 149, "size": 250, "unit": "g"}]
+  },
+  "expect": [[0, "torn"]]
+}

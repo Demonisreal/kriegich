@@ -1,0 +1,11 @@
+{
+  "fall": "Der Grundpreis passt oder passt nicht",
+  "call": "take",
+  "args": {
+    "read": [
+      {"cents": 149, "size": 250, "unit": "g", "base_cents": 596, "base_per": "kilo"},
+      {"cents": 149, "size": 250, "unit": "g", "base_cents": 796, "base_per": "kilo"}
+    ]
+  },
+  "expect": [["sure", 149, null, 250.0, "g"], ["unsure", 149, null, 250.0, "g"]]
+}

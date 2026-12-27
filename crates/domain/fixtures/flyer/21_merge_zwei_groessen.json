@@ -1,0 +1,8 @@
+{
+  "fall": "Zwei Größen sind zwei Angebote",
+  "call": "merge",
+  "args": {
+    "offers": [{"cents": 149, "size": 250, "unit": "g"}, {"cents": 249, "size": 500, "unit": "g"}, {"cents": 149}]
+  },
+  "expect": [[0, "sure"], [1, "sure"]]
+}

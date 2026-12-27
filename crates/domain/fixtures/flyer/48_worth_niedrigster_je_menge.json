@@ -1,0 +1,26 @@
+{
+  "fall": "Der niedrigste Preis gilt je Menge, nicht je Packung",
+  "call": "worth",
+  "args": {
+    "today": "2026-12-26",
+    "shop": "EDEKA",
+    "days": ["2026-12-28", "2027-01-02"],
+    "grocery": "butter",
+    "bought": [
+      {
+        "shop": "REWE",
+        "grocery": "butter",
+        "raw": "BUTTER 250G",
+        "paid": [["2026-11-20", 199], ["2026-12-05", 199], ["2026-12-19", 199]]
+      },
+      {
+        "shop": "ALDI",
+        "grocery": "butter",
+        "raw": "BUTTER 200G",
+        "paid": [["2026-11-20", 189], ["2026-12-05", 189], ["2026-12-19", 189]]
+      }
+    ],
+    "offers": [{"cents": 149, "size": 250, "unit": "g"}]
+  },
+  "expect": [["cheaper", ["REWE", 199], true]]
+}

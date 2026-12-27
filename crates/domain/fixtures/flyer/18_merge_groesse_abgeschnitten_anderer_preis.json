@@ -1,0 +1,8 @@
+{
+  "fall": "Mit Größe geht vor, auch wenn der Preis ohne Größe anders war",
+  "call": "merge",
+  "args": {
+    "offers": [{"cents": 179}, {"cents": 149, "size": 250, "unit": "g"}]
+  },
+  "expect": [[1, "sure"]]
+}

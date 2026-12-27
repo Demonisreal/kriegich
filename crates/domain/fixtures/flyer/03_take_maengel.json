@@ -1,0 +1,24 @@
+{
+  "fall": "Jeder Mangel für sich macht unsicher",
+  "call": "take",
+  "args": {
+    "read": [
+      {"cents": 179, "card_cents": 1},
+      {"cents": 249, "was_cents": 149},
+      {"cents": 149, "starts_at": true},
+      {"cents": 199, "per": "other"},
+      {"cents": 149, "sure": false},
+      {},
+      {"cents": 500, "for_packs": 3, "min_packs": 2}
+    ]
+  },
+  "expect": [
+    ["unsure", 179, 1, null, null],
+    ["unsure", 249, null, null, null],
+    ["unsure", 149, null, null, null],
+    ["unsure", 199, null, null, null],
+    ["unsure", 149, null, null, null],
+    ["unsure", null, null, null, null],
+    ["unsure", 500, null, null, null]
+  ]
+}

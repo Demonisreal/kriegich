@@ -1,0 +1,20 @@
+{
+  "fall": "Zehn Prozent, aber keine zehn Cent",
+  "call": "worth",
+  "args": {
+    "today": "2026-12-26",
+    "shop": "EDEKA",
+    "days": ["2026-12-28", "2027-01-02"],
+    "grocery": "butter",
+    "bought": [
+      {
+        "shop": "REWE",
+        "grocery": "butter",
+        "raw": "BUTTER 250G",
+        "paid": [["2026-11-20", 79], ["2026-12-05", 79], ["2026-12-19", 79]]
+      }
+    ],
+    "offers": [{"cents": 70, "size": 250, "unit": "g"}, {"cents": 69, "size": 250, "unit": "g"}]
+  },
+  "expect": [["even", ["REWE", 79], true], ["cheaper", ["REWE", 79], true]]
+}

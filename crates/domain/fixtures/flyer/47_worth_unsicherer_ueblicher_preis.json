@@ -1,0 +1,33 @@
+{
+  "fall": "Erst einmal gekauft, schwankend oder zu alt ist kein Maßstab",
+  "call": "worth",
+  "args": {
+    "today": "2026-12-26",
+    "shop": "EDEKA",
+    "days": ["2026-12-28", "2027-01-02"],
+    "grocery": "butter",
+    "bought": [
+      {
+        "shop": "REWE",
+        "grocery": "butter",
+        "raw": "BUTTER 250G",
+        "paid": [["2026-11-20", 229], ["2026-12-05", 229], ["2026-12-19", 229]]
+      },
+      {"shop": "ALDI", "grocery": "butter", "raw": "BUTTER 250G", "paid": [["2026-12-19", 129]]},
+      {
+        "shop": "LIDL",
+        "grocery": "butter",
+        "raw": "BUTTER 250G",
+        "paid": [["2026-12-05", 99], ["2026-12-19", 199]]
+      },
+      {
+        "shop": "PENNY",
+        "grocery": "butter",
+        "raw": "BUTTER 250G",
+        "paid": [["2026-08-01", 99], ["2026-08-15", 99]]
+      }
+    ],
+    "offers": [{"cents": 149, "size": 250, "unit": "g"}]
+  },
+  "expect": [["cheaper", ["REWE", 229], true]]
+}

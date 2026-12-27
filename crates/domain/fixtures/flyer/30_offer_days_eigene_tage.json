@@ -1,0 +1,29 @@
+{
+  "fall": "Eigene Tage gelten nur im Zeitraum des Prospekts",
+  "call": "offer_days",
+  "args": {
+    "flyer": ["2026-12-28", "2027-01-02"],
+    "offers": [
+      {"from": {"day": 31, "month": 12}},
+      {"until": {"day": 31, "month": 12}},
+      {"until": {"day": 3, "month": 1}},
+      {"from": {"day": 27, "month": 12}},
+      {"from": {"day": 1, "month": 1}, "until": {"day": 30, "month": 12}},
+      {"from_weekday": "tuesday", "until": {"day": 31, "month": 12}},
+      {"from_weekday": "thursday", "until": {"day": 30, "month": 12}},
+      {"from_weekday": "thursday", "from": {"day": 31, "month": 12}},
+      {"from_weekday": "thursday", "from": {"day": 30, "month": 12}}
+    ]
+  },
+  "expect": [
+    ["2026-12-31", "2027-01-02"],
+    ["2026-12-28", "2026-12-31"],
+    null,
+    null,
+    null,
+    ["2026-12-29", "2026-12-31"],
+    null,
+    ["2026-12-31", "2027-01-02"],
+    null
+  ]
+}

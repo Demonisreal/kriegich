@@ -1,0 +1,14 @@
+{
+  "fall": "Unsicheres fällt weg, wenn ein sicheres da ist",
+  "call": "merge",
+  "args": {
+    "offers": [
+      {"cents": 199, "trust": "unsure", "size": 250, "unit": "g"},
+      {"cents": 149, "size": 250, "unit": "g"},
+      {"cents": 199, "trust": "unsure"},
+      {"name": "Quark", "cents": null, "trust": "unsure"},
+      {"name": "Quark", "trust": "unsure"}
+    ]
+  },
+  "expect": [[1, "sure"], [4, "unsure"]]
+}

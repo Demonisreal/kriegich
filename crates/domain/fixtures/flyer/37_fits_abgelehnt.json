@@ -1,0 +1,8 @@
+{
+  "fall": "„Passt nicht“ gilt auch bei gleichem Namen",
+  "call": "fits",
+  "args": {
+    "pairs": [["Butter", {}, false], ["?", {}, null]]
+  },
+  "expect": ["no", "no"]
+}

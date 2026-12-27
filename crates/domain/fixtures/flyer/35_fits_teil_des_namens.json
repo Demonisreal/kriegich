@@ -1,0 +1,16 @@
+{
+  "fall": "Alle Wörter des kürzeren Namens im längeren",
+  "call": "fits",
+  "args": {
+    "pairs": [
+      ["Tomaten", {"name": "Tomaten aus der Dose", "raw": "Tomaten aus der Dose", "brand": null}, null],
+      ["Tomate", {"name": "Tomaten aus der Dose", "raw": "Tomaten aus der Dose", "brand": null}, null],
+      ["Tomaten", {"name": "Tomaten, gehackt", "raw": "Tomaten, gehackt", "brand": null}, null],
+      ["Kerrygold Butter", {"brand": "Weihenstephan", "raw": "Weihenstephan Butter"}, null],
+      ["Kerrygold Butter", {}, null],
+      ["Rote Paprika", {"name": "Paprika Chips", "raw": "Paprika Chips", "brand": null}, null],
+      ["Zwiebel", {"name": "Zwiebeln", "raw": "Zwiebeln", "brand": null}, null]
+    ]
+  },
+  "expect": ["ask", "ask", "ask", "ask", "same", "no", "same"]
+}

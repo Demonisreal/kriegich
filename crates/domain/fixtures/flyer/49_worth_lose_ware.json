@@ -1,0 +1,30 @@
+{
+  "fall": "Lose Ware nur je Kilo mit loser Ware",
+  "call": "worth",
+  "args": {
+    "today": "2026-12-26",
+    "shop": "EDEKA",
+    "days": ["2026-12-28", "2027-01-02"],
+    "grocery": "kaese",
+    "bought": [
+      {
+        "shop": "REWE",
+        "grocery": "kaese",
+        "raw": "GOUDA",
+        "loose": [["2026-11-20", 398, 400], ["2026-12-05", 398, 400], ["2026-12-19", 398, 400]]
+      }
+    ],
+    "offers": [
+      {"cents": 79, "per": "g100"},
+      {"cents": 1290, "per": "kilo"},
+      {"cents": 99, "per": "g100"},
+      {"cents": 398, "size": 400, "unit": "g"}
+    ]
+  },
+  "expect": [
+    ["cheaper", ["REWE", 995], true],
+    ["dearer", ["REWE", 995], true],
+    ["even", ["REWE", 995], true],
+    ["unknown", null, true]
+  ]
+}

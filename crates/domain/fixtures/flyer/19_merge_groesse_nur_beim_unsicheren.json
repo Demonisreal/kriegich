@@ -1,0 +1,8 @@
+{
+  "fall": "Ein sicherer Preis ohne Größe und ein unsicherer mit Größe bleiben beide",
+  "call": "merge",
+  "args": {
+    "offers": [{"cents": 149}, {"cents": 199, "trust": "unsure", "size": 250, "unit": "g"}]
+  },
+  "expect": [[0, "sure"], [1, "unsure"]]
+}

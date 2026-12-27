@@ -1,0 +1,16 @@
+{
+  "fall": "Ein Grundpreis, der sich nicht nachrechnen lässt, trägt kein Urteil",
+  "call": "take",
+  "args": {
+    "read": [
+      {"cents": 149, "size": 250, "unit": "g", "base_cents": 596, "base_per": "litre"},
+      {"cents": 149, "base_cents": 596, "base_per": "kilo"},
+      {"cents": 149, "size": 250, "unit": "g", "base_cents": 596}
+    ]
+  },
+  "expect": [
+    ["no_verdict", 149, null, 250.0, "g"],
+    ["no_verdict", 149, null, null, null],
+    ["sure", 149, null, 250.0, "g"]
+  ]
+}

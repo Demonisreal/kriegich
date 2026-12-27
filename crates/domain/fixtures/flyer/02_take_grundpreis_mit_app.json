@@ -1,0 +1,18 @@
+{
+  "fall": "Der Grundpreis passt zum Preis für alle oder nur zu dem mit App",
+  "call": "take",
+  "args": {
+    "read": [
+      {"cents": 179, "card_cents": 149, "size": 250, "unit": "g", "base_cents": 716, "base_per": "kilo"},
+      {"cents": 179, "card_cents": 149, "size": 250, "unit": "g", "base_cents": 596, "base_per": "kilo"},
+      {"cents": 179, "card_cents": 149, "size": 250, "unit": "g", "base_cents": 660, "base_per": "kilo"},
+      {"card_cents": 149, "size": 250, "unit": "g", "base_cents": 596, "base_per": "kilo"}
+    ]
+  },
+  "expect": [
+    ["sure", 179, 149, 250.0, "g"],
+    ["no_verdict", 179, 149, 250.0, "g"],
+    ["unsure", 179, 149, 250.0, "g"],
+    ["no_verdict", null, 149, 250.0, "g"]
+  ]
+}

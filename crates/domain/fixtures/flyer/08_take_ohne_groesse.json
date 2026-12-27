@@ -1,0 +1,8 @@
+{
+  "fall": "Ohne Größe und Grundpreis bleibt der Preis sicher",
+  "call": "take",
+  "args": {
+    "read": [{"cents": 149}, {"cents": 149, "unit": "g"}, {"cents": 149, "size": 250}]
+  },
+  "expect": [["sure", 149, null, null, null], ["sure", 149, null, null, null], ["sure", 149, null, null, null]]
+}

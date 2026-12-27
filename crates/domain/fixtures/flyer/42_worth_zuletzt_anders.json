@@ -1,0 +1,20 @@
+{
+  "fall": "Zuletzt billiger als sonst: kein Urteil",
+  "call": "worth",
+  "args": {
+    "today": "2026-12-26",
+    "shop": "EDEKA",
+    "days": ["2026-12-28", "2027-01-02"],
+    "grocery": "butter",
+    "bought": [
+      {
+        "shop": "REWE",
+        "grocery": "butter",
+        "raw": "BUTTER 250G",
+        "paid": [["2026-10-28", 229], ["2026-11-12", 229], ["2026-12-03", 229], ["2026-12-19", 159]]
+      }
+    ],
+    "offers": [{"cents": 189, "size": 250, "unit": "g"}, {"cents": 139, "size": 250, "unit": "g"}]
+  },
+  "expect": [["unknown", null, true], ["cheaper", ["REWE", 229], true]]
+}

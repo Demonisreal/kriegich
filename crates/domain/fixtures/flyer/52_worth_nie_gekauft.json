@@ -1,0 +1,13 @@
+{
+  "fall": "Ohne Käufe kein Urteil",
+  "call": "worth",
+  "args": {
+    "today": "2026-12-26",
+    "shop": "EDEKA",
+    "days": ["2026-12-28", "2027-01-02"],
+    "grocery": "butter",
+    "bought": [],
+    "offers": [{"cents": 149, "size": 250, "unit": "g"}]
+  },
+  "expect": [["unknown", null, true]]
+}

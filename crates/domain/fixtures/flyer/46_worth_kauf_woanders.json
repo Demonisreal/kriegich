@@ -1,0 +1,20 @@
+{
+  "fall": "Im anderen Laden zählt derselbe Tag mit",
+  "call": "worth",
+  "args": {
+    "today": "2026-12-30",
+    "shop": "EDEKA",
+    "days": ["2026-12-28", "2027-01-02"],
+    "grocery": "butter",
+    "bought": [
+      {
+        "shop": "REWE",
+        "grocery": "butter",
+        "raw": "BUTTER 250G",
+        "paid": [["2026-11-20", 229], ["2026-12-05", 229], ["2026-12-19", 229], ["2026-12-28", 149]]
+      }
+    ],
+    "offers": [{"cents": 149, "size": 250, "unit": "g"}]
+  },
+  "expect": [["unknown", null, true]]
+}

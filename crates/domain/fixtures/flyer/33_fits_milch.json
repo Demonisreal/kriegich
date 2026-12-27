@@ -1,0 +1,11 @@
+{
+  "fall": "H-Milch fragen, Hafermilch nie",
+  "call": "fits",
+  "args": {
+    "pairs": [
+      ["Milch", {"name": "H-Milch", "raw": "H-Milch 3,5 %", "brand": null, "also": "Milch"}, null],
+      ["Milch", {"name": "Hafermilch", "raw": "Hafermilch", "brand": null, "also": "Pflanzendrink"}, null]
+    ]
+  },
+  "expect": ["ask", "no"]
+}

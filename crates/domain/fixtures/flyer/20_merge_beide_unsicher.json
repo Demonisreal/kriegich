@@ -1,0 +1,8 @@
+{
+  "fall": "Zweimal unsicher: das mit Größe bleibt",
+  "call": "merge",
+  "args": {
+    "offers": [{"trust": "unsure"}, {"trust": "unsure", "size": 250, "unit": "g"}]
+  },
+  "expect": [[1, "unsure"]]
+}

@@ -1,0 +1,12 @@
+{
+  "fall": "Gleiche Preise: das vollständigere bleibt, sicher vor ohne Urteil",
+  "call": "merge",
+  "args": {
+    "offers": [
+      {"raw": "Irische Butter", "size": 250, "unit": "g"},
+      {"trust": "no_verdict", "size": 250, "unit": "g"},
+      {"cents": 179, "name": "Kräuterbutter", "trust": "no_verdict"}
+    ]
+  },
+  "expect": [[1, "sure"], [2, "no_verdict"]]
+}

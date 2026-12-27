@@ -1,0 +1,28 @@
+{
+  "fall": "Grundpreis je 100 g, je 100 ml, je Stück und bei „3 für 5 €“",
+  "call": "take",
+  "args": {
+    "read": [
+      {"cents": 149, "size": 250, "unit": "g", "base_cents": 60, "base_per": "g100"},
+      {"cents": 149, "size": 250, "unit": "g", "base_cents": 596, "base_per": "g100"},
+      {"cents": 199, "size": 0.5, "unit": "l", "base_cents": 40, "base_per": "ml100"},
+      {"cents": 249, "size": 10, "unit": "piece", "base_cents": 25, "base_per": "piece"},
+      {"cents": 500, "for_packs": 3, "size": 250, "unit": "g", "base_cents": 667, "base_per": "kilo"},
+      {"cents": 500, "for_packs": 3, "size": 250, "unit": "g", "base_cents": 2000, "base_per": "kilo"},
+      {"cents": 129, "per": "g100", "base_cents": 1290, "base_per": "kilo"},
+      {"cents": 129, "per": "g100", "base_cents": 129, "base_per": "kilo"},
+      {"cents": 1290, "per": "kilo", "base_cents": 129, "base_per": "g100"}
+    ]
+  },
+  "expect": [
+    ["sure", 149, null, 250.0, "g"],
+    ["unsure", 149, null, 250.0, "g"],
+    ["sure", 199, null, 500.0, "ml"],
+    ["sure", 249, null, 10.0, "piece"],
+    ["sure", 500, null, 250.0, "g"],
+    ["unsure", 500, null, 250.0, "g"],
+    ["sure", 129, null, null, null],
+    ["unsure", 129, null, null, null],
+    ["sure", 1290, null, null, null]
+  ]
+}

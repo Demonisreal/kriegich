@@ -1,0 +1,20 @@
+{
+  "fall": "Pfand zählt nicht zum Preis",
+  "call": "take",
+  "args": {
+    "read": [
+      {
+        "raw": "Sprudel Classic",
+        "brand": null,
+        "name": "Wasser",
+        "cents": 299,
+        "count": 6,
+        "size": 1.5,
+        "unit": "l",
+        "base_cents": 33,
+        "base_per": "litre"
+      }
+    ]
+  },
+  "expect": [["sure", 299, null, 9000.0, "ml"]]
+}

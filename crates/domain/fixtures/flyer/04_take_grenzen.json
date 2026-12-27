@@ -1,0 +1,13 @@
+{
+  "fall": "Preise von 0,05 € bis 500 €",
+  "call": "take",
+  "args": {
+    "read": [{"cents": 4}, {"cents": 5}, {"cents": 50000}, {"cents": 50001}]
+  },
+  "expect": [
+    ["unsure", 4, null, null, null],
+    ["sure", 5, null, null, null],
+    ["sure", 50000, null, null, null],
+    ["unsure", 50001, null, null, null]
+  ]
+}

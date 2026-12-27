@@ -1,0 +1,11 @@
+{
+  "fall": "4 × 150 g sind 600 g",
+  "call": "take",
+  "args": {
+    "read": [
+      {"cents": 199, "count": 4, "size": 150, "unit": "g", "base_cents": 332, "base_per": "kilo"},
+      {"cents": 199, "count": 4, "size": 150, "unit": "g", "base_cents": 1327, "base_per": "kilo"}
+    ]
+  },
+  "expect": [["sure", 199, null, 600.0, "g"], ["unsure", 199, null, 600.0, "g"]]
+}

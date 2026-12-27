@@ -1,0 +1,20 @@
+{
+  "fall": "Gleich hoch ist kein Streichpreis und kein App-Preis",
+  "call": "take",
+  "args": {
+    "read": [
+      {"cents": 149, "was_cents": 149},
+      {"cents": 149, "was_cents": 150},
+      {"card_cents": 149, "was_cents": 139},
+      {"cents": 179, "card_cents": 179},
+      {"cents": 179, "card_cents": 178}
+    ]
+  },
+  "expect": [
+    ["unsure", 149, null, null, null],
+    ["sure", 149, null, null, null],
+    ["unsure", null, 149, null, null],
+    ["unsure", 179, 179, null, null],
+    ["sure", 179, 178, null, null]
+  ]
+}

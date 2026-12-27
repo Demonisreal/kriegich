@@ -1,0 +1,30 @@
+{
+  "fall": "Was sich im Schlüssel unterscheidet, bleibt getrennt",
+  "call": "merge",
+  "args": {
+    "offers": [
+      {},
+      {"cents": 199, "brand": null},
+      {"cents": 199, "brand": "Weihenstephan"},
+      {"cents": 199, "name": "Kräuterbutter"},
+      {"cents": 199, "per": "kilo"},
+      {"cents": 500, "for_packs": 3},
+      {"cents": 139, "min_packs": 2},
+      {"cents": 139, "from": {"day": 31, "month": 12}},
+      {"cents": 139, "until": {"day": 31, "month": 12}},
+      {"cents": 139, "from_weekday": "thursday"}
+    ]
+  },
+  "expect": [
+    [0, "sure"],
+    [1, "sure"],
+    [2, "sure"],
+    [3, "sure"],
+    [4, "sure"],
+    [5, "sure"],
+    [6, "sure"],
+    [7, "sure"],
+    [8, "sure"],
+    [9, "sure"]
+  ]
+}

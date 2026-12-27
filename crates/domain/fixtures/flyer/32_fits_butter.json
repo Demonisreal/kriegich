@@ -1,0 +1,13 @@
+{
+  "fall": "Butter ist Butter, Kräuterbutter nicht",
+  "call": "fits",
+  "args": {
+    "pairs": [
+      ["Butter", {}, null],
+      ["Butter", {"name": "Kräuterbutter", "raw": "Kräuterbutter", "brand": null}, null],
+      ["Butter", {"name": "Buttermilch", "raw": "Buttermilch", "brand": null}, null],
+      ["Butter", {"name": "Erdnussbutter", "raw": "Erdnussbutter", "brand": null}, null]
+    ]
+  },
+  "expect": ["same", "no", "no", "no"]
+}

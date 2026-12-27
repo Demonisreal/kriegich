@@ -1,0 +1,8 @@
+{
+  "fall": "Zwei sichere Preise für dasselbe zerreißen es",
+  "call": "merge",
+  "args": {
+    "offers": [{"cents": 149, "size": 250, "unit": "g"}, {"cents": 179, "size": 250, "unit": "g"}]
+  },
+  "expect": [[1, "torn"]]
+}

@@ -1,0 +1,8 @@
+{
+  "fall": "Einmal mit App-Preis, einmal ohne, sind verschiedene Preise",
+  "call": "merge",
+  "args": {
+    "offers": [{"cents": 179, "card_cents": 149}, {"cents": 179}]
+  },
+  "expect": [[0, "torn"]]
+}

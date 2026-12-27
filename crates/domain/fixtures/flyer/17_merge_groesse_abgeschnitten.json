@@ -1,0 +1,8 @@
+{
+  "fall": "Fehlt die Größe, bleibt das mit Größe",
+  "call": "merge",
+  "args": {
+    "offers": [{}, {"size": 250, "unit": "g"}]
+  },
+  "expect": [[1, "sure"]]
+}

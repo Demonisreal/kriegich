@@ -1,0 +1,8 @@
+{ "pages": [ { "image": 4, "readable": true, "shop": "Edeka", "from": { "day": 28, "month": 12 }, "until": { "day": 2, "month": 1 } },
+             { "image": 5, "readable": false } ],
+  "offers": [
+    { "image": 4, "raw": "Kerrygold Original Irische Butter", "brand": "Kerrygold", "name": "Butter", "cents": 179, "card_cents": 149,
+      "starts_at": false, "for_packs": 1, "min_packs": 1, "per": "pack", "count": 1, "size": 250.0, "unit": "g",
+      "base_cents": 716, "base_per": "kilo", "was_cents": 249, "sure": true },
+    { "image": 4, "raw": "Gouda jung", "name": "Gouda", "also": "Käse", "cents": 129, "starts_at": false, "for_packs": 1, "min_packs": 1,
+      "per": "g100", "until": { "day": 31, "month": 12 }, "from_weekday": "tuesday", "sure": true } ] }

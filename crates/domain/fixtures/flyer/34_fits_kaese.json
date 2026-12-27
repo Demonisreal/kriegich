@@ -1,0 +1,12 @@
+{
+  "fall": "Gouda ist erst nach Mikas Antwort Käse",
+  "call": "fits",
+  "args": {
+    "pairs": [
+      ["Käse", {"name": "Gouda", "raw": "Gouda jung", "brand": null, "also": "Käse"}, null],
+      ["Käse", {"name": "Gouda", "raw": "Gouda jung", "brand": null, "also": "Käse"}, true],
+      ["Käse", {"name": "Gouda", "raw": "Gouda jung", "brand": null, "also": "Käse"}, false]
+    ]
+  },
+  "expect": ["ask", "same", "no"]
+}

@@ -1,0 +1,9 @@
+{
+  "fall": "Am Tag nach dem letzten dieselben Tage",
+  "call": "flyer_days",
+  "args": {
+    "today": "2027-01-03",
+    "printed": [[[28, 12], [2, 1]]]
+  },
+  "expect": [["2026-12-28", "2027-01-02"]]
+}

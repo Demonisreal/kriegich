@@ -1,0 +1,8 @@
+{
+  "fall": "Groß und klein und Leerzeichen zählen nicht",
+  "call": "merge",
+  "args": {
+    "offers": [{"brand": "KERRYGOLD", "name": "butter"}, {"name": "Butter "}]
+  },
+  "expect": [[0, "sure"]]
+}

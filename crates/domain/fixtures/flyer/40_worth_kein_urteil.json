@@ -1,0 +1,44 @@
+{
+  "fall": "Verlesen, Bio, nur mit App, ohne Größe",
+  "call": "worth",
+  "args": {
+    "today": "2026-12-26",
+    "shop": "EDEKA",
+    "days": ["2026-12-28", "2027-01-02"],
+    "grocery": "butter",
+    "bought": [
+      {
+        "shop": "REWE",
+        "grocery": "butter",
+        "raw": "BUTTER 250G",
+        "paid": [["2026-11-20", 229], ["2026-12-05", 229], ["2026-12-19", 229]]
+      },
+      {
+        "shop": "ALDI",
+        "grocery": "butter",
+        "raw": "BUTTER 250G",
+        "paid": [["2026-11-20", 199], ["2026-12-05", 199], ["2026-12-19", 199]]
+      }
+    ],
+    "offers": [
+      {"cents": 49, "size": 250, "unit": "g"},
+      {"raw": "Bio-Butter", "size": 250, "unit": "g"},
+      {"raw": "dmBio Butter", "size": 250, "unit": "g"},
+      {"cents": 179, "card_cents": 149, "trust": "no_verdict", "size": 250, "unit": "g"},
+      {"cents": null, "card_cents": 149, "size": 250, "unit": "g"},
+      {},
+      {"cents": 596, "per": "kilo"},
+      {"cents": 299, "trust": "unsure", "size": 500, "unit": "g"}
+    ]
+  },
+  "expect": [
+    ["unknown", null, true],
+    ["unknown", null, true],
+    ["unknown", null, true],
+    ["unknown", null, true],
+    ["unknown", null, true],
+    ["unknown", null, true],
+    ["unknown", null, true],
+    ["unknown", null, true]
+  ]
+}
