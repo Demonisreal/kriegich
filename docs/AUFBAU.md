@@ -45,15 +45,18 @@ Jeder Bereich hat in den Ordnern denselben Namen. Die Seiten liegen in `app/lib/
 | Einkaufen | Liste nach Gängen, Kassenbons, Preise, Prospekte | `food`, `purchases`, `prices` | `shop`, `receipt`, `prices`, `flyer` |
 | Kühlschrank, Vorrat | was da ist, was zuerst weg soll, was dazu passt | `fridge`, `stash` | `fridge`, `stash`, `never` |
 | Geld | was fest abgeht, was übrig ist, Sparziele | `money`, `savings` | `money`, `savings` |
+| Strom und Heizung | Zählerstände, Verbrauch im Jahr, ob der Abschlag reicht | `energy` | `energy` |
 | Auto | tanken, Verbrauch, nächste Hauptuntersuchung | `car` | `car` |
 | Losgehen | wann man los muss, mit Wetter und Stau | `trips` | `trip`, `weather` |
 | Ausflug, Reise, Karte | Ziele suchen, packen, gelaufene Straßen | `outing`, `journey`, `map` | `outing`, `journey`, `walks` |
 | Bergtour, Hütte | Schritte werden zu Höhenmetern, Geschafftes zu einer Hütte | `climb`, `hut`, `scene` | `climb`, `hut` |
-| Kleiderschrank | Outfits nach Wetter und Anlass, Wäsche | `wardrobe` | `wardrobe` |
+| Himmel | was nachts zu sehen ist, ohne Netz gerechnet, nur die Wolken kommen vom Wetter | `sky` | `sky` |
+| Kleiderschrank | Outfits nach Wetter und Anlass als Figur, selbst kombinieren, Wäsche | `wardrobe` | `wardrobe` |
 | Filmregal | was auf Jellyfin liegt, Vorschläge, Wünsche an Seerr | `tv` | `shelf`, `suggest` |
 | Woche, Besuch, Geschenke | planen, was wann vor einem Tag fertig sein muss | `week_plan`, `month`, `visit`, `gifts` | `week`, `visit`, `gifts` |
 | Lernen, Ideen | kurze Texte und Vorschläge für freie Zeit | `learn`, `ideas` | `learn`, `ideas` |
 | Gesundheit | Schlaf, Medikamente, Vorsorge, Berichte als PDF; anfangs aus | `health`, `sleep`, `meds`, `pulse`, `signs`, `history`, `therapy` | `health`, `meds`, `sleep_plan`, `stats` |
+| Hausapotheke | was da ist, wo es liegt, was abgelaufen ist; kommt nicht auf den Server | `cabinet` | `cabinet` |
 | Zu zweit | gemeinsame Einkaufsliste über den eigenen Server | `pair` | `pair` |
 | Wandanzeige | was auf einem Tablet im Flur stehen könnte, bisher nur als Vorschau | `wall` | `wall` |
 | Nachsehen | beantwortet Fragen aus den eigenen Einträgen, auf dem Handy und ohne KI | `ask` | `ask` |

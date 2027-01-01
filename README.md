@@ -36,9 +36,10 @@ Du fotografierst einmal etwas in der Wohnung, zum Beispiel die Kaffeemaschine. M
   <img src="docs/bilder/ausflug.webp" width="200" alt="Zwei Ausflugsziele mit Fahrzeit">
 </p>
 
-- **Bergtour:** Die Schritte vom Tag bringen dich einen echten Berg hinauf, 44 stehen zur Wahl. Das Relief ist aus Höhendaten gerechnet und lässt sich drehen.
+- **Bergtour:** Die Schritte vom Tag bringen dich einen echten Berg hinauf, 44 stehen zur Wahl, jeder mit Fotos vom Weg. Das Relief ist aus Höhendaten gerechnet und lässt sich drehen.
 - **Ausflug:** rund 4000 Ziele in Deutschland und kurz dahinter, gesucht nach Kraft, Geld und Fahrzeit
 - **Losgehen:** rechnet rückwärts, wann du los musst, und meldet Stau auf der Autobahn
+- **Himmel heute Nacht:** welche Planeten und Sterne zu sehen sind und wo du hinschaust, gerechnet für deinen Ort, dazu Wolken und Finsternisse
 
 ### Zuhause und Freizeit
 
@@ -48,7 +49,9 @@ Du fotografierst einmal etwas in der Wohnung, zum Beispiel die Kaffeemaschine. M
   <img src="docs/bilder/heute-dunkel.webp" width="200" alt="Die Seite Heute im dunklen Design">
 </p>
 
-- Haushalt Raum für Raum, Aufräumen in Runden, Pflanzen, Kleiderschrank, Auto, Geschenke
+- Haushalt Raum für Raum, Aufräumen in Runden, Pflanzen, Auto, Geschenke
+- Kleiderschrank: fertige Outfits als Figur, passend zu Wetter und Anlass, oder selbst durchwischen, bis es passt
+- Strom und Heizung: ab und zu den Zählerstand eintragen und sehen, ob der Abschlag reicht
 - eine Einkaufsliste zu zweit, verschlüsselt über den eigenen Server
 - Filmregal für Jellyfin mit Vorschlägen, Wünsche gehen an Seerr
 - eine Hütte am Berg, die mit dem wächst, was du im Alltag schaffst
@@ -61,7 +64,7 @@ Dazu kommt auf Wunsch, was man sonst so festhält: Schlaf, Medikamente, Impfunge
 |---|---|---|
 | `app/` | Flutter | Oberfläche und Datenbank (SQLite, verschlüsselt) |
 | `app/android/` | Kotlin | Wecker, Kamera, Wegaufnahme, Health Connect |
-| `crates/domain/` | Rust | alle Regeln als reine Funktionen, geprüft an rund 3000 Beispieldateien |
+| `crates/domain/` | Rust | alle Regeln als reine Funktionen, geprüft an rund 3300 Beispieldateien |
 | `crates/vision/` | Rust | Bildvergleich für den Wecker |
 | `crates/seal/` | Rust | Verschlüsselung für den Abgleich |
 | `crates/app_bridge/` | Rust | Brücke zwischen Dart und Rust |

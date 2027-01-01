@@ -37,6 +37,7 @@ Die Schrift darf nicht für sich allein verkauft werden und bleibt vollständig 
 | Q-Nummern und Artikeltitel darin | `app/assets/outing/ziele.txt` | Datenbankauszüge der deutschen Wikipedia, siehe [HERKUNFT.md](app/assets/outing/HERKUNFT.md) | kein Artikeltext, keine Bilder übernommen |
 | Wege in den Reliefs | `app/assets/peaks/relief-*.json` | © [OpenStreetMap-Mitwirkende](https://www.openstreetmap.org/copyright) | [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) |
 | Gelände in den Reliefs | `app/assets/peaks/relief-*.json` | Copernicus WorldDEM-30 | [Lizenz für Copernicus WorldDEM-30](https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM/resources/license/License-COPDEM-30.pdf) |
+| Zeiten der Finsternisse | `crates/domain/src/sky.rs` | Eclipse Predictions by Fred Espenak, NASA's GSFC | frei nutzbar mit Namensnennung |
 | Höhenangaben | `app/assets/peaks/peaks.json` | Wikidata, Abweichungen in [HERKUNFT.md](app/assets/peaks/HERKUNFT.md) | [CC0](https://www.wikidata.org/wiki/Wikidata:Licensing) |
 
 `ziele.txt` und die Wege bleiben unter der ODbL. Wer sie weitergibt oder daraus eine geänderte Datenbank öffentlich nutzt, muss die ODbL einhalten.
