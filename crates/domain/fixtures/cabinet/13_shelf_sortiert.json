@@ -1,0 +1,15 @@
+{
+  "fall": "Nach Name ohne Groß und Klein, dann Monat, ohne Monat zuletzt, dann ID",
+  "call": "shelf",
+  "args": {
+    "items": [
+      ["e", "Ibuprofen", "mittel", null, false],
+      ["d", "Ibuprofen", "mittel", null, false],
+      ["c", "ibuprofen", "mittel", "2027-09", false],
+      ["b", "Ibuprofen", "mittel", "2027-06", false],
+      ["a", "Loratadin", "mittel", "2027-02", false]
+    ],
+    "today": "2027-01-10"
+  },
+  "expect": {"over": [], "remedies": ["b", "c", "d", "e", "a"], "supplies": [], "missing": [], "open": 12}
+}

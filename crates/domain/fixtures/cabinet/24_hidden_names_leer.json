@@ -1,0 +1,8 @@
+{
+  "fall": "Nur feste Wörter und Leeres",
+  "call": "hidden_names",
+  "args": {
+    "names": ["Mullbinden", " ", ""]
+  },
+  "expect": []
+}

@@ -1,0 +1,13 @@
+{
+  "fall": "Nichts abgelaufen",
+  "call": "speaks_up",
+  "args": {
+    "items": [
+      ["a", "Ibuprofen", "mittel", "2027-01", false],
+      ["b", "Schere", "verband", null, false]
+    ],
+    "today": "2027-01-10",
+    "quiet_until": [null, "2027-01-01"]
+  },
+  "expect": [false, false]
+}

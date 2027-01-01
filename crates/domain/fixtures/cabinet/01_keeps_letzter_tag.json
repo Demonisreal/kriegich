@@ -1,0 +1,9 @@
+{
+  "fall": "Am letzten Tag des Monats noch haltbar",
+  "call": "keeps",
+  "args": {
+    "months": ["2027-03"],
+    "today": "2027-03-31"
+  },
+  "expect": [["bis", "2027-03-31"]]
+}

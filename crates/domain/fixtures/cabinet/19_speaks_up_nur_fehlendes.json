@@ -1,0 +1,10 @@
+{
+  "fall": "Fehlendes mit altem Monat meldet sich nicht",
+  "call": "speaks_up",
+  "args": {
+    "items": [["a", "Pflaster", "verband", "2026-10", true]],
+    "today": "2027-01-10",
+    "quiet_until": [null]
+  },
+  "expect": [false]
+}

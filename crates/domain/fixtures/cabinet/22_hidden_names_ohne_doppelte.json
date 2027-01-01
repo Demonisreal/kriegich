@@ -1,0 +1,8 @@
+{
+  "fall": "Jeder Name einmal, feste Wörter nicht",
+  "call": "hidden_names",
+  "args": {
+    "names": ["Loratadin", "Ibuprofen", "Schere", "ibuprofen ", "PFLASTER"]
+  },
+  "expect": ["Ibuprofen", "Loratadin"]
+}

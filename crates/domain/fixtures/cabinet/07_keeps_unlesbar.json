@@ -1,0 +1,9 @@
+{
+  "fall": "Was kein Monat ist, zählt als unbekannt",
+  "call": "keeps",
+  "args": {
+    "months": ["2027-13", "2027-00", "03/2027", "2027-3", "", "2027-03-01", "2027-1é", "+027-03", " 027-03"],
+    "today": "2031-01-01"
+  },
+  "expect": ["unbekannt", "unbekannt", "unbekannt", "unbekannt", "unbekannt", "unbekannt", "unbekannt", "unbekannt", "unbekannt"]
+}

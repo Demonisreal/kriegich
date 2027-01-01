@@ -1,0 +1,9 @@
+{
+  "fall": "Was fehlt, steht nicht auch unter abgelaufen",
+  "call": "shelf",
+  "args": {
+    "items": [["a", "Pflaster", "verband", "2026-10", true]],
+    "today": "2027-01-10"
+  },
+  "expect": {"over": [], "remedies": [], "supplies": [], "missing": ["a"], "open": 11}
+}

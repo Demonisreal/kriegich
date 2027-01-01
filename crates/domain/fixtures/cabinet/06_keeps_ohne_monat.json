@@ -1,0 +1,9 @@
+{
+  "fall": "Ohne Monat nie abgelaufen",
+  "call": "keeps",
+  "args": {
+    "months": [null],
+    "today": "2027-01-01"
+  },
+  "expect": ["unbekannt"]
+}

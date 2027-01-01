@@ -1,0 +1,9 @@
+{
+  "fall": "Umbenannt ist es kein festes Wort mehr",
+  "call": "shelf",
+  "args": {
+    "items": [["a", "Pflaster gegen Blasen", "verband", null, false]],
+    "today": "2027-01-10"
+  },
+  "expect": {"over": [], "remedies": [], "supplies": ["a"], "missing": [], "open": 12}
+}

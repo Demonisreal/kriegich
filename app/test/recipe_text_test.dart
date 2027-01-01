@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 
-import 'package:drift/drift.dart' show driftRuntimeOptions;
+import 'package:drift/drift.dart' show Value, driftRuntimeOptions;
 import 'package:flutter/services.dart';
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -9,6 +9,7 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:schritt/data/ai_told.dart';
+import 'package:schritt/data/cabinet.dart';
 import 'package:schritt/data/db.dart';
 import 'package:schritt/features/food/dish_editor.dart';
 import 'package:schritt/features/food/text_sheet.dart';
@@ -138,6 +139,57 @@ void main() {
     await tap(tester, paste);
     expect(text(tester, 'Text vom Rezept'), clipboard);
   }
+
+  testWidgets('ein Mittel im Text hält das Rezept auf, bis Mika es herausnimmt', (tester) async {
+    clipboard = '$soupText\nDenk an dein Candesartan';
+    await show(tester);
+    await pasted(tester);
+    await tap(tester, go);
+    expect(find.textContaining('Im Text steht „Candesartan“.'), findsOneWidget);
+    expect(server.asked, isEmpty);
+    await takePicture(tester, 'rezepttext-mittel');
+    await tester.enterText(field('Text vom Rezept'), soupText);
+    await tap(tester, go);
+    await until(tester, () => server.asked.isNotEmpty);
+    expect(server.asked.single.body, isNot(contains('Candesartan')));
+  });
+
+  testWidgets('ein Name aus der Hausapotheke hält es auch auf, selbst weggeworfen und mit ausgeschaltetem Bereich', (
+    tester,
+  ) async {
+    await tester.runAsync(() async {
+      await db.saveCabinet((kind: CabinetKind.remedy, name: 'Quastelin', place: null, placeName: '', expires: null));
+      await db.dropCabinet(await db.liveCabinet());
+      await db.savePrefs(const SettingsCompanion(cabinetOn: Value(false)));
+    });
+    clipboard = '$soupText\nDenk an Quastelin';
+    await show(tester);
+    await pasted(tester);
+    await tap(tester, go);
+    expect(find.textContaining('Im Text steht „Quastelin“.'), findsOneWidget);
+    expect(server.asked, isEmpty);
+  });
+
+  testWidgets('„Das ist kein Medikament“ gilt nur für dieses Wort', (tester) async {
+    await tester.runAsync(
+      () => db.saveMed(
+        const MedsCompanion(name: Value('Ingwer Kapseln'), perIntake: Value(1), startDay: Value('2026-12-01')),
+        [8 * 60],
+      ),
+    );
+    clipboard = '$soupText\n1 Stück Ingwer\nEisen 2 mg je Portion';
+    await show(tester);
+    await pasted(tester);
+    await tap(tester, go);
+    expect(find.textContaining('Im Text steht „Ingwer“.'), findsOneWidget);
+    await tester.enterText(field('Text vom Rezept'), '$clipboard\nIbuprofen kaufen');
+    await tap(tester, find.text('Das ist kein Medikament'));
+    expect(find.textContaining('Im Text steht „Ibuprofen“.'), findsOneWidget);
+    expect(server.asked, isEmpty);
+    await tester.enterText(field('Text vom Rezept'), clipboard!);
+    await tap(tester, go);
+    await until(tester, () => server.asked.isNotEmpty);
+  });
 
   testWidgets('abgemeldet oder ohne Server bleibt alles wie bisher', (tester) async {
     store.entries.clear();

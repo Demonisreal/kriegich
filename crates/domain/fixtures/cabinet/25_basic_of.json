@@ -1,0 +1,8 @@
+{
+  "fall": "Nur das Wort allein, Groß und Klein egal",
+  "call": "basic_of",
+  "args": {
+    "names": ["pflaster", "Elastische  Binde", "Pflaster gegen Blasen", "Ibuprofen", ""]
+  },
+  "expect": ["Pflaster", "Elastische Binde", null, null, null]
+}

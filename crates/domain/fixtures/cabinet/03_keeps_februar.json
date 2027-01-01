@@ -1,0 +1,9 @@
+{
+  "fall": "Februar endet am 28.",
+  "call": "keeps",
+  "args": {
+    "months": ["2027-02", "2027-01"],
+    "today": "2027-02-28"
+  },
+  "expect": [["bis", "2027-02-28"], ["vorbei", "2027-01-31"]]
+}

@@ -1,0 +1,9 @@
+{
+  "fall": "Ein Gerät ohne Monat",
+  "call": "shelf",
+  "args": {
+    "items": [["a", "Fieberthermometer", "verband", null, false]],
+    "today": "2027-01-10"
+  },
+  "expect": {"over": [], "remedies": [], "supplies": ["a"], "missing": [], "open": 11}
+}

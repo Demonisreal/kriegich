@@ -1,0 +1,9 @@
+{
+  "fall": "Im Schaltjahr endet er am 29.",
+  "call": "keeps",
+  "args": {
+    "months": ["2028-02"],
+    "today": "2028-02-29"
+  },
+  "expect": [["bis", "2028-02-29"]]
+}

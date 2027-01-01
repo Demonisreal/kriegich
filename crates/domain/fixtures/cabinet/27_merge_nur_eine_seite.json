@@ -1,0 +1,12 @@
+{
+  "fall": "Was nur eine Seite kennt, bleibt",
+  "call": "merge",
+  "args": {
+    "phone": [["b", 10]],
+    "saved": [
+      ["a", 10],
+      ["c", 99]
+    ]
+  },
+  "expect": [["a", "sicherung"], ["b", "handy"], ["c", "sicherung"]]
+}

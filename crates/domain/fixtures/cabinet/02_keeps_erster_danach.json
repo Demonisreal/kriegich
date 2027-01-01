@@ -1,0 +1,9 @@
+{
+  "fall": "Ab dem Ersten des nächsten Monats vorbei",
+  "call": "keeps",
+  "args": {
+    "months": ["2027-03"],
+    "today": "2027-04-01"
+  },
+  "expect": [["vorbei", "2027-03-31"]]
+}

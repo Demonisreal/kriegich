@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../data/ai_told.dart';
 import '../../data/cause.dart';
 import '../../data/db.dart';
+import '../../data/medical_words.dart';
 import '../../src/rust/api/food.dart';
 import '../../sync/account.dart';
 import '../../sync/api.dart';
@@ -20,7 +21,8 @@ const _sent = [
   'Der Text geht an deinen Server. Der fragt damit Claude, eine KI der Firma Anthropic. Sonst geht nichts mit.',
   'Kriegich und dein Server heben die Anfrage nicht auf. Anthropic löscht sie nach eigenen Angaben nach spätestens '
       '30 Tagen, in Ausnahmen später.',
-  'Am besten steht nur das Rezept im Text, keine Namen und keine Nachricht drumherum.',
+  'Am besten steht nur das Rezept im Text, keine Namen und keine Nachricht drumherum. Steht ein Medikament darin, '
+      'fragt Kriegich vorher.',
 ];
 
 // dazu die Zutaten, bei denen die Menge unsicher ist
@@ -54,6 +56,9 @@ class _TextSheetState extends State<TextSheet> {
   Completer<void>? _asking;
   bool _open = false;
   String? _hint;
+  // das Mittel im Text, wegen dem nichts verschickt wurde
+  String? _drug;
+  final _harmless = <String>{};
   // liegt etwas anderes darüber, wartet das Rezept, bis das Blatt wieder oben ist
   TextRecipe? _found;
 
@@ -90,6 +95,7 @@ class _TextSheetState extends State<TextSheet> {
     final copied = (await Clipboard.getData(Clipboard.kTextPlain))?.text?.trim() ?? '';
     if (!mounted) return;
     setState(() {
+      _drug = null;
       _hint = copied.isEmpty ? 'In der Zwischenablage steht kein Text. Kopier zuerst das Rezept.' : null;
       if (copied.isNotEmpty) _text.text = [_text.text.trim(), copied].where((t) => t.isNotEmpty).join('\n');
     });
@@ -106,11 +112,18 @@ class _TextSheetState extends State<TextSheet> {
     if (_open || _asking != null) return;
     final text = visibleText(text: _text.text).trim();
     if (text.characters.length > _maxText) {
-      return setState(() => _hint = 'Der Text ist zu lang. Lass nur das Rezept stehen.');
+      return setState(() {
+        _drug = null;
+        _hint = 'Der Text ist zu lang. Lass nur das Rezept stehen.';
+      });
     }
     FocusScope.of(context).unfocus();
     _open = true;
     try {
+      final drug = (await widget.db.drugWords()).inText(text, harmless: _harmless);
+      if (!mounted) return;
+      setState(() => _drug = drug);
+      if (drug != null) return;
       if (!await _agreed()) return;
     } catch (e) {
       logCause('Hinweis zum Rezepttext ging nicht', e);
@@ -189,7 +202,26 @@ class _TextSheetState extends State<TextSheet> {
           const SizedBox(height: 8),
           if (busy)
             Semantics(liveRegion: true, child: Text('Kriegich liest das Rezept …', style: type.bodyLarge))
-          else if (_hint case final hint?)
+          else if (_drug case final drug?) ...[
+            Semantics(
+              liveRegion: true,
+              child: Text(
+                'Im Text steht „$drug“. Medikamente schickt Kriegich nicht an Claude. Nimm es heraus und tipp noch mal.',
+                style: type.bodyLarge,
+              ),
+            ),
+            Align(
+              alignment: Alignment.centerLeft,
+              child: TextButton.icon(
+                onPressed: () {
+                  _harmless.add(drug);
+                  _go();
+                },
+                icon: Icon(Icons.check_rounded, size: icon),
+                label: const Text('Das ist kein Medikament'),
+              ),
+            ),
+          ] else if (_hint case final hint?)
             Semantics(liveRegion: true, child: Text(hint, style: type.bodyLarge))
           else
             Text(

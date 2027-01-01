@@ -1,0 +1,8 @@
+{
+  "fall": "Mehr als das feste Wort bleibt verborgen",
+  "call": "hidden_names",
+  "args": {
+    "names": ["Pflaster gegen Blasen", "Schere", "Scherentabletten"]
+  },
+  "expect": ["Pflaster gegen Blasen", "Scherentabletten"]
+}

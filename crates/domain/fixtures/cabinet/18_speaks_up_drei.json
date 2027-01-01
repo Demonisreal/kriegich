@@ -1,0 +1,14 @@
+{
+  "fall": "Auch für mehrere nur eine Zeile",
+  "call": "speaks_up",
+  "args": {
+    "items": [
+      ["a", "Ibuprofen", "mittel", "2026-11", false],
+      ["b", "Loratadin", "mittel", "2026-10", false],
+      ["c", "Mullbinden", "verband", "2025-10", false]
+    ],
+    "today": "2027-01-10",
+    "quiet_until": [null]
+  },
+  "expect": [true]
+}
