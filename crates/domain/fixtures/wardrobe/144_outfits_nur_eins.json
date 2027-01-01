@@ -1,0 +1,19 @@
+{
+  "fall": "Nur ein Outfit, und Schuhe fehlen",
+  "call": "outfits",
+  "args": {
+    "ask": {"feel": "warm", "today": "2026-07-01"},
+    "most": 6,
+    "clothes": [
+      {"id": "t1", "part": "top", "warmth": 1},
+      {"id": "b1", "part": "bottom", "warmth": 1}
+    ]
+  },
+  "expect": {
+    "missing": ["shoes"],
+    "more": false,
+    "outfits": [
+      [null, ["t1", "b1"]]
+    ]
+  }
+}

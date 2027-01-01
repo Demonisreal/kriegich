@@ -1,0 +1,27 @@
+{
+  "fall": "Mit dem einen Pullover abgelehnt, mit dem anderen nicht",
+  "call": "outfits",
+  "args": {
+    "ask": {"feel": "cool", "today": "2026-12-31"},
+    "most": 6,
+    "clothes": [
+      {"id": "t1", "part": "top", "warmth": 2},
+      {"id": "l1", "part": "layer", "warmth": 2},
+      {"id": "l2", "part": "layer", "warmth": 2},
+      {"id": "b1", "part": "bottom", "warmth": 2},
+      {"id": "j1", "part": "jacket", "warmth": 2},
+      {"id": "s1", "part": "shoes", "warmth": 2}
+    ],
+    "refused": [
+      ["t1", "l1", "b1"],
+      ["t1", "b1"]
+    ]
+  },
+  "expect": {
+    "missing": [],
+    "more": false,
+    "outfits": [
+      [null, ["t1", "l2", "b1", "j1", "s1"]]
+    ]
+  }
+}

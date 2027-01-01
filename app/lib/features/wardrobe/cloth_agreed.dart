@@ -23,7 +23,7 @@ const _sent = {
   ClothSend.check: [
     'Die Sachen aus diesem Outfit gehen an deinen Server, jede mit Name, Art, Farbe und verkleinertem Foto ohne Ort '
         'und Zeit. Der fragt damit Claude, eine KI der Firma Anthropic.',
-    'Dazu kommt, was du bei „Wofür?“ gewählt hast, etwa „Büro“. Sonst nichts.',
+    'Dazu kommt der Anlass, den du gewählt hast, etwa „Büro“. Sonst nichts.',
     'Dein Server hebt nichts davon auf. Anthropic löscht es nach eigenen Angaben nach spätestens 30 Tagen, in '
         'Ausnahmen später.',
     'Am besten ist auf jedem Foto nur die Sache, kein Mensch.',

@@ -3,7 +3,6 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:drift/drift.dart' show TableUpdate, Value, driftRuntimeOptions;
-import 'package:flutter/services.dart' show MethodChannel;
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart' show ExternalLibrary;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
@@ -14,7 +13,9 @@ import 'package:schritt/data/photo_files.dart';
 import 'package:schritt/data/wardrobe.dart';
 import 'package:schritt/features/shell/camera_screen.dart';
 import 'package:schritt/features/wake/lens.dart';
-import 'package:schritt/features/wardrobe/outfit_picture.dart';
+import 'package:schritt/features/wardrobe/cloth_editor.dart';
+import 'package:schritt/features/wardrobe/combine_screen.dart';
+import 'package:schritt/features/wardrobe/cut_outs.dart';
 import 'package:schritt/features/wardrobe/wardrobe.dart';
 import 'package:schritt/features/wardrobe/wardrobe_screen.dart';
 import 'package:schritt/src/rust/api/wardrobe.dart';
@@ -31,11 +32,19 @@ import 'pictures.dart';
 const looking = 'Kriegich schaut sich das Foto an …';
 const combining = 'Kriegich stellt Outfits zusammen. Das kann zwei Minuten dauern, bleib solange auf dieser Seite …';
 const byHand = 'Von Hand geht es trotzdem.';
-const anyway = 'Der Vorschlag oben geht auch so.';
+const judging = 'Claude schaut sich das Outfit an. Das kann zwei Minuten dauern, bleib solange hier …';
+const anyway = 'Die Outfits oben gibt es auch so.';
 const pulli = {'name': 'Grüner Wollpullover', 'part': 'layer', 'warmth': 3, 'color': 'Grün'};
 
 final bigText = CustomMinimumContrastGuideline(
-  finder: find.byWidgetPredicate((w) => w is Text && (w.style?.fontSize ?? 16) > 13 && w.style?.color != Colors.white),
+  finder: find.byElementPredicate((e) {
+    final w = e.widget;
+    if (w is! Text || (w.style?.fontSize ?? 16) <= 13 || w.style?.color == Colors.white) return false;
+    // unter einem Blatt, oder in der rollenden Kopfzeile angeschnitten
+    if (ModalRoute.isCurrentOf(e) == false) return false;
+    final box = e.findRenderObject()! as RenderBox;
+    return box.localToGlobal(Offset(box.size.width, 0)).dx <= 360;
+  }),
 );
 
 void main() {
@@ -121,20 +130,54 @@ void main() {
     await settle(tester);
   }
 
-  // solange ein Foto lädt, hat es im Bild noch keine Größe
-  Future<void> drawn(WidgetTester tester) => until(
-    tester,
-    () => tester
-        .widgetList<RawImage>(find.descendant(of: find.byType(OutfitPicture), matching: find.byType(RawImage)))
-        .every((shot) => shot.image != null),
-    'Fotos geladen',
-  );
-
   Future<void> tap(WidgetTester tester, Finder f) async {
     await tester.ensureVisible(f);
     await tester.pumpAndSettle();
     await tester.tap(f);
     await settle(tester);
+  }
+
+  Future<void> show(WidgetTester tester, String view) =>
+      tap(tester, find.descendant(of: find.byWidgetPredicate((w) => w is SegmentedButton), matching: find.text(view)));
+
+  // das Formular allein, der Weg dahin führt über „Sachen“
+  Future<void> openEditor(WidgetTester tester, {bool withServer = true}) async {
+    tester.view.physicalSize = const Size(360, 2600);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final cloth = (await read(tester, db.liveClothes)).first;
+    final cuts = CutOuts(db);
+    addTearDown(cuts.dispose);
+    final api = ApiClient(Uri.parse('https://sicherung.example/'), client: () => MockClient(server.call));
+    await tester.pumpWidget(
+      MaterialApp(
+        key: UniqueKey(),
+        theme: buildTheme(Brightness.light),
+        builder: (_, page) => RepaintBoundary(key: pictureFrame, child: page),
+        home: Builder(
+          builder: (context) => Scaffold(
+            body: Center(
+              child: OutlinedButton(
+                onPressed: () => Navigator.push(
+                  context,
+                  MaterialPageRoute<void>(
+                    builder: (_) => ClothEditor(
+                      db: db,
+                      kit: PhotoKit(waker: FakeWaker(), lens: PhotoLens.new),
+                      cloth: cloth,
+                      cuts: cuts,
+                      ai: withServer ? (account: Account(api, pauses: const []), api: api) : null,
+                    ),
+                  ),
+                ),
+                child: const Text('Formular'),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tap(tester, find.text('Formular'));
   }
 
   Future<void> release(WidgetTester tester) async {
@@ -146,6 +189,7 @@ void main() {
     await until(tester, () => !seen(find.byType(Shutter)), 'Kamera zu');
   }
 
+  final tiles = find.byWidgetPredicate((w) => w is Semantics && (w.properties.label ?? '').startsWith('Outfit: '));
   final withPhoto = find.widgetWithText(OutlinedButton, 'Mit Foto anlegen');
   final fromPhoto = find.widgetWithText(OutlinedButton, 'Vom Foto ausfüllen');
   final fromLabel = find.widgetWithText(OutlinedButton, 'Vom Etikett ausfüllen');
@@ -175,15 +219,16 @@ void main() {
   ];
 
   // so weit, dass die Zeile mit der Frage abgebaut würde, und wieder zurück
-  Future<void> awayAndBack(WidgetTester tester, Finder there) async {
+  Future<void> awayAndBack(WidgetTester tester, Finder there, {bool up = false}) async {
     final list = find.byType(Scrollable).first;
-    for (final by in [-3000.0, 3000.0]) {
+    final far = up ? 3000.0 : -3000.0;
+    for (final by in [far, -far]) {
       // eine Liste kennt ihre Länge erst nach und nach
       for (var i = 0; i < 4; i++) {
         await tester.drag(list, Offset(0, by), warnIfMissed: false);
         await settle(tester);
       }
-      if (by < 0) expect(there, findsNothing, reason: 'weggescrollt');
+      if (by == far) expect(there, findsNothing, reason: 'weggescrollt');
     }
   }
 
@@ -451,8 +496,7 @@ void main() {
     testWidgets('das alte Foto füllt nur, was leer war', (tester) async {
       await tester.runAsync(() => add('Hemd', shot: true));
       server.says(pulli);
-      await open(tester);
-      await tap(tester, find.text('Ändern'));
+      await openEditor(tester);
       expect(server.asked, isEmpty);
       await tap(tester, fromPhoto);
       await until(tester, () => seen(find.textContaining('Vom Foto:')));
@@ -468,8 +512,7 @@ void main() {
         await db.changeCloth(await add('Hemd', shot: true), const ClothesCompanion(warmth: Value(2)));
       });
       server.says(pulli);
-      await open(tester);
-      await tap(tester, find.text('Ändern'));
+      await openEditor(tester);
       await tap(tester, fromPhoto);
       await until(tester, () => seen(find.text('Vom Foto: Grün. Stimmt etwas nicht, ändere es.')));
       await tap(tester, save);
@@ -479,14 +522,13 @@ void main() {
     testWidgets('stehen Farbe und „Wie schick?“ schon da, gibt es nichts zu fragen', (tester) async {
       final id = (await tester.runAsync(() => add('Hemd', color: 'Blau', shot: true)))!;
       server.says({...pulli, 'formal': 4, 'delicate': true});
-      await open(tester);
-      await tap(tester, find.text('Ändern'));
+      await openEditor(tester);
       await tap(tester, fromPhoto);
       await until(tester, () => seen(find.text('Vom Foto: Schick, empfindlich. Stimmt etwas nicht, ändere es.')));
       await tap(tester, save);
       final c = (await clothes(tester)).single;
       expect((c.id, c.name, c.color, c.formal, c.delicate), (id, 'Hemd', 'Blau', 4, true));
-      await tap(tester, find.text('Ändern'));
+      await openEditor(tester);
       expect(fromPhoto, findsNothing);
     });
 
@@ -494,15 +536,14 @@ void main() {
       tester,
     ) async {
       await tester.runAsync(() => add('Hemd'));
-      await open(tester);
-      await tap(tester, find.text('Ändern'));
+      await openEditor(tester);
       await tap(tester, find.text('Mehr angeben'));
       bool picked(String word) => tester.widget<ChoiceChip>(find.widgetWithText(ChoiceChip, word).last).selected;
       expect([for (final word in formalLabels.values) picked(word)], [false, false, false, true, false]);
       expect([for (final word in toneLabels.values) picked(word)], everyElement(isFalse));
       await tap(tester, save);
       expect((await clothes(tester)).single.formal, isNull);
-      await tap(tester, find.text('Ändern'));
+      await openEditor(tester);
       await tap(tester, find.text('Mehr angeben'));
       await tap(tester, find.text('Festlich'));
       await tap(tester, save);
@@ -511,15 +552,13 @@ void main() {
 
     testWidgets('ohne Foto kein Knopf, der nichts tut', (tester) async {
       await tester.runAsync(() => add('Hemd'));
-      await open(tester);
-      await tap(tester, find.text('Ändern'));
+      await openEditor(tester);
       await tap(tester, find.text('Mehr angeben'));
       expect([fromPhoto, fromLabel], everyElement(findsNothing));
     });
 
     Future<void> label(WidgetTester tester) async {
-      await open(tester);
-      await tap(tester, find.text('Ändern'));
+      await openEditor(tester);
       await tap(tester, find.text('Mehr angeben'));
       await tap(tester, find.text('Etikett fotografieren'));
       await release(tester);
@@ -612,8 +651,9 @@ void main() {
       expect(find.text('4 neue Sachen, noch nicht kombiniert.'), findsOneWidget);
       expect(server.asked, isEmpty);
       await ask(tester);
-      expect(find.text('1 neues Outfit. Es kommt jetzt oben im Vorschlag mit vor.'), findsOneWidget);
+      expect(find.text('1 neues Outfit. Es steht oben, sobald Wetter und Anlass passen.'), findsOneWidget);
       expect(find.text('1 Outfit gespeichert.'), findsOneWidget);
+      await tap(tester, tiles.first);
       expect(find.text(why), findsOneWidget);
 
       expect(server.asked.single.url.path, '/v1/ai/outfits');
@@ -639,8 +679,9 @@ void main() {
 
       await open(tester, withServer: false);
       expect(find.text('1 Outfit gespeichert.'), findsOneWidget);
-      expect(find.text(why), findsOneWidget);
       expect(combine, findsNothing);
+      await tap(tester, tiles.first);
+      expect(find.text(why), findsOneWidget);
     });
 
     testWidgets('eine Sache später dazu: nur sie zählt als neu', (tester) async {
@@ -655,15 +696,18 @@ void main() {
       expect(find.text('2 neue Sachen, noch nicht kombiniert.'), findsOneWidget);
     });
 
-    testWidgets('„Passt nicht“ am Vorschlag: weg mit Rückgängig, und beim nächsten Mal Gegenbeispiel', (tester) async {
+    testWidgets('„Passt nicht“: weg mit Rückgängig, und beim nächsten Mal Gegenbeispiel', (tester) async {
       await open(tester);
       await ask(tester);
+      final striped = find.text('Ringelshirt, Shorts');
+      await tap(tester, striped);
       await tap(tester, find.text('Passt nicht'));
-      expect(find.text(why), findsNothing);
+      expect(striped, findsNothing);
       expect(find.text(matchGone), findsOneWidget);
       await tap(tester, find.text('Rückgängig'));
-      expect(find.text(why), findsOneWidget);
+      expect(striped, findsOneWidget);
 
+      await tap(tester, striped);
       await tap(tester, find.text('Passt nicht'));
       server.says(some);
       await ask(tester);
@@ -672,47 +716,60 @@ void main() {
       ]);
       // dieselbe Kombination kommt nicht noch einmal
       expect(find.text('Diesmal war nichts Neues dabei.'), findsOneWidget);
-      expect(find.text(why), findsNothing);
+      expect(striped, findsNothing);
       await open(tester);
-      expect(find.text(why), findsNothing);
+      expect(striped, findsNothing);
     });
 
-    testWidgets('„Anderes Outfit“ geht zur Regel, getauscht gilt der Satz nicht mehr', (tester) async {
-      await tester.runAsync(() => db.keepMatches(ids, [(ids: ids.sublist(0, 2), why: why, style: null)]));
+    testWidgets('als Gegenbeispiel geht nur mit, was auch „Heute“ ausblendet', (tester) async {
+      await tester.runAsync(() async {
+        final [shirt, shorts, sandals, plain] = ids;
+        final (sneakers, dress, old) = (await add('Sneaker'), await add('Kleid'), await add('Halbschuhe'));
+        await db.changeCloth(sneakers, const ClothesCompanion(occasions: Value(0)));
+        await db.refuseOutfit([plain, shorts, old]);
+        await db.dropCloth(old);
+        await db.refuseOutfit([dress, sandals]);
+        for (final shoes in [sandals, sneakers]) {
+          final now = DateTime.now();
+          await db
+              .into(db.clothMatches)
+              .insert(
+                ClothMatchesCompanion.insert(
+                  id: newId(),
+                  pieces: jsonEncode([shirt, shorts, shoes]),
+                  why: '',
+                  refused: const Value(true),
+                  updatedAt: now,
+                ),
+              );
+        }
+      });
       await open(tester);
-      expect(find.text(why), findsOneWidget);
-      await tap(tester, find.bySemanticsLabel('Ringelshirt tauschen'));
-      expect(find.text(why), findsNothing);
-      await open(tester);
-      await tap(tester, find.text('Anderes Outfit'));
-      expect(find.text(why), findsNothing);
-      expect(find.text('Hemd'), findsNWidgets(2));
-    });
-
-    testWidgets('ein Tipp auf das Teil im Bild tauscht es', (tester) async {
-      await tester.runAsync(() => db.keepMatches(ids, [(ids: ids.sublist(0, 2), why: why, style: null)]));
-      await open(tester);
-      List<String> laid() => [for (final p in tester.widget<OutfitPicture>(find.byType(OutfitPicture)).pieces) p.name];
-      Finder inPicture(String id) => find.descendant(
-        of: find.descendant(of: find.byType(OutfitPicture), matching: find.byKey(ValueKey(id))),
-        matching: find.byType(GestureDetector),
+      await ask(tester);
+      final names = {for (final p in (server.body['pieces']! as List).cast<Map>()) p['number']: p['name']};
+      expect(names.values, isNot(contains('Sneaker')));
+      expect(
+        [
+          for (final combo in (server.body['avoid']! as List).cast<List>()) {for (final n in combo) names[n]},
+        ],
+        unorderedEquals([
+          {'Ringelshirt', 'Shorts'},
+          {'Kleid', 'Sandalen'},
+        ]),
       );
-      expect(laid(), ['Ringelshirt', 'Shorts', 'Sandalen']);
-      await drawn(tester);
-      await tester.tap(inPicture(ids[0]));
-      await settle(tester);
-      expect(laid(), ['Hemd', 'Shorts', 'Sandalen']);
-      expect(find.text(why), findsNothing);
-      await tester.tap(inPicture(ids[1]));
-      await settle(tester);
-      expect(find.text('Dafür passt gerade nichts anderes.'), findsOneWidget);
     });
 
-    testWidgets('ohne ein Foto im Schrank fehlt das große Bild', (tester) async {
-      await tester.runAsync(() => db.update(db.clothes).write(const ClothesCompanion(photo: Value(null))));
+    testWidgets('getauscht gilt der Satz nicht mehr', (tester) async {
+      await tester.runAsync(() => db.keepMatches(ids, [(ids: ids.sublist(0, 3), why: why, style: 8)]));
       await open(tester);
-      expect(find.text('Habe ich alles an'), findsOneWidget);
-      expect(find.byType(OutfitPicture), findsNothing);
+      expect(find.text('Passt: 8\u00a0von\u00a010'), findsOneWidget);
+      await tap(tester, tiles.first);
+      await tap(tester, find.text('Tauschen'));
+      expect(find.text(why), findsOneWidget);
+      await tap(tester, find.byTooltip('Nächstes Oberteil'));
+      expect(find.text(why), findsNothing);
+      await tap(tester, find.byTooltip('Voriges Oberteil'));
+      expect(find.text(why), findsOneWidget);
     });
 
     testWidgets('kalt: das Outfit passt nicht zum Wetter, die Regel wählt', (tester) async {
@@ -721,46 +778,23 @@ void main() {
         await add('Wollpullover');
       });
       await open(tester, sky: (max: 2, min: -3, rain: false));
+      expect(tiles, findsWidgets);
+      await tap(tester, tiles.first);
       expect(find.text(why), findsNothing);
-      expect(find.text('Habe ich alles an'), findsOneWidget);
     });
 
-    testWidgets('in der Liste: Fotos ohne Tippaktion, „Passt nicht“ mit Rückgängig, zuletzt leer', (tester) async {
-      await tester.runAsync(() => db.keepMatches(ids, [(ids: ids.sublist(0, 2), why: why, style: null)]));
+    testWidgets('gespeicherte: dieselben Kacheln, „Passt nicht“ im Blatt mit Rückgängig, zuletzt leer', (tester) async {
+      await tester.runAsync(() => db.keepMatches(ids, [(ids: ids.sublist(0, 2), why: why, style: 8)]));
       await open(tester);
       await tap(tester, find.text('Outfits ansehen'));
       expect(find.text('Ringelshirt, Shorts'), findsOneWidget);
+      expect(find.text('Passt: 8\u00a0von\u00a010'), findsOneWidget);
+      await tap(tester, tiles);
       expect(find.text(why), findsOneWidget);
-      final picture = find.byType(OutfitPicture);
-      expect(picture, findsOneWidget);
-      expect(find.descendant(of: picture, matching: find.byType(GestureDetector)), findsNothing);
-      await tap(tester, find.bySemanticsLabel('Ringelshirt, Shorts passt nicht'));
+      await tap(tester, find.text('Passt nicht'));
       expect(find.text('Gerade ist kein Outfit gespeichert.'), findsOneWidget);
       await tap(tester, find.text('Rückgängig'));
       expect(find.text('Ringelshirt, Shorts'), findsOneWidget);
-    });
-
-    testWidgets('ein neuer Ausschnitt kommt gleich ins Bild, auch in der Liste', (tester) async {
-      const channel = MethodChannel('schritt/cutout');
-      final held = Completer<void>();
-      tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(channel, (call) async {
-        await held.future;
-        final [_, png as String] = call.arguments as List;
-        File(png).writeAsBytesSync(photo);
-        return 'done';
-      });
-      addTearDown(() => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(channel, null));
-      await tester.runAsync(() => db.keepMatches(ids, [(ids: ids.sublist(0, 2), why: why, style: 8)]));
-      await open(tester);
-      bool cut() => tester
-          .widgetList<OutfitPicture>(find.byType(OutfitPicture, skipOffstage: false))
-          .every((picture) => picture.pieces.first.cut != null);
-      expect(cut(), isFalse);
-      await tap(tester, find.text('Outfits ansehen'));
-      expect(cut(), isFalse);
-      held.complete();
-      await until(tester, cut, 'freigestellt');
-      expect(find.byType(OutfitPicture), findsOneWidget);
     });
 
     testWidgets('von 12 Outfits werden nur die gebaut, die zu sehen sind', (tester) async {
@@ -777,7 +811,7 @@ void main() {
       await tester.pump();
       tester.view.physicalSize = const Size(360, 800);
       await settle(tester);
-      expect(find.byType(OutfitPicture).evaluate().length, inInclusiveRange(1, 5));
+      expect(tiles.evaluate().length, inInclusiveRange(2, 10));
     });
 
     testWidgets('in der Liste scheitert „Passt nicht“: ein Satz, das Outfit bleibt', (tester) async {
@@ -789,6 +823,7 @@ void main() {
           "CREATE TRIGGER voll BEFORE UPDATE ON cloth_matches BEGIN SELECT RAISE(ABORT, 'voll'); END",
         ),
       );
+      await tap(tester, tiles);
       await tap(tester, find.text('Passt nicht'));
       expect(find.text(notSaved), findsOneWidget);
       expect(find.text('Ringelshirt, Shorts'), findsOneWidget);
@@ -800,7 +835,7 @@ void main() {
         await db.dropCloth(ids.first);
       });
       await open(tester);
-      expect(find.text(why), findsNothing);
+      expect(find.textContaining('Ringelshirt'), findsNothing);
       expect(find.text('Outfits ansehen'), findsNothing);
     });
 
@@ -842,13 +877,13 @@ void main() {
         'Daraus ließ sich nichts zusammenstellen.',
       ),
     }.entries) {
-      testWidgets('$name: ein Satz, der Vorschlag von heute steht weiter da', (tester) async {
+      testWidgets('$name: ein Satz, die Outfits stehen weiter da', (tester) async {
         server.answer = answer;
         await open(tester);
         await ask(tester);
         await until(tester, () => seen(find.text('$text $anyway')), text);
         expect(combine, findsOneWidget);
-        expect(find.text('Habe ich alles an'), findsOneWidget);
+        expect(tiles, findsWidgets);
         expect(await read(tester, db.askedClothes), isEmpty);
       });
     }
@@ -877,14 +912,31 @@ void main() {
       await open(tester, height: 640);
       await tester.scrollUntilVisible(combine, 200, scrollable: find.byType(Scrollable).first);
       await ask(tester);
-      await awayAndBack(tester, find.text(combining));
-      await tester.scrollUntilVisible(find.text('Outfits'), 200, scrollable: find.byType(Scrollable).first);
+      await awayAndBack(tester, find.text(combining), up: true);
+      await tester.scrollUntilVisible(find.text('Von Claude'), 200, scrollable: find.byType(Scrollable).first);
       expect(find.text(combining), findsOneWidget);
       held.complete(AiServer.reply(some));
       await until(tester, () => !seen(find.text(combining)));
       expect(await read(tester, db.liveMatches), hasLength(1));
       await tester.scrollUntilVisible(combine, 200, scrollable: find.byType(Scrollable).first);
-      expect(find.text('1 neues Outfit. Es kommt jetzt oben im Vorschlag mit vor.'), findsOneWidget);
+      expect(find.text('1 neues Outfit. Es steht oben, sobald Wetter und Anlass passen.'), findsOneWidget);
+      expect(server.asked, hasLength(1));
+    });
+
+    testWidgets('beim Warten in eine andere Ansicht: die Frage läuft weiter', (tester) async {
+      final held = Completer<http.Response>();
+      server.answer = () => held.future;
+      await open(tester);
+      await ask(tester);
+      for (final view in ['Sachen', 'Wäsche']) {
+        await show(tester, view);
+        expect(find.text(combining), findsNothing);
+      }
+      held.complete(AiServer.reply(some));
+      await settle(tester);
+      expect(await read(tester, db.liveMatches), hasLength(1));
+      await show(tester, 'Heute');
+      expect(find.text('1 neues Outfit. Es steht oben, sobald Wetter und Anlass passen.'), findsOneWidget);
       expect(server.asked, hasLength(1));
     });
 
@@ -935,7 +987,7 @@ void main() {
     const why = 'Das ruhige Grau lässt die Streifen wirken.';
     const verdict = {'style': 6, 'why': 'Fürs Büro etwas zu entspannt.'};
     final check = find.widgetWithText(OutlinedButton, 'Claude fragen');
-    final keep = find.widgetWithText(TextButton, 'Behalten');
+    final keep = find.text('Behalten');
     final refuse = find.widgetWithText(TextButton, 'Passt nicht');
 
     setUp(() async {
@@ -955,18 +1007,28 @@ void main() {
       await settle(tester);
     }
 
+    Future<void> openSheet(WidgetTester tester) => tap(tester, find.text('Ringelshirt, Shorts'));
+    Future<void> close(WidgetTester tester) async {
+      await tester.tapAt(const Offset(180, 10));
+      await settle(tester);
+    }
+
     testWidgets('die Note steht gleich da und nennt, was Claude beurteilt hat', (tester) async {
       await tester.runAsync(() => db.keepMatches(ids, [(ids: ids.sublist(0, 2), why: why, style: 8)]));
       await open(tester);
+      expect(find.text(fitText(8)), findsOneWidget);
+      await openSheet(tester);
       expect(find.text(styleText(8, ['Ringelshirt', 'Shorts'])), findsOneWidget);
       expect(find.text(why), findsOneWidget);
       expect(check, findsNothing);
+      await close(tester);
       await tester.runAsync(() => db.keepMatches(ids, [(ids: ids.sublist(0, 3), why: 'Zu dritt.', style: 9)]));
       await settle(tester);
+      await openSheet(tester);
       expect(find.text(styleText(9)), findsOneWidget);
+      await close(tester);
       await tap(tester, find.text('Outfits ansehen'));
-      final (first, second) = (find.text(styleText(9)), find.text(styleText(8)));
-      expect(tester.getTopLeft(first).dy, lessThan(tester.getTopLeft(second).dy));
+      expect(tester.getTopLeft(find.text(fitText(9))).dx, lessThan(tester.getTopLeft(find.text(fitText(8))).dx));
     });
 
     testWidgets('von selbst geht nichts raus; gefragt wird nach genau diesen Teilen und dem Anlass', (tester) async {
@@ -975,6 +1037,8 @@ void main() {
       await tap(tester, find.text('Locker'));
       expect(server.asked, isEmpty);
       await tap(tester, find.text('Alltag'));
+      await openSheet(tester);
+      expect(server.asked, isEmpty);
       await ask(tester);
       expect(server.asked.single.url.path, '/v1/ai/outfit-check');
       expect(server.body.keys, ['pieces', 'occasion']);
@@ -996,29 +1060,67 @@ void main() {
       tester,
     ) async {
       await open(tester);
+      await openSheet(tester);
       await ask(tester);
       await tap(tester, keep);
+      expect(find.byType(BottomSheet), findsNothing);
       expect(find.text('Outfit gespeichert.'), findsOneWidget);
-      expect([keep, check], everyElement(findsNothing));
-      expect(find.text(styleText(6)), findsOneWidget);
+      expect(await read(tester, db.liveMatches), hasLength(1));
       await tap(tester, find.text('Rückgängig'));
       expect(await read(tester, db.liveMatches), isEmpty);
+      // die Antwort hält die Seite, noch einmal gefragt wird nicht
+      await openSheet(tester);
+      expect(find.text(styleText(6)), findsOneWidget);
       await tap(tester, keep);
       final m = (await read(tester, db.liveMatches)).single;
       expect(matchPieces(m), ids.sublist(0, 3));
       expect((m.style, m.why), (6, verdict['why']));
+      await openSheet(tester);
+      expect([keep, check], everyElement(findsNothing));
+      expect(server.asked, hasLength(1));
 
       await tap(tester, refuse);
-      expect(find.text(styleText(6)), findsNothing);
+      expect(find.text('Ringelshirt, Shorts'), findsNothing);
+      await tap(tester, find.text('Selbst kombinieren'));
       await ask(tester);
       await tap(tester, keep);
       final again = (await read(tester, db.liveMatches)).single;
       expect((again.id, again.refused), (m.id, false));
     });
 
+    testWidgets('„Passt nicht“ und „Rückgängig“: die bezahlte Note steht wieder da', (tester) async {
+      await open(tester);
+      await openSheet(tester);
+      await ask(tester);
+      await tap(tester, refuse);
+      expect(find.text('Ringelshirt, Shorts'), findsNothing);
+      await tap(tester, find.text('Rückgängig'));
+      expect(find.text(fitText(6)), findsOneWidget);
+      await openSheet(tester);
+      expect(find.text(verdict['why']! as String), findsOneWidget);
+      expect(check, findsNothing);
+      expect(server.asked, hasLength(1));
+    });
+
+    testWidgets('eine Note hebt kein „Passt nicht“ mit anderen Schuhen auf', (tester) async {
+      await tester.runAsync(() async {
+        await db.refuseOutfit(ids.sublist(0, 2));
+        await db.keepMatches(ids, [(ids: ids.sublist(0, 3), why: why, style: null)]);
+      });
+      await open(tester);
+      await tap(tester, find.text('Outfits ansehen'));
+      await openSheet(tester);
+      await ask(tester);
+      expect(
+        {for (final m in await read(tester, db.liveMatches)) matchPieces(m).length: (m.style, m.refused)},
+        {2: (null, true), 3: (6, false)},
+      );
+    });
+
     testWidgets('ein altes Outfit ohne Note: Satz ohne Zahl, nach dem Fragen gleich gespeichert', (tester) async {
       await tester.runAsync(() => db.keepMatches(ids, [(ids: ids.sublist(0, 3), why: why, style: null)]));
       await open(tester);
+      await openSheet(tester);
       expect(find.text(why), findsOneWidget);
       expect(find.textContaining('Passt zusammen'), findsNothing);
       await ask(tester);
@@ -1028,34 +1130,93 @@ void main() {
       expect((await read(tester, db.liveMatches)).single.style, 6);
     });
 
+    testWidgets('ein selbst gespeichertes bekommt die Note erst mit „Behalten“', (tester) async {
+      await tester.runAsync(() => db.keepOutfit(ids.sublist(0, 3)));
+      await open(tester);
+      expect(find.text('Selbst gespeichert'), findsOneWidget);
+      await openSheet(tester);
+      await ask(tester);
+      expect((await read(tester, db.liveMatches)).single.style, isNull);
+      await tap(tester, keep);
+      expect((await read(tester, db.liveMatches)).single.style, 6);
+    });
+
     testWidgets('getauscht gilt es nicht mehr, zurückgetauscht wieder, ohne neue Frage', (tester) async {
       await open(tester);
+      await openSheet(tester);
       await ask(tester);
-      await tap(tester, find.bySemanticsLabel('Ringelshirt tauschen'));
+      await tap(tester, find.text('Tauschen'));
+      expect(find.text(styleText(6)), findsOneWidget);
+      await tap(tester, find.byTooltip('Nächstes Oberteil'));
       expect(find.text(styleText(6)), findsNothing);
       expect(check, findsOneWidget);
-      await tap(tester, find.bySemanticsLabel('Hemd tauschen'));
+      await tap(tester, find.byTooltip('Voriges Oberteil'));
       expect(find.text(styleText(6)), findsOneWidget);
       expect(server.asked, hasLength(1));
     });
 
-    testWidgets('ein anderer Anlass bricht die Frage ab', (tester) async {
+    testWidgets('gefragt unter den Reihen: die Antwort gilt auch auf der Seite', (tester) async {
+      await open(tester);
+      await tap(tester, find.text('Selbst kombinieren'));
+      await ask(tester);
+      expect(find.text(styleText(6)), findsOneWidget);
+      await tester.pageBack();
+      await settle(tester);
+      expect(find.text(fitText(6)), findsOneWidget);
+      await openSheet(tester);
+      expect(find.text(styleText(6)), findsOneWidget);
+      expect(check, findsNothing);
+    });
+
+    testWidgets('solange gefragt ist, geht das Blatt nicht zu, der Ausweg ist „Abbrechen“', (tester) async {
       final held = Completer<http.Response>();
       server.answer = () => held.future;
       await open(tester);
+      await openSheet(tester);
       await ask(tester);
-      expect(stop, findsOneWidget);
+      expect(find.text(judging), findsOneWidget);
       await takePicture(tester, 'ki_urteil_warten');
-      await tap(tester, find.text('Zuhause'));
+      final sheet = find.byType(BottomSheet);
+      final where = tester.getTopLeft(sheet);
+      // daneben tippen, Zurück, am Griff ziehen, Knöpfe
+      await close(tester);
+      expect(sheet, findsOneWidget);
+      await tester.binding.handlePopRoute();
+      await settle(tester);
+      expect(sheet, findsOneWidget);
+      await tester.flingFrom(where + const Offset(180, 20), const Offset(0, 500), 2000);
+      await settle(tester);
+      expect(tester.getTopLeft(sheet), where);
+      expect(tester.widget<FilledButton>(find.widgetWithText(FilledButton, 'Habe ich an')).onPressed, isNull);
+
+      await tap(tester, stop);
       held.complete(AiServer.reply(verdict));
       await settle(tester);
       expect(find.textContaining('Passt zusammen'), findsNothing);
-      expect(check, findsOneWidget);
+      await tester.flingFrom(tester.getTopLeft(sheet) + const Offset(180, 20), const Offset(0, 500), 2000);
+      await settle(tester);
+      expect(sheet, findsNothing);
+    });
+
+    testWidgets('unter den Reihen steht beim Fragen alles still', (tester) async {
+      final held = Completer<http.Response>();
+      server.answer = () => held.future;
+      await open(tester);
+      await tap(tester, find.text('Selbst kombinieren'));
+      await ask(tester);
+      await tester.tap(find.byTooltip('Nächstes Oberteil'));
+      await tester.binding.handlePopRoute();
+      await settle(tester);
+      expect(find.byType(CombineScreen), findsOneWidget);
+      held.complete(AiServer.reply(verdict));
+      await until(tester, () => seen(find.text(styleText(6))));
+      expect(server.asked, hasLength(1));
     });
 
     testWidgets('ohne Hose gibt es kein „Behalten“', (tester) async {
       await tester.runAsync(() => db.dropCloth(ids[1]));
       await open(tester);
+      await tap(tester, tiles.first);
       await ask(tester);
       expect(find.text(styleText(6)), findsOneWidget);
       expect(keep, findsNothing);
@@ -1070,21 +1231,22 @@ void main() {
       testWidgets('$name: ein Satz, das Outfit bleibt', (tester) async {
         server.answer = answer;
         await open(tester);
+        await openSheet(tester);
         await ask(tester);
         await until(tester, () => seen(find.text('$text Anziehen kannst du es auch so.')), text);
         expect(check, findsOneWidget);
-        expect(find.text('Habe ich alles an'), findsOneWidget);
+        expect(find.text('Habe ich an'), findsOneWidget);
       });
     }
 
     testWidgets('vor dem ersten Mal steht da, was verschickt wird, auch der Anlass', (tester) async {
       await tester.runAsync(() => db.customStatement("DELETE FROM hints_dismissed WHERE what = 'cloth-check-told'"));
       await open(tester);
+      await openSheet(tester);
       await tap(tester, check);
-      expect(find.textContaining('was du bei „Wofür?“ gewählt hast'), findsOneWidget);
+      expect(find.textContaining('Dazu kommt der Anlass, den du gewählt hast'), findsOneWidget);
       await takePicture(tester, 'ki_hinweis_urteil');
-      await tester.tapAt(const Offset(180, 20));
-      await settle(tester);
+      await close(tester);
       expect(server.asked, isEmpty);
       await tap(tester, check);
       await tap(tester, find.text('Weiter'));
@@ -1162,6 +1324,7 @@ void main() {
         () => seen(find.text('Ein Foto war nicht zu erkennen, die Sache kannst du selbst ausfüllen.')),
       );
       await open(tester);
+      await show(tester, 'Sachen');
       expect(find.text('Neu fotografiert'), findsOneWidget);
       expect(again, findsOneWidget);
       expect(find.text('Oberteile'), findsNothing);
@@ -1231,10 +1394,19 @@ void main() {
         });
         if (setUp) store.entries.remove('sync_refresh');
         await open(tester, withServer: setUp);
-        expect([find.text('Outfits'), combine], everyElement(findsNothing));
+        expect([find.text('Von Claude'), find.text('Gespeichert'), combine], everyElement(findsNothing));
+        await tap(tester, tiles);
+        expect(find.text('Claude fragen'), findsNothing);
+        await tester.tapAt(const Offset(180, 10));
+        await settle(tester);
+        await tap(tester, find.text('Selbst kombinieren'));
+        expect(find.text('Claude fragen'), findsNothing);
+        await tester.pageBack();
+        await settle(tester);
+        await show(tester, 'Sachen');
         await tap(tester, find.text('Sache'));
         expect(withPhoto, findsNothing);
-        await tap(tester, find.bySemanticsLabel('Hemd ändern'));
+        await openEditor(tester, withServer: false);
         expect(fromPhoto, findsNothing);
         expect(server.asked, isEmpty);
       });
@@ -1243,7 +1415,7 @@ void main() {
     testWidgets('nur Oberteile: daraus gibt es nichts zu kombinieren', (tester) async {
       await tester.runAsync(() => add('Hemd'));
       await open(tester);
-      expect([find.text('Outfits'), combine], everyElement(findsNothing));
+      expect([find.text('Von Claude'), combine], everyElement(findsNothing));
     });
   });
 
@@ -1255,7 +1427,6 @@ void main() {
     testWidgets('Bilder, Tippflächen und Kontrast, $name', (tester) async {
       final handle = tester.ensureSemantics();
       Future<void> check(String what) async {
-        await drawn(tester);
         await takePicture(tester, 'ki_${what}_$name');
         expect(tester.takeException(), isNull, reason: what);
         await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
@@ -1286,12 +1457,15 @@ void main() {
       await check('liste');
       await open(tester, look: look, scale: scale, height: height);
       await tap(tester, find.text('Büro'));
+      await tap(tester, find.text('Locker'));
+      await tap(tester, tiles.first);
       server.says({'style': 6, 'why': 'Die Farben passen gut zusammen, fürs Büro sind die Shorts etwas zu entspannt.'});
       await tap(tester, find.widgetWithText(OutlinedButton, 'Claude fragen'));
       await until(tester, () => seen(find.text(styleText(6))));
       await check('urteil');
       await open(tester, look: look, scale: scale, height: height);
       server.says(pulli);
+      await show(tester, 'Sachen');
       await tap(tester, find.text('Sache'));
       // ein gesperrtes „Anlegen“ darf blass sein
       await tester.enterText(find.byType(TextField), 'Weste');
@@ -1305,6 +1479,7 @@ void main() {
         }
       });
       await open(tester, look: look, scale: scale, height: height);
+      await show(tester, 'Sachen');
       await check('fotografiert');
       handle.dispose();
     });

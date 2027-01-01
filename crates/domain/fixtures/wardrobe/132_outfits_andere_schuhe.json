@@ -1,0 +1,21 @@
+{
+  "fall": "Mit anderen Schuhen ist es dasselbe Outfit",
+  "call": "outfits",
+  "args": {
+    "ask": {"feel": "warm", "today": "2026-07-01"},
+    "most": 6,
+    "clothes": [
+      {"id": "t1", "part": "top", "warmth": 1},
+      {"id": "b1", "part": "bottom", "warmth": 1},
+      {"id": "s1", "part": "shoes", "warmth": 1},
+      {"id": "s2", "part": "shoes", "warmth": 1}
+    ]
+  },
+  "expect": {
+    "missing": [],
+    "more": false,
+    "outfits": [
+      [null, ["t1", "b1", "s1"]]
+    ]
+  }
+}

@@ -7,7 +7,7 @@ import '../frb_generated.dart';
 
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 
-// These functions are ignored because they are not marked as `pub`: `from_part`, `from_plan`, `to_ask`, `to_cloth`, `to_events`, `to_matches`, `to_part`
+// These functions are ignored because they are not marked as `pub`: `from_outfit`, `from_part`, `from_plan`, `to_ask`, `to_cloth`, `to_events`, `to_matches`, `to_part`
 
 ClothFeel clothFeel({required double max}) => RustLib.instance.api.crateApiWardrobeClothFeel(max: max);
 
@@ -24,6 +24,37 @@ Outfit clothOutfit({
   worn: worn,
   ask: ask,
 );
+
+/// Höchstens `most` verschiedene, `worn` ist in jedem dabei. `refused` sind die abgelehnten.
+ClothChoice clothOutfits({
+  required List<Cloth> clothes,
+  required List<ClothMark> log,
+  required List<ClothMatch> matches,
+  required List<List<String>> refused,
+  required List<String> worn,
+  required ClothAsk ask,
+  required int most,
+}) => RustLib.instance.api.crateApiWardrobeClothOutfits(
+  clothes: clothes,
+  log: log,
+  matches: matches,
+  refused: refused,
+  worn: worn,
+  ask: ask,
+  most: most,
+);
+
+/// Je Art eine Reihe; was in `keep` steht, bleibt auch schmutzig dabei.
+List<ClothShelf> clothShelves({
+  required List<Cloth> clothes,
+  required List<ClothMark> log,
+  required List<String> keep,
+  required ClothAsk ask,
+}) => RustLib.instance.api.crateApiWardrobeClothShelves(clothes: clothes, log: log, keep: keep, ask: ask);
+
+/// Ob eine Ablehnung von `a` auch `b` träfe.
+bool clothSameLook({required List<Cloth> clothes, required List<String> a, required List<String> b}) =>
+    RustLib.instance.api.crateApiWardrobeClothSameLook(clothes: clothes, a: a, b: b);
 
 /// Ab `ask.today` je Tag ein Outfit, höchstens sieben.
 List<TripDay> clothTrip({
@@ -226,6 +257,22 @@ class ClothCandidate {
           combinedMs == other.combinedMs;
 }
 
+/// `more`: es gibt noch weitere als die verlangten.
+class ClothChoice {
+  final List<Outfit> outfits;
+  final bool more;
+
+  const ClothChoice({required this.outfits, required this.more});
+
+  @override
+  int get hashCode => outfits.hashCode ^ more.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is ClothChoice && runtimeType == other.runtimeType && outfits == other.outfits && more == other.more;
+}
+
 enum ClothFeel { cold, cool, mild, warm }
 
 class ClothMark {
@@ -272,6 +319,27 @@ class ClothMatch {
 }
 
 enum ClothPart { top, layer, bottom, whole, jacket, shoes, extra }
+
+/// Die ersten `fitting` passen heute, der Rest ist nur sauber oder mitgebracht.
+class ClothShelf {
+  final ClothPart part_;
+  final List<String> ids;
+  final int fitting;
+
+  const ClothShelf({required this.part_, required this.ids, required this.fitting});
+
+  @override
+  int get hashCode => part_.hashCode ^ ids.hashCode ^ fitting.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is ClothShelf &&
+          runtimeType == other.runtimeType &&
+          part_ == other.part_ &&
+          ids == other.ids &&
+          fitting == other.fitting;
+}
 
 /// `ids` ist leer, wenn sich daraus nichts anziehen lässt; `fresh` zählt, was noch nie dabei war.
 class Combine {

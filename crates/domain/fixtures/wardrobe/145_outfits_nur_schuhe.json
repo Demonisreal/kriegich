@@ -1,0 +1,16 @@
+{
+  "fall": "Schuhe allein sind kein Outfit",
+  "call": "outfits",
+  "args": {
+    "ask": {"feel": "warm", "today": "2026-07-01"},
+    "most": 6,
+    "clothes": [
+      {"id": "s1", "part": "shoes", "warmth": 1}
+    ]
+  },
+  "expect": {
+    "missing": [],
+    "more": false,
+    "outfits": []
+  }
+}

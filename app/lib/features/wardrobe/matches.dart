@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:flutter/foundation.dart' show setEquals;
 import 'package:material_ui/material_ui.dart';
 
 import '../../data/cause.dart';
@@ -15,7 +16,7 @@ import '../shell/section_card.dart';
 import '../shell/section_page.dart';
 import 'cloth_agreed.dart';
 import 'cut_outs.dart';
-import 'outfit_picture.dart';
+import 'today_view.dart';
 import 'wardrobe.dart';
 
 // mehr nimmt der Server nicht an, das Foto als Base64 gerechnet
@@ -58,14 +59,86 @@ Future<List<SentPiece>> _numbered(AppDb db, PhotoKit kit, List<ClothRow> clothes
   return pieces;
 }
 
-Future<OutfitsReq> _request(AppDb db, PhotoKit kit, List<ClothRow> clothes, List<MatchRow> refused) async {
+Future<OutfitsReq> _request(AppDb db, PhotoKit kit, List<ClothRow> clothes, List<List<ClothRow>> refused) async {
   final number = {for (final (i, c) in clothes.indexed) c.id: i + 1};
-  final avoid = [
-    for (final m in refused)
-      if (matchPieces(m) case final ids when ids.every(number.containsKey)) [for (final id in ids) number[id]!],
-  ];
-  return OutfitsReq(pieces: await _numbered(db, kit, clothes), avoid: avoid.take(_maxAvoid).toList());
+  final avoid = <Set<int>>[];
+  for (final look in refused) {
+    final combo = {for (final c in look) ?number[c.id]};
+    if (combo.length == look.length && !avoid.any((a) => setEquals(a, combo))) avoid.add(combo);
+  }
+  return OutfitsReq(
+    pieces: await _numbered(db, kit, clothes),
+    avoid: [for (final combo in avoid.take(_maxAvoid)) combo.toList()],
+  );
 }
+
+typedef Verdict = ({Set<String> ids, int occasion, String why, int style});
+
+// Claudes Antworten seit dem Öffnen der Seite, stehen dieselben Teile wieder da, gelten sie wieder
+class Told {
+  final _all = <Verdict>[];
+
+  void add(Verdict verdict) => _all.add(verdict);
+
+  Verdict? of(Iterable<String> ids, int occasion) =>
+      _all.where((v) => v.occasion == occasion && setEquals(v.ids, ids.toSet())).lastOrNull;
+
+  List<Verdict> forget(Iterable<String> ids) {
+    final gone = _all.where((v) => setEquals(v.ids, ids.toSet())).toList();
+    _all.removeWhere(gone.contains);
+    return gone;
+  }
+
+  void restore(List<Verdict> gone) => _all.insertAll(0, gone);
+}
+
+// was zu einem Outfit dasteht und was damit noch geht
+class Judged {
+  Judged(this.clothes, {this.match, this.told});
+
+  final List<ClothRow> clothes;
+  final MatchRow? match;
+  final Verdict? told;
+
+  late final _ids = {for (final c in clothes) c.id};
+  late final _pieces = switch (match) {
+    null => const <String>{},
+    final m => matchPieces(m).toSet(),
+  };
+  late final exact = match != null && setEquals(_pieces, _ids);
+
+  bool get canAsk => told == null && match?.style == null && CheckLine.fits(clothes.length);
+
+  bool get canKeep => told != null && wholeLook(clothes) && !(exact && (match!.style != null || match!.why.isNotEmpty));
+
+  bool get canRefuse => wholeLook(clothes) || exact;
+
+  // null: dazu gibt es weder Note noch Satz
+  OutfitNote? get note {
+    if (told case final told? when match?.style == null || !exact) {
+      return OutfitNote(why: told.why, style: told.style, fresh: true);
+    }
+    final saved = match;
+    if (saved == null || saved.style == null && saved.why.isEmpty) return null;
+    return OutfitNote(
+      why: saved.why,
+      style: saved.style,
+      judged: _pieces.containsAll(_ids)
+          ? const []
+          : [
+              for (final c in clothes)
+                if (_pieces.contains(c.id)) c.name,
+            ],
+      fresh: told != null,
+    );
+  }
+}
+
+String? originOf(MatchRow? match, [Verdict? told]) => switch ((match?.style ?? told?.style, match?.why)) {
+  (final style?, _) => fitText(style),
+  (_, '') => 'Selbst gespeichert',
+  _ => null,
+};
 
 // steht unter dem Outfit, das gerade dasteht, und fragt nur auf Tipp
 class CheckLine extends StatelessWidget {
@@ -76,6 +149,7 @@ class CheckLine extends StatelessWidget {
     required this.ai,
     required this.pieces,
     required this.occasion,
+    required this.onAsking,
     required this.onFound,
   });
 
@@ -87,52 +161,33 @@ class CheckLine extends StatelessWidget {
   final AskAi ai;
   final List<ClothRow> pieces;
   final int occasion;
-  final Future<void> Function(OutfitCheckResp seen) onFound;
+  // solange gefragt ist, darf darüber nichts zugehen, sonst wäre die Antwort weg
+  final ValueChanged<bool> onAsking;
+  final Future<void> Function(Verdict told) onFound;
 
   @override
   Widget build(BuildContext context) => AskLine(
     agreed: (context) => clothAgreed(context, db, ClothSend.check),
     label: 'Claude fragen',
     icon: Icons.forum_rounded,
-    waiting: 'Claude schaut sich das Outfit an. Das kann zwei Minuten dauern, bleib solange auf dieser Seite …',
+    waiting: 'Claude schaut sich das Outfit an. Das kann zwei Minuten dauern, bleib solange hier …',
     unreadable: 'Dazu kam keine brauchbare Antwort.',
     rest: 'Anziehen kannst du es auch so.',
     ask: (stop) async {
-      final req = OutfitCheckReq(pieces: await _numbered(db, kit, pieces), occasion: occasionWords[occasion]!);
-      return ai.account.authed((access) => ai.api.outfitCheck(access, req, stop: stop));
+      onAsking(true);
+      stop.whenComplete(() => onAsking(false)).ignore();
+      try {
+        final req = OutfitCheckReq(pieces: await _numbered(db, kit, pieces), occasion: occasionWords[occasion]!);
+        return await ai.account.authed((access) => ai.api.outfitCheck(access, req, stop: stop));
+      } finally {
+        onAsking(false);
+      }
     },
     onFound: (seen) async {
       if (seen.style < 1 || seen.style > 10) return 'Dazu kam keine brauchbare Antwort.';
-      await onFound(seen);
+      await onFound((ids: {for (final c in pieces) c.id}, occasion: occasion, why: seen.why, style: seen.style));
       return '';
     },
-  );
-}
-
-// zeichnet neu, sobald ein Foto freigestellt ist
-class OutfitView extends StatelessWidget {
-  const OutfitView({super.key, required this.db, required this.cuts, required this.clothes, this.onTap});
-
-  final AppDb db;
-  final Listenable cuts;
-  final List<ClothRow> clothes;
-  final void Function(String id)? onTap;
-
-  File? _photo(ClothRow c) => switch ((db.dir, c.photo)) {
-    (final dir?, final path?) => File('${dir.path}/$path'),
-    _ => null,
-  };
-
-  @override
-  Widget build(BuildContext context) => ListenableBuilder(
-    listenable: cuts,
-    builder: (_, _) => OutfitPicture(
-      pieces: [
-        for (final c in clothes)
-          PicturePiece(id: c.id, name: c.name, part: c.part, photo: _photo(c), cut: cutFile(db.dir, c.photo)),
-      ],
-      onTap: onTap,
-    ),
   );
 }
 
@@ -160,7 +215,7 @@ class OutfitNote extends StatelessWidget {
             Text(styleText(style, judged), style: type.titleMedium),
             const SizedBox(height: 4),
           ],
-          Text(why, style: type.bodyLarge),
+          if (why.isNotEmpty) Text(why, style: type.bodyLarge),
         ],
       ),
     );
@@ -178,18 +233,20 @@ class MatchPanel extends StatelessWidget {
     required this.fresh,
     required this.matches,
     required this.refused,
+    required this.onOpen,
   });
 
   final AppDb db;
   final PhotoKit kit;
-  final Listenable cuts;
+  final CutOuts cuts;
   // null: ohne Anmeldung, dann bleibt nur, was schon gespeichert ist
   final AskAi? ai;
   // gehen beim nächsten Fragen mit
   final List<ClothRow> going;
   final int fresh;
   final List<MatchRow> matches;
-  final List<MatchRow> refused;
+  final List<List<ClothRow>> refused;
+  final void Function(List<ClothRow> clothes, MatchRow match) onOpen;
 
   Future<String> _keep(List<ClothRow> asked, OutfitsResp seen) async {
     final found = [
@@ -201,8 +258,8 @@ class MatchPanel extends StatelessWidget {
       final kept = await db.keepMatches([for (final c in asked) c.id], found);
       return switch (kept) {
         0 => 'Diesmal war nichts Neues dabei.',
-        1 => '1 neues Outfit. Es kommt jetzt oben im Vorschlag mit vor.',
-        _ => '$kept neue Outfits. Sie kommen jetzt oben im Vorschlag mit vor.',
+        1 => '1 neues Outfit. Es steht oben, sobald Wetter und Anlass passen.',
+        _ => '$kept neue Outfits. Sie stehen oben, sobald Wetter und Anlass passen.',
       };
     } catch (e) {
       logCause('Outfits nicht gespeichert', e);
@@ -228,7 +285,7 @@ class MatchPanel extends StatelessWidget {
             icon: Icons.checkroom_rounded,
             waiting: 'Kriegich stellt Outfits zusammen. Das kann zwei Minuten dauern, bleib solange auf dieser Seite …',
             unreadable: 'Daraus ließ sich nichts zusammenstellen.',
-            rest: 'Der Vorschlag oben geht auch so.',
+            rest: 'Die Outfits oben gibt es auch so.',
             ask: (stop) async {
               final asked = going;
               final req = await _request(db, kit, asked, refused);
@@ -246,7 +303,7 @@ class MatchPanel extends StatelessWidget {
                 onPressed: () => Navigator.push<void>(
                   context,
                   MaterialPageRoute(
-                    builder: (_) => MatchesScreen(db: db, cuts: cuts),
+                    builder: (_) => MatchesScreen(db: db, cuts: cuts, onOpen: onOpen),
                   ),
                 ),
                 icon: Icon(Icons.list_rounded, size: iconSize(context)),
@@ -262,10 +319,11 @@ class MatchPanel extends StatelessWidget {
 typedef _Stand = ({Map<String, ClothRow> clothes, List<MatchRow> matches});
 
 class MatchesScreen extends StatefulWidget {
-  const MatchesScreen({super.key, required this.db, required this.cuts});
+  const MatchesScreen({super.key, required this.db, required this.cuts, required this.onOpen});
 
   final AppDb db;
-  final Listenable cuts;
+  final CutOuts cuts;
+  final void Function(List<ClothRow> clothes, MatchRow match) onOpen;
 
   @override
   State<MatchesScreen> createState() => _MatchesScreenState();
@@ -274,7 +332,6 @@ class MatchesScreen extends StatefulWidget {
 class _MatchesScreenState extends State<MatchesScreen> {
   _Stand? _stand;
   bool _failed = false;
-  bool _busy = false;
   int _loads = 0;
   late final StreamSubscription<void> _changes;
 
@@ -309,105 +366,34 @@ class _MatchesScreenState extends State<MatchesScreen> {
     }
   }
 
-  Future<void> _refuse(MatchRow match) async {
-    if (_busy) return;
-    _busy = true;
-    try {
-      await db.refuseMatch(match.id);
-      if (mounted) snack(context, matchGone, undo: () => _back(match));
-    } catch (e) {
-      logCause('„Passt nicht“ nicht gespeichert', e);
-      if (mounted) snack(context, notSaved);
-    } finally {
-      _busy = false;
-    }
-  }
-
-  Future<void> _back(MatchRow match) async {
-    try {
-      await db.refuseMatch(match.id, refused: false);
-    } catch (e) {
-      logCause('Rückgängig ging nicht', e);
-      if (mounted) snack(context, notSaved);
-    }
-  }
-
   @override
   Widget build(BuildContext context) {
-    final sides = sideInset(context);
+    final stand = _stand;
+    final rows = stand == null
+        ? const <Widget>[]
+        : outfitRows(context, [
+            for (final m in stand.matches)
+              if (headToToe(matchPieces(m).map((id) => stand.clothes[id]!)) case final clothes)
+                (clothes: clothes, origin: originOf(m), missing: const [], onOpen: () => widget.onOpen(clothes, m)),
+          ], widget.cuts);
     return Scaffold(
       appBar: AppBar(title: const Text('Outfits')),
-      body: ListView(
-        padding: const EdgeInsets.fromLTRB(16, 8, 16, 24) + sides,
-        children: [
-          if (_failed) LoadFailed(onRetry: _load),
-          if (_stand case final stand?) ...[
-            if (stand.matches.isEmpty) const SoftNote('Gerade ist kein Outfit gespeichert.'),
-            for (final m in stand.matches)
-              _MatchCard(
-                key: ValueKey(m.id),
-                db: db,
-                cuts: widget.cuts,
-                pieces: [for (final id in matchPieces(m)) stand.clothes[id]!],
-                match: m,
-                onRefuse: () => _refuse(m),
+      body: ListView.builder(
+        padding: EdgeInsets.fromLTRB(0, 8, 0, 24 + MediaQuery.paddingOf(context).bottom) + sideInset(context),
+        itemCount: rows.length + 1,
+        itemBuilder: (_, i) => i > 0
+            ? rows[i - 1]
+            : Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    if (_failed) LoadFailed(onRetry: _load),
+                    if (stand != null && stand.matches.isEmpty) const SoftNote('Gerade ist kein Outfit gespeichert.'),
+                  ],
+                ),
               ),
-          ],
-        ],
       ),
     );
   }
-}
-
-class _MatchCard extends StatelessWidget {
-  const _MatchCard({
-    super.key,
-    required this.db,
-    required this.cuts,
-    required this.pieces,
-    required this.match,
-    required this.onRefuse,
-  });
-
-  final AppDb db;
-  final Listenable cuts;
-  final List<ClothRow> pieces;
-  final MatchRow match;
-  final VoidCallback onRefuse;
-
-  @override
-  Widget build(BuildContext context) {
-    final names = pieces.map((c) => c.name).join(', ');
-    return Panel(
-      padding: const EdgeInsets.fromLTRB(16, 14, 12, 4),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          OutfitView(db: db, cuts: cuts, clothes: pieces),
-          const SizedBox(height: 12),
-          Text(names, style: cardTitle(context)),
-          const SizedBox(height: 4),
-          OutfitNote(why: match.why, style: match.style),
-          Transform.translate(
-            offset: const Offset(-12, 0),
-            child: RefuseButton(onRefuse, spoken: '$names passt nicht'),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class RefuseButton extends StatelessWidget {
-  const RefuseButton(this.onRefuse, {super.key, required this.spoken});
-
-  final VoidCallback? onRefuse;
-  final String spoken;
-
-  @override
-  Widget build(BuildContext context) => TextButton.icon(
-    onPressed: onRefuse,
-    icon: Icon(Icons.block_rounded, size: iconSize(context)),
-    label: Text('Passt nicht', semanticsLabel: spoken),
-  );
 }

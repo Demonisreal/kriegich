@@ -17,6 +17,8 @@ const MAX_TRIP_DAYS: usize = 7;
 // so viel zählt auch ein Outfit ohne Note
 const GOOD_STYLE: u8 = 6;
 const REST_DAYS: u64 = 7;
+// weitere mit demselben Oberteil stehen hinten
+const SAME_TOP: usize = 2;
 const HOME: u8 = 1;
 const EVERYDAY: u8 = 2;
 pub const OFFICE: u8 = 16;
@@ -118,6 +120,20 @@ pub struct Outfit {
     pub umbrella: bool,
     // die gespeicherte Kombination, aus der es kommt
     pub match_id: Option<String>,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Default)]
+pub struct Choice {
+    pub outfits: Vec<Outfit>,
+    pub more: bool,
+}
+
+// die ersten fitting passen heute, der Rest ist nur sauber oder mitgebracht
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Shelf {
+    pub part: ClothPart,
+    pub ids: Vec<String>,
+    pub fitting: usize,
 }
 
 // again: das Oberteil war auf der Reise schon dran
@@ -259,115 +275,285 @@ impl<'a> Slots<'a> {
     }
 }
 
-pub fn outfit(clothes: &[Cloth], events: &[ClothEvent], matches: &[Match], worn: &[String], ask: &Ask) -> Outfit {
-    let Ask { feel, .. } = *ask;
-    let outside = ask.occasion != HOME;
-    let rain = ask.rain && outside;
-    let logs = by_cloth(events.iter().filter(|e| e.what != ClothAct::Worn || e.day != ask.today));
+// sauber oder in keep, am längsten nicht getragen zuerst; was heute an ist, macht noch nichts schmutzig
+fn rested<'a>(
+    clothes: &'a [Cloth],
+    events: &[ClothEvent],
+    keep: &[String],
+    today: NaiveDate,
+) -> Vec<(Option<NaiveDate>, &'a Cloth)> {
+    let logs = by_cloth(events.iter().filter(|e| e.what != ClothAct::Worn || e.day != today));
     let log = |c: &Cloth| logs.get(c.id.as_str()).map_or(&[][..], Vec::as_slice);
     let last_worn = |c: &Cloth| log(c).iter().filter(|e| e.what == ClothAct::Worn).map(|e| e.day).max();
-    let mut clean: Vec<(Option<NaiveDate>, &Cloth)> = clothes
+    let mut ready: Vec<_> = clothes
         .iter()
-        .filter(|c| suits(c, ask) && !dirty(c, log(c)))
+        .filter(|c| keep.contains(&c.id) || !dirty(c, log(c)))
         .map(|c| (last_worn(c), c))
         .collect();
-    clean.sort_by_key(|&(last_worn, c)| (last_worn, &c.id));
-    let of = |part: ClothPart| -> Vec<&Cloth> {
-        clean.iter().map(|&(_, c)| c).filter(|c| c.part == part).collect()
-    };
+    ready.sort_by_key(|&(last_worn, c)| (last_worn, &c.id));
+    ready
+}
 
-    let (top, layer, bottom, jacket, shoes) = match feel {
-        Feel::Cold => (2..=3, Some(2..=3), 2..=3, Some(3..=3), 3..=3),
-        Feel::Cool => (1..=2, Some(2..=2), 2..=2, Some(2..=2), 2..=2),
-        Feel::Mild => (1..=2, ask.cool_morning.then_some(2..=2), 1..=2, None, 2..=2),
-        Feel::Warm => (1..=1, None, 1..=1, None, 1..=1),
-    };
-
-    let bottoms = of(ClothPart::Bottom);
-    let no_whole = of(ClothPart::Whole).is_empty();
-    let uppers: Vec<&Cloth> = clean
-        .iter()
-        .map(|&(_, c)| c)
-        .filter(|c| c.part == ClothPart::Whole || c.part == ClothPart::Top && (no_whole || !bottoms.is_empty()))
-        .collect();
-
-    let mut jackets = of(ClothPart::Jacket);
-    let dry: Vec<&Cloth> =
-        jackets.iter().copied().filter(|c| c.rain && (feel != Feel::Cold || c.warmth >= 3)).collect();
-    let rain_jacket = rain && feel != Feel::Warm && !dry.is_empty();
-    if rain_jacket {
-        jackets = dry;
+fn warm(feel: Feel, part: ClothPart) -> RangeInclusive<u8> {
+    match (feel, part) {
+        (Feel::Cold, ClothPart::Jacket | ClothPart::Shoes) => 3..=3,
+        (Feel::Cold, _) => 2..=3,
+        (Feel::Cool | Feel::Mild, ClothPart::Top | ClothPart::Whole) | (Feel::Mild, ClothPart::Bottom) => 1..=2,
+        (Feel::Cool | Feel::Mild, _) => 2..=2,
+        (Feel::Warm, _) => 1..=1,
     }
-    let mut extras = if outside && feel == Feel::Cold { of(ClothPart::Extra) } else { vec![] };
-    extras.retain(|c| c.warmth >= 2);
+}
 
-    let slots = Slots {
-        upper: near(&uppers, top),
-        layer: layer.map(|warm| near(&of(ClothPart::Layer), warm)),
-        bottom: near(&bottoms, bottom),
-        jacket: (outside && (rain_jacket || jacket.is_some()))
-            .then(|| near(&jackets, jacket.unwrap_or(2..=2))),
-        shoes: outside.then(|| near(&of(ClothPart::Shoes), shoes)),
-        extra: extras,
-    };
-
-    let worn: Vec<&Cloth> = clothes.iter().filter(|c| worn.contains(&c.id)).collect();
-    let suiting = matches.iter().filter_map(|m| Some((m, slots.suiting(m, clothes, &worn)?)));
-    let rest = |pieces: &[&Cloth], parts: &[ClothPart]| {
-        pieces.iter().find(|c| parts.contains(&c.part)).and_then(|c| last_worn(c))
-    };
-    let upper_rest = |pieces: &[&Cloth]| rest(pieces, &[ClothPart::Top, ClothPart::Whole]);
-    let style = |m: &Match| m.style.unwrap_or(GOOD_STYLE);
-    // was gestern an war, kommt erst, wenn die Regel alle Oberteile einmal gezeigt hat
-    let yesterday = ask.today.pred_opt();
-    let again = |pieces: &[&Cloth]| {
-        let upper = pieces.iter().find(|c| slots.upper.contains(c));
-        slots.upper.len() > 1 && upper.is_some_and(|c| !worn.contains(c) && last_worn(c) == yesterday)
-    };
-    let (mut late, mut first): (Vec<_>, Vec<_>) =
-        suiting.partition(|(m, pieces)| style(m) < GOOD_STYLE || again(pieces));
-    late.sort_by_key(|(m, pieces)| {
-        (Reverse(style(m)), upper_rest(pieces), rest(pieces, &[ClothPart::Bottom]), &m.id)
-    });
-    // sonst käme das beste Outfit jeden zweiten Tag
-    let week_ago = ask.today.checked_sub_days(Days::new(REST_DAYS));
-    first.sort_by_key(|(m, pieces)| {
-        let last = upper_rest(pieces);
-        (last > week_ago, Reverse(style(m)), last, rest(pieces, &[ClothPart::Bottom]), &m.id)
-    });
-    let round = if late.is_empty() { 0 } else { slots.upper.len() };
-    let turn = ask.turn as usize;
-    let behind = turn.checked_sub(first.len() + round);
-    let (match_id, saved, turn) = match first.get(turn).or_else(|| late.get(behind?)) {
-        Some((m, pieces)) => (Some(m.id.clone()), pieces.as_slice(), 0),
-        None => (None, &[][..], turn - first.len() - behind.map_or(0, |_| late.len())),
-    };
-    let upper = pick(&slots.upper, saved, turn);
-    let mut chosen = vec![(ClothPart::Top, upper)];
-    if let Some(fits) = &slots.layer {
-        chosen.push((ClothPart::Layer, pick(fits, saved, turn)));
-    }
-    if upper.is_none_or(|c| c.part == ClothPart::Top) {
-        chosen.push((ClothPart::Bottom, pick(&slots.bottom, saved, turn)));
-    }
-    for (part, fits) in [(ClothPart::Jacket, &slots.jacket), (ClothPart::Shoes, &slots.shoes)] {
-        if let Some(fits) = fits {
-            chosen.push((part, pick(fits, saved, turn)));
+fn fitting<'a>(ready: &[&'a Cloth], part: ClothPart, ask: &Ask) -> Vec<&'a Cloth> {
+    let mut here: Vec<&Cloth> = ready.iter().copied().filter(|c| c.part == part).collect();
+    if part == ClothPart::Jacket && ask.rain && ask.occasion != HOME && ask.feel != Feel::Warm {
+        let dry: Vec<&Cloth> =
+            here.iter().copied().filter(|c| c.rain && (ask.feel != Feel::Cold || c.warmth >= 3)).collect();
+        if !dry.is_empty() {
+            here = dry;
         }
     }
+    near(&here, warm(ask.feel, part))
+}
 
-    let mut extras = slots.extra;
-    if !extras.is_empty() {
-        let start = turn % extras.len();
-        extras.rotate_left(start);
+// was an einem Tag zur Wahl steht, jeder Zug ergibt ein Outfit
+struct Rail<'a> {
+    slots: Slots<'a>,
+    first: Vec<(&'a Match, Vec<&'a Cloth>)>,
+    late: Vec<(&'a Match, Vec<&'a Cloth>)>,
+    // schon an und in jedem Outfit dabei
+    fixed: Vec<&'a Cloth>,
+    rain: bool,
+}
+
+impl<'a> Rail<'a> {
+    fn new(
+        clothes: &'a [Cloth],
+        events: &[ClothEvent],
+        matches: &'a [Match],
+        worn: &[String],
+        ask: &Ask,
+        fix: bool,
+    ) -> Self {
+        let feel = ask.feel;
+        let outside = ask.occasion != HOME;
+        let rain = ask.rain && outside;
+        let rested = rested(clothes, events, &[], ask.today);
+        let last_worn = |c: &Cloth| rested.iter().find(|(_, r)| r.id == c.id).and_then(|&(last, _)| last);
+        let ready: Vec<&Cloth> = rested.iter().map(|&(_, c)| c).filter(|c| suits(c, ask)).collect();
+        let worn: Vec<&Cloth> = clothes.iter().filter(|c| worn.contains(&c.id)).collect();
+        let fixed = if fix { worn.clone() } else { vec![] };
+        let on = |part: ClothPart| fixed.iter().find(|c| c.part == part).map(|&c| vec![c]);
+
+        let bottom = on(ClothPart::Bottom).unwrap_or_else(|| fitting(&ready, ClothPart::Bottom, ask));
+        let no_whole = on(ClothPart::Bottom).is_some() || !ready.iter().any(|c| c.part == ClothPart::Whole);
+        let uppers: Vec<&Cloth> = ready
+            .iter()
+            .copied()
+            .filter(|c| match c.part {
+                ClothPart::Whole => !no_whole,
+                ClothPart::Top => no_whole || !bottom.is_empty(),
+                _ => false,
+            })
+            .collect();
+        let jackets = fitting(&ready, ClothPart::Jacket, ask);
+        let cold = matches!(feel, Feel::Cold | Feel::Cool);
+        let jacket = outside && (cold || rain && feel == Feel::Mild && jackets.iter().any(|c| c.rain));
+        let mut extra: Vec<&Cloth> = ready.iter().copied().filter(|c| c.part == ClothPart::Extra).collect();
+        extra.retain(|c| outside && feel == Feel::Cold && c.warmth >= 2 && !fixed.contains(c));
+
+        let slots = Slots {
+            upper: on(ClothPart::Whole)
+                .or_else(|| on(ClothPart::Top))
+                .unwrap_or_else(|| near(&uppers, warm(feel, ClothPart::Top))),
+            layer: on(ClothPart::Layer).or_else(|| {
+                (cold || feel == Feel::Mild && ask.cool_morning).then(|| fitting(&ready, ClothPart::Layer, ask))
+            }),
+            bottom,
+            jacket: on(ClothPart::Jacket).or_else(|| jacket.then_some(jackets)),
+            shoes: on(ClothPart::Shoes).or_else(|| outside.then(|| fitting(&ready, ClothPart::Shoes, ask))),
+            extra,
+        };
+
+        let suiting = matches.iter().filter_map(|m| Some((m, slots.suiting(m, clothes, &worn)?)));
+        let rest = |pieces: &[&Cloth], parts: &[ClothPart]| {
+            pieces.iter().find(|c| parts.contains(&c.part)).and_then(|c| last_worn(c))
+        };
+        let upper_rest = |pieces: &[&Cloth]| rest(pieces, &[ClothPart::Top, ClothPart::Whole]);
+        let style = |m: &Match| m.style.unwrap_or(GOOD_STYLE);
+        // was gestern an war, kommt erst, wenn die Regel alle Oberteile einmal gezeigt hat
+        let yesterday = ask.today.pred_opt();
+        let again = |pieces: &[&Cloth]| {
+            let upper = pieces.iter().find(|c| slots.upper.contains(c));
+            slots.upper.len() > 1 && upper.is_some_and(|c| !worn.contains(c) && last_worn(c) == yesterday)
+        };
+        let (mut late, mut first): (Vec<_>, Vec<_>) =
+            suiting.partition(|(m, pieces)| style(m) < GOOD_STYLE || again(pieces));
+        late.sort_by_key(|(m, pieces)| {
+            (Reverse(style(m)), upper_rest(pieces), rest(pieces, &[ClothPart::Bottom]), &m.id)
+        });
+        // sonst käme das beste Outfit jeden zweiten Tag
+        let week_ago = ask.today.checked_sub_days(Days::new(REST_DAYS));
+        first.sort_by_key(|(m, pieces)| {
+            let last = upper_rest(pieces);
+            (last > week_ago, Reverse(style(m)), last, rest(pieces, &[ClothPart::Bottom]), &m.id)
+        });
+        Rail { slots, first, late, fixed, rain }
     }
-    extras.sort_by_key(|c| !saved.contains(c));
 
-    let missing = chosen.iter().filter(|(_, c)| c.is_none()).map(|(part, _)| *part).collect();
-    let mut wearing: Vec<&Cloth> = chosen.into_iter().filter_map(|(_, c)| c).collect();
-    let umbrella = rain && !wearing.iter().any(|c| c.part == ClothPart::Jacket && c.rain);
-    wearing.extend(extras.iter().take(MAX_EXTRAS));
-    Outfit { ids: wearing.iter().map(|c| c.id.clone()).collect(), missing, umbrella, match_id }
+    // so viele Züge zeigen jedes Oberteil mit jeder Hose und jedem Pullover, jedes Kleid auch mit allen Schuhen
+    fn turns(&self) -> usize {
+        let dress = self.slots.upper.iter().any(|c| c.part == ClothPart::Whole);
+        let shoes = self.slots.shoes.as_ref().filter(|_| dress).map_or(1, |fits| fits.len().max(1));
+        self.first.len() + self.late.len() + self.layered() * shoes
+    }
+
+    fn pairs(&self) -> usize {
+        self.slots.upper.len().max(1) * self.slots.bottom.len().max(1)
+    }
+
+    fn layered(&self) -> usize {
+        self.pairs() * self.slots.layer.as_ref().map_or(1, |fits| fits.len().max(1))
+    }
+
+    fn outfit(&self, turn: usize, every: bool) -> Outfit {
+        let Rail { slots, first, late, .. } = self;
+        let round = if late.is_empty() { 0 } else { slots.upper.len() };
+        let behind = turn.checked_sub(first.len() + round);
+        let (match_id, saved, turn) = match first.get(turn).or_else(|| late.get(behind?)) {
+            Some((m, pieces)) => (Some(m.id.clone()), pieces.as_slice(), 0),
+            None => (None, &[][..], turn - first.len() - behind.map_or(0, |_| late.len())),
+        };
+        let upper = pick(&slots.upper, saved, turn);
+        let mut chosen = vec![(ClothPart::Top, upper)];
+        if let Some(fits) = &slots.layer {
+            let turn = if every { turn + turn / lap(self.pairs(), fits.len()) } else { turn };
+            chosen.push((ClothPart::Layer, pick(fits, saved, turn)));
+        }
+        if upper.is_none_or(|c| c.part == ClothPart::Top) {
+            let pair = turn % self.pairs();
+            let turn = if every { pair + pair / lap(slots.upper.len(), slots.bottom.len()) } else { turn };
+            chosen.push((ClothPart::Bottom, pick(&slots.bottom, saved, turn)));
+        }
+        if let Some(fits) = &slots.jacket {
+            chosen.push((ClothPart::Jacket, pick(fits, saved, turn)));
+        }
+        if let Some(fits) = &slots.shoes {
+            let turn = if every { turn + turn / lap(self.layered(), fits.len()) } else { turn };
+            chosen.push((ClothPart::Shoes, pick(fits, saved, turn)));
+        }
+
+        let mut extras = slots.extra.clone();
+        if !extras.is_empty() {
+            let start = turn % extras.len();
+            extras.rotate_left(start);
+        }
+        extras.sort_by_key(|c| !saved.contains(c));
+
+        let missing = chosen.iter().filter(|(_, c)| c.is_none()).map(|(part, _)| *part).collect();
+        let mut wearing: Vec<&Cloth> = chosen.into_iter().filter_map(|(_, c)| c).collect();
+        let umbrella = self.rain && !wearing.iter().any(|c| c.part == ClothPart::Jacket && c.rain);
+        let on: Vec<&Cloth> = self.fixed.iter().copied().filter(|c| c.part == ClothPart::Extra).collect();
+        let free = MAX_EXTRAS.saturating_sub(on.len());
+        wearing.extend(on.iter().chain(extras.iter().take(free)));
+        Outfit { ids: wearing.iter().map(|c| c.id.clone()).collect(), missing, umbrella, match_id }
+    }
+}
+
+// nach so vielen Zügen stehen beide Reihen wieder gleich
+fn lap(a: usize, b: usize) -> usize {
+    let (a, b) = (a.max(1), b.max(1));
+    (a..=a * b).step_by(a).find(|n| n % b == 0).unwrap_or(a * b)
+}
+
+pub fn outfit(clothes: &[Cloth], events: &[ClothEvent], matches: &[Match], worn: &[String], ask: &Ask) -> Outfit {
+    Rail::new(clothes, events, matches, worn, ask, false).outfit(ask.turn as usize, false)
+}
+
+// woran man ein Outfit wiedererkennt; None, wenn ein Teil nicht mehr da ist
+fn look<'a>(by_id: &HashMap<&str, &'a Cloth>, ids: &[String]) -> Option<Vec<&'a str>> {
+    let mut pieces: Vec<&Cloth> = ids.iter().map(|id| by_id.get(id.as_str()).copied()).collect::<Option<_>>()?;
+    // zum Kleid gehören Jacke und Schuhe dazu, sonst wäre nach einem „Passt nicht“ das Kleid gesperrt
+    if !pieces.iter().any(|c| c.part == ClothPart::Whole) {
+        pieces.retain(|c| !outer(c));
+    }
+    let mut look: Vec<&str> = pieces.iter().map(|c| c.id.as_str()).collect();
+    look.sort_unstable();
+    Some(look)
+}
+
+pub fn same_look(clothes: &[Cloth], a: &[String], b: &[String]) -> bool {
+    let by_id = clothes.iter().map(|c| (c.id.as_str(), c)).collect();
+    look(&by_id, a).is_some_and(|seen| look(&by_id, b) == Some(seen))
+}
+
+pub fn outfits(
+    clothes: &[Cloth],
+    events: &[ClothEvent],
+    matches: &[Match],
+    refused: &[Vec<String>],
+    worn: &[String],
+    ask: &Ask,
+    most: usize,
+) -> Choice {
+    let rail = Rail::new(clothes, events, matches, worn, ask, true);
+    let by_id: HashMap<&str, &Cloth> = clothes.iter().map(|c| (c.id.as_str(), c)).collect();
+    let refused: HashSet<Vec<&str>> = refused.iter().filter_map(|ids| look(&by_id, ids)).collect();
+    let behind = rail.first.len() + rail.slots.upper.len();
+    // kommt später mit seiner Note, die Regel soll es nicht ohne vorziehen
+    let judged: HashSet<Vec<&str>> =
+        (0..rail.late.len()).filter_map(|i| look(&by_id, &rail.outfit(behind + i, true).ids)).collect();
+    let mut seen = HashSet::new();
+    let mut shown: HashMap<&str, usize> = HashMap::new();
+    let (mut front, mut back) = (vec![], vec![]);
+    for turn in 0..rail.turns() {
+        if front.len() > most {
+            break;
+        }
+        let next = rail.outfit(turn, true);
+        let Some(look) = look(&by_id, &next.ids) else { continue };
+        let ruled = next.match_id.is_none() && judged.contains(&look);
+        if ruled || refused.contains(&look) || look.iter().all(|id| outer(by_id[id])) || !seen.insert(look) {
+            continue;
+        }
+        let top = next.ids.iter().map(|id| by_id[id.as_str()]).find(|c| upper(c) && !worn.contains(&c.id));
+        let times = top.map_or(0, |c| {
+            let times = shown.entry(&c.id).or_default();
+            *times += 1;
+            *times
+        });
+        if times > SAME_TOP { back.push(next) } else { front.push(next) }
+    }
+    front.append(&mut back);
+    let more = front.len() > most;
+    front.truncate(most);
+    Choice { outfits: front, more }
+}
+
+const SHELVES: [ClothPart; 7] = [
+    ClothPart::Jacket,
+    ClothPart::Layer,
+    ClothPart::Top,
+    ClothPart::Whole,
+    ClothPart::Bottom,
+    ClothPart::Shoes,
+    ClothPart::Extra,
+];
+
+pub fn shelves(clothes: &[Cloth], events: &[ClothEvent], keep: &[String], ask: &Ask) -> Vec<Shelf> {
+    let ready: Vec<&Cloth> =
+        rested(clothes, events, &[], ask.today).into_iter().map(|(_, c)| c).filter(|c| suits(c, ask)).collect();
+    let there = rested(clothes, events, keep, ask.today);
+    SHELVES
+        .into_iter()
+        .filter(|part| clothes.iter().any(|c| c.part == *part))
+        .map(|part| {
+            let fits = fitting(&ready, part, ask);
+            let rest = there.iter().map(|&(_, c)| c).filter(|c| c.part == part && !fits.contains(c));
+            let ids = fits.iter().copied().chain(rest).map(|c| c.id.clone()).collect();
+            Shelf { part, ids, fitting: fits.len() }
+        })
+        .collect()
 }
 
 fn upper(c: &Cloth) -> bool {
@@ -746,6 +932,30 @@ mod tests {
                 }
                 picked
             }
+            "outfits" => {
+                let refused: Vec<Vec<String>> = args.get("refused").map_or(vec![], take);
+                let (ask, most) = (ask(&args["ask"]), take(&args["most"]));
+                let c = outfits(clothes, events, matches, &refused, &worn, &ask, most);
+                // „Mehr Outfits“ hängt nur an, nichts springt
+                let longer = outfits(clothes, events, matches, &refused, &worn, &ask, most + 6);
+                assert!(longer.outfits.starts_with(&c.outfits));
+                assert_eq!(c.more, longer.outfits.len() > most);
+                let rows: Vec<Value> = c.outfits.iter().map(|o| json!([o.match_id, o.ids])).collect();
+                let missing: Vec<&str> =
+                    c.outfits.first().map_or(vec![], |o| o.missing.iter().map(|p| word(&PARTS, *p)).collect());
+                json!({ "outfits": rows, "missing": missing, "more": c.more })
+            }
+            "same_look" => take::<Vec<(Vec<String>, Vec<String>)>>(&args["pairs"])
+                .iter()
+                .map(|(a, b)| same_look(clothes, a, b))
+                .collect(),
+            "shelves" => {
+                let keep: Vec<String> = args.get("keep").map_or(vec![], take);
+                shelves(clothes, events, &keep, &ask(&args["ask"]))
+                    .iter()
+                    .map(|s| json!([word(&PARTS, s.part), s.ids, s.fitting]))
+                    .collect()
+            }
             "turns" => {
                 let first = ask(&args["ask"]);
                 (0..take(&args["turns"]))
@@ -800,7 +1010,7 @@ mod tests {
         let dir = Path::new(env!("CARGO_MANIFEST_DIR")).join("fixtures/wardrobe");
         let mut paths: Vec<_> = fs::read_dir(&dir).unwrap().map(|e| e.unwrap().path()).collect();
         paths.sort();
-        assert_eq!(paths.len(), 123);
+        assert_eq!(paths.len(), 154);
 
         let mut fails = Vec::new();
         for path in &paths {

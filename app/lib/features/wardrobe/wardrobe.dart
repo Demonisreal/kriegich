@@ -10,6 +10,7 @@ import '../tasks/labels.dart' show daysFrom;
 
 const wardrobeHeading = 'Kleiderschrank';
 const wardrobeOff = 'Aus heißt: kein Vorschlag zum Anziehen und kein Wäschekorb. Deine Sachen bleiben gespeichert.';
+const nothingOwned = 'Noch keine Sachen eingetragen.';
 const wardrobeEmpty = 'Fang mit fünf Sachen an, die du oft trägst. Mehr muss nicht sein.';
 
 // so kommt das Tageswetter an, rain null heißt unbekannt
@@ -35,6 +36,58 @@ const partHeadings = {
   ClothPart.shoes: 'Schuhe',
   ClothPart.extra: 'Zubehör',
 };
+// so heißt eine Reihe beim Kombinieren: Name, zurück, weiter, noch nichts da, alles in der Wäsche
+const shelfWords = {
+  ClothPart.top: (
+    name: 'Oberteil',
+    back: 'Voriges Oberteil',
+    next: 'Nächstes Oberteil',
+    none: 'Noch keine Oberteile eingetragen.',
+    dirty: 'Alle Oberteile sind in der Wäsche.',
+  ),
+  ClothPart.layer: (
+    name: 'Darüber',
+    back: 'Voriges Teil darüber',
+    next: 'Nächstes Teil darüber',
+    none: 'Noch nichts für darüber eingetragen.',
+    dirty: 'Alles für darüber ist in der Wäsche.',
+  ),
+  ClothPart.bottom: (
+    name: 'Hose',
+    back: 'Vorige Hose',
+    next: 'Nächste Hose',
+    none: 'Noch keine Hosen eingetragen.',
+    dirty: 'Alle Hosen sind in der Wäsche.',
+  ),
+  ClothPart.whole: (
+    name: 'Kleid',
+    back: 'Voriges Kleid',
+    next: 'Nächstes Kleid',
+    none: 'Noch keine Kleider eingetragen.',
+    dirty: 'Alle Kleider sind in der Wäsche.',
+  ),
+  ClothPart.jacket: (
+    name: 'Jacke',
+    back: 'Vorige Jacke',
+    next: 'Nächste Jacke',
+    none: 'Noch keine Jacken eingetragen.',
+    dirty: 'Alle Jacken sind in der Wäsche.',
+  ),
+  ClothPart.shoes: (
+    name: 'Schuhe',
+    back: 'Vorige Schuhe',
+    next: 'Nächste Schuhe',
+    none: 'Noch keine Schuhe eingetragen.',
+    dirty: 'Alle Schuhe sind in der Wäsche.',
+  ),
+  ClothPart.extra: (
+    name: 'Zubehör',
+    back: 'Voriges Zubehör',
+    next: 'Nächstes Zubehör',
+    none: 'Noch kein Zubehör eingetragen.',
+    dirty: 'Alles Zubehör ist in der Wäsche.',
+  ),
+};
 const partSyms = {
   ClothPart.top: Sym.shirt,
   ClothPart.layer: Sym.hoodie,
@@ -46,11 +99,12 @@ const partSyms = {
 };
 
 const feelLabels = {ClothFeel.cold: 'Kalt', ClothFeel.cool: 'Kühl', ClothFeel.mild: 'Mild', ClothFeel.warm: 'Warm'};
+const atHome = 1;
 const everyday = 2;
 const atOffice = 16;
-const occasionLabels = {1: 'Zuhause', everyday: 'Alltag', atOffice: 'Büro', 4: 'Schick', 8: 'Sport'};
+const occasionLabels = {atHome: 'Zuhause', everyday: 'Alltag', atOffice: 'Büro', 4: 'Schick', 8: 'Sport'};
 // so heißen sie auf dem Server
-const occasionWords = {1: 'home', everyday: 'everyday', atOffice: 'office', 4: 'smart', 8: 'sport'};
+const occasionWords = {atHome: 'home', everyday: 'everyday', atOffice: 'office', 4: 'smart', 8: 'sport'};
 const officeLabels = {Office.easy: 'Locker', Office.neat: 'Ordentlich', Office.smart: 'Schick'};
 const formalLabels = {1: 'Entspannt', 2: 'Locker', 3: 'Ordentlich', 4: 'Schick', 5: 'Festlich'};
 const warmthLabels = {1: 'Dünn', 2: 'Mittel', 3: 'Warm'};
@@ -200,6 +254,52 @@ bool sameSpot(ClothPart a, ClothPart b) =>
     a == ClothPart.whole && (b == ClothPart.top || b == ClothPart.bottom) ||
     b == ClothPart.whole && (a == ClothPart.top || a == ClothPart.bottom);
 
+// weniger lässt sich weder speichern noch ablehnen
+bool wholeLook(Iterable<ClothRow> clothes) {
+  final parts = {for (final c in clothes) c.part};
+  return parts.contains(ClothPart.whole) || parts.containsAll([ClothPart.top, ClothPart.bottom]);
+}
+
+List<ClothRow> lookOf(List<ClothRow> clothes) => [
+  for (final c in clothes)
+    if (!_besides.contains(c.part) || clothes.any((c) => c.part == ClothPart.whole)) c,
+];
+
+const _fromTop = [
+  ClothPart.top,
+  ClothPart.whole,
+  ClothPart.layer,
+  ClothPart.bottom,
+  ClothPart.jacket,
+  ClothPart.shoes,
+  ClothPart.extra,
+];
+
+// in der Reihenfolge, in der auch die Regel aufzählt
+List<ClothRow> headToToe(Iterable<ClothRow> clothes) => [
+  for (final part in _fromTop)
+    for (final c in clothes)
+      if (c.part == part) c,
+];
+
+const _titleParts = {ClothPart.top, ClothPart.whole, ClothPart.bottom};
+
+// Oberteil und Hose, sonst alles, was da ist
+List<ClothRow> titlePieces(List<ClothRow> clothes) {
+  final main = [
+    for (final c in clothes)
+      if (_titleParts.contains(c.part)) c,
+  ];
+  return main.isEmpty ? clothes : main;
+}
+
+String namesOf(List<ClothRow> clothes) => clothes.map((c) => c.name).join(', ');
+
+String? umbrellaText(List<ClothRow> clothes, {required bool rain, required int occasion}) =>
+    !rain || occasion == atHome || clothes.any((c) => c.part == ClothPart.jacket && c.rain)
+    ? null
+    : 'Regen angesagt. Nimm einen Schirm mit.';
+
 // abgerundet, sonst stünde bei 7,9 Grad „8 °C, kalt“
 String? skyText(DaySky? sky) => switch (sky?.max) {
   null => null,
@@ -212,6 +312,8 @@ String clothCount(int n) => switch (n) {
   _ => '$n Sachen',
 };
 
+String fullLoads(int n) => n == 1 ? 'Eine Ladung Wäsche ist voll.' : '$n Ladungen Wäsche sind voll.';
+
 String freshText(int fresh, int outfits) => switch ((fresh, outfits)) {
   (1, _) => '1 neue Sache, noch nicht kombiniert.',
   (> 1, _) => '$fresh neue Sachen, noch nicht kombiniert.',
@@ -220,9 +322,11 @@ String freshText(int fresh, int outfits) => switch ((fresh, outfits)) {
 };
 
 String styleText(int style, [List<String> judged = const []]) =>
-    'Passt zusammen: $style\u00a0von\u00a010${judged.isEmpty ? '' : ' (${_listed(judged)})'}';
+    'Passt zusammen: $style\u00a0von\u00a010${judged.isEmpty ? '' : ' (${listed(judged)})'}';
 
-String _listed(List<String> names) =>
+String fitText(int style) => 'Passt: $style\u00a0von\u00a010';
+
+String listed(List<String> names) =>
     names.length < 2 ? names.join() : '${names.take(names.length - 1).join(', ')} und ${names.last}';
 
 const _besides = {ClothPart.jacket, ClothPart.shoes, ClothPart.extra};
@@ -268,6 +372,8 @@ String _named(List<ClothPart> parts) =>
     [for (final p in parts) p == ClothPart.layer ? 'Pullover oder Strickjacke' : partLabels[p]!].join(', ');
 
 String nothingClean(List<ClothPart> parts) => 'Nichts Sauberes eingetragen: ${_named(parts)}.';
+
+String lacking(List<ClothPart> parts) => 'Es fehlt: ${_named(parts)}.';
 
 String nothingLeft(List<ClothPart> parts) => 'Dafür ist nichts Sauberes mehr da: ${_named(parts)}.';
 

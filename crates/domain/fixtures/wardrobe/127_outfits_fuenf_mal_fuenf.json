@@ -1,0 +1,52 @@
+{
+  "fall": "Fünf Oberteile und fünf Hosen ergeben alle 25, zuerst jedes Oberteil zweimal",
+  "call": "outfits",
+  "args": {
+    "ask": {"feel": "warm", "today": "2026-07-01"},
+    "most": 30,
+    "clothes": [
+      {"id": "t1", "part": "top", "warmth": 1},
+      {"id": "t2", "part": "top", "warmth": 1},
+      {"id": "t3", "part": "top", "warmth": 1},
+      {"id": "t4", "part": "top", "warmth": 1},
+      {"id": "t5", "part": "top", "warmth": 1},
+      {"id": "b1", "part": "bottom", "warmth": 1},
+      {"id": "b2", "part": "bottom", "warmth": 1},
+      {"id": "b3", "part": "bottom", "warmth": 1},
+      {"id": "b4", "part": "bottom", "warmth": 1},
+      {"id": "b5", "part": "bottom", "warmth": 1},
+      {"id": "s1", "part": "shoes", "warmth": 1}
+    ]
+  },
+  "expect": {
+    "missing": [],
+    "more": false,
+    "outfits": [
+      [null, ["t1", "b1", "s1"]],
+      [null, ["t2", "b2", "s1"]],
+      [null, ["t3", "b3", "s1"]],
+      [null, ["t4", "b4", "s1"]],
+      [null, ["t5", "b5", "s1"]],
+      [null, ["t1", "b2", "s1"]],
+      [null, ["t2", "b3", "s1"]],
+      [null, ["t3", "b4", "s1"]],
+      [null, ["t4", "b5", "s1"]],
+      [null, ["t5", "b1", "s1"]],
+      [null, ["t1", "b3", "s1"]],
+      [null, ["t2", "b4", "s1"]],
+      [null, ["t3", "b5", "s1"]],
+      [null, ["t4", "b1", "s1"]],
+      [null, ["t5", "b2", "s1"]],
+      [null, ["t1", "b4", "s1"]],
+      [null, ["t2", "b5", "s1"]],
+      [null, ["t3", "b1", "s1"]],
+      [null, ["t4", "b2", "s1"]],
+      [null, ["t5", "b3", "s1"]],
+      [null, ["t1", "b5", "s1"]],
+      [null, ["t2", "b1", "s1"]],
+      [null, ["t3", "b2", "s1"]],
+      [null, ["t4", "b3", "s1"]],
+      [null, ["t5", "b4", "s1"]]
+    ]
+  }
+}

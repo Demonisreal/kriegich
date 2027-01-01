@@ -1,0 +1,29 @@
+{
+  "fall": "Die Winterjacke ist an, obwohl es warm ist",
+  "call": "outfits",
+  "args": {
+    "ask": {"feel": "warm", "today": "2026-07-01"},
+    "most": 2,
+    "clothes": [
+      {"id": "t1", "part": "top", "warmth": 1},
+      {"id": "t2", "part": "top", "warmth": 1},
+      {"id": "t3", "part": "top", "warmth": 1},
+      {"id": "b1", "part": "bottom", "warmth": 1},
+      {"id": "b2", "part": "bottom", "warmth": 1},
+      {"id": "s1", "part": "shoes", "warmth": 1},
+      {"id": "j1", "part": "jacket", "warmth": 3}
+    ],
+    "worn": ["j1"],
+    "events": [
+      ["j1", "2026-07-01T06:00:00Z", "worn"]
+    ]
+  },
+  "expect": {
+    "missing": [],
+    "more": true,
+    "outfits": [
+      [null, ["t1", "b1", "j1", "s1"]],
+      [null, ["t2", "b2", "j1", "s1"]]
+    ]
+  }
+}

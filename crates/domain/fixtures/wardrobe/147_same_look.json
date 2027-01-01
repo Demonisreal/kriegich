@@ -1,0 +1,23 @@
+{
+  "fall": "Schuhe und Jacke zählen nur beim Kleid, Weggegebenes gleicht nichts",
+  "call": "same_look",
+  "args": {
+    "clothes": [
+      {"id": "t1", "part": "top", "warmth": 2},
+      {"id": "l1", "part": "layer", "warmth": 2},
+      {"id": "b1", "part": "bottom", "warmth": 2},
+      {"id": "k1", "part": "whole", "warmth": 2},
+      {"id": "j1", "part": "jacket", "warmth": 2},
+      {"id": "s1", "part": "shoes", "warmth": 2},
+      {"id": "s2", "part": "shoes", "warmth": 2}
+    ],
+    "pairs": [
+      [["t1", "b1"], ["b1", "t1", "j1", "s1"]],
+      [["t1", "b1"], ["t1", "l1", "b1"]],
+      [["k1", "s1"], ["s1", "k1"]],
+      [["k1", "s1"], ["k1", "s2"]],
+      [["t1", "b1", "s9"], ["t1", "b1"]]
+    ]
+  },
+  "expect": [true, false, true, false, false]
+}

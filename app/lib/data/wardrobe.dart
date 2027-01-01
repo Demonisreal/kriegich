@@ -247,36 +247,91 @@ extension Wardrobe on AppDb {
     return fresh.length;
   });
 
-  ClothMatchesCompanion _match(List<String> ids, {required String why, int? style, required DateTime now}) =>
-      ClothMatchesCompanion.insert(id: newId(), pieces: jsonEncode(ids), why: why, style: Value(style), updatedAt: now);
+  ClothMatchesCompanion _match(
+    List<String> ids, {
+    required String why,
+    int? style,
+    bool refused = false,
+    required DateTime now,
+  }) => ClothMatchesCompanion.insert(
+    id: newId(),
+    pieces: jsonEncode(ids),
+    why: why,
+    style: Value(style),
+    refused: Value(refused),
+    updatedAt: now,
+  );
 
-  // gibt es genau diese Teile schon, gilt das neue Urteil statt „Passt nicht“
-  Future<Future<void> Function()> keepOutfit(List<String> ids, {required String why, required int style}) =>
-      transaction(() async {
+  // dieselben Teile, oder für eine Ablehnung nicht zu unterscheiden
+  Future<List<MatchRow>> _alike(List<String> ids) async {
+    final facts = [for (final c in await liveClothes()) clothFact(c)];
+    return [
+      for (final m in await liveMatches())
+        if (_same(m, ids) || clothSameLook(clothes: facts, a: matchPieces(m), b: ids)) m,
+    ];
+  }
+
+  static bool _same(MatchRow m, List<String> ids) => setEquals(matchPieces(m).toSet(), ids.toSet());
+
+  Future<void> Function() _putBack(List<MatchRow> before, [ClothMatchesCompanion? fresh]) =>
+      () => transaction(() async {
         final now = DateTime.now();
-        final before = [
-          for (final m in await liveMatches())
-            if (setEquals(matchPieces(m).toSet(), ids.toSet())) m,
-        ];
-        if (before.isEmpty) {
-          final fresh = _match(ids, why: why, style: style, now: now);
-          await into(clothMatches).insert(fresh);
-          return () => (update(clothMatches)..where((m) => m.id.equals(fresh.id.value))).write(
-            ClothMatchesCompanion(deletedAt: Value(DateTime.now()), updatedAt: Value(DateTime.now())),
+        for (final m in before) {
+          await update(clothMatches).replace(m.copyWith(updatedAt: now));
+        }
+        if (fresh != null) {
+          await (update(clothMatches)..where((m) => m.id.equals(fresh.id.value))).write(
+            ClothMatchesCompanion(deletedAt: Value(now), updatedAt: Value(now)),
           );
         }
-        for (final m in before) {
-          await update(clothMatches).replace(m.copyWith(why: why, style: Value(style), refused: false, updatedAt: now));
-        }
-        return () => transaction(() async {
-          for (final m in before) {
-            await update(clothMatches).replace(m.copyWith(updatedAt: DateTime.now()));
-          }
-        });
       });
 
-  Future<void> refuseMatch(String id, {bool refused = true}) => (update(clothMatches)..where((m) => m.id.equals(id)))
-      .write(ClothMatchesCompanion(refused: Value(refused), updatedAt: Value(DateTime.now())));
+  Future<void> judgeMatch(String id, {required String why, required int style}) =>
+      (update(clothMatches)..where((m) => m.id.equals(id))).write(
+        ClothMatchesCompanion(why: Value(why), style: Value(style), updatedAt: Value(DateTime.now())),
+      );
+
+  // hebt jedes „Passt nicht“ auf, das es träfe; null heißt, es ist schon genauso gespeichert
+  Future<Future<void> Function()?> keepOutfit(List<String> ids, {String why = '', int? style}) => transaction(() async {
+    final now = DateTime.now();
+    final alike = await _alike(ids);
+    final known = alike.any((m) => _same(m, ids));
+    final before = [
+      for (final m in alike)
+        if (m.refused || style != null && _same(m, ids)) m,
+    ];
+    if (known && before.isEmpty) return null;
+    for (final m in before) {
+      final own = _same(m, ids);
+      final judged = m.why.isNotEmpty || m.style != null;
+      await update(clothMatches).replace(
+        m.copyWith(
+          why: own && style != null ? why : null,
+          style: own && style != null ? Value(style) : const Value.absent(),
+          refused: false,
+          // eine reine Ablehnung stünde sonst als „Selbst gespeichert“ da
+          deletedAt: own || judged ? const Value.absent() : Value(now),
+          updatedAt: now,
+        ),
+      );
+    }
+    if (known) return _putBack(before);
+    final fresh = _match(ids, why: why, style: style, now: now);
+    await into(clothMatches).insert(fresh);
+    return _putBack(before, fresh);
+  });
+
+  Future<Future<void> Function()> refuseOutfit(List<String> ids) => transaction(() async {
+    final now = DateTime.now();
+    final alike = await _alike(ids);
+    for (final m in alike) {
+      await update(clothMatches).replace(m.copyWith(refused: true, updatedAt: now));
+    }
+    if (alike.isNotEmpty) return _putBack(alike);
+    final fresh = _match(ids, why: '', refused: true, now: now);
+    await into(clothMatches).insert(fresh);
+    return _putBack(const [], fresh);
+  });
 
   // ob Mika schon gelesen hat, was dabei verschickt wird
   Future<bool> clothTold(ClothSend what) async =>
@@ -286,11 +341,21 @@ extension Wardrobe on AppDb {
       into(hintsDismissed).insertOnConflictUpdate(HintsDismissedCompanion.insert(day: '9999-12-31', what: what.hint));
 
   static const _placeHint = 'wardrobe-place';
+  static const _officeHint = 'wardrobe-office';
 
-  Future<bool> placeHintOpen() async =>
-      (await (select(hintsDismissed)..where((h) => h.what.equals(_placeHint))).get()).isEmpty;
+  Future<bool> placeHintOpen() => _hintOpen(_placeHint);
+
+  // bis „Wie ist es bei dir im Büro?“ einmal beantwortet ist
+  Future<bool> officeOpen() => _hintOpen(_officeHint);
+
+  Future<void> closePlaceHint() => _closeHint(_placeHint);
+
+  Future<void> closeOffice() => _closeHint(_officeHint);
+
+  Future<bool> _hintOpen(String what) async =>
+      (await (select(hintsDismissed)..where((h) => h.what.equals(what))).get()).isEmpty;
 
   // gilt für immer; nicht über dismissHint, das räumte mit diesem Tag alle anderen weg
-  Future<void> closePlaceHint() =>
-      into(hintsDismissed).insertOnConflictUpdate(HintsDismissedCompanion.insert(day: '9999-12-31', what: _placeHint));
+  Future<void> _closeHint(String what) =>
+      into(hintsDismissed).insertOnConflictUpdate(HintsDismissedCompanion.insert(day: '9999-12-31', what: what));
 }

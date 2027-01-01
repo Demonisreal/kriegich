@@ -105,6 +105,19 @@ pub struct Outfit {
     pub match_id: Option<String>,
 }
 
+/// `more`: es gibt noch weitere als die verlangten.
+pub struct ClothChoice {
+    pub outfits: Vec<Outfit>,
+    pub more: bool,
+}
+
+/// Die ersten `fitting` passen heute, der Rest ist nur sauber oder mitgebracht.
+pub struct ClothShelf {
+    pub part: ClothPart,
+    pub ids: Vec<String>,
+    pub fitting: u32,
+}
+
 /// `again`: das Oberteil war auf der Reise schon dran.
 pub struct TripDay {
     pub day: String,
@@ -189,6 +202,15 @@ fn to_matches(matches: Vec<ClothMatch>) -> Vec<wardrobe::Match> {
     matches.into_iter().map(|m| wardrobe::Match { id: m.id, cloth_ids: m.cloth_ids, style: m.style }).collect()
 }
 
+fn from_outfit(outfit: wardrobe::Outfit) -> Outfit {
+    Outfit {
+        ids: outfit.ids,
+        missing: outfit.missing.into_iter().map(from_part).collect(),
+        umbrella: outfit.umbrella,
+        match_id: outfit.match_id,
+    }
+}
+
 fn from_plan(plan: Vec<wardrobe::TripDay>, start: NaiveDate) -> Vec<TripDay> {
     let days = start.iter_days().zip(plan);
     days.map(|(day, d)| TripDay {
@@ -265,13 +287,47 @@ pub fn cloth_outfit(
     let clothes: Vec<_> = clothes.into_iter().map(to_cloth).collect();
     let ask = to_ask(&ask)?;
     let matches = to_matches(matches);
-    let picked = wardrobe::outfit(&clothes, &to_events(log)?, &matches, &worn, &ask);
-    Ok(Outfit {
-        ids: picked.ids,
-        missing: picked.missing.into_iter().map(from_part).collect(),
-        umbrella: picked.umbrella,
-        match_id: picked.match_id,
-    })
+    Ok(from_outfit(wardrobe::outfit(&clothes, &to_events(log)?, &matches, &worn, &ask)))
+}
+
+/// Höchstens `most` verschiedene, `worn` ist in jedem dabei. `refused` sind die abgelehnten.
+#[flutter_rust_bridge::frb(sync)]
+pub fn cloth_outfits(
+    clothes: Vec<Cloth>,
+    log: Vec<ClothMark>,
+    matches: Vec<ClothMatch>,
+    refused: Vec<Vec<String>>,
+    worn: Vec<String>,
+    ask: ClothAsk,
+    most: u32,
+) -> Result<ClothChoice, String> {
+    let clothes: Vec<_> = clothes.into_iter().map(to_cloth).collect();
+    let (events, matches) = (to_events(log)?, to_matches(matches));
+    let picked = wardrobe::outfits(&clothes, &events, &matches, &refused, &worn, &to_ask(&ask)?, most as usize);
+    Ok(ClothChoice { outfits: picked.outfits.into_iter().map(from_outfit).collect(), more: picked.more })
+}
+
+/// Je Art eine Reihe; was in `keep` steht, bleibt auch schmutzig dabei.
+#[flutter_rust_bridge::frb(sync)]
+pub fn cloth_shelves(
+    clothes: Vec<Cloth>,
+    log: Vec<ClothMark>,
+    keep: Vec<String>,
+    ask: ClothAsk,
+) -> Result<Vec<ClothShelf>, String> {
+    let clothes: Vec<_> = clothes.into_iter().map(to_cloth).collect();
+    let shelves = wardrobe::shelves(&clothes, &to_events(log)?, &keep, &to_ask(&ask)?);
+    Ok(shelves
+        .into_iter()
+        .map(|s| ClothShelf { part: from_part(s.part), ids: s.ids, fitting: s.fitting as u32 })
+        .collect())
+}
+
+/// Ob eine Ablehnung von `a` auch `b` träfe.
+#[flutter_rust_bridge::frb(sync)]
+pub fn cloth_same_look(clothes: Vec<Cloth>, a: Vec<String>, b: Vec<String>) -> bool {
+    let clothes: Vec<_> = clothes.into_iter().map(to_cloth).collect();
+    wardrobe::same_look(&clothes, &a, &b)
 }
 
 /// Ab `ask.today` je Tag ein Outfit, höchstens sieben.
@@ -420,6 +476,30 @@ mod tests {
         let log = vec![worn("shirt", "2026-12-21", 1)];
         let dirty = cloth_outfit(clothes(), log, vec![], vec![], ask(ClothFeel::Mild, None)).unwrap();
         assert_eq!(dirty.ids, ["jeans"]);
+    }
+
+    #[test]
+    fn mehrere_outfits_und_reihen() {
+        let clothes = || {
+            let shirts = ["a", "b"].map(|id| cloth(id, ClothPart::Top, 1)).into_iter();
+            shirts.chain([cloth("jeans", ClothPart::Bottom, 2), cloth("schuh", ClothPart::Shoes, 2)]).collect()
+        };
+        let mild = || ask(ClothFeel::Mild, None);
+        let refused = vec![vec!["a".into(), "jeans".into()]];
+        let all = cloth_outfits(clothes(), vec![], vec![], vec![], vec![], mild(), 1).unwrap();
+        assert!(all.outfits.len() == 1 && all.more);
+        let left = cloth_outfits(clothes(), vec![], vec![], refused, vec![], mild(), 6).unwrap();
+        assert_eq!(left.outfits.iter().map(|o| o.ids.join(" ")).collect::<Vec<_>>(), ["b jeans schuh"]);
+        assert!(!left.more);
+
+        let log = || vec![worn("a", "2026-12-21", 1)];
+        let tops = |keep: Vec<String>| cloth_shelves(clothes(), log(), keep, mild()).unwrap().remove(0);
+        assert_eq!((tops(vec![]).ids, tops(vec![]).fitting), (vec!["b".to_string()], 1));
+        assert_eq!(tops(vec!["a".into()]).ids, ["b", "a"]);
+
+        let look = |ids: &[&str]| ids.iter().map(|id| id.to_string()).collect::<Vec<_>>();
+        assert!(cloth_same_look(clothes(), look(&["a", "jeans"]), look(&["jeans", "a", "schuh"])));
+        assert!(!cloth_same_look(clothes(), look(&["a", "jeans"]), look(&["b", "jeans"])));
     }
 
     #[test]

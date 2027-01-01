@@ -1,0 +1,31 @@
+{
+  "fall": "Der Schal ist an und bleibt, dazu kommt höchstens ein zweites Zubehör",
+  "call": "outfits",
+  "args": {
+    "ask": {"feel": "cold", "today": "2026-12-31"},
+    "most": 3,
+    "clothes": [
+      {"id": "t1", "part": "top", "warmth": 3},
+      {"id": "t2", "part": "top", "warmth": 3},
+      {"id": "l1", "part": "layer", "warmth": 3},
+      {"id": "b1", "part": "bottom", "warmth": 3},
+      {"id": "j1", "part": "jacket", "warmth": 3},
+      {"id": "s1", "part": "shoes", "warmth": 3},
+      {"id": "e1", "part": "extra", "warmth": 3},
+      {"id": "e2", "part": "extra", "warmth": 3},
+      {"id": "schal", "part": "extra", "warmth": 3}
+    ],
+    "worn": ["schal"],
+    "events": [
+      ["schal", "2026-12-31T06:00:00Z", "worn"]
+    ]
+  },
+  "expect": {
+    "missing": [],
+    "more": false,
+    "outfits": [
+      [null, ["t1", "l1", "b1", "j1", "s1", "schal", "e1"]],
+      [null, ["t2", "l1", "b1", "j1", "s1", "schal", "e2"]]
+    ]
+  }
+}

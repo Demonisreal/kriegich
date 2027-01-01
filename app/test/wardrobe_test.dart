@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:drift/drift.dart' show Value, driftRuntimeOptions;
+import 'package:flutter/foundation.dart' show setEquals;
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart' show ExternalLibrary;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:schritt/data/db.dart';
@@ -154,7 +155,7 @@ void main() {
     expect((first.why, first.refused), ('Eins.', false));
     expect((await db.askedClothes()).keys, unorderedEquals(ids));
 
-    await db.refuseMatch(first.id);
+    final back = await db.refuseOutfit([a, b]);
     expect(
       await db.keepMatches(
         [a, b],
@@ -166,7 +167,7 @@ void main() {
       1,
     );
     expect({for (final m in await db.liveMatches()) m.why: m.refused}, {'Drei.': false, 'Eins.': true});
-    await db.refuseMatch(first.id, refused: false);
+    await back();
     expect([for (final m in await db.liveMatches()) m.refused], [false, false]);
   });
 
@@ -237,7 +238,7 @@ void main() {
     // warm genug ohne Jacke, sie fehlt dann nicht
     expect(told({'hemd', 'jeans', 'stiefel'}, 'Mit Jacke.', ['hemd', 'jeans', 'schuhe']), 'Mit Jacke.');
     expect(told({'hemd', 'rock', 'schuhe'}, 'Zwei.', ['hemd', 'jeans', 'schuhe']), isNull);
-    await db.refuseMatch(id('Drei.'));
+    await db.refuseOutfit(['hemd', 'jeans', 'schuhe']);
     final left = await db.liveMatches();
     expect(matchFor(left, {'hemd', 'jeans', 'schuhe'}, matchId: null, picked: ['hemd', 'jeans', 'schuhe']), isNull);
   });
@@ -245,7 +246,7 @@ void main() {
   test('ein bekanntes Outfit bekommt Note und Satz, „Passt nicht“ bleibt', () async {
     final ids = [await add('Hemd'), await add('Jeans')];
     await db.keepMatches(ids, [(ids: ids, why: 'Alt.', style: null)]);
-    await db.refuseMatch((await db.liveMatches()).single.id);
+    await db.refuseOutfit(ids);
     expect(await db.keepMatches(ids, [(ids: ids.reversed.toList(), why: 'Neu.', style: 8)]), 0);
     // ein alter Server schickt keine Note, die vorhandene bleibt
     expect(await db.keepMatches(ids, [(ids: ids, why: 'Ohne.', style: null)]), 0);
@@ -259,15 +260,103 @@ void main() {
     ];
     final gone = await db.keepOutfit(['a', 'b'], why: 'Eins.', style: 7);
     expect(await rows(), [('ab', 'Eins.', 7, false)]);
-    await gone();
+    await gone!();
     expect(await rows(), isEmpty);
 
     await db.keepOutfit(['a', 'b'], why: 'Eins.', style: 7);
-    await db.refuseMatch((await db.liveMatches()).single.id);
+    await db.refuseOutfit(['a', 'b']);
     final back = await db.keepOutfit(['b', 'a'], why: 'Zwei.', style: 9);
     expect(await rows(), [('ab', 'Zwei.', 9, false)]);
-    await back();
+    await back!();
     expect(await rows(), [('ab', 'Eins.', 7, true)]);
+  });
+
+  group('Selbst gespeichert und „Passt nicht“', () {
+    late String shirt, jeans, sneakers, boots;
+    setUp(() async {
+      [shirt, jeans, sneakers, boots] = [
+        for (final name in ['Hemd', 'Jeans', 'Sneaker', 'Winterschuhe']) await add(name),
+      ];
+    });
+    Future<Map<String, (String, int?, bool)>> rows() async => {
+      for (final m in await db.liveMatches())
+        [
+          for (final id in matchPieces(m)) {shirt: 'h', jeans: 'j', sneakers: 's', boots: 'w'}[id],
+        ].join(): (
+          m.why,
+          m.style,
+          m.refused,
+        ),
+    };
+
+    test('ohne Satz und Note gespeichert, ein zweites Mal passiert nichts', () async {
+      expect(await db.keepOutfit([shirt, jeans]), isNotNull);
+      expect(await rows(), {'hj': ('', null, false)});
+      expect(await db.keepOutfit([jeans, shirt]), isNull);
+      expect(await rows(), {'hj': ('', null, false)});
+    });
+
+    test('Claudes Urteil bleibt stehen, wenn Mika dasselbe selbst speichert', () async {
+      await db.keepMatches([], [
+        (ids: [shirt, jeans], why: 'Klar.', style: 8),
+      ]);
+      expect(await db.keepOutfit([shirt, jeans]), isNull);
+      await db.refuseOutfit([shirt, jeans]);
+      final back = await db.keepOutfit([shirt, jeans]);
+      expect(await rows(), {'hj': ('Klar.', 8, false)});
+      await back!();
+      expect(await rows(), {'hj': ('Klar.', 8, true)});
+    });
+
+    test('Speichern hebt auch die Ablehnung mit anderen Schuhen auf', () async {
+      await db.refuseOutfit([shirt, jeans, sneakers]);
+      await db.keepMatches([], [
+        (ids: [shirt, jeans, boots], why: 'Fest.', style: 7),
+      ]);
+      await db.refuseOutfit([shirt, jeans, boots]);
+      expect(await rows(), {'hjs': ('', null, true), 'hjw': ('Fest.', 7, true)});
+
+      final back = await db.keepOutfit([shirt, jeans]);
+      // die reine Ablehnung ist weg, Claudes Outfit gilt wieder
+      expect(await rows(), {'hj': ('', null, false), 'hjw': ('Fest.', 7, false)});
+      await back!();
+      expect(await rows(), {'hjs': ('', null, true), 'hjw': ('Fest.', 7, true)});
+    });
+
+    test('was von einem Outfit zählt, sieht die Regel genauso', () async {
+      final all = {for (final c in await db.liveClothes()) c.id: c};
+      final facts = [for (final c in all.values) clothFact(c)];
+      final dress = await db.addCloth(clothFrom(clothIdea('Kleid')!, today: '2026-07-14'));
+      all[dress] = (await db.liveClothes()).firstWhere((c) => c.id == dress);
+      facts.add(clothFact(all[dress]!));
+      final some = [
+        [shirt, jeans],
+        [shirt, jeans, sneakers],
+        [shirt, jeans, boots],
+        [dress],
+        [dress, sneakers],
+        [dress, boots],
+      ];
+      Set<String> look(List<String> ids) => {
+        for (final c in lookOf([for (final id in ids) all[id]!])) c.id,
+      };
+      for (final a in some) {
+        for (final b in some) {
+          expect(
+            setEquals(look(a), look(b)),
+            clothSameLook(clothes: facts, a: a, b: b),
+            reason: '$a $b',
+          );
+        }
+      }
+    });
+
+    test('ein Outfit der Regel wird als abgelehnte Zeile gemerkt, mit Rückgängig', () async {
+      final back = await db.refuseOutfit([shirt, jeans, sneakers]);
+      expect(await rows(), {'hjs': ('', null, true)});
+      await back();
+      expect(await rows(), isEmpty);
+    });
   });
 
   test('die Note nennt nur dann Namen, wenn Claude weniger kennt', () {

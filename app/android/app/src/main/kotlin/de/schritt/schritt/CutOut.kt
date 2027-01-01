@@ -71,13 +71,22 @@ object CutOut {
             if (modelMissing(e.cause)) return "later"
             throw e
         }
-        val laid = seen.foregroundBitmap?.let(::trim)
+        val cloth = seen.foregroundBitmap?.let(::trim)
         try {
-            write(laid, target)
+            if (cloth == null) {
+                write(null, target)
+                return "nothing"
+            }
+            val pixels = IntArray(cloth.width * cloth.height)
+            cloth.getPixels(pixels, 0, cloth.width, 0, 0, cloth.width, cloth.height)
+            val hem = needsHem(pixels)
+            // gefragt wird nur nach der großen, darum kommt sie zuletzt
+            write(sized(sized(cloth, 640, 0), 320, if (hem) 3 else 0), smallCut(target))
+            write(sized(cloth, 768, if (hem) 4 else 0), target)
         } finally {
-            laid?.recycle()
+            cloth?.recycle()
         }
-        return if (laid == null) "nothing" else "done"
+        return "done"
     }
 
     // ImageDecoder dreht nach EXIF
@@ -109,19 +118,30 @@ object CutOut {
         try {
             val pixels = IntArray(cloth.width * cloth.height)
             cloth.getPixels(pixels, 0, cloth.width, 0, 0, cloth.width, cloth.height)
+            dropScraps(pixels, cloth.width)
             val edge = outline(pixels, cloth.width) ?: return null
-            val (width, height) = fitted(edge.right - edge.left, edge.bottom - edge.top, 768)
-            val laid = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
-            Canvas(laid).drawBitmap(
-                cloth,
-                Rect(edge.left, edge.top, edge.right, edge.bottom),
-                Rect(0, 0, width, height),
-                Paint(Paint.FILTER_BITMAP_FLAG),
+            return Bitmap.createBitmap(
+                pixels,
+                edge.top * cloth.width + edge.left,
+                cloth.width,
+                edge.right - edge.left,
+                edge.bottom - edge.top,
+                Bitmap.Config.ARGB_8888,
             )
-            return laid
         } finally {
             cloth.recycle()
         }
+    }
+
+    private fun sized(cloth: Bitmap, longest: Int, hem: Int): Bitmap {
+        val (width, height) = fitted(cloth.width, cloth.height, longest - 2 * hem)
+        val laid = Bitmap.createBitmap(width + 2 * hem, height + 2 * hem, Bitmap.Config.ARGB_8888)
+        Canvas(laid).drawBitmap(cloth, null, Rect(hem, hem, hem + width, hem + height), Paint(Paint.FILTER_BITMAP_FLAG))
+        if (hem == 0) return laid
+        val pixels = IntArray(laid.width * laid.height)
+        laid.getPixels(pixels, 0, laid.width, 0, 0, laid.width, laid.height)
+        laid.setPixels(hemmed(pixels, laid.width, hem), 0, laid.width, 0, 0, laid.width, laid.height)
+        return laid
     }
 
     // ohne Bild bleibt die Datei leer, dann fragt die App nicht noch mal
@@ -170,4 +190,90 @@ internal fun outline(pixels: IntArray, width: Int): Outline? {
     }
     if (covered * 100 !in pixels.size * 5..pixels.size * 95) return null
     return Outline(left, top, right, bottom)
+}
+
+internal fun smallCut(target: File) = File("${target.path.removeSuffix(".png")}-s.png")
+
+private inline fun beside(i: Int, width: Int, count: Int, visit: (Int) -> Unit) {
+    if (i % width > 0) visit(i - 1)
+    if (i % width < width - 1) visit(i + 1)
+    if (i >= width) visit(i - width)
+    if (i + width < count) visit(i + width)
+}
+
+// Flächen unter einem Zehntel der größten sind Krümel, zwei Schuhe bleiben zwei
+internal fun dropScraps(pixels: IntArray, width: Int) {
+    val area = IntArray(pixels.size)
+    val queue = IntArray(pixels.size)
+    val sizes = ArrayList<Int>()
+    var end = 0
+    for (first in pixels.indices) {
+        if (area[first] != 0 || pixels[first] ushr 24 < 128) continue
+        val from = end
+        area[first] = sizes.size + 1
+        queue[end++] = first
+        var at = from
+        while (at < end) {
+            beside(queue[at++], width, pixels.size) {
+                if (area[it] == 0 && pixels[it] ushr 24 >= 128) {
+                    area[it] = sizes.size + 1
+                    queue[end++] = it
+                }
+            }
+        }
+        sizes += end - from
+    }
+    // der weiche Rand gehört zu der Fläche, die ihn zuerst erreicht
+    var at = 0
+    while (at < end) {
+        val i = queue[at++]
+        beside(i, width, pixels.size) {
+            if (area[it] == 0 && pixels[it] ushr 24 > 0) {
+                area[it] = area[i]
+                queue[end++] = it
+            }
+        }
+    }
+    val largest = sizes.maxOrNull() ?: 0
+    val stays = BooleanArray(sizes.size + 1) { it > 0 && sizes[it - 1] * 10 >= largest }
+    for (i in pixels.indices) if (!stays[area[i]]) pixels[i] = 0
+}
+
+// Weiß verschwände auf der hellen Kachel, Schwarz auf der dunklen
+internal fun needsHem(pixels: IntArray): Boolean {
+    var light = 0L
+    var covered = 0L
+    for (c in pixels) {
+        if (c ushr 24 < 128) continue
+        covered++
+        light += 30 * (c shr 16 and 255) + 59 * (c shr 8 and 255) + 11 * (c and 255)
+    }
+    return covered > 0 && light / covered !in 5100..20400
+}
+
+private const val HEM = 0x7B7B84
+
+// rundherum müssen reach Pixel frei sein
+internal fun hemmed(pixels: IntArray, width: Int, reach: Int): IntArray {
+    val height = pixels.size / width
+    val round = buildList {
+        for (y in -reach..reach) for (x in -reach..reach) if (x * x + y * y <= reach * reach) add(x to y)
+    }
+    val dx = IntArray(round.size) { round[it].first }
+    val dy = IntArray(round.size) { round[it].second }
+    return IntArray(pixels.size) { i ->
+        val own = pixels[i] ushr 24
+        if (own == 255) return@IntArray pixels[i]
+        var under = 0
+        for (k in dx.indices) {
+            val x = i % width + dx[k]
+            val y = i / width + dy[k]
+            if (x in 0 until width && y in 0 until height) under = maxOf(under, pixels[y * width + x] ushr 24)
+        }
+        val seam = under * (255 - own) / 255
+        val alpha = own + seam
+        if (alpha == 0) return@IntArray 0
+        fun mix(shift: Int) = ((pixels[i] shr shift and 255) * own + (HEM shr shift and 255) * seam) / alpha shl shift
+        alpha shl 24 or mix(16) or mix(8) or mix(0)
+    }
 }

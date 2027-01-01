@@ -20,6 +20,8 @@ import '../shell/section_card.dart';
 import '../shell/suggestions.dart';
 import '../tasks/count_stepper.dart';
 import 'cloth_agreed.dart';
+import 'cut_outs.dart';
+import 'outfit_picture.dart';
 import 'wardrobe.dart';
 
 const _noCloth = 'Auf dem Foto war keine Kleidung zu erkennen. Versuch es mit einem anderen.';
@@ -34,6 +36,7 @@ class ClothEditor extends StatefulWidget {
     required this.db,
     required this.kit,
     required this.cloth,
+    required this.cuts,
     this.ai,
     this.more = false,
     this.partPicked = false,
@@ -43,6 +46,7 @@ class ClothEditor extends StatefulWidget {
   final PhotoKit kit;
   // ohne ID ist sie neu
   final ClothRow cloth;
+  final CutOuts cuts;
   // null: ohne Anmeldung, dann füllt kein Foto etwas aus
   final AskAi? ai;
   // „Mehr angeben“ ist gleich offen
@@ -70,6 +74,8 @@ class _ClothEditorState extends State<ClothEditor> {
   late var _delicate = widget.cloth.delicate;
   late var _photo = widget.cloth.photo;
   late var _label = widget.cloth.labelPhoto;
+  // null: im Schrank bleibt es so, wie das Freistellen es hinterlassen hat
+  bool? _whole;
   // hier aufgenommen, ohne Speichern müssen sie wieder weg
   late final _fresh = <String>{if (_new) widget.cloth.photo!};
   late final _own = _ownFrom(widget.cloth);
@@ -90,6 +96,7 @@ class _ClothEditorState extends State<ClothEditor> {
   void initState() {
     super.initState();
     _start = _shape();
+    if (_new) widget.cuts.hold(_photo!).ignore();
     for (final field in [_name, _color]) {
       field.addListener(() => setState(() {}));
     }
@@ -101,8 +108,14 @@ class _ClothEditorState extends State<ClothEditor> {
     _color.dispose();
     _nameFocus.dispose();
     // läuft noch ein Speichern, räumt _finish auf
-    if (!_busy) widget.db.dropPhotos(_fresh).ignore();
+    if (!_busy) _drop().ignore();
     super.dispose();
+  }
+
+  // erst loslassen, sonst behielte ein Ausschnitt, der gerade entsteht, seine Dateien
+  Future<void> _drop() {
+    widget.cuts.release(_fresh);
+    return widget.db.dropPhotos(_fresh);
   }
 
   String _shape() => [
@@ -120,6 +133,7 @@ class _ClothEditorState extends State<ClothEditor> {
     _delicate,
     _photo,
     _label,
+    _whole,
   ].join('\u0000');
 
   // Name und Art kommen immer von Mika; ohne Farbe und mit der Wärme der Vorlage war er wohl nie in „Mehr angeben“
@@ -254,13 +268,20 @@ class _ClothEditorState extends State<ClothEditor> {
       context,
       widget.db,
       title: label ? 'Etikett fotografieren' : 'Foto machen',
+      note: label ? null : clothShotNote,
       folder: clothPhotos,
     );
     if (path == null) return;
     if (!mounted) return widget.db.dropPhotos([path]);
     setState(() {
       _fresh.add(path);
-      label ? _label = path : _photo = path;
+      if (label) {
+        _label = path;
+      } else {
+        _photo = path;
+        _whole = null;
+        widget.cuts.hold(path).ignore();
+      }
     });
   }
 
@@ -290,14 +311,36 @@ class _ClothEditorState extends State<ClothEditor> {
       );
       if (_new) {
         final id = await widget.db.addCloth(fields.copyWith(addedDay: Value(widget.cloth.addedDay)));
-        _fresh.removeAll([_photo, _label]);
+        _keepPhotos().ignore();
         return (text: 'Eingetragen: $name', undo: () => widget.db.dropCloth(id));
       }
       final undo = await widget.db.changeCloth(widget.cloth.id, fields);
-      _fresh.removeAll([_photo, _label]);
-      return (text: 'Geändert: $name', undo: undo);
+      final kept = _keepPhotos()..ignore();
+      final photo = _photo;
+      final whole = photo == widget.cloth.photo ? _whole : null;
+      return (
+        text: 'Geändert: $name',
+        undo: () async {
+          await undo();
+          if (photo == null || whole == null) return;
+          await kept;
+          await _lay(photo, whole: !whole);
+        },
+      );
     });
   }
+
+  Future<void> _keepPhotos() async {
+    _fresh.removeAll([_photo, _label]);
+    final photo = _photo;
+    if (photo == null) return;
+    widget.cuts.release([photo]);
+    // wartet auf ein laufendes Freistellen, die Seite muss das nicht
+    if (_whole case final whole?) await _lay(photo, whole: whole);
+  }
+
+  Future<void> _lay(String photo, {required bool whole}) =>
+      whole ? widget.cuts.takeWhole(photo) : widget.cuts.cutAgain(photo);
 
   Future<void> _give() => _finish(() async {
     await widget.db.dropCloth(widget.cloth.id);
@@ -309,14 +352,69 @@ class _ClothEditorState extends State<ClothEditor> {
     setState(() => _busy = true);
     try {
       final change = await write();
-      await widget.db.dropPhotos(_fresh);
+      await _drop();
       if (mounted) closeRoute<Change>(context, change);
     } catch (e) {
       logCause('Kleidung nicht gespeichert', e);
-      if (!mounted) return widget.db.dropPhotos(_fresh);
+      if (!mounted) return _drop();
       setState(() => _busy = false);
       snack(context, notSaved);
     }
+  }
+
+  Widget _inCloset(String photo) {
+    final cuts = widget.cuts;
+    final whole = _whole ?? cuts.whole(photo);
+    final line = switch (_whole) {
+      true => wholeText,
+      false => 'Nach dem Speichern stellt Kriegich es noch mal frei.',
+      null => cuts.line(photo),
+    };
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const _Soft('So sieht sie im Schrank aus'),
+        const SizedBox(height: 8),
+        SizedBox(
+          height: 180,
+          child: whole || cuts.of(photo) == null
+              ? Center(
+                  child: OwnPhoto(dir: widget.db.dir, path: photo, sym: partSyms[_part]!, size: 135, whole: true),
+                )
+              : ClothPicture(
+                  cloth: widget.cloth.copyWith(photo: Value(photo), part: _part),
+                  cuts: cuts,
+                  big: true,
+                ),
+        ),
+        if (line != null) ...[const SizedBox(height: 8), _Soft(line)],
+        const SizedBox(height: 10),
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          children: [
+            OutlinedButton.icon(
+              onPressed: () => _shoot(label: false),
+              icon: Icon(Icons.photo_camera_rounded, size: iconSize(context)),
+              label: const Text('Neues Foto'),
+            ),
+            OutlinedButton.icon(
+              onPressed: () => setState(() => _whole = !whole == cuts.whole(photo) ? null : !whole),
+              icon: Icon(whole ? Icons.content_cut_rounded : Icons.photo_rounded, size: iconSize(context)),
+              label: Text(whole ? 'Doch freistellen' : 'Ganzes Foto nehmen'),
+            ),
+            TextButton.icon(
+              onPressed: () => setState(() {
+                _photo = null;
+                _whole = null;
+              }),
+              icon: Icon(Icons.delete_outline_rounded, size: iconSize(context)),
+              label: const Text('Foto entfernen'),
+            ),
+          ],
+        ),
+      ],
+    );
   }
 
   @override
@@ -325,14 +423,17 @@ class _ClothEditorState extends State<ClothEditor> {
     final photo = SectionCard(
       heading: 'Foto',
       children: [
-        _PhotoPart(
-          photo: OwnPhoto(dir: widget.db.dir, path: _photo, sym: partSyms[_part]!, size: 120, whole: true),
-          shot: _photo != null,
-          take: _photo == null ? 'Foto machen' : 'Neues Foto',
-          drop: 'Foto entfernen',
-          onTake: () => _shoot(label: false),
-          onDrop: () => setState(() => _photo = null),
-        ),
+        if (_photo case final photo?)
+          ListenableBuilder(listenable: widget.cuts, builder: (context, _) => _inCloset(photo))
+        else
+          _PhotoPart(
+            photo: OwnPhoto(dir: widget.db.dir, path: null, sym: partSyms[_part]!, size: 120),
+            shot: false,
+            take: 'Foto machen',
+            drop: 'Foto entfernen',
+            onTake: () => _shoot(label: false),
+            onDrop: () {},
+          ),
         if ((widget.ai, _photo) case (final ai?, final photo?)) _readPhoto(ai, photo),
       ],
     );

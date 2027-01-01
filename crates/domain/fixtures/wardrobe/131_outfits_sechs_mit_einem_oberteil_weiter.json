@@ -1,0 +1,47 @@
+{
+  "fall": "Dieselben, zwei Seiten: Die ersten sechs bleiben stehen",
+  "call": "outfits",
+  "args": {
+    "ask": {"feel": "warm", "today": "2026-07-01"},
+    "most": 12,
+    "clothes": [
+      {"id": "t1", "part": "top", "warmth": 1},
+      {"id": "t2", "part": "top", "warmth": 1},
+      {"id": "t3", "part": "top", "warmth": 1},
+      {"id": "b1", "part": "bottom", "warmth": 1},
+      {"id": "b2", "part": "bottom", "warmth": 1},
+      {"id": "b3", "part": "bottom", "warmth": 1},
+      {"id": "b4", "part": "bottom", "warmth": 1},
+      {"id": "b5", "part": "bottom", "warmth": 1},
+      {"id": "b6", "part": "bottom", "warmth": 1},
+      {"id": "s1", "part": "shoes", "warmth": 1}
+    ],
+    "matches": [
+      ["m1", "t1", "b1"],
+      ["m2", "t1", "b2"],
+      ["m3", "t1", "b3"],
+      ["m4", "t1", "b4"],
+      ["m5", "t1", "b5"],
+      ["m6", "t1", "b6"]
+    ],
+    "styles": {"m1": 8, "m2": 8, "m3": 8, "m4": 8, "m5": 8, "m6": 8}
+  },
+  "expect": {
+    "missing": [],
+    "more": true,
+    "outfits": [
+      ["m1", ["t1", "b1", "s1"]],
+      ["m2", ["t1", "b2", "s1"]],
+      [null, ["t2", "b2", "s1"]],
+      [null, ["t3", "b3", "s1"]],
+      [null, ["t2", "b5", "s1"]],
+      [null, ["t3", "b6", "s1"]],
+      ["m3", ["t1", "b3", "s1"]],
+      ["m4", ["t1", "b4", "s1"]],
+      ["m5", ["t1", "b5", "s1"]],
+      ["m6", ["t1", "b6", "s1"]],
+      [null, ["t2", "b3", "s1"]],
+      [null, ["t3", "b4", "s1"]]
+    ]
+  }
+}

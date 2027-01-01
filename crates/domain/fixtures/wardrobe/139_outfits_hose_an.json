@@ -1,0 +1,30 @@
+{
+  "fall": "Die Hose ist schon an, ein Kleid kommt nicht dazu",
+  "call": "outfits",
+  "args": {
+    "ask": {"feel": "warm", "today": "2026-07-01"},
+    "most": 6,
+    "clothes": [
+      {"id": "t1", "part": "top", "warmth": 1},
+      {"id": "t2", "part": "top", "warmth": 1},
+      {"id": "t3", "part": "top", "warmth": 1},
+      {"id": "b1", "part": "bottom", "warmth": 1},
+      {"id": "b2", "part": "bottom", "warmth": 1},
+      {"id": "s1", "part": "shoes", "warmth": 1},
+      {"id": "k1", "part": "whole", "warmth": 1}
+    ],
+    "worn": ["b2"],
+    "events": [
+      ["b2", "2026-07-01T06:00:00Z", "worn"]
+    ]
+  },
+  "expect": {
+    "missing": [],
+    "more": false,
+    "outfits": [
+      [null, ["t1", "b2", "s1"]],
+      [null, ["t2", "b2", "s1"]],
+      [null, ["t3", "b2", "s1"]]
+    ]
+  }
+}

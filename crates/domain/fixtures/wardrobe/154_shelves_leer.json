@@ -1,0 +1,9 @@
+{
+  "fall": "Leerer Schrank",
+  "call": "shelves",
+  "args": {
+    "ask": {"feel": "cool", "today": "2026-12-31"},
+    "clothes": []
+  },
+  "expect": []
+}

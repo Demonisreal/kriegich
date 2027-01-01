@@ -1,0 +1,27 @@
+{
+  "fall": "Eine davon ist mitgebracht und steht da, passt aber nicht zum Mischen",
+  "call": "shelves",
+  "args": {
+    "ask": {"feel": "cool", "today": "2026-12-31"},
+    "clothes": [
+      {"id": "t1", "part": "top", "warmth": 2},
+      {"id": "t2", "part": "top", "warmth": 3},
+      {"id": "t3", "part": "top", "warmth": 1},
+      {"id": "b1", "part": "bottom", "warmth": 2},
+      {"id": "b2", "part": "bottom", "warmth": 2},
+      {"id": "j1", "part": "jacket", "warmth": 2},
+      {"id": "s1", "part": "shoes", "warmth": 2}
+    ],
+    "keep": ["b1"],
+    "events": [
+      ["b1", "2026-12-30T08:00:00Z", "basket"],
+      ["b2", "2026-12-30T08:00:00Z", "basket"]
+    ]
+  },
+  "expect": [
+    ["jacket", ["j1"], 1],
+    ["top", ["t1", "t3", "t2"], 2],
+    ["bottom", ["b1"], 0],
+    ["shoes", ["s1"], 1]
+  ]
+}

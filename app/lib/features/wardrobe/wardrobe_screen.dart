@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../data/cause.dart';
 import '../../data/db.dart';
+import '../../data/health.dart' show Undo;
 import '../../data/photo_files.dart';
 import '../../data/wardrobe.dart';
 import '../../src/rust/api/wardrobe.dart';
@@ -16,18 +17,21 @@ import '../settings/place_sheet.dart';
 import '../shell/ask_line.dart';
 import '../shell/camera_screen.dart';
 import '../shell/editor_page.dart';
-import '../shell/own_photo.dart';
 import '../shell/section_card.dart';
 import '../shell/section_page.dart';
-import '../shell/suggestions.dart';
 import '../today/track.dart' show TapPause;
 import 'add_cloth.dart';
 import 'cloth_agreed.dart';
 import 'cloth_editor.dart';
+import 'cloth_sheet.dart';
+import 'clothes_view.dart';
+import 'combine_screen.dart';
 import 'cut_outs.dart';
 import 'laundry.dart';
 import 'matches.dart';
 import 'new_shots.dart';
+import 'outfit_sheet.dart';
+import 'today_view.dart';
 import 'wardrobe.dart';
 
 class WardrobeScreen extends StatefulWidget {
@@ -45,24 +49,78 @@ class WardrobeScreen extends StatefulWidget {
   State<WardrobeScreen> createState() => _WardrobeScreenState();
 }
 
-// swapFor ist das vorgeschlagene Teil, um das es geht; null, wenn es schon als angezogen eingetragen ist
-typedef _Piece = ({ClothRow cloth, String? swapFor});
+enum _View { today, clothes, laundry }
 
-typedef _Verdict = ({Set<String> ids, int occasion, String why, int style});
+const _viewLabels = {_View.today: 'Heute', _View.clothes: 'Sachen', _View.laundry: 'Wäsche'};
 
-typedef _Stand = ({
-  bool on,
-  List<ClothRow> clothes,
-  List<ClothEvent> log,
-  List<MatchRow> matches,
-  Map<String, DateTime> asked,
-  String day,
-  bool hint,
-  Office office,
-});
+// so viele Outfits kommen je Tipp dazu, bei 18 ist Schluss
+const _step = 6;
+const _most = 18;
 
-// ohne Fotos im Schrank sagt das große Bild nicht mehr als die Liste darunter
-bool _pictured(_Stand stand) => stand.clothes.any((c) => c.photo != null);
+class _Stand {
+  _Stand({
+    required this.on,
+    required this.clothes,
+    required this.log,
+    required this.matches,
+    required this.asked,
+    required this.day,
+    required this.placeHint,
+    required this.officeOpen,
+    required this.office,
+  });
+
+  final bool on;
+  final List<ClothRow> clothes;
+  final List<ClothEvent> log;
+  final List<MatchRow> matches;
+  final Map<String, DateTime> asked;
+  final String day;
+  final bool placeHint;
+  final bool officeOpen;
+  final Office office;
+
+  late final byId = {for (final c in clothes) c.id: c};
+  late final facts = [for (final c in clothes) clothFact(c)];
+  late final marks = [for (final e in log) clothMark(e)];
+  late final basket = clothBasket(clothes: facts, log: marks);
+  late final dirty = {
+    for (final load in basket.loads) ...load.ids,
+    ...basket.rest,
+    ...basket.alone,
+    ...basket.colorless,
+  };
+  late final saved = wearable(matches, byId);
+  late final refused = [
+    for (final m in matches)
+      if (m.refused) m,
+  ];
+  late final refusedLooks = [
+    for (final m in refused)
+      if (matchPieces(m) case final ids when ids.every(byId.containsKey)) lookOf([for (final id in ids) byId[id]!]),
+  ];
+  late final combine = clothCombine(
+    clothes: [
+      for (final c in clothes)
+        ClothCandidate(
+          id: c.id,
+          part_: c.part,
+          occasions: c.occasions,
+          combinedMs: asked[c.id]?.millisecondsSinceEpoch,
+        ),
+    ],
+  );
+  // je Sache der letzte Tag, nichts aus der Zukunft
+  late final lastWorn = () {
+    final last = <String, String>{};
+    for (final e in log) {
+      if (e.what != ClothAct.worn || e.day.compareTo(day) > 0) continue;
+      if (e.day.compareTo(last[e.clothId] ?? '') > 0) last[e.clothId] = e.day;
+    }
+    return last;
+  }();
+  late final worn = headToToe(clothes.where((c) => lastWorn[c.id] == day));
+}
 
 class _WardrobeScreenState extends State<WardrobeScreen> {
   _Stand? _stand;
@@ -73,23 +131,18 @@ class _WardrobeScreenState extends State<WardrobeScreen> {
   bool _busy = false;
   // die nächste Sache rückt unter den Finger
   final _taps = TapPause(across: const Duration(milliseconds: 400));
+  // null, bis klar ist, ob schon etwas im Schrank ist
+  _View? _view;
+  ClothPart? _part;
   // null heißt: wie das Wetter
   ClothFeel? _picked;
   int _occasion = everyday;
-  int _turn = 0;
-  bool _onlyOne = false;
-  // trotz „Das hast du heute an“ ein neuer Vorschlag
+  int _many = _step;
+  // trotz „Das hast du heute an“ wieder das Raster
   bool _again = false;
-  // ein Teil eingetragen, der Rest vom Vorschlag bleibt stehen
-  bool _more = false;
-  // vorgeschlagen gegen selbst gewählt
-  final _swaps = <String, String>{};
-  // was beim Antippen eines Teils dastand, sonst würfelte die Regel den Rest neu
-  List<ClothRow>? _held;
-  // dafür passt nichts anderes
-  final _alone = <String>{};
-  // Claudes Antworten seit dem Öffnen, beim Zurücktauschen gelten sie wieder
-  final _told = <_Verdict>[];
+  // null, solange das Wetter unbekannt ist
+  ClothChoice? _choice;
+  final _told = Told();
   late final _filler = ShotFiller(widget.db, widget.kit)..addListener(() => setState(() {}));
   late final _cuts = CutOuts(widget.db);
   int _loads = 0;
@@ -124,14 +177,15 @@ class _WardrobeScreenState extends State<WardrobeScreen> {
       final ai = open != null && await open.account.signedIn() ? open : null;
       final stand = await db.transaction(() async {
         final prefs = await db.prefs();
-        return (
+        return _Stand(
           on: prefs.wardrobeOn,
           clothes: await db.liveClothes(),
           log: await db.clothEvents(),
           matches: await db.liveMatches(),
           asked: await db.askedClothes(),
           day: await db.today(),
-          hint: await db.placeHintOpen(),
+          placeHint: await db.placeHintOpen(),
+          officeOpen: prefs.office == Office.neat && await db.officeOpen(),
           office: prefs.office,
         );
       });
@@ -139,32 +193,101 @@ class _WardrobeScreenState extends State<WardrobeScreen> {
       setState(() {
         if (_stand case final old? when old.day != stand.day) {
           _picked = null;
-          _turn = 0;
-          _again = _more = false;
-          _swaps.clear();
-          _held = null;
+          _many = _step;
+          _again = false;
         }
-        _onlyOne = false;
-        _alone.clear();
-        if (_again) _turnFrom(_turn, _wornToday(stand), stand);
         _stand = stand;
         _ai = ai;
         _failed = false;
+        if (stand.on) _view ??= stand.clothes.isEmpty ? _View.clothes : _View.today;
+        _choose();
       });
-      if (stand.on) _cuts.offer([for (final c in stand.clothes) ?c.photo]).ignore();
     } catch (e) {
       logCause('Kleiderschrank nicht geladen', e);
       if (mounted && mine == _loads) setState(() => _failed = true);
     }
   }
 
+  ClothFeel? _feel(_Stand stand) =>
+      _picked ??
+      switch (widget.sky?.call(stand.day)?.max) {
+        null => null,
+        final max => clothFeel(max: max),
+      };
+
+  ClothAsk _askFor(_Stand stand, ClothFeel feel) {
+    final sky = widget.sky?.call(stand.day);
+    final (from, to) = officeSpan(stand.office);
+    return ClothAsk(
+      feel: feel,
+      min: sky?.min,
+      rain: sky?.rain ?? false,
+      occasion: _occasion,
+      today: stand.day,
+      turn: 0,
+      officeFrom: from,
+      officeTo: to,
+    );
+  }
+
+  bool _dressed(_Stand stand) => !_again && wholeLook(stand.worn);
+
+  // nur wenn sich etwas ändert, nie beim Bauen
+  void _choose() {
+    final stand = _stand;
+    if (stand == null || !stand.on) return;
+    final feel = _feel(stand);
+    final worn = [for (final c in stand.worn) c.id];
+    _choice = feel == null || _dressed(stand)
+        ? null
+        : clothOutfits(
+            clothes: stand.facts,
+            log: stand.marks,
+            matches: [
+              for (final m in stand.matches)
+                if (!m.refused) clothMatch(m),
+            ],
+            refused: [
+              for (final m in stand.refused) matchPieces(m),
+              // „Doch etwas anderes“ zeigt nicht noch einmal dasselbe
+              if (_again) worn,
+            ],
+            worn: _again ? const [] : worn,
+            ask: _askFor(stand, feel),
+            most: _many,
+          );
+    _cuts
+        .offer(
+          {
+            if (_dressed(stand))
+              for (final c in stand.worn) ?c.photo,
+            for (final outfit in _choice?.outfits ?? const <Outfit>[])
+              for (final id in outfit.ids) ?stand.byId[id]!.photo,
+            for (final c in stand.clothes) ?c.photo,
+          }.toList(),
+        )
+        .ignore();
+  }
+
+  void _change(VoidCallback change) => setState(() {
+    change();
+    _many = _step;
+    _choose();
+  });
+
+  void _show(_View view) {
+    setState(() => _view = view);
+    final page = PrimaryScrollController.maybeOf(context);
+    if (page != null && page.hasClients) page.jumpTo(0);
+  }
+
   // ein Schreiben zur Zeit, ein Doppeltipp käme sonst zweimal an
-  Future<void> _write(String done, Future<Future<void> Function()> Function(String day) change) async {
+  Future<void> _write(String done, Future<Undo?> Function(String day) change) async {
     if (_busy) return;
     setState(() => _busy = true);
     try {
       final undo = await change(await db.today());
-      if (mounted) snack(context, done, undo: () => _undo(undo));
+      if (mounted) snack(context, done, undo: undo == null ? null : () => _undo(undo));
     } catch (e) {
       logCause('Kleiderschrank nicht gespeichert', e);
       if (mounted) snack(context, notSaved);
@@ -195,7 +318,7 @@ class _WardrobeScreenState extends State<WardrobeScreen> {
     final change = await Navigator.push<Change>(
       context,
       MaterialPageRoute(
-        builder: (_) => ClothEditor(db: db, kit: widget.kit, cloth: cloth, ai: _ai, more: more),
+        builder: (_) => ClothEditor(db: db, kit: widget.kit, cloth: cloth, cuts: _cuts, ai: _ai, more: more),
       ),
     );
     if (change != null && mounted) snack(context, change.text, undo: () => _undo(change.undo));
@@ -219,6 +342,7 @@ class _WardrobeScreenState extends State<WardrobeScreen> {
     await widget.kit.takeMany(
       context,
       title: 'Fotos machen',
+      note: clothShotNote,
       most: 10,
       keep: (jpeg) async {
         final path = await PhotoFiles(db.dir!).save(clothPhotos, jpeg);
@@ -242,7 +366,7 @@ class _WardrobeScreenState extends State<WardrobeScreen> {
 
   Future<bool> _shootNew(String name, ClothPart? part) async {
     if (!await _maySend() || !mounted) return false;
-    final path = await widget.kit.take(context, db, title: 'Foto machen', folder: clothPhotos);
+    final path = await widget.kit.take(context, db, title: 'Foto machen', note: clothShotNote, folder: clothPhotos);
     if (path == null) return false;
     final today = await db.today();
     if (!mounted) {
@@ -256,6 +380,7 @@ class _WardrobeScreenState extends State<WardrobeScreen> {
           db: db,
           kit: widget.kit,
           cloth: draftCloth(name, part, photo: path, today: today),
+          cuts: _cuts,
           ai: _ai,
           partPicked: part != null,
         ),
@@ -274,7 +399,7 @@ class _WardrobeScreenState extends State<WardrobeScreen> {
   }
 
   Future<void> _photo(ClothRow cloth) async {
-    final path = await widget.kit.take(context, db, title: 'Foto machen', folder: clothPhotos);
+    final path = await widget.kit.take(context, db, title: 'Foto machen', note: clothShotNote, folder: clothPhotos);
     if (path == null) return;
     try {
       await db.changeCloth(cloth.id, ClothesCompanion(photo: Value(path)));
@@ -295,262 +420,180 @@ class _WardrobeScreenState extends State<WardrobeScreen> {
     }
   }
 
-  Future<void> _setOffice(_Stand stand, Office office) async {
+  Future<void> _setOffice(Office office) async {
     try {
       await db.savePrefs(SettingsCompanion(office: Value(office)));
-      if (mounted) _ask(stand, () {});
+      await db.closeOffice();
+      await _load();
     } catch (e) {
       logCause('Büro nicht gespeichert', e);
       if (mounted) snack(context, notSaved);
     }
   }
 
-  // ein gespeichertes Outfit aus genau diesen Teilen behält das Urteil gleich
-  Future<void> _judged(_Verdict told, MatchRow? match) async {
+  // ein gespeichertes Outfit von Claude behält das Urteil gleich, ein eigenes erst mit „Behalten“
+  Future<void> _judged(Verdict verdict, MatchRow? match) async {
+    _told.add(verdict);
+    if (mounted) setState(() {});
+    if (match == null || match.why.isEmpty || !setEquals(matchPieces(match).toSet(), verdict.ids)) return;
     try {
-      if (match != null && setEquals(matchPieces(match).toSet(), told.ids)) {
-        await db.keepOutfit(matchPieces(match), why: told.why, style: told.style);
-        await _load();
-      }
+      await db.judgeMatch(match.id, why: verdict.why, style: verdict.style);
     } catch (e) {
       logCause('Urteil nicht gespeichert', e);
     }
-    if (mounted) setState(() => _told.add(told));
   }
 
-  Outfit _outfit(_Stand stand, ClothFeel feel, int turn, {ClothPart? only}) {
-    final sky = widget.sky?.call(stand.day);
-    final (from, to) = officeSpan(stand.office);
-    final worn = _pinned(stand);
-    // zur Hose, die er anhat, passt kein Kleid
-    final noDress = worn.any((c) => c.part == ClothPart.top || c.part == ClothPart.bottom);
-    final of = {
-      for (final c in stand.clothes)
-        if (only == null ? !noDress || c.part != ClothPart.whole : c.part == only) c.id: c,
-    };
-    return clothOutfit(
-      clothes: [for (final c in of.values) clothFact(c)],
-      log: [
-        for (final e in stand.log)
-          if (of.containsKey(e.clothId)) clothMark(e),
+  void _askDay(_Stand stand) {
+    void close(BuildContext sheet, VoidCallback then) {
+      Navigator.pop(sheet);
+      then();
+    }
+
+    showDayAsk(
+      context,
+      (sheet) => [
+        WeatherAsk(
+          feel: _feel(stand),
+          onFeel: (feel) => close(sheet, () => _change(() => _picked = feel)),
+          onPlace: _placeOpen(stand) ? () => close(sheet, _enterPlace) : null,
+          onNoPlace: () => close(sheet, _noHint),
+        ),
+        if (_occasion == atOffice && !stand.officeOpen)
+          OfficeAsk(office: stand.office, onOffice: (office) => close(sheet, () => _setOffice(office))),
       ],
-      matches: [
-        if (only == null)
-          for (final m in stand.matches)
-            if (!m.refused) clothMatch(m),
-      ],
-      worn: [for (final c in worn) c.id],
-      ask: ClothAsk(
-        feel: feel,
-        min: sky?.min,
-        rain: sky?.rain ?? false,
-        occasion: _occasion,
-        today: stand.day,
-        turn: turn,
-        officeFrom: from,
-        officeTo: to,
+    ).ignore();
+  }
+
+  bool _placeOpen(_Stand stand) {
+    final weather = widget.weather;
+    return weather != null && weather.on && weather.place == null && stand.placeHint;
+  }
+
+  void _enterPlace() => showPlaceSheet(context, widget.weather!);
+
+  List<String> _hints(_Stand stand, List<ClothRow> clothes, List<ClothPart> missing) => [
+    if (missing.isNotEmpty) nothingClean(missing),
+    if (_occasion == atOffice) ?officeText(clothes, stand.office),
+    ?umbrellaText(clothes, rain: widget.sky?.call(stand.day)?.rain ?? false, occasion: _occasion),
+  ];
+
+  Future<void> _openOutfit(List<ClothRow> clothes, MatchRow? match, {List<ClothPart> missing = const []}) async {
+    final step = await showOutfit(
+      context,
+      db: db,
+      kit: widget.kit,
+      cuts: _cuts,
+      ai: _ai,
+      clothes: clothes,
+      hints: _hints(_stand!, clothes, missing),
+      occasion: _occasion,
+      match: match,
+      told: _told,
+      onJudged: _judged,
+    );
+    if (step == null || !mounted) return;
+    final ids = [for (final c in clothes) c.id];
+    switch (step) {
+      case OutfitStep.wear:
+        await _write('Eingetragen.', (day) async {
+          final undo = await db.wear(ids, day);
+          _again = false;
+          return undo;
+        });
+      case OutfitStep.change:
+        await _combine(clothes);
+      case OutfitStep.refuse:
+        await _write(matchGone, (_) async {
+          final undo = await db.refuseOutfit(ids);
+          final gone = _told.forget(ids);
+          return () async {
+            await undo();
+            _told.restore(gone);
+            if (mounted) setState(() {});
+          };
+        });
+      case OutfitStep.keep:
+        final told = _told.of(ids, _occasion)!;
+        await _write('Outfit gespeichert.', (_) => db.keepOutfit(ids, why: told.why, style: told.style));
+    }
+  }
+
+  Future<void> _combine([List<ClothRow> brought = const []]) async {
+    final stand = _stand!;
+    final undo = await Navigator.push<Undo>(
+      context,
+      MaterialPageRoute(
+        builder: (_) => CombineScreen(
+          db: db,
+          kit: widget.kit,
+          cuts: _cuts,
+          ai: _ai,
+          clothes: [
+            for (final c in stand.clothes)
+              if (!isShot(c)) c,
+          ],
+          log: stand.log,
+          matches: stand.matches,
+          worn: stand.worn,
+          brought: brought,
+          // ohne Wetter ist nichts zu warm und nichts zu kalt
+          ask: _askFor(stand, _feel(stand) ?? ClothFeel.mild),
+          office: stand.office,
+          told: _told,
+          onJudged: _judged,
+        ),
       ),
     );
+    if (undo == null || !mounted) return;
+    _change(() => _again = false);
+    snack(context, 'Eingetragen.', undo: () => _undo(undo));
   }
 
-  ClothFeel? _feel(_Stand stand) =>
-      _picked ??
-      switch (widget.sky?.call(stand.day)?.max) {
-        null => null,
-        final max => clothFeel(max: max),
-      };
-
-  Set<String> _wornToday(_Stand stand) => {
-    for (final e in stand.log)
-      if (e.what == ClothAct.worn && e.day == stand.day) e.clothId,
-  };
-
-  // was schon eingetragen ist und beim Weitersuchen stehen bleibt
-  List<ClothRow> _pinned(_Stand stand) {
-    if (_again) return const [];
-    final worn = _wornToday(stand);
-    return [
-      for (final c in stand.clothes)
-        if (worn.contains(c.id)) c,
-    ];
-  }
-
-  // nur nach dieser Art gefragt kommt dieselbe Reihe wie bei „Anderes Outfit“, der Rest bleibt liegen
-  List<String> _choices(_Stand stand, ClothFeel feel, ClothPart part) => {
-    for (var turn = 0; turn < stand.clothes.where((c) => c.part == part).length; turn++)
-      ..._outfit(stand, feel, turn, only: part).ids.take(1),
-  }.toList();
-
-  // was davon in der Wäsche liegt oder weg ist, für das rückt etwas nach
-  List<String> _suggested(_Stand stand, ClothFeel feel, Outfit outfit) {
-    final held = _held;
-    if (held == null) return outfit.ids;
-    final parts = {for (final c in stand.clothes) c.id: c.part};
-    final worn = {for (final c in _pinned(stand)) c.id};
-    final ids = <String>[];
-    for (final c in held) {
-      final part = parts[c.id] ?? c.part;
-      final fits = _choices(stand, feel, part);
-      final next = worn.contains(c.id) || fits.contains(c.id)
-          ? c.id
-          : fits.where((id) => !ids.contains(id) && !held.any((h) => h.id == id)).firstOrNull;
-      if (next != null) ids.add(next);
+  Future<void> _openCloth(ClothRow cloth) async {
+    final stand = _stand!;
+    final last = stand.lastWorn[cloth.id];
+    final step = await showCloth(
+      context,
+      cloth: cloth,
+      cuts: _cuts,
+      wornToday: last == stand.day,
+      dirty: stand.dirty.contains(cloth.id),
+      lastWorn: last == null ? null : DateTime.parse(last),
+    );
+    if (step == null || !mounted) return;
+    switch (step) {
+      case ClothStep.wear:
+        await _write('Heute an: ${cloth.name}', (day) async {
+          final undo = await db.wearPiece(
+            cloth.id,
+            day,
+            instead: [
+              for (final c in stand.worn)
+                if (cloth.part != ClothPart.extra && sameSpot(c.part, cloth.part)) c.id,
+            ],
+          );
+          _again = false;
+          return undo;
+        });
+      case ClothStep.takeOff:
+        await _write('Doch nicht an: ${cloth.name}', (day) => db.takeOff(cloth.id, day));
+      case ClothStep.washed:
+        await _wash([cloth.id]);
+      case ClothStep.basket:
+        await _write('Im Wäschekorb: ${cloth.name}', (day) => db.markClothes([cloth.id], day, ClothAct.basket));
+      case ClothStep.change:
+        await _edit(cloth);
+      case ClothStep.combine:
+        await _combine([cloth]);
+      case ClothStep.photo:
+        await _photo(cloth);
     }
-    return [
-      ...ids,
-      for (final id in outfit.ids)
-        if (parts[id] != ClothPart.extra && !ids.any((own) => sameSpot(parts[own]!, parts[id]!))) id,
-    ];
   }
 
-  List<_Piece> _pieces(_Stand stand, ClothFeel feel, List<String> ids) {
-    final byId = {for (final c in stand.clothes) c.id: c};
-    final worn = _pinned(stand);
-    final left = [...worn];
-    final pieces = <_Piece>[];
-    for (final id in ids) {
-      final part = byId[id]!.part;
-      final own =
-          left.where((c) => c.id == _swaps[id]).firstOrNull ??
-          left.where((c) => c.id == id).firstOrNull ??
-          left.where((c) => sameSpot(c.part, part) && !ids.contains(c.id) && !_swaps.containsValue(c.id)).firstOrNull;
-      if (own != null) {
-        left.remove(own);
-        pieces.add((cloth: own, swapFor: null));
-        continue;
-      }
-      if (part != ClothPart.extra && worn.any((c) => sameSpot(c.part, part))) continue;
-      final swapped = _swaps[id];
-      // inzwischen in der Wäsche oder weggegeben
-      final fits = swapped != null && _choices(stand, feel, part).contains(swapped);
-      final shown = byId[fits ? swapped : id]!;
-      if (!pieces.any((p) => p.cloth.id == shown.id)) pieces.add((cloth: shown, swapFor: id));
-    }
-    return [...pieces, for (final c in left) (cloth: c, swapFor: null)];
-  }
-
-  Set<String> _look(_Stand stand, ClothFeel feel, int turn) => {
-    for (final p in _pieces(stand, feel, _outfit(stand, feel, turn).ids)) p.cloth.id,
-  };
-
-  void _swap(_Stand stand, ClothFeel feel, _Piece piece, Set<String> shown) {
-    final all = _choices(stand, feel, piece.cloth.part);
-    final at = all.indexOf(piece.cloth.id);
-    final next = [...all.skip(at + 1), ...all.take(at)].where((id) => !shown.contains(id)).firstOrNull;
-    setState(() => next == null ? _alone.add(piece.swapFor!) : _swaps[piece.swapFor!] = next);
-  }
-
-  Future<void> _wear(_Stand stand, List<_Piece> shown, ClothRow cloth, {required bool on}) async {
-    if (_busy || _taps.blocks(cloth.id)) return;
-    final worn = _wornToday(stand);
-    await _write(on ? 'Heute an: ${cloth.name}' : 'Doch nicht an: ${cloth.name}', (day) async {
-      final undo = await (on
-          ? db.wearPiece(
-              cloth.id,
-              day,
-              instead: [
-                for (final c in stand.clothes)
-                  if (cloth.part != ClothPart.extra && worn.contains(c.id) && sameSpot(c.part, cloth.part)) c.id,
-              ],
-            )
-          : db.takeOff(cloth.id, day));
-      if (on) _again = false;
-      _more = true;
-      _held = shown.isEmpty ? null : [for (final p in shown) p.cloth];
-      _swaps.clear();
-      return undo;
-    });
-  }
-
-  // weiterdrehen, bis wirklich etwas anderes dasteht
-  void _turnFrom(int first, Set<String> shown, _Stand stand) {
-    final feel = _feel(stand);
-    if (feel == null) return;
-    for (var turn = first; turn < first + stand.clothes.length + stand.matches.length; turn++) {
-      if (setEquals(_look(stand, feel, turn), shown)) continue;
-      _turn = turn;
-      return;
-    }
-    _onlyOne = true;
-  }
-
-  void _ask(_Stand stand, VoidCallback change) => setState(() {
-    change();
-    _turn = 0;
-    _onlyOne = false;
-    _swaps.clear();
-    _held = null;
-    _alone.clear();
-    if (_again) _turnFrom(0, _wornToday(stand), stand);
-  });
-
-  List<Widget> _note(List<ClothRow> pieces, Set<String> shown, MatchRow? match) {
-    final judged = match == null ? const <String>{} : matchPieces(match).toSet();
-    final told = _told.where((t) => t.occasion == _occasion && setEquals(t.ids, shown)).lastOrNull;
-    final settled = match?.style != null && (told == null || setEquals(judged, shown));
-    final parts = {for (final c in pieces) c.part};
-    final whole = parts.contains(ClothPart.whole) || parts.containsAll([ClothPart.top, ClothPart.bottom]);
-    return [
-      if (told != null && !settled) ...[
-        OutfitNote(why: told.why, style: told.style, fresh: true),
-        if (whole)
-          Transform.translate(
-            offset: const Offset(-12, 0),
-            child: TextButton.icon(
-              onPressed: _busy
-                  ? null
-                  : () => _write(
-                      'Outfit gespeichert.',
-                      (_) => db.keepOutfit([for (final c in pieces) c.id], why: told.why, style: told.style),
-                    ),
-              icon: Icon(Icons.bookmark_add_outlined, size: iconSize(context)),
-              label: const Text('Behalten', semanticsLabel: 'Dieses Outfit behalten'),
-            ),
-          ),
-        SizedBox(height: whole ? 8 : 16),
-      ] else if (match != null) ...[
-        OutfitNote(
-          why: match.why,
-          style: match.style,
-          judged: judged.containsAll(shown)
-              ? const []
-              : [
-                  for (final c in pieces)
-                    if (judged.contains(c.id)) c.name,
-                ],
-          fresh: told != null,
-        ),
-        Transform.translate(
-          offset: const Offset(-12, 0),
-          child: RefuseButton(
-            _busy
-                ? null
-                : () => _write(matchGone, (_) async {
-                    await db.refuseMatch(match.id);
-                    _told.removeWhere((t) => setEquals(t.ids, shown));
-                    return () => db.refuseMatch(match.id, refused: false);
-                  }),
-            spoken: 'Dieses Outfit passt nicht',
-          ),
-        ),
-        const SizedBox(height: 8),
-      ],
-      if (_ai case final ai? when told == null && match?.style == null && CheckLine.fits(pieces.length))
-        Padding(
-          padding: const EdgeInsets.only(bottom: 12),
-          child: CheckLine(
-            // steht etwas anderes da, gilt die Antwort nicht mehr
-            key: ValueKey('$_occasion ${([...shown]..sort()).join(' ')}'),
-            db: db,
-            kit: widget.kit,
-            ai: ai,
-            pieces: pieces,
-            occasion: _occasion,
-            onFound: (seen) => _judged((ids: shown, occasion: _occasion, why: seen.why, style: seen.style), match),
-          ),
-        ),
-    ];
-  }
+  Future<void> _wash(List<String> ids) => _write(
+    ids.length == 1 ? 'Gewaschen: ${_stand!.byId[ids.single]!.name}' : 'Gewaschen: ${clothCount(ids.length)}',
+    (day) => db.markClothes(ids, day, ClothAct.washed),
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -558,6 +601,7 @@ class _WardrobeScreenState extends State<WardrobeScreen> {
     return SectionPage(
       title: wardrobeHeading,
       photo: 'kleiderschrank',
+      inset: 0,
       line: switch (stand) {
         null => null,
         _ when !stand.on => 'Aus',
@@ -565,91 +609,248 @@ class _WardrobeScreenState extends State<WardrobeScreen> {
         _ => skyText(widget.sky?.call(stand.day)) ?? clothCount(stand.clothes.length),
       },
       children: [
-        if (_failed) LoadFailed(padding: const EdgeInsets.only(top: 4), onRetry: _load),
-        if (stand != null && !stand.on) AreaRow(name: wardrobeHeading, off: wardrobeOff, on: false, onChanged: _switch),
-        if (stand != null && stand.on) ..._content(stand),
+        if (_failed) _set(LoadFailed(padding: const EdgeInsets.only(top: 4), onRetry: _load)),
+        if (stand == null && !_failed) ...[
+          _views(),
+          _dayBar(null),
+          _set(const LateNote('Outfits werden zusammengestellt.')),
+        ],
+        if (stand != null && !stand.on)
+          _set(AreaRow(name: wardrobeHeading, off: wardrobeOff, on: false, onChanged: _switch)),
+        if (stand != null && stand.on) ...[
+          _views(),
+          ...switch (_view!) {
+            _View.today => _today(stand),
+            _View.clothes => _clothes(stand),
+            _View.laundry => [_laundry(stand)],
+          },
+          if (stand.saved.isNotEmpty || _ai != null && stand.combine.ids.isNotEmpty) _fromClaude(stand),
+        ],
       ],
     );
   }
 
-  List<Widget> _content(_Stand stand) {
-    final byId = {for (final c in stand.clothes) c.id: c};
-    final basket = clothBasket(
-      clothes: [for (final c in stand.clothes) clothFact(c)],
-      log: [for (final e in stand.log) clothMark(e)],
-    );
-    final dirty = {for (final load in basket.loads) ...load.ids, ...basket.rest, ...basket.alone, ...basket.colorless};
-    final worn = <String, String>{};
-    for (final e in stand.log) {
-      if (e.what != ClothAct.worn || e.day.compareTo(stand.day) > 0) continue;
-      if (e.day.compareTo(worn[e.clothId] ?? '') > 0) worn[e.clothId] = e.day;
-    }
-    final matches = wearable(stand.matches, byId);
-    final combine = clothCombine(
-      clothes: [
-        for (final c in stand.clothes)
-          ClothCandidate(
-            id: c.id,
-            part_: c.part,
-            occasions: c.occasions,
-            combinedMs: stand.asked[c.id]?.millisecondsSinceEpoch,
+  // jede Zeile rückt sich selbst ein, nur die rollenden gehen bis an den Rand
+  Widget _set(Widget child, {Key? key, EdgeInsets padding = EdgeInsets.zero}) =>
+      Padding(key: key, padding: const EdgeInsets.symmetric(horizontal: 16) + padding, child: child);
+
+  Widget _views() => _set(
+    key: const ValueKey('ansicht'),
+    padding: const EdgeInsets.only(bottom: 12),
+    SegmentedButton<_View>(
+      showSelectedIcon: false,
+      segments: [
+        for (final MapEntry(key: view, value: name) in _viewLabels.entries)
+          ButtonSegment(
+            value: view,
+            label: FittedBox(fit: BoxFit.scaleDown, child: Text(name, softWrap: false)),
           ),
       ],
-    );
-    final shots = [
-      for (final c in stand.clothes)
-        if (isShot(c) || _filler.seen.contains(c.id)) c,
-    ];
-    final owned = [
-      for (final c in stand.clothes)
-        if (!shots.contains(c)) c,
-    ];
-    void add() => setState(() => _adding = true);
-    final plus = Icon(Icons.add_rounded, size: iconSize(context));
-    const cloth = Text('Sache', semanticsLabel: 'Sache eintragen');
+      selected: {_view ?? _View.today},
+      onSelectionChanged: (now) => setState(() => _view = now.single),
+    ),
+  );
+
+  Widget _dayBar(_Stand? stand) => Padding(
+    key: const ValueKey('kopfzeile'),
+    padding: const EdgeInsets.only(bottom: 12),
+    child: DayBar(
+      feel: stand == null ? null : _feel(stand),
+      occasion: _occasion,
+      onWeather: stand == null ? null : () => _askDay(stand),
+      onOccasion: (bit) => _change(() => _occasion = bit),
+    ),
+  );
+
+  List<Widget> _today(_Stand stand) {
+    final icon = iconSize(context);
+    if (stand.clothes.isEmpty) {
+      return [
+        _set(const SoftNote(nothingOwned)),
+        _set(
+          Align(
+            alignment: Alignment.centerLeft,
+            child: FilledButton.icon(
+              onPressed: () => setState(() {
+                _view = _View.clothes;
+                _adding = true;
+              }),
+              icon: Icon(Icons.add_rounded, size: icon),
+              label: const Text('Sache', semanticsLabel: 'Sache eintragen'),
+            ),
+          ),
+        ),
+      ];
+    }
+    final dressed = _dressed(stand);
+    final loads = stand.basket.loads.length;
     return [
-      if (stand.clothes.isEmpty) const SoftNote(wardrobeEmpty),
-      if (stand.clothes.isNotEmpty) ...[
-        const Heading('Heute anziehen', padding: groupHeading),
-        _wearCard(stand, [
-          for (final c in stand.clothes)
-            if (worn[c.id] == stand.day) c,
-        ]),
-        if (matches.isNotEmpty || _ai != null && combine.ids.isNotEmpty) ...[
-          const Heading('Outfits', padding: groupHeading),
+      if (dressed)
+        _set(
+          WearingCard(
+            clothes: stand.worn,
+            cuts: _cuts,
+            onChange: _combine,
+            onOther: () => _change(() => _again = true),
+          ),
+        )
+      else ...[
+        _dayBar(stand),
+        ..._outfits(stand),
+        _set(
+          padding: const EdgeInsets.only(top: 4, bottom: 4),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              if ((_choice?.more ?? false) && _many < _most)
+                OutlinedButton.icon(
+                  onPressed: () => setState(() {
+                    _many += _step;
+                    _choose();
+                  }),
+                  icon: Icon(Icons.expand_more_rounded, size: icon),
+                  label: const Text('Mehr Outfits'),
+                ),
+              OutlinedButton.icon(
+                onPressed: _combine,
+                icon: Icon(Icons.swap_horiz_rounded, size: icon),
+                label: const Text('Selbst kombinieren'),
+              ),
+            ],
+          ),
+        ),
+      ],
+      if (loads > 0) _set(padding: const EdgeInsets.only(top: 10), _toLaundry(fullLoads(loads))),
+    ];
+  }
+
+  Widget _toLaundry(String text, {bool open = true}) => LeadOn(
+    text,
+    word: 'Zur Wäsche',
+    icon: Icons.local_laundry_service_rounded,
+    onTap: open ? () => _show(_View.laundry) : null,
+  );
+
+  List<Widget> _outfits(_Stand stand) {
+    final feel = _feel(stand);
+    final outfits = _choice?.outfits ?? const <Outfit>[];
+    final missing = {for (final outfit in outfits) ...outfit.missing}.toList();
+    return [
+      if (widget.sky?.call(stand.day)?.rain ?? false) _set(const LeadOn('Regen angesagt.')),
+      if (_occasion == atOffice && (stand.officeOpen || feel == null))
+        _set(
+          padding: const EdgeInsets.fromLTRB(4, 0, 4, 18),
+          OfficeAsk(office: stand.officeOpen ? null : stand.office, onOffice: _setOffice),
+        ),
+      if (feel == null)
+        _set(
+          padding: const EdgeInsets.fromLTRB(4, 0, 4, 14),
+          WeatherAsk(
+            onFeel: (feel) => _change(() => _picked = feel),
+            onPlace: _placeOpen(stand) ? _enterPlace : null,
+            onNoPlace: _noHint,
+          ),
+        )
+      else ...[
+        if (outfits.isNotEmpty && stand.worn.isNotEmpty && !_again)
+          _set(const Heading('Dazu passt', padding: EdgeInsets.fromLTRB(4, 0, 4, 8))),
+        if (outfits.isNotEmpty)
+          ListenableBuilder(
+            listenable: _cuts,
+            builder: (_, _) =>
+                _cuts.running ? _set(const LateNote('Deine Fotos werden noch freigestellt.')) : const SizedBox.shrink(),
+          ),
+        if (missing.isNotEmpty)
+          _set(
+            _toLaundry(
+              nothingClean(missing),
+              // sonst führte der Knopf zu einem Korb, in dem davon nichts liegt
+              open: stand.clothes.any((c) => missing.contains(c.part) && stand.dirty.contains(c.id)),
+            ),
+          ),
+        ...outfitRows(context, [for (final outfit in outfits) _look(stand, outfit)], _cuts),
+        if (outfits.isEmpty) _set(const SoftNote('Für dieses Wetter und diesen Anlass ist nichts eingetragen.')),
+        if (outfits.length == 1 && !_choice!.more)
+          _set(const SoftNote('Mehr passt gerade nicht zu diesem Wetter und Anlass.')),
+      ],
+    ];
+  }
+
+  OutfitLook _look(_Stand stand, Outfit outfit) {
+    final clothes = [for (final id in outfit.ids) stand.byId[id]!];
+    final match = matchFor(stand.matches, outfit.ids.toSet(), matchId: outfit.matchId, picked: outfit.ids);
+    return (
+      clothes: clothes,
+      origin: originOf(match, _told.of(outfit.ids, _occasion)),
+      missing: outfit.missing,
+      onOpen: () => _openOutfit(clothes, match, missing: outfit.missing),
+    );
+  }
+
+  // bleibt in jeder Ansicht im Baum, sonst bräche der Wechsel eine bezahlte Frage ab
+  Widget _fromClaude(_Stand stand) => Offstage(
+    key: const ValueKey('claude'),
+    offstage: _view != _View.today,
+    child: _set(
+      Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Heading(_ai == null ? 'Gespeichert' : 'Von Claude', padding: groupHeading),
           MatchPanel(
-            key: const ValueKey('outfits'),
             db: db,
             kit: widget.kit,
             cuts: _cuts,
             ai: _ai,
-            going: [for (final id in combine.ids) byId[id]!],
-            fresh: combine.fresh,
-            matches: matches,
-            refused: [
-              for (final m in stand.matches)
-                if (m.refused) m,
-            ],
+            going: [for (final id in stand.combine.ids) stand.byId[id]!],
+            fresh: stand.combine.fresh,
+            matches: stand.saved,
+            refused: stand.refusedLooks,
+            onOpen: _openOutfit,
           ),
         ],
-        const Heading('Wäsche', padding: groupHeading),
-        Laundry(
-          basket: basket,
-          clothes: byId,
-          onWashed: _busy
-              ? null
-              : (ids) => _write(
-                  ids.length == 1 ? 'Gewaschen: ${byId[ids.single]!.name}' : 'Gewaschen: ${clothCount(ids.length)}',
-                  (day) => db.markClothes(ids, day, ClothAct.washed),
-                ),
-          onTone: (id, tone) => _tone(byId[id]!, tone),
-        ),
-        const Heading('Meine Sachen', padding: groupHeading),
+      ),
+    ),
+  );
+
+  Widget _laundry(_Stand stand) => _set(
+    Laundry(
+      basket: stand.basket,
+      clothes: stand.byId,
+      onWashed: _busy ? null : _wash,
+      onTone: (id, tone) => _tone(stand.byId[id]!, tone),
+    ),
+  );
+
+  List<Widget> _clothes(_Stand stand) {
+    final shots = [
+      for (final c in stand.clothes)
+        if (isShot(c) || _filler.seen.contains(c.id)) c,
+    ];
+    final rows = clothesRows(
+      context,
+      clothes: [
+        for (final c in stand.clothes)
+          if (!shots.contains(c)) c,
       ],
-      Padding(
+      cuts: _cuts,
+      dirty: stand.dirty,
+      wornToday: {for (final c in stand.worn) c.id},
+      part: _part,
+      onPart: (part) => setState(() => _part = part),
+      onOpen: _openCloth,
+    );
+    void add() => setState(() => _adding = true);
+    final plus = Icon(Icons.add_rounded, size: iconSize(context));
+    const word = Text('Sache', semanticsLabel: 'Sache eintragen');
+    return [
+      if (stand.clothes.isEmpty) _set(const SoftNote(wardrobeEmpty)),
+      // die erste Zeile ist der Filter
+      ...rows.take(1),
+      _set(
         key: const ValueKey('neu'),
-        padding: const EdgeInsets.only(top: 4, bottom: 10),
-        child: _adding
+        padding: const EdgeInsets.only(bottom: 10),
+        _adding
             ? AddCloth(
                 clothes: stand.clothes,
                 onAdd: (idea) async {
@@ -665,418 +866,30 @@ class _WardrobeScreenState extends State<WardrobeScreen> {
               )
             : Align(
                 alignment: Alignment.centerLeft,
-                // sobald etwas da ist, ist „Habe ich alles an“ der schwarze Knopf
                 child: stand.clothes.isEmpty
-                    ? FilledButton.icon(onPressed: add, icon: plus, label: cloth)
-                    : OutlinedButton.icon(onPressed: add, icon: plus, label: cloth),
+                    ? FilledButton.icon(onPressed: add, icon: plus, label: word)
+                    : OutlinedButton.icon(onPressed: add, icon: plus, label: word),
               ),
       ),
       if (shots.isNotEmpty)
-        NewShots(
+        _set(
           key: const ValueKey('fotografiert'),
-          db: db,
-          clothes: shots,
-          filler: _filler,
-          onFill: _ai == null
-              ? null
-              : (ids) async {
-                  if (await _maySend()) _fill(ids);
-                },
-          onEdit: (cloth) {
-            _filler.skip(cloth.id);
-            _edit(cloth);
-          },
+          NewShots(
+            db: db,
+            clothes: shots,
+            filler: _filler,
+            onFill: _ai == null
+                ? null
+                : (ids) async {
+                    if (await _maySend()) _fill(ids);
+                  },
+            onEdit: (cloth) {
+              _filler.skip(cloth.id);
+              _edit(cloth);
+            },
+          ),
         ),
-      for (final part in ClothPart.values)
-        if (owned.any((c) => c.part == part)) ...[
-          Padding(
-            padding: const EdgeInsets.fromLTRB(4, 6, 4, 6),
-            child: Semantics(
-              header: true,
-              child: Text(
-                partHeadings[part]!,
-                style: Theme.of(context).textTheme.bodySmall!.copyWith(color: Palette.of(context).inkSoft),
-              ),
-            ),
-          ),
-          for (final c in owned)
-            if (c.part == part)
-              _ClothCard(
-                key: ValueKey(c.id),
-                db: db,
-                cloth: c,
-                line: dirty.contains(c.id) ? 'im Wäschekorb' : wornText(worn[c.id], stand.day),
-                onBasket: dirty.contains(c.id) || _busy
-                    ? null
-                    : () => _write('Im Wäschekorb: ${c.name}', (day) => db.markClothes([c.id], day, ClothAct.basket)),
-                inBasket: dirty.contains(c.id),
-                onEdit: () => _edit(c),
-              ),
-        ],
+      ...rows.skip(1),
     ];
-  }
-
-  Widget _wearCard(_Stand stand, List<ClothRow> wornToday) {
-    final type = Theme.of(context).textTheme;
-    final soft = type.bodyLarge!.copyWith(color: Palette.of(context).inkSoft);
-    final icon = iconSize(context);
-    final feel = _feel(stand);
-    final outfit = feel == null ? null : _outfit(stand, feel, _turn);
-    final pieces = outfit == null ? const <_Piece>[] : _pieces(stand, feel!, _suggested(stand, feel, outfit));
-    final open = pieces.any((p) => p.swapFor != null);
-    if (wornToday.isNotEmpty && !_again && !(_more && open)) {
-      return Panel(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text('Das hast du heute an.', style: type.bodyLarge),
-            const SizedBox(height: 12),
-            if (wornToday.length > 1 && _pictured(stand)) ...[
-              OutfitView(db: db, cuts: _cuts, clothes: wornToday),
-              const SizedBox(height: 16),
-            ],
-            for (final c in wornToday)
-              _PieceRow(
-                key: ValueKey(c.id),
-                db: db,
-                cloth: c,
-                on: true,
-                onWear: () => _wear(stand, pieces, c, on: false),
-              ),
-            Wrap(
-              spacing: 8,
-              runSpacing: 8,
-              children: [
-                if (open)
-                  OutlinedButton.icon(
-                    onPressed: () => setState(() => _more = true),
-                    icon: Icon(Icons.add_rounded, size: icon),
-                    label: const Text('Noch etwas dazu'),
-                  ),
-                OutlinedButton.icon(
-                  onPressed: () => _ask(stand, () => _again = true),
-                  icon: Icon(Icons.refresh_rounded, size: icon),
-                  label: const Text('Doch etwas anderes'),
-                ),
-              ],
-            ),
-          ],
-        ),
-      );
-    }
-
-    final sky = widget.sky?.call(stand.day);
-    final worn = {for (final c in wornToday) c.id};
-    final shown = {for (final p in pieces) p.cloth.id};
-    final match = outfit == null ? null : matchFor(stand.matches, shown, matchId: outfit.matchId, picked: outfit.ids);
-    final office = _occasion == atOffice ? officeText([for (final p in pieces) p.cloth], stand.office) : null;
-    final missing = [
-      for (final part in outfit?.missing ?? const <ClothPart>[])
-        if (!pieces.any((p) => sameSpot(p.cloth.part, part))) part,
-    ];
-    VoidCallback? swapOf(_Piece p) => p.swapFor == null || worn.contains(p.cloth.id) || _alone.contains(p.swapFor)
-        ? null
-        : () => _swap(stand, feel!, p, shown);
-    final weather = widget.weather;
-    return Panel(
-      padding: const EdgeInsets.all(16),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          _Question(
-            'Wie ist es draußen?',
-            chips: [
-              for (final MapEntry(key: at, value: word) in feelLabels.entries)
-                PickChip(word, selected: feel == at, onSelected: (_) => _ask(stand, () => _picked = at)),
-            ],
-          ),
-          if (weather != null && weather.on && weather.place == null && stand.hint) ...[
-            const SizedBox(height: 10),
-            Text('Mit Ort wählt Kriegich das Wetter selbst.', style: type.bodyMedium!.copyWith(color: soft.color)),
-            Transform.translate(
-              offset: const Offset(-12, 0),
-              child: Wrap(
-                children: [
-                  TextButton.icon(
-                    onPressed: () => showPlaceSheet(context, weather),
-                    icon: Icon(Icons.place_rounded, size: icon),
-                    label: const Text('Ort eintragen'),
-                  ),
-                  TextButton.icon(
-                    onPressed: _noHint,
-                    style: TextButton.styleFrom(foregroundColor: soft.color),
-                    icon: Icon(Icons.close_rounded, size: icon),
-                    label: const Text('Nein danke'),
-                  ),
-                ],
-              ),
-            ),
-          ],
-          const SizedBox(height: 14),
-          _Question(
-            'Wofür?',
-            chips: [
-              for (final MapEntry(key: bit, value: word) in occasionLabels.entries)
-                PickChip(word, selected: _occasion == bit, onSelected: (_) => _ask(stand, () => _occasion = bit)),
-            ],
-          ),
-          if (_occasion == atOffice) ...[
-            const SizedBox(height: 14),
-            _Question(
-              'Wie ist es bei dir im Büro?',
-              chips: [
-                for (final MapEntry(key: office, value: word) in officeLabels.entries)
-                  PickChip(
-                    word,
-                    spoken: 'im Büro: $word',
-                    selected: stand.office == office,
-                    onSelected: (_) => _setOffice(stand, office),
-                  ),
-              ],
-            ),
-          ],
-          if (outfit != null) ...[
-            const SizedBox(height: 18),
-            if (sky?.rain ?? false)
-              Padding(
-                padding: const EdgeInsets.only(bottom: 12),
-                child: Text(
-                  _umbrella(outfit, pieces) ? 'Regen angesagt. Nimm einen Schirm mit.' : 'Regen angesagt.',
-                  style: type.bodyLarge,
-                ),
-              ),
-            if (pieces.length > 1 && _pictured(stand)) ...[
-              OutfitView(
-                db: db,
-                cuts: _cuts,
-                clothes: [for (final p in pieces) p.cloth],
-                onTap: (id) => swapOf(pieces.firstWhere((p) => p.cloth.id == id))?.call(),
-              ),
-              const SizedBox(height: 16),
-            ],
-            for (final p in pieces)
-              _PieceRow(
-                key: ValueKey(p.swapFor ?? p.cloth.id),
-                db: db,
-                cloth: p.cloth,
-                on: worn.contains(p.cloth.id),
-                onWear: () => _wear(stand, pieces, p.cloth, on: !worn.contains(p.cloth.id)),
-                onSwap: swapOf(p),
-                alone: _alone.contains(p.swapFor),
-              ),
-            if (missing.isNotEmpty)
-              Padding(
-                padding: const EdgeInsets.only(bottom: 12),
-                child: Text(nothingClean(missing), style: soft),
-              ),
-            if (office != null)
-              Padding(
-                padding: const EdgeInsets.only(bottom: 12),
-                child: Text(office, style: type.bodyLarge),
-              ),
-            ..._note([for (final p in pieces) p.cloth], shown, match),
-            if (_onlyOne)
-              Padding(
-                padding: const EdgeInsets.only(bottom: 12),
-                child: Semantics(
-                  liveRegion: true,
-                  child: Text('Mehr passt gerade nicht zu diesem Wetter und Anlass.', style: soft),
-                ),
-              ),
-            if (pieces.isNotEmpty)
-              Wrap(
-                spacing: 8,
-                runSpacing: 8,
-                children: [
-                  FilledButton.icon(
-                    onPressed: _busy
-                        ? null
-                        : () => _write('Eingetragen.', (day) async {
-                            final undo = await db.wear(shown.toList(), day);
-                            _again = _more = false;
-                            _held = null;
-                            _swaps.clear();
-                            return undo;
-                          }),
-                    icon: Icon(Icons.check_rounded, size: icon),
-                    label: const Text('Habe ich alles an'),
-                  ),
-                  if (!_onlyOne)
-                    OutlinedButton.icon(
-                      onPressed: () => setState(() {
-                        _swaps.clear();
-                        _held = null;
-                        _alone.clear();
-                        _turnFrom(_turn + 1, shown, stand);
-                      }),
-                      icon: Icon(Icons.refresh_rounded, size: icon),
-                      label: const Text('Anderes Outfit'),
-                    ),
-                ],
-              ),
-          ],
-        ],
-      ),
-    );
-  }
-}
-
-// eine schon eingetragene Jacke zählt mehr als die vorgeschlagene
-bool _umbrella(Outfit outfit, List<_Piece> pieces) {
-  final jacket = pieces.where((p) => p.swapFor == null && p.cloth.part == ClothPart.jacket).firstOrNull;
-  return jacket == null ? outfit.umbrella : !jacket.cloth.rain;
-}
-
-class _Question extends StatelessWidget {
-  const _Question(this.text, {required this.chips});
-
-  final String text;
-  final List<Widget> chips;
-
-  @override
-  Widget build(BuildContext context) => Column(
-    crossAxisAlignment: CrossAxisAlignment.start,
-    children: [
-      Text(text, style: Theme.of(context).textTheme.titleMedium),
-      const SizedBox(height: 8),
-      Wrap(spacing: 8, runSpacing: 8, children: chips),
-    ],
-  );
-}
-
-class _PieceRow extends StatelessWidget {
-  const _PieceRow({
-    super.key,
-    required this.db,
-    required this.cloth,
-    required this.on,
-    required this.onWear,
-    this.onSwap,
-    this.alone = false,
-  });
-
-  final AppDb db;
-  final ClothRow cloth;
-  final bool on;
-  final VoidCallback onWear;
-  final VoidCallback? onSwap;
-  final bool alone;
-
-  @override
-  Widget build(BuildContext context) {
-    final type = Theme.of(context).textTheme;
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 12),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              OwnPhoto(dir: db.dir, path: cloth.photo, sym: partSyms[cloth.part]!),
-              const SizedBox(width: 14),
-              Expanded(child: Text(cloth.name, style: type.bodyLarge)),
-            ],
-          ),
-          const SizedBox(height: 4),
-          Wrap(
-            spacing: 4,
-            crossAxisAlignment: WrapCrossAlignment.center,
-            children: [
-              PickChip(
-                'Habe ich an',
-                mark: on ? Icons.check_rounded : Icons.add_rounded,
-                spoken: '${cloth.name}, habe ich an',
-                selected: on,
-                onSelected: (_) => onWear(),
-              ),
-              if (onSwap != null)
-                TextButton.icon(
-                  onPressed: onSwap,
-                  icon: Icon(Icons.swap_horiz_rounded, size: iconSize(context)),
-                  label: Text('Tauschen', semanticsLabel: '${cloth.name} tauschen'),
-                ),
-            ],
-          ),
-          if (alone)
-            Semantics(
-              liveRegion: true,
-              child: Text(
-                'Dafür passt gerade nichts anderes.',
-                style: type.bodyMedium!.copyWith(color: Palette.of(context).inkSoft),
-              ),
-            ),
-        ],
-      ),
-    );
-  }
-}
-
-class _ClothCard extends StatelessWidget {
-  const _ClothCard({
-    super.key,
-    required this.db,
-    required this.cloth,
-    required this.line,
-    required this.inBasket,
-    required this.onBasket,
-    required this.onEdit,
-  });
-
-  final AppDb db;
-  final ClothRow cloth;
-  final String? line;
-  final bool inBasket;
-  final VoidCallback? onBasket;
-  final VoidCallback onEdit;
-
-  @override
-  Widget build(BuildContext context) {
-    final icon = iconSize(context);
-    return Panel(
-      padding: const EdgeInsets.fromLTRB(16, 14, 12, 4),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Row(
-            children: [
-              OwnPhoto(dir: db.dir, path: cloth.photo, sym: partSyms[cloth.part]!),
-              const SizedBox(width: 14),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(cloth.name, style: cardTitle(context)),
-                    if (line case final line?)
-                      Text(
-                        line,
-                        style: Theme.of(context).textTheme.bodySmall!.copyWith(color: Palette.of(context).inkSoft),
-                      ),
-                  ],
-                ),
-              ),
-            ],
-          ),
-          Transform.translate(
-            offset: const Offset(-12, 0),
-            child: Wrap(
-              children: [
-                if (!inBasket)
-                  TextButton.icon(
-                    onPressed: onBasket,
-                    icon: Icon(Icons.local_laundry_service_rounded, size: icon),
-                    label: Text('In die Wäsche', semanticsLabel: '${cloth.name} in die Wäsche'),
-                  ),
-                TextButton.icon(
-                  onPressed: onEdit,
-                  icon: Icon(Icons.edit_rounded, size: icon),
-                  label: Text('Ändern', semanticsLabel: '${cloth.name} ändern'),
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
   }
 }
