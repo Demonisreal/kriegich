@@ -4,7 +4,7 @@ import json, pathlib, shutil, subprocess, sys, tempfile
 ASSETS = pathlib.Path(__file__).resolve().parents[2] / "app/assets/peaks"
 WIDE, HIGH, QUALITY = 900, 675, 60
 LONG_STRETCH = 800
-FIRST_TWELVE = 4_500_000
+MOST = 24_000_000
 NEEDED = ("file", "peak", "height", "title", "author", "license", "page", "proof")
 KEPT = ("title", "author", "notice", "license", "license_url", "page", "proof")
 
@@ -133,8 +133,8 @@ def run(folder, assets=ASSETS):
     size = sum(photo.stat().st_size for photo in assets.glob("*.webp"))
     open_places = sum(key not in stop for peak in peaks for stop, key in places(peak).values())
     print(f"{open_places} Bilder fehlen noch, zusammen {size / 1e6:.1f} MB")
-    if size > FIRST_TWELVE:
-        sys.exit("zu groß, für die ersten 12 Berge sind 4,5 MB vorgesehen")
+    if size > MOST:
+        sys.exit("zu groß, für alle Berge sind 24 MB vorgesehen")
 
 
 if __name__ == "__main__":

@@ -61,7 +61,7 @@ List<Mountain> _with(PeakPhoto? Function(String title) photo) => [
     ),
 ];
 
-// die Berge ab dem 13. haben noch keine Fotos
+// die Seite muss auch ohne Fotos stehen
 final _plain = _with((_) => null);
 final _withPhotos = _with(_photo);
 

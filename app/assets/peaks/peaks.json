@@ -582,16 +582,52 @@
     "stops": [
       {
         "name": "Piding",
-        "height": 455
+        "height": 455,
+        "photo": {
+          "file": "hochstaufen-455.webp",
+          "title": "Hochstaufen from Piding (1).jpg",
+          "author": "Tournasol7",
+          "license": "CC BY 4.0",
+          "license_url": "https://creativecommons.org/licenses/by/4.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Hochstaufen_from_Piding_(1).jpg",
+          "proof": "Beschreibung: Hochstaufen (1771 m) seen from Piding, Bavaria, Germany; Koordinaten 47°46′17.99″ N, 12°54′35.65″ E"
+        }
       },
       {
         "name": "Reichenhaller Haus",
         "at": "am Reichenhaller Haus",
-        "height": 1750
+        "height": 1750,
+        "halfway": {
+          "file": "hochstaufen-1102.webp",
+          "title": "Pidinger Klettersteig 20.jpg",
+          "author": "Wikitarisch",
+          "license": "CC BY 4.0",
+          "license_url": "https://creativecommons.org/licenses/by/4.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Pidinger_Klettersteig_20.jpg",
+          "proof": "Beschreibung: Pidinger Klettersteig (Steig von Piding zum Hochstaufen); Kategorie Pidinger Klettersteig"
+        },
+        "photo": {
+          "file": "hochstaufen-1750.webp",
+          "title": "LattengebirgeNordwest.jpg",
+          "author": "Pbra",
+          "license": "Public domain",
+          "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:LattengebirgeNordwest.jpg",
+          "proof": "Beschreibung: Lattengebirge, aufgenommen vom Hochstaufen oberhalb des Reichenhallre Hauses (Blick von dort, die Hütte selbst ist nicht im Titel genannt)"
+        }
       },
       {
         "name": "Gipfel",
-        "height": 1771
+        "height": 1771,
+        "photo": {
+          "file": "hochstaufen-1771.webp",
+          "title": "Gipfelkreuz Hochstaufen.jpg",
+          "author": "Jkü",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Gipfelkreuz_Hochstaufen.jpg",
+          "proof": "Beschreibung: Gipfelkreuz; Kategorie Gipfelkreuz (Hochstaufen); Koordinaten 47°45′17.87″ N, 12°50′55.38″ E (Hochformat, 4:3-Ausschnitt 3000 × 2250)"
+        }
       }
     ]
   },
@@ -603,16 +639,52 @@
     "stops": [
       {
         "name": "Oberstdorf",
-        "height": 813
+        "height": 813,
+        "photo": {
+          "file": "nebelhorn-813.webp",
+          "title": "Oberstdorf, im Hintergrund Nebelhorn - panoramio.jpg",
+          "author": "qwesy qwesy",
+          "license": "CC BY 3.0",
+          "license_url": "https://creativecommons.org/licenses/by/3.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Oberstdorf,_im_Hintergrund_Nebelhorn_-_panoramio.jpg",
+          "proof": "Beschreibung: Oberstdorf, im Hintergrund Nebelhorn; Koordinaten 47°22′52.08″ N, 10°14′26.65″ E"
+        }
       },
       {
         "name": "Edmund-Probst-Haus",
         "at": "am Edmund-Probst-Haus",
-        "height": 1927
+        "height": 1927,
+        "halfway": {
+          "file": "nebelhorn-1370.webp",
+          "title": "Berggasthof Seealpe Nebelhorn - panoramio.jpg",
+          "author": "Richard Mayer",
+          "license": "CC BY 3.0",
+          "license_url": "https://creativecommons.org/licenses/by/3.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Berggasthof_Seealpe_Nebelhorn_-_panoramio.jpg",
+          "proof": "Beschreibung: Berggasthof Seealpe am Nebelhorn bei Oberstdorf (Seite wiedergegeben, Wortlaut vor Verwendung prüfen); Kategorie Nebelhorn (Allgäuer Alpen); Objekt 47.408530 N, 10.312930 E"
+        },
+        "photo": {
+          "file": "nebelhorn-1927.webp",
+          "title": "Edmund-Probst-Haus Nebelhorn Oberstorf.jpg",
+          "author": "OliverPitzke",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Edmund-Probst-Haus_Nebelhorn_Oberstorf.jpg",
+          "proof": "Titel und Kategorie: Edmund-Probst-Haus; Koordinaten 47°24′48.86″ N, 10°20′49.46″ E"
+        }
       },
       {
         "name": "Gipfel",
-        "height": 2224
+        "height": 2224,
+        "photo": {
+          "file": "nebelhorn-2224.webp",
+          "title": "Nebelhorn Gipfel Juli 2017.jpg",
+          "author": "Treeem",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Nebelhorn_Gipfel_Juli_2017.jpg",
+          "proof": "Beschreibung: neues Gipfelgebäude; Titel Nebelhorn Gipfel Juli 2017; Kategorie Nebelhorn (Allgäuer Alpen)"
+        }
       }
     ]
   },
@@ -624,21 +696,66 @@
     "stops": [
       {
         "name": "Wasserauen",
-        "height": 868
+        "height": 868,
+        "photo": {
+          "file": "saentis-868.webp",
+          "title": "Wasserauen von oben.jpg",
+          "author": "Albinfo",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Wasserauen_von_oben.jpg",
+          "proof": "Beschreibung: Wasserauen, Appenzell Innerrhoden, Switzerland (Blick von der Seilbahn Wasserauen-Ebenalp)"
+        }
       },
       {
         "name": "Seealpsee",
         "at": "am Seealpsee",
-        "height": 1142
+        "height": 1142,
+        "photo": {
+          "file": "saentis-1142.webp",
+          "title": "Seealpsee in Appenzell.jpg",
+          "author": "Jean Schmitt",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Seealpsee_in_Appenzell.jpg",
+          "proof": "Beschreibung: Seealpsee on the hike to the Säntis, in Appenzell"
+        }
       },
       {
         "name": "Rotsteinpass",
         "at": "auf dem Rotsteinpass",
-        "height": 2120
+        "height": 2120,
+        "halfway": {
+          "file": "saentis-1631.webp",
+          "title": "Rotsteinpass 5317.jpg",
+          "author": "Manfred Morgner",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Rotsteinpass_5317.jpg",
+          "proof": "Beschreibung: Alpstein, Aufstieg zum Rotsteinpass"
+        },
+        "photo": {
+          "file": "saentis-2120.webp",
+          "title": "Rotsteinpass 2025a.jpg",
+          "author": "Whgler",
+          "license": "CC BY 4.0",
+          "license_url": "https://creativecommons.org/licenses/by/4.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Rotsteinpass_2025a.jpg",
+          "proof": "Beschreibung: Rotsteinpass mit Rotsteinpasshütte von Westen"
+        }
       },
       {
         "name": "Gipfel",
-        "height": 2502
+        "height": 2502,
+        "photo": {
+          "file": "saentis-2502.webp",
+          "title": "Säntis Bergstation und Gipfel 20210812.jpg",
+          "author": "Daniel Kraft",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:S%C3%A4ntis_Bergstation_und_Gipfel_20210812.jpg",
+          "proof": "Beschreibung: Top of Säntis with cablecar station and restaurant; Kameraposition 47°14′52.39″ N, 9°20′36.54″ E"
+        }
       }
     ]
   },
@@ -650,21 +767,66 @@
     "stops": [
       {
         "name": "Garmisch-Partenkirchen",
-        "height": 708
+        "height": 708,
+        "photo": {
+          "file": "alpspitze-708.webp",
+          "title": "Partenkirchen Ortskern v Römerstraße 31 (1).jpg",
+          "author": "Ricardalovesmonuments",
+          "license": "CC BY 4.0",
+          "license_url": "https://creativecommons.org/licenses/by/4.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Partenkirchen_Ortskern_v_R%C3%B6merstra%C3%9Fe_31_(1).jpg",
+          "proof": "Titel: Partenkirchen Ortskern v Römerstraße 31; Kategorie Views of Garmisch-Partenkirchen; Koordinaten 47°29′37.05″ N, 11°06′50.94″ E"
+        }
       },
       {
         "name": "Kreuzeckhaus",
         "at": "am Kreuzeckhaus",
-        "height": 1650
+        "height": 1650,
+        "halfway": {
+          "file": "alpspitze-1179.webp",
+          "title": "Kochelberg und Hausberg v d Römerstraße GAP.jpg",
+          "author": "Ricardalovesmonuments",
+          "license": "CC BY 4.0",
+          "license_url": "https://creativecommons.org/licenses/by/4.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Kochelberg_und_Hausberg_v_d_R%C3%B6merstra%C3%9Fe_GAP.jpg",
+          "proof": "Titel: Kochelberg und Hausberg v d Römerstraße GAP (Blick aus dem Tal auf die Hänge zwischen Garmisch und Kreuzeck; Panorama, 4:3-Ausschnitt 5938 × 4454)"
+        },
+        "photo": {
+          "file": "alpspitze-1650.webp",
+          "title": "Wetterstein Kreuzeckhaus 2013-08.jpg",
+          "author": "Bbb-Commons",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Wetterstein_Kreuzeckhaus_2013-08.jpg",
+          "proof": "Beschreibung: Alpine Hut 'Kreuzeckhaus'"
+        }
       },
       {
         "name": "Osterfelderkopf",
         "at": "auf dem Osterfelderkopf",
-        "height": 2057
+        "height": 2057,
+        "photo": {
+          "file": "alpspitze-2057.webp",
+          "title": "Alpitze vOsterfelderkopf 2013-08.jpg",
+          "author": "Bbb-Commons",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Alpitze_vOsterfelderkopf_2013-08.jpg",
+          "proof": "Beschreibung: Alpspitze vom Osterfelderkopf aus gesehen (Blick von dort)"
+        }
       },
       {
         "name": "Gipfel",
-        "height": 2628
+        "height": 2628,
+        "photo": {
+          "file": "alpspitze-2628.webp",
+          "title": "Alpspitze Kreuz 2013-08.jpg",
+          "author": "Bbb-Commons",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Alpspitze_Kreuz_2013-08.jpg",
+          "proof": "Beschreibung: Alpspitze, Gipfelkreuz (Hochformat, 4:3-Ausschnitt 1207 × 905)"
+        }
       }
     ]
   },
@@ -676,16 +838,61 @@
     "stops": [
       {
         "name": "Spielmannsau",
-        "height": 992
+        "height": 992,
+        "photo": {
+          "file": "maedelegabel-992.webp",
+          "title": "Spielmannsau v Süden.jpg",
+          "author": "Ricardalovesmonuments",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Spielmannsau_v_S%C3%BCden.jpg",
+          "proof": "Beschreibung: Spielmannsau; Koordinaten 47°20′39.69″ N, 10°18′15.76″ E"
+        }
       },
       {
         "name": "Kemptner Hütte",
         "at": "an der Kemptner Hütte",
-        "height": 1844
+        "height": 1844,
+        "halfway": {
+          "file": "maedelegabel-1418.webp",
+          "title": "20260712 172958 HDR.jpg",
+          "author": "Harald Hetzner",
+          "license": "CC0 1.0",
+          "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:20260712_172958_HDR.jpg",
+          "proof": "Beschreibung: Sperrbachtobel in den Allgäuer Alpen, Blick von Südosten; Koordinaten 47°18′51.1″ N, 10°20′11.3″ E"
+        },
+        "photo": {
+          "file": "maedelegabel-1844.webp",
+          "title": "Kemptner Huette 2022.jpg",
+          "author": "Lutz Lange",
+          "license": "CC0 1.0",
+          "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Kemptner_Huette_2022.jpg",
+          "proof": "Beschreibung: Alpenvereinshütte am Fernwanderweg E5 (Kategorie Kemptner Hütte); Koordinaten 47°18′47.19″ N, 10°19′39.84″ E"
+        }
       },
       {
         "name": "Gipfel",
-        "height": 2645
+        "height": 2645,
+        "halfway": {
+          "file": "maedelegabel-2244.webp",
+          "title": "Maedelegabele Schwarzmilzferner 2009.JPG",
+          "author": "Kauk0r",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Maedelegabele_Schwarzmilzferner_2009.JPG",
+          "proof": "Beschreibung: Mädelegabel mit dem Schwarzmilzferner"
+        },
+        "photo": {
+          "file": "maedelegabel-2645.webp",
+          "title": "Mädelegabel Summit cross.JPG",
+          "author": "Kauk0r",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:M%C3%A4delegabel_Summit_cross.JPG",
+          "proof": "Beschreibung: Gipfelkreuz auf der Mädelegabel (2645 m)"
+        }
       }
     ]
   },
@@ -699,21 +906,67 @@
       {
         "name": "Partnachklamm",
         "at": "in der Partnachklamm",
-        "height": 790
+        "height": 790,
+        "photo": {
+          "file": "zugspitze-790.webp",
+          "title": "2019-06-28 Partnachklamm 05.jpg",
+          "author": "Geoprofi Lars",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:2019-06-28_Partnachklamm_05.jpg",
+          "proof": "Beschreibung: Regenbogen in der Partnachklamm"
+        }
       },
       {
         "name": "Reintalangerhütte",
         "at": "an der Reintalangerhütte",
-        "height": 1366
+        "height": 1366,
+        "photo": {
+          "file": "zugspitze-1366.webp",
+          "title": "Reintalangerhuette HQ.jpg",
+          "author": "Luidger",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Reintalangerhuette_HQ.jpg",
+          "proof": "Beschreibung: Reintalangerhütte, 1367 m, Wettersteingebirge; Koordinaten 47°24′18.34″ N, 11°02′06.84″ E"
+        }
       },
       {
         "name": "Knorrhütte",
         "at": "an der Knorrhütte",
-        "height": 2051
+        "height": 2051,
+        "photo": {
+          "file": "zugspitze-2051.webp",
+          "title": "Knorrhuette 1.jpg",
+          "author": "Thomas Then",
+          "license": "CC BY 3.0",
+          "license_url": "https://creativecommons.org/licenses/by/3.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Knorrhuette_1.jpg",
+          "proof": "Beschreibung: Abendstimmung an der Knorrhütte unterhalb des Zugspitzplatt, Wettersteingebirge"
+        }
       },
       {
         "name": "Gipfel",
-        "height": 2962
+        "height": 2962,
+        "halfway": {
+          "file": "zugspitze-2506.webp",
+          "title": "Blick vom Zugspitzplatt zum Gipfel (2016).jpg",
+          "author": "Simon Scharfenberger",
+          "notice": "Simon Scharfenberger (Wikimedia Commons)",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Blick_vom_Zugspitzplatt_zum_Gipfel_(2016).jpg",
+          "proof": "Beschreibung: Blick zum Gipfel der Zugspitze vom Zugspitzplatt aus"
+        },
+        "photo": {
+          "file": "zugspitze-2962.webp",
+          "title": "Zugspitze Gipfelkreuz 2021.jpg",
+          "author": "Andreas Lippold",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Zugspitze_Gipfelkreuz_2021.jpg",
+          "proof": "Beschreibung: Zugspitze, Gipfelkreuz (Hochformat, 4:3-Ausschnitt 3072 × 2304)"
+        }
       }
     ]
   },
@@ -725,16 +978,61 @@
     "stops": [
       {
         "name": "Scharnitz",
-        "height": 964
+        "height": 964,
+        "photo": {
+          "file": "birkkarspitze-964.webp",
+          "title": "Ortansicht Scharnitz, 2017.jpg",
+          "author": "Braveheart",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Ortansicht_Scharnitz,_2017.jpg",
+          "proof": "Beschreibung: Ortsansicht von Scharnitz, Tirol, gesehen vom Kalvarienberg (Westen); Koordinaten 47°23′29.36″ N, 11°15′43.08″ E"
+        }
       },
       {
         "name": "Karwendelhaus",
         "at": "am Karwendelhaus",
-        "height": 1771
+        "height": 1771,
+        "halfway": {
+          "file": "birkkarspitze-1367.webp",
+          "title": "Blick vom Karwendelsteg zum Karwendelbach taleinwärts.jpg",
+          "author": "Ricardalovesmonuments",
+          "license": "CC BY 4.0",
+          "license_url": "https://creativecommons.org/licenses/by/4.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Blick_vom_Karwendelsteg_zum_Karwendelbach_taleinw%C3%A4rts.jpg",
+          "proof": "Beschreibung: Karwendeltal/Scharnitz (Hochformat, 4:3-Ausschnitt 5544 × 4158)"
+        },
+        "photo": {
+          "file": "birkkarspitze-1771.webp",
+          "title": "Karwendelhaus (IMG 20220914 115153).jpg",
+          "author": "Simon Legner",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Karwendelhaus_(IMG_20220914_115153).jpg",
+          "proof": "Beschreibung: Karwendelhaus; Koordinaten 47°25′42″ N, 11°25′53″ E"
+        }
       },
       {
         "name": "Gipfel",
-        "height": 2749
+        "height": 2749,
+        "halfway": {
+          "file": "birkkarspitze-2260.webp",
+          "title": "Karwendeltal, Herbst 2014.jpg",
+          "author": "2015 Michael 2015",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Karwendeltal,_Herbst_2014.jpg",
+          "proof": "Beschreibung: Blick ins Karwendeltal von etwas oberhalb des Karwendelhauses (1771 m); Koordinaten 47°25′33″ N, 11°25′18″ E"
+        },
+        "photo": {
+          "file": "birkkarspitze-2749.webp",
+          "title": "Birkkarspitze SW.jpg",
+          "author": "Svíčková",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Birkkarspitze_SW.jpg",
+          "proof": "Beschreibung: Birkkarspitze von SW (Blick auf den Gipfel aus Südwest, nicht vom Gipfel)"
+        }
       }
     ]
   },
@@ -746,21 +1044,67 @@
     "stops": [
       {
         "name": "Brand",
-        "height": 1037
+        "height": 1037,
+        "photo": {
+          "file": "schesaplana-1037.webp",
+          "title": "Brand von Nordwest.jpg",
+          "author": "32 Fuß-Freak",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Brand_von_Nordwest.jpg",
+          "proof": "Beschreibung: Die Brandner Mittagsspitze überragt das Dorf um 1500 m. Kategorie Brand (Vorarlberg)"
+        }
       },
       {
         "name": "Lünersee",
         "at": "am Lünersee",
-        "height": 1970
+        "height": 1970,
+        "halfway": {
+          "file": "schesaplana-1503.webp",
+          "title": "Brand-Luenersee-boeser Tritt-01ASD.jpg",
+          "author": "Asurnipal",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Brand-Luenersee-boeser_Tritt-01ASD.jpg",
+          "proof": "Kategorie Böser Tritt: Wanderweg vom Lünersee zur Talstation der Lünerseebahn; Koordinaten 47°03′42.75″ N, 9°44′57.88″ E (Hochformat, 4:3-Ausschnitt 3024 × 2268)"
+        },
+        "photo": {
+          "file": "schesaplana-1970.webp",
+          "title": "Lünersee und Gafalljoch.jpg",
+          "author": "Robinhood50",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:L%C3%BCnersee_und_Gafalljoch.jpg",
+          "proof": "Beschreibung: Lünersee und Gafalljoch"
+        }
       },
       {
         "name": "Totalphütte",
         "at": "an der Totalphütte",
-        "height": 2385
+        "height": 2385,
+        "photo": {
+          "file": "schesaplana-2385.webp",
+          "title": "Totalphütte 01.JPG",
+          "author": "Böhringer Friedrich",
+          "notice": "Böhringer Friedrich",
+          "license": "CC BY-SA 2.5",
+          "license_url": "https://creativecommons.org/licenses/by-sa/2.5/",
+          "page": "https://commons.wikimedia.org/wiki/File:Totalph%C3%BCtte_01.JPG",
+          "proof": "Beschreibung: Die Totalphütte, ca. 2385 m, am Weg vom Lünersee zur Schesaplana; Koordinaten 47°03′09.54″ N, 9°43′38.45″ E"
+        }
       },
       {
         "name": "Gipfel",
-        "height": 2965
+        "height": 2965,
+        "photo": {
+          "file": "schesaplana-2965.webp",
+          "title": "Schesaplana gipfel.jpg",
+          "author": "TobiasGr",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Schesaplana_gipfel.jpg",
+          "proof": "Beschreibung: Gipfel der Schesaplana"
+        }
       }
     ]
   },
@@ -773,21 +1117,66 @@
     "stops": [
       {
         "name": "Mojstrana",
-        "height": 661
+        "height": 661,
+        "photo": {
+          "file": "triglav-661.webp",
+          "title": "Mojstrana sunrise 2017.jpg",
+          "author": "Dreamy Pixel",
+          "license": "CC BY 4.0",
+          "license_url": "https://creativecommons.org/licenses/by/4.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Mojstrana_sunrise_2017.jpg",
+          "proof": "Beschreibung: Mojstrana sunrise; Sunrise in the mountains above Mojstrana village"
+        }
       },
       {
         "name": "Aljažev dom",
         "at": "am Aljažev dom",
-        "height": 1015
+        "height": 1015,
+        "photo": {
+          "file": "triglav-1015.webp",
+          "title": "Aljažev dom v Vratih.jpg",
+          "author": "JakobZ",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Alja%C5%BEev_dom_v_Vratih.jpg",
+          "proof": "Beschreibung: Jakob Aljaž's hut in Vrata Valley, with Triglav north face behind"
+        }
       },
       {
         "name": "Triglavski dom",
         "at": "am Triglavski dom",
-        "height": 2515
+        "height": 2515,
+        "halfway": {
+          "file": "triglav-1765.webp",
+          "title": "Triglav po poti čez Prag (29010563930).jpg",
+          "author": "chripell",
+          "license": "CC BY-SA 2.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Triglav_po_poti_%C4%8Dez_Prag_(29010563930).jpg",
+          "proof": "Titel: Triglav po poti čez Prag (Weg über den Prag zum Triglav; Hochformat, 4:3-Ausschnitt 1200 × 900)"
+        },
+        "photo": {
+          "file": "triglav-2515.webp",
+          "title": "Triglav Lodge at Kredarica 01.jpg",
+          "author": "Janezdrilc",
+          "license": "CC0 1.0",
+          "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Triglav_Lodge_at_Kredarica_01.jpg",
+          "proof": "Beschreibung: Triglav Lodge at Kredarica"
+        }
       },
       {
         "name": "Gipfel",
-        "height": 2864
+        "height": 2864,
+        "photo": {
+          "file": "triglav-2864.webp",
+          "title": "AljazevStolp3027.jpg",
+          "author": "David Edgar",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:AljazevStolp3027.jpg",
+          "proof": "Beschreibung: View of the Aljažev stolp and the clouds; Kategorie Aljaž Tower"
+        }
       }
     ]
   },
@@ -799,21 +1188,66 @@
     "stops": [
       {
         "name": "Mühlbach",
-        "height": 860
+        "height": 860,
+        "photo": {
+          "file": "hochkoenig-860.webp",
+          "title": "MühlbachHochkönig 01.jpg",
+          "author": "Wald1siedel",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:M%C3%BChlbachHochk%C3%B6nig_01.jpg",
+          "proof": "Beschreibung: Mühlbach am Hochkönig, Salzburg (state), Austria, in a view from SouthWest; Koordinaten 47°22′27″ N, 13°08′02.88″ E"
+        }
       },
       {
         "name": "Arthurhaus",
         "at": "am Arthurhaus",
-        "height": 1502
+        "height": 1502,
+        "photo": {
+          "file": "hochkoenig-1502.webp",
+          "title": "Berghotel Arthurhaus am Fuße des Hochkönigs - panoramio.jpg",
+          "author": "mawieser",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Berghotel_Arthurhaus_am_Fu%C3%9Fe_des_Hochk%C3%B6nigs_-_panoramio.jpg",
+          "proof": "Beschreibung: Berghotel Arthurhaus am Fuße des Hochkönigs; Koordinaten 47°24′35.05″ N, 13°07′40.71″ E"
+        }
       },
       {
         "name": "Mitterfeldalm",
         "at": "an der Mitterfeldalm",
-        "height": 1690
+        "height": 1690,
+        "photo": {
+          "file": "hochkoenig-1690.webp",
+          "title": "Mitterfeldalm (1670 m ü.A.), Mühlbach am Hochkönig, Salzburg.jpg",
+          "author": "Naturpuur",
+          "license": "CC BY 4.0",
+          "license_url": "https://creativecommons.org/licenses/by/4.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Mitterfeldalm_(1670_m_%C3%BC.A.),_M%C3%BChlbach_am_Hochk%C3%B6nig,_Salzburg.jpg",
+          "proof": "Beschreibung: Mitterfeldalm, 1670 m, am Fuß der Mandlwände; Koordinaten 47°25′16.5″ N, 13°08′33.28″ E"
+        }
       },
       {
         "name": "Gipfel",
-        "height": 2941
+        "height": 2941,
+        "halfway": {
+          "file": "hochkoenig-2315.webp",
+          "title": "Hochkönig (Blick auf Südseite).jpg",
+          "author": "Salino01",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Hochk%C3%B6nig_(Blick_auf_S%C3%BCdseite).jpg",
+          "proof": "Beschreibung: Gebirgsstock Hochkönig (Blick auf den Berg von Süden, nicht vom Weg selbst)"
+        },
+        "photo": {
+          "file": "hochkoenig-2941.webp",
+          "title": "Das Matrashaus am Gipfel des Hochkoenigs - panoramio.jpg",
+          "author": "mawieser",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Das_Matrashaus_am_Gipfel_des_Hochkoenigs_-_panoramio.jpg",
+          "proof": "Beschreibung: Das Matrashaus am Gipfel des Hochkoenigs; Koordinaten 47°25′17.7″ N, 13°03′28.58″ E"
+        }
       }
     ]
   },
@@ -825,21 +1259,68 @@
     "stops": [
       {
         "name": "Hallstatt",
-        "height": 511
+        "height": 511,
+        "photo": {
+          "file": "hoher_dachstein-511.webp",
+          "title": "Hallstatt - Nordansicht.JPG",
+          "author": "C.Stadler/Bwag",
+          "notice": "© C.Stadler/Bwag; CC-BY-SA-4.0",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Hallstatt_-_Nordansicht.JPG",
+          "proof": "Beschreibung: Northeast view of Hallstatt, Upper Austria"
+        }
       },
       {
         "name": "Wiesberghaus",
         "at": "am Wiesberghaus",
-        "height": 1872
+        "height": 1872,
+        "halfway": {
+          "file": "hoher_dachstein-1191.webp",
+          "title": "Waldbach Hallstatt Echerntalweg.jpg",
+          "author": "Linie29",
+          "license": "CC BY 4.0",
+          "license_url": "https://creativecommons.org/licenses/by/4.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Waldbach_Hallstatt_Echerntalweg.jpg",
+          "proof": "Beschreibung: Waldbach am östlichen Ende des Echerntals in Hallstatt; Koordinaten 47°33′05.04″ N, 13°38′15.63″ E"
+        },
+        "photo": {
+          "file": "hoher_dachstein-1872.webp",
+          "title": "Hallstatt - Wiesberghaus.JPG",
+          "author": "C.Stadler/Bwag",
+          "notice": "© C.Stadler/Bwag; CC-BY-SA-4.0",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Hallstatt_-_Wiesberghaus.JPG",
+          "proof": "Beschreibung: Südostansicht des Wiesberghauses am Dachstein, 1882 m; Koordinaten 47°31′13.73″ N, 13°37′34.14″ E"
+        }
       },
       {
         "name": "Simonyhütte",
         "at": "an der Simonyhütte",
-        "height": 2205
+        "height": 2205,
+        "photo": {
+          "file": "hoher_dachstein-2205.webp",
+          "title": "Simony Hütte 2018.jpg",
+          "author": "Stefankasberger",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Simony_H%C3%BCtte_2018.jpg",
+          "proof": "Beschreibung: Simony Hütte, ca. 2203 m, Dachsteinplateau; Koordinaten 47°31′02″ N, 13°40′19″ E (Hochformat, 4:3-Ausschnitt 3456 × 2592)"
+        }
       },
       {
         "name": "Gipfel",
-        "height": 2995
+        "height": 2995,
+        "photo": {
+          "file": "hoher_dachstein-2995.webp",
+          "title": "Gipfelkreuz Hoher Dachstein (2995m).jpg",
+          "author": "Stefan Kasberger",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Gipfelkreuz_Hoher_Dachstein_(2995m).jpg",
+          "proof": "Beschreibung: Summit cross at the Hoher Dachstein (2.995m); Koordinaten 47°28′30.53″ N, 13°36′20.25″ E"
+        }
       }
     ]
   },
@@ -851,16 +1332,62 @@
     "stops": [
       {
         "name": "Rauris",
-        "height": 950
+        "height": 950,
+        "photo": {
+          "file": "hoher_sonnblick-950.webp",
+          "title": "Raurisertal.jpg",
+          "author": "Daniel Neugebauer",
+          "license": "CC BY-SA 2.0 de",
+          "license_url": "https://creativecommons.org/licenses/by-sa/2.0/de/",
+          "page": "https://commons.wikimedia.org/wiki/File:Raurisertal.jpg",
+          "proof": "Beschreibung: Blick ins Raurisertal, Salzburger Land, Österreich (Blick ins Tal mit Rauris)"
+        }
       },
       {
         "name": "Schutzhaus Neubau",
         "at": "am Schutzhaus Neubau",
-        "height": 2176
+        "height": 2176,
+        "halfway": {
+          "file": "hoher_sonnblick-1563.webp",
+          "title": "Hoher Sonnblick Kolm-Saigurn 20090721a.jpg",
+          "author": "Tigerente",
+          "license": "CC BY 4.0",
+          "license_url": "https://creativecommons.org/licenses/by/4.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Hoher_Sonnblick_Kolm-Saigurn_20090721a.jpg",
+          "proof": "Beschreibung: Blick von Kolm-Saigurn auf den Hohen Sonnblick, Österreich"
+        },
+        "photo": {
+          "file": "hoher_sonnblick-2176.webp",
+          "title": "Schutzhaus Neubau.jpg",
+          "author": "DaveKing",
+          "notice": "DaveKing",
+          "license": "CC BY 2.0 de",
+          "license_url": "https://creativecommons.org/licenses/by/2.0/de/",
+          "page": "https://commons.wikimedia.org/wiki/File:Schutzhaus_Neubau.jpg",
+          "proof": "Beschreibung: Das Naturfreundehaus Schutzhaus Neubau (2175m) in der Goldberggruppe"
+        }
       },
       {
         "name": "Gipfel",
-        "height": 3106
+        "height": 3106,
+        "halfway": {
+          "file": "hoher_sonnblick-2641.webp",
+          "title": "Weg zum Hohen Sonnblick 1.jpg",
+          "author": "Simon Höger",
+          "license": "CC BY 4.0",
+          "license_url": "https://creativecommons.org/licenses/by/4.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Weg_zum_Hohen_Sonnblick_1.jpg",
+          "proof": "Titel: Weg zum Hohen Sonnblick; Koordinaten 47°03′05.57″ N, 12°57′50.55″ E, Höhe 2982 m"
+        },
+        "photo": {
+          "file": "hoher_sonnblick-3106.webp",
+          "title": "Hoher Sonnblick Observatorium Zittelhaus 20090721a.jpg",
+          "author": "Tigerente",
+          "license": "CC BY 4.0",
+          "license_url": "https://creativecommons.org/licenses/by/4.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Hoher_Sonnblick_Observatorium_Zittelhaus_20090721a.jpg",
+          "proof": "Beschreibung: Observatorium und Zittelhaus am Gipfel des Hohen Sonnblicks, Österreich"
+        }
       }
     ]
   },
@@ -872,16 +1399,61 @@
     "stops": [
       {
         "name": "Neustift",
-        "height": 994
+        "height": 994,
+        "photo": {
+          "file": "zuckerhuetl-994.webp",
+          "title": "Neustift von Serles.JPG",
+          "author": "Svíčková",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Neustift_von_Serles.JPG",
+          "proof": "Beschreibung: Neustift from Serles (NW)"
+        }
       },
       {
         "name": "Dresdner Hütte",
         "at": "an der Dresdner Hütte",
-        "height": 2308
+        "height": 2308,
+        "halfway": {
+          "file": "zuckerhuetl-1651.webp",
+          "title": "Grawa-Wasserfall 2025.jpg",
+          "author": "Jörg Braukmann",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Grawa-Wasserfall_2025.jpg",
+          "proof": "Beschreibung: The Grawa-Waterfall in the Stubaital, Tyrol; Koordinaten 47°00′47.89″ N, 11°11′20.67″ E (Hochformat, 4:3-Ausschnitt 5634 × 4225)"
+        },
+        "photo": {
+          "file": "zuckerhuetl-2308.webp",
+          "title": "Dresdner Hütte 2017.jpg",
+          "author": "Whgler",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Dresdner_H%C3%BCtte_2017.jpg",
+          "proof": "Beschreibung: Dresdner Hütte"
+        }
       },
       {
         "name": "Gipfel",
-        "height": 3507
+        "height": 3507,
+        "halfway": {
+          "file": "zuckerhuetl-2907.webp",
+          "title": "Stubai-Schaufeljoch-Zuckerhütl-1.jpg",
+          "author": "SchiDD",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Stubai-Schaufeljoch-Zuckerh%C3%BCtl-1.jpg",
+          "proof": "Beschreibung: vom Schaufeljoch Blick nach Südosten über den Pfaffenferner zum Zuckerhütl"
+        },
+        "photo": {
+          "file": "zuckerhuetl-3507.webp",
+          "title": "Zuckerhütl Gipfelaufbau gesehen von Westen.jpg",
+          "author": "Stefan.straub",
+          "license": "CC BY 4.0",
+          "license_url": "https://creativecommons.org/licenses/by/4.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Zuckerh%C3%BCtl_Gipfelaufbau_gesehen_von_Westen.jpg",
+          "proof": "Beschreibung: Zuckerhütl Gipfelaufbau gesehen von Westen (Blick auf den Gipfel, nicht vom Gipfel)"
+        }
       }
     ]
   },
@@ -893,21 +1465,76 @@
     "stops": [
       {
         "name": "Prägraten",
-        "height": 1312
+        "height": 1312,
+        "photo": {
+          "file": "grossvenediger-1312.webp",
+          "title": "Praegraten mit Pfarrkirche.jpg",
+          "author": "Geiserich77",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Praegraten_mit_Pfarrkirche.jpg",
+          "proof": "Beschreibung: Prägraten am Großvenediger with parish church"
+        }
       },
       {
         "name": "Johannishütte",
         "at": "an der Johannishütte",
-        "height": 2121
+        "height": 2121,
+        "halfway": {
+          "file": "grossvenediger-1716.webp",
+          "title": "2017-07-15 (084) View from Hinterbichler Dorfertal to Großvenediger, Austria.jpg",
+          "author": "GT1976",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:2017-07-15_(084)_View_from_Hinterbichler_Dorfertal_to_Gro%C3%9Fvenediger,_Austria.jpg",
+          "proof": "Beschreibung: Blick vom Hinterbichler Dorfertal zum Großvenediger"
+        },
+        "photo": {
+          "file": "grossvenediger-2121.webp",
+          "title": "Johannishütte 2020b.jpg",
+          "author": "Whgler",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Johannish%C3%BCtte_2020b.jpg",
+          "proof": "Beschreibung: Johannishütte"
+        }
       },
       {
         "name": "Defreggerhaus",
         "at": "am Defreggerhaus",
-        "height": 2963
+        "height": 2963,
+        "halfway": {
+          "file": "grossvenediger-2542.webp",
+          "title": "See unterhalb Defreggerhaus.jpg",
+          "author": "Whgler",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:See_unterhalb_Defreggerhaus.jpg",
+          "proof": "Beschreibung: See unterhalb des Defreggerhauses; Kategorie Ascent path to Defreggerhaus"
+        },
+        "photo": {
+          "file": "grossvenediger-2963.webp",
+          "title": "Defreggerhaus 2020a.jpg",
+          "author": "Whgler",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Defreggerhaus_2020a.jpg",
+          "proof": "Beschreibung: Defreggerhaus"
+        }
       },
       {
         "name": "Gipfel",
-        "height": 3657
+        "height": 3657,
+        "photo": {
+          "file": "grossvenediger-3657.webp",
+          "title": "Vrchol Grossvenedigeru.jpg",
+          "author": "Ondřej Žváček",
+          "notice": "I, Ondřej Žváček",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Vrchol_Grossvenedigeru.jpg",
+          "proof": "Beschreibung: The summit of Grossvenediger (Salzburg/Tyrol, Austria); Koordinaten 47°06′32.84″ N, 12°20′45.5″ E"
+        }
       }
     ]
   },
@@ -919,16 +1546,62 @@
     "stops": [
       {
         "name": "Vent",
-        "height": 1895
+        "height": 1895,
+        "photo": {
+          "file": "wildspitze-1895.webp",
+          "title": "Vent Gesamtansicht 2020.jpg",
+          "author": "Whgler",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Vent_Gesamtansicht_2020.jpg",
+          "proof": "Beschreibung: Gesamtansicht von Vent (Blick vom Hörnle) (Hochformat, 4:3-Ausschnitt 3000 × 2250)"
+        }
       },
       {
         "name": "Breslauer Hütte",
         "at": "an der Breslauer Hütte",
-        "height": 2844
+        "height": 2844,
+        "halfway": {
+          "file": "wildspitze-2369.webp",
+          "title": "2397-Rofental.jpg",
+          "author": "Friedrich-Karl Mohr",
+          "notice": "Friedrich-Karl Mohr",
+          "license": "CC BY-SA 3.0 de",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/de/",
+          "page": "https://commons.wikimedia.org/wiki/File:2397-Rofental.jpg",
+          "proof": "Beschreibung: Blick vom Westhang des Rofentals zur Breslauer Hütte und Wildem Mannle; Koordinaten 46°50′50.41″ N, 10°51′38.69″ E"
+        },
+        "photo": {
+          "file": "wildspitze-2844.webp",
+          "title": "Breslauer Hütte 2020.jpg",
+          "author": "Whgler",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Breslauer_H%C3%BCtte_2020.jpg",
+          "proof": "Beschreibung: Breslauer Hütte"
+        }
       },
       {
         "name": "Gipfel",
-        "height": 3768
+        "height": 3768,
+        "halfway": {
+          "file": "wildspitze-3306.webp",
+          "title": "Wildspitze Mitterkar.jpg",
+          "author": "Whgler",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Wildspitze_Mitterkar.jpg",
+          "proof": "Beschreibung: Wildspitze mit Mitterkar vom Weg zwischen Breslauer Hütte und Vernagthütte"
+        },
+        "photo": {
+          "file": "wildspitze-3768.webp",
+          "title": "Wildspitze Summit cross.JPG",
+          "author": "Kauk0r",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Wildspitze_Summit_cross.JPG",
+          "proof": "Beschreibung: Gipfelkreuz (1933-2010) auf dem Südgipfel der Wildspitze (3768 m)"
+        }
       }
     ]
   },
@@ -941,26 +1614,80 @@
     "stops": [
       {
         "name": "Kals",
-        "height": 1324
+        "height": 1324,
+        "photo": {
+          "file": "grossglockner-1324.webp",
+          "title": "Kals Koednitz.jpg",
+          "author": "Geiserich77",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Kals_Koednitz.jpg",
+          "proof": "Beschreibung: Hauptort Ködnitz mit Pfarrkirche, Gemeindeamt und Schulzentrum (Kategorie Views of Kals am Großglockner)"
+        }
       },
       {
         "name": "Lucknerhaus",
         "at": "am Lucknerhaus",
-        "height": 1918
+        "height": 1918,
+        "photo": {
+          "file": "grossglockner-1918.webp",
+          "title": "Alpengasthof Lucknerhaus (1920 m ü.A.), Nationalpark Hohe Tauern.jpg",
+          "author": "Naturpuur",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Alpengasthof_Lucknerhaus_(1920_m_%C3%BC.A.),_Nationalpark_Hohe_Tauern.jpg",
+          "proof": "Beschreibung: Alpengasthof Lucknerhaus (1920 m ü.A.), Nationalpark Hohe Tauern, Osttirol"
+        }
       },
       {
         "name": "Stüdlhütte",
         "at": "an der Stüdlhütte",
-        "height": 2802
+        "height": 2802,
+        "halfway": {
+          "file": "grossglockner-2360.webp",
+          "title": "Aufstieg Kals Stüdlhütte.jpg",
+          "author": "Maddl79",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Aufstieg_Kals_St%C3%BCdlh%C3%BCtte.jpg",
+          "proof": "Beschreibung: Aufstieg von Kals am Großglockner in Richtung Stüdlhütte"
+        },
+        "photo": {
+          "file": "grossglockner-2802.webp",
+          "title": "Stüdlhütte Südseite.jpg",
+          "author": "Whgler",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:St%C3%BCdlh%C3%BCtte_S%C3%BCdseite.jpg",
+          "proof": "Beschreibung: Stüdlhütte"
+        }
       },
       {
         "name": "Erzherzog-Johann-Hütte",
         "at": "an der Erzherzog-Johann-Hütte",
-        "height": 3454
+        "height": 3454,
+        "photo": {
+          "file": "grossglockner-3454.webp",
+          "title": "Erzherzog-Johann-Hütte auf der Adlersruhe am Großglockner.jpg",
+          "author": "Stefan.straub",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Erzherzog-Johann-H%C3%BCtte_auf_der_Adlersruhe_am_Gro%C3%9Fglockner.jpg",
+          "proof": "Beschreibung: Erzherzog-Johann-Hütte auf der Adlersruhe am Großglockner"
+        }
       },
       {
         "name": "Gipfel",
-        "height": 3798
+        "height": 3798,
+        "photo": {
+          "file": "grossglockner-3798.webp",
+          "title": "Gipfelkreuz Großglockner.JPG",
+          "author": "Svíčková",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Gipfelkreuz_Gro%C3%9Fglockner.JPG",
+          "proof": "Beschreibung: Gipfelkreuz Großglockner (Hochformat, 4:3-Ausschnitt 1458 × 1093)"
+        }
       }
     ]
   },
@@ -972,21 +1699,66 @@
     "stops": [
       {
         "name": "Sulden",
-        "height": 1906
+        "height": 1906,
+        "photo": {
+          "file": "ortler-1906.webp",
+          "title": "Sulden Ortszentrum Ortler.jpg",
+          "author": "Whgler",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Sulden_Ortszentrum_Ortler.jpg",
+          "proof": "Ortszentrum von Sulden (u.a. Kirche St. Gertraud) mit Ortler (links der Bildmitte)"
+        }
       },
       {
         "name": "Tabarettahütte",
         "at": "an der Tabarettahütte",
-        "height": 2556
+        "height": 2556,
+        "photo": {
+          "file": "ortler-2556.webp",
+          "title": "Tabarettahütte von NW.jpg",
+          "author": "Whgler",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Tabarettah%C3%BCtte_von_NW.jpg",
+          "proof": "Tabarettahütte von Nordwesten"
+        }
       },
       {
         "name": "Payerhütte",
         "at": "an der Payerhütte",
-        "height": 3029
+        "height": 3029,
+        "photo": {
+          "file": "ortler-3029.webp",
+          "title": "Payerhütte 2017.jpg",
+          "author": "Whgler",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Payerh%C3%BCtte_2017.jpg",
+          "proof": "Payerhütte (Beschreibung und Kategorie)"
+        }
       },
       {
         "name": "Gipfel",
-        "height": 3905
+        "height": 3905,
+        "halfway": {
+          "file": "ortler-3467.webp",
+          "title": "OrtlerNormalRouteAboveTschierfeck.jpg",
+          "author": "Cactus26",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:OrtlerNormalRouteAboveTschierfeck.jpg",
+          "proof": "Ascent via normal route at Oberer Ortlerferner, above Tschierfeck"
+        },
+        "photo": {
+          "file": "ortler-3905.webp",
+          "title": "Monte Zebru and Königspitze from Ortler.jpg",
+          "author": "Tadeáš Gregor (Grtek)",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Monte_Zebru_and_K%C3%B6nigspitze_from_Ortler.jpg",
+          "proof": "Hřeben od Ortleru přes Monte Zebru po Königspitze (Titel: from Ortler)"
+        }
       }
     ]
   },
@@ -998,16 +1770,61 @@
     "stops": [
       {
         "name": "Linthal",
-        "height": 662
+        "height": 662,
+        "photo": {
+          "file": "toedi-662.webp",
+          "title": "2005-Linthal.jpg",
+          "author": "Roland Zumbuehl",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:2005-Linthal.jpg",
+          "proof": "Linthal, a village in the canton of Glarus (Kategorie Linthal)"
+        }
       },
       {
         "name": "Fridolinshütte",
         "at": "an der Fridolinshütte",
-        "height": 2111
+        "height": 2111,
+        "halfway": {
+          "file": "toedi-1386.webp",
+          "title": "Hinter Sand.jpg",
+          "author": "Zacharie Grossen",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Hinter_Sand.jpg",
+          "proof": "Blick von Hinter Sand (1300 m), südlich von Linthal; Tödi links, Zuetribistock rechts"
+        },
+        "photo": {
+          "file": "toedi-2111.webp",
+          "title": "Toedi mit fridolinshuette.jpg",
+          "author": "Engelbert Hanzal (Ehanzal)",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Toedi_mit_fridolinshuette.jpg",
+          "proof": "Fridolinshütte in den Glarner Alpen mit dem Tödi 3614 m ü. M. im Hintergrund"
+        }
       },
       {
         "name": "Gipfel",
-        "height": 3612
+        "height": 3612,
+        "halfway": {
+          "file": "toedi-2861.webp",
+          "title": "Biferten Glacier.jpg",
+          "author": "Jo in Riederalp",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Biferten_Glacier.jpg",
+          "proof": "Biferten Glacier, east of Tödi"
+        },
+        "photo": {
+          "file": "toedi-3612.webp",
+          "title": "Aerial image of Tödi (view from the southeast).jpg",
+          "author": "Carsten Steger",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Aerial_image_of_T%C3%B6di_(view_from_the_southeast).jpg",
+          "proof": "Luftbild des Tödi (Ansicht von Südosten)"
+        }
       }
     ]
   },
@@ -1019,21 +1836,68 @@
     "stops": [
       {
         "name": "Pontresina",
-        "height": 1805
+        "height": 1805,
+        "photo": {
+          "file": "piz_bernina-1805.webp",
+          "title": "Pontresina Dorf.jpg",
+          "author": "Adrian Michael",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Pontresina_Dorf.jpg",
+          "proof": "Kategorie Pontresina, Titel Pontresina Dorf"
+        }
       },
       {
         "name": "Bovalhütte",
         "at": "an der Bovalhütte",
-        "height": 2494
+        "height": 2494,
+        "photo": {
+          "file": "piz_bernina-2494.webp",
+          "title": "Chamanna da Boval.jpg",
+          "author": "Supakon Mohr",
+          "notice": "Supakon Mohr",
+          "license": "CC BY-SA 3.0 de",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/de/",
+          "page": "https://commons.wikimedia.org/wiki/File:Chamanna_da_Boval.jpg",
+          "proof": "North side of Boval Hut with view to Piz Bernina"
+        }
       },
       {
         "name": "Rifugio Marco e Rosa",
         "at": "am Rifugio Marco e Rosa",
-        "height": 3609
+        "height": 3609,
+        "halfway": {
+          "file": "piz_bernina-3051.webp",
+          "title": "Morteratschgletscher 2007 Piz Bernina Piz Morteratsch Piz Boval.jpg",
+          "author": "Kurt Ritschard",
+          "license": "CC BY-SA 2.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Morteratschgletscher_2007_Piz_Bernina_Piz_Morteratsch_Piz_Boval.jpg",
+          "proof": "Morteratsch-valley with Piz Bernina (4.049 m), Piz Morteratsch and Piz Boval"
+        },
+        "photo": {
+          "file": "piz_bernina-3609.webp",
+          "title": "RIF MARCO E ROSA - panoramio.jpg",
+          "author": "Gaggi Luca 76",
+          "license": "CC BY 3.0",
+          "license_url": "https://creativecommons.org/licenses/by/3.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:RIF_MARCO_E_ROSA_-_panoramio.jpg",
+          "proof": "RIF MARCO E ROSA; Koordinaten 46° 21′ 12.61″ N, 9° 54′ 12.87″ E; Kategorie Rifugio Marco e Rosa"
+        }
       },
       {
         "name": "Gipfel",
-        "height": 4048
+        "height": 4048,
+        "photo": {
+          "file": "piz_bernina-4048.webp",
+          "title": "Bellavista, Piz Zupò and Piz Argient as seen from Piz Bernina.jpg",
+          "author": "Capricorn4049",
+          "notice": "Lino Schmid",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Bellavista,_Piz_Zup%C3%B2_and_Piz_Argient_as_seen_from_Piz_Bernina.jpg",
+          "proof": "picture taken from Piz Bernina (Pontresina, Grison, Switzerland)"
+        }
       }
     ]
   },
@@ -1045,16 +1909,52 @@
     "stops": [
       {
         "name": "Grindelwald",
-        "height": 1034
+        "height": 1034,
+        "photo": {
+          "file": "eiger-1034.webp",
+          "title": "Snow in Grindelwald.jpg",
+          "author": "Robert Campbell",
+          "license": "CC BY 2.0",
+          "license_url": "https://creativecommons.org/licenses/by/2.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Snow_in_Grindelwald.jpg",
+          "proof": "Eiger (right) and Fiescherhörner (left) from above Grindelwald in winter"
+        }
       },
       {
         "name": "Mittellegihütte",
         "at": "an der Mittellegihütte",
-        "height": 3355
+        "height": 3355,
+        "halfway": {
+          "file": "eiger-2194.webp",
+          "title": "Grosse Scheidegg.jpg",
+          "author": "Albinfo",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Grosse_Scheidegg.jpg",
+          "proof": "Blick von der Grossen Scheidegg nach Südwesten aufs Grindelwald-Tal mit Eiger, Kleiner Scheidegg und Männlichen"
+        },
+        "photo": {
+          "file": "eiger-3355.webp",
+          "title": "Arête de Mittellegi - img 35668.jpg",
+          "author": "Pmau",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Ar%C3%AAte_de_Mittellegi_-_img_35668.jpg",
+          "proof": "L'arête de Mittellegi à l'Eiger. Hinweis: nicht die Hütte selbst, sondern Blick aus der Nähe auf den Grat, an dem sie steht"
+        }
       },
       {
         "name": "Gipfel",
-        "height": 3967
+        "height": 3967,
+        "photo": {
+          "file": "eiger-3967.webp",
+          "title": "Eiger 2415.jpg",
+          "author": "Dirk Beyer",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Eiger_2415.jpg",
+          "proof": "Eiger (3.970 m, Bernese Alps, North-west side), view from Kleine Scheidegg. Hinweis: Blick auf den Gipfel, nicht vom Gipfel"
+        }
       }
     ]
   },
@@ -1066,21 +1966,77 @@
     "stops": [
       {
         "name": "Zermatt",
-        "height": 1608
+        "height": 1608,
+        "photo": {
+          "file": "matterhorn-1608.webp",
+          "title": "Matterhorn in winter with Zermatt village.jpg",
+          "author": "Deralpinbergsteiger",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Matterhorn_in_winter_with_Zermatt_village.jpg",
+          "proof": "Matterhorn in winter with Zermatt village ... on a hiking track from Sunnegga to Zermatt"
+        }
       },
       {
         "name": "Schwarzsee",
         "at": "am Schwarzsee",
-        "height": 2552
+        "height": 2552,
+        "halfway": {
+          "file": "matterhorn-2080.webp",
+          "title": "Zermatt depuis Furi.JPG",
+          "author": "Schnäggli",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Zermatt_depuis_Furi.JPG",
+          "proof": "A panoramic view from Furi towards Zermatt"
+        },
+        "photo": {
+          "file": "matterhorn-2552.webp",
+          "title": "Schwarzsee and Matterhorn.jpg",
+          "author": "Tiia Monto",
+          "notice": "Tiia Monto",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Schwarzsee_and_Matterhorn.jpg",
+          "proof": "Schwartzsee and Matterhorn, Zermatt, Switzerland"
+        }
       },
       {
         "name": "Hörnlihütte",
         "at": "an der Hörnlihütte",
-        "height": 3260
+        "height": 3260,
+        "photo": {
+          "file": "matterhorn-3260.webp",
+          "title": "Hörnli Hut - Matterhorn.jpg",
+          "author": "Tiia Monto",
+          "notice": "Tiia Monto",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:H%C3%B6rnli_Hut_-_Matterhorn.jpg",
+          "proof": "Hörnli Hut and Matterhorn in Zermatt, Switzerland"
+        }
       },
       {
         "name": "Gipfel",
-        "height": 4478
+        "height": 4478,
+        "halfway": {
+          "file": "matterhorn-3869.webp",
+          "title": "Hörnligrat mit Hörnli- und Solvayhütte.jpg",
+          "author": "Whgler",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:H%C3%B6rnligrat_mit_H%C3%B6rnli-_und_Solvayh%C3%BCtte.jpg",
+          "proof": "Hörnligrat des Matterhorns mit Hörnli- und Solvayhütte"
+        },
+        "photo": {
+          "file": "matterhorn-4478.webp",
+          "title": "Summit of the Matterhorn.jpg",
+          "author": "Oargi",
+          "license": "CC BY-SA 2.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Summit_of_the_Matterhorn.jpg",
+          "proof": "The summit of the Matterhorn"
+        }
       }
     ]
   },
@@ -1092,21 +2048,75 @@
     "stops": [
       {
         "name": "Randa",
-        "height": 1406
+        "height": 1406,
+        "photo": {
+          "file": "dom-1406.webp",
+          "title": "Randa im Sommer.jpg",
+          "author": "Gemeinde Randa",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Randa_im_Sommer.jpg",
+          "proof": "Dorf Randa im Wallis mit Kirche"
+        }
       },
       {
         "name": "Europahütte",
         "at": "an der Europahütte",
-        "height": 2265
+        "height": 2265,
+        "halfway": {
+          "file": "dom-1835.webp",
+          "title": "Charles Kuonen Suspension Bridge.jpg",
+          "author": "Simon Broccard",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Charles_Kuonen_Suspension_Bridge.jpg",
+          "proof": "Titel und Kategorie Charles Kuonen Hängebrücke (Europaweg bei Randa, nahe Europahütte)"
+        },
+        "photo": {
+          "file": "dom-2265.webp",
+          "title": "Europahütte1.JPG",
+          "author": "Wandervogel",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Europah%C3%BCtte1.JPG",
+          "proof": "Europahütte; Kategorien Europahütte (Randa), Europaweg"
+        }
       },
       {
         "name": "Domhütte",
         "at": "an der Domhütte",
-        "height": 2940
+        "height": 2940,
+        "photo": {
+          "file": "dom-2940.webp",
+          "title": "Domhütte-2013.JPG",
+          "author": "Francofranco56",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Domh%C3%BCtte-2013.JPG",
+          "proof": "La Domhütte nel 2013 dopo l'ampliamento"
+        }
       },
       {
         "name": "Gipfel",
-        "height": 4546
+        "height": 4546,
+        "halfway": {
+          "file": "dom-3743.webp",
+          "title": "Dom Glacier.jpg",
+          "author": "Xperience",
+          "license": "Public domain",
+          "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Dom_Glacier.jpg",
+          "proof": "View of Dom from the north side on the normal route. Taken at about 3800 meters"
+        },
+        "photo": {
+          "file": "dom-4546.webp",
+          "title": "Dom summit.jpg",
+          "author": "Madmat8000",
+          "license": "CC BY 2.0",
+          "license_url": "https://creativecommons.org/licenses/by/2.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Dom_summit.jpg",
+          "proof": "Summit of the Dom"
+        }
       }
     ]
   },
@@ -1119,16 +2129,61 @@
     "stops": [
       {
         "name": "Zermatt",
-        "height": 1608
+        "height": 1608,
+        "photo": {
+          "file": "dufourspitze-1608.webp",
+          "title": "Pfarrkirche St Mauritius Zermatt 20110605.jpg",
+          "author": "Nbltsgndpfrdbrms",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Pfarrkirche_St_Mauritius_Zermatt_20110605.jpg",
+          "proof": "Die katholische Pfarrkirche St. Mauritius in Zermatt"
+        }
       },
       {
         "name": "Monte-Rosa-Hütte",
         "at": "an der Monte-Rosa-Hütte",
-        "height": 2883
+        "height": 2883,
+        "halfway": {
+          "file": "dufourspitze-2245.webp",
+          "title": "Salita alla Monte Rosa Hutte.jpg",
+          "author": "LibriPres",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Salita_alla_Monte_Rosa_Hutte.jpg",
+          "proof": "Uno dei passaggi su scalette per salire alla Monte Rosa Hutte"
+        },
+        "photo": {
+          "file": "dufourspitze-2883.webp",
+          "title": "Neue Monte Rosa Hütte in summer 2016 front.jpg",
+          "author": "Whgler",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Neue_Monte_Rosa_H%C3%BCtte_in_summer_2016_front.jpg",
+          "proof": "Neue Monte Rosa Hütte"
+        }
       },
       {
         "name": "Gipfel",
-        "height": 4634
+        "height": 4634,
+        "halfway": {
+          "file": "dufourspitze-3758.webp",
+          "title": "RoyLindmanOberenWestgratGipfelDufourspitze.JPG",
+          "author": "Roy Lindman",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:RoyLindmanOberenWestgratGipfelDufourspitze.JPG",
+          "proof": "Oberen Westgrat Gipfel huippu Dufourspitzen länsiharjanteella"
+        },
+        "photo": {
+          "file": "dufourspitze-4634.webp",
+          "title": "Dufourspitze - summit.JPG",
+          "author": "Francofranco56",
+          "license": "Public domain",
+          "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Dufourspitze_-_summit.JPG",
+          "proof": "Summit of Dufourspitze - Monte Rosa massif"
+        }
       }
     ]
   },
@@ -1141,21 +2196,87 @@
     "stops": [
       {
         "name": "Les Houches",
-        "height": 1008
+        "height": 1008,
+        "photo": {
+          "file": "mont_blanc-1008.webp",
+          "title": "Les Houches view 2.jpg",
+          "author": "Tiia Monto",
+          "notice": "Tiia Monto",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Les_Houches_view_2.jpg",
+          "proof": "Les Houches and mountains in France"
+        }
       },
       {
         "name": "Nid d’Aigle",
         "at": "am Nid d’Aigle",
-        "height": 2372
+        "height": 2372,
+        "halfway": {
+          "file": "mont_blanc-1690.webp",
+          "title": "Chamonix valley seen from the Bellevue meadows - June 2026.jpg",
+          "author": "Tetiana Stepanets",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Chamonix_valley_seen_from_the_Bellevue_meadows_-_June_2026.jpg",
+          "proof": "Bellevue, Les Houches: view down over the Chamonix valley (Titel)"
+        },
+        "photo": {
+          "file": "mont_blanc-2372.webp",
+          "title": "Nid d'Aigle @ Refuge du Nid-d'Aigle 01.jpg",
+          "author": "Rémih",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Nid_d'Aigle_@_Refuge_du_Nid-d'Aigle_01.jpg",
+          "proof": "Le Nid d'Aigle depuis le refuge du Nid-d'Aigle"
+        }
       },
       {
         "name": "Refuge du Goûter",
         "at": "am Refuge du Goûter",
-        "height": 3835
+        "height": 3835,
+        "halfway": {
+          "file": "mont_blanc-3103.webp",
+          "title": "Refuge du Goûter @ Désert de Pierre Ronde.jpg",
+          "author": "Rémih",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Refuge_du_Go%C3%BBter_@_D%C3%A9sert_de_Pierre_Ronde.jpg",
+          "proof": "Le refuge du Goûter vu depuis le Désert de Pierre Ronde"
+        },
+        "photo": {
+          "file": "mont_blanc-3835.webp",
+          "title": "Refugedugouter.jpg",
+          "author": "Jcsalmon",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Refugedugouter.jpg",
+          "proof": "Le refuge du Goûter vu d'avion"
+        }
       },
       {
         "name": "Gipfel",
-        "height": 4806
+        "height": 4806,
+        "halfway": {
+          "file": "mont_blanc-4320.webp",
+          "title": "Mont Blanc Gipfelaufbau.jpg",
+          "author": "Bbb",
+          "notice": "User: Bbb at wikivoyage shared",
+          "license": "CC BY-SA 1.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/1.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Mont_Blanc_Gipfelaufbau.jpg",
+          "proof": "Gipfelaufbau mit Bosses-Grat und Vallot-Hütte"
+        },
+        "photo": {
+          "file": "mont_blanc-4806.webp",
+          "title": "Mont Blanc Gipfelpano.jpg",
+          "author": "Th.Keilig / Bbb",
+          "notice": "User: Bbb at wikivoyage shared",
+          "license": "CC BY-SA 1.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/1.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Mont_Blanc_Gipfelpano.jpg",
+          "proof": "Mont-Blanc: Gipfel"
+        }
       }
     ]
   },
@@ -1168,21 +2289,75 @@
     "stops": [
       {
         "name": "Nicolosi",
-        "height": 705
+        "height": 705,
+        "photo": {
+          "file": "aetna-705.webp",
+          "title": "Panorama Nicolosi.JPG",
+          "author": "Giuseppe ME",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Panorama_Nicolosi.JPG",
+          "proof": "Panorama of Nicolosi, from Monti Rossi"
+        }
       },
       {
         "name": "Rifugio Sapienza",
         "at": "am Rifugio Sapienza",
-        "height": 1910
+        "height": 1910,
+        "halfway": {
+          "file": "aetna-1307.webp",
+          "title": "Etna-SP 92.jpg",
+          "author": "Ji-Elle",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Etna-SP_92.jpg",
+          "proof": "SP 92 dell'Etna (Sicile). Höhe nicht genannt"
+        },
+        "photo": {
+          "file": "aetna-1910.webp",
+          "title": "Rifugio Sapienza-Etna.JPG",
+          "author": "Hein Didden",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Rifugio_Sapienza-Etna.JPG",
+          "proof": "Rifugio Sapienza"
+        }
       },
       {
         "name": "Torre del Filosofo",
         "at": "am Torre del Filosofo",
-        "height": 2920
+        "height": 2920,
+        "halfway": {
+          "file": "aetna-2415.webp",
+          "title": "Summit craters of Mount Etna.jpg",
+          "author": "The Cosmonaut",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Summit_craters_of_Mount_Etna.jpg",
+          "proof": "Summit craters of Mount Etna seen from the Laghetto Crater"
+        },
+        "photo": {
+          "file": "aetna-2920.webp",
+          "title": "Torre del Filosofo, 2.920 m.JPG",
+          "author": "Hein56didden",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Torre_del_Filosofo,_2.920_m.JPG",
+          "proof": "Torre del Filosofo, Etna-Sicilië"
+        }
       },
       {
         "name": "Gipfel",
-        "height": 3403
+        "height": 3403,
+        "photo": {
+          "file": "aetna-3403.webp",
+          "title": "Mt. Etna Crater 1.jpg",
+          "author": "Casey Lovegrove (clovegrove7)",
+          "license": "CC BY-SA 2.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Mt._Etna_Crater_1.jpg",
+          "proof": "Snowy Mt. Etna landscape; Koordinaten 37° 44′ 58.48″ N, 14° 58′ 00.44″ E"
+        }
       }
     ]
   },
@@ -1195,16 +2370,62 @@
     "stops": [
       {
         "name": "Vilaflor",
-        "height": 1414
+        "height": 1414,
+        "photo": {
+          "file": "teide-1414.webp",
+          "title": "Vilaflor, south-east part.jpg",
+          "author": "Pavel Hrdlička",
+          "notice": "Pavel Hrdlička, Wikipedia.",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Vilaflor,_south-east_part.jpg",
+          "proof": "South-east part of Vilaflor, Canary Islands, Spain"
+        }
       },
       {
         "name": "Montaña Blanca",
         "at": "an der Montaña Blanca",
-        "height": 2748
+        "height": 2748,
+        "halfway": {
+          "file": "teide-2081.webp",
+          "title": "Pinar subiendo hacia el Teide.jpg",
+          "author": "Josefir Instantes",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Pinar_subiendo_hacia_el_Teide.jpg",
+          "proof": "Corona Forestal; shows part of the Teide volcano on Tenerife"
+        },
+        "photo": {
+          "file": "teide-2748.webp",
+          "title": "Montana Blanca on Tenerife, 2014 (1).JPG",
+          "author": "Chmee2",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Montana_Blanca_on_Tenerife,_2014_(1).JPG",
+          "proof": "Volcano Montaña Blanca on Teide on Tenerife"
+        }
       },
       {
         "name": "Gipfel",
-        "height": 3715
+        "height": 3715,
+        "halfway": {
+          "file": "teide-3231.webp",
+          "title": "Pico del Teide (at altitude 3550 m) 05(js).jpg",
+          "author": "Jerzy Strzelecki",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Pico_del_Teide_(at_altitude_3550_m)_05(js).jpg",
+          "proof": "Pola lawowe pod szczytem Teide; Titel: at altitude 3550 m"
+        },
+        "photo": {
+          "file": "teide-3715.webp",
+          "title": "El Teide Summit Crater, Tenerife, Spain.jpg",
+          "author": "Christoph Strässler",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:El_Teide_Summit_Crater,_Tenerife,_Spain.jpg",
+          "proof": "El Teide Summit Crater, Teneriffa; Kategorie Summit crater of Teide, 3726 m"
+        }
       }
     ]
   },
@@ -1217,21 +2438,68 @@
     "stops": [
       {
         "name": "Fujiyoshida",
-        "height": 809
+        "height": 809,
+        "photo": {
+          "file": "fuji-809.webp",
+          "title": "Street towards Fuji in Shimoyoshida 3 in Fujiyoshida, Yamanashi, Japan, 2024 May - 3.jpg",
+          "author": "Simo Räsänen",
+          "notice": "Simo Räsänen",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Street_towards_Fuji_in_Shimoyoshida_3_in_Fujiyoshida,_Yamanashi,_Japan,_2024_May_-_3.jpg",
+          "proof": "A street in Shimoyoshida 3 in Fujiyoshida ... The mountain above is Mount Fuji"
+        }
       },
       {
         "name": "Siebte Station",
         "at": "an der siebten Station",
-        "height": 2700
+        "height": 2700,
+        "halfway": {
+          "file": "fuji-1754.webp",
+          "title": "Nakano-cyaya-teahouse and Mt. Fuji-Yoshidaguchi-mountain trail,Fujiyoshida-city,Japan.JPG",
+          "author": "Katorisi",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Nakano-cyaya-teahouse_and_Mt._Fuji-Yoshidaguchi-mountain_trail,Fujiyoshida-city,Japan.JPG",
+          "proof": "Nakano-cyaya-teahouse and Mt. Fuji-Yoshidaguchi-mountain trail"
+        },
+        "photo": {
+          "file": "fuji-2700.webp",
+          "title": "20100728 Climbing Mt Fuji 6304.jpg",
+          "author": "Jakub Hałun",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:20100728_Climbing_Mt_Fuji_6304.jpg",
+          "proof": "Climbing Mount Fuji; Kategorie Yoshida Trail. Höhe nicht genannt"
+        }
       },
       {
         "name": "Achte Station",
         "at": "an der achten Station",
-        "height": 3100
+        "height": 3100,
+        "photo": {
+          "file": "fuji-3100.webp",
+          "title": "Taishikan, Yoshida Trail, Mount Fuji (29232997087).jpg",
+          "author": "Fabio Achilli",
+          "license": "CC BY 2.0",
+          "license_url": "https://creativecommons.org/licenses/by/2.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Taishikan,_Yoshida_Trail,_Mount_Fuji_(29232997087).jpg",
+          "proof": "Taishikan Mountain Hut, Yoshida Trail (Koordinaten 35° 22′ 26.7″ N, 138° 44′ 29.18″ E; dass Taishikan an der achten Station liegt, steht nicht auf der Seite)"
+        }
       },
       {
         "name": "Gipfel",
-        "height": 3776
+        "height": 3776,
+        "photo": {
+          "file": "fuji-3776.webp",
+          "title": "Summit crater of Mount Fuji - July 2010.jpg",
+          "author": "Shift",
+          "notice": "Shift",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Summit_crater_of_Mount_Fuji_-_July_2010.jpg",
+          "proof": "Vom Gipfel Kengamine in den Krater (japanische Beschreibung)"
+        }
       }
     ]
   },
@@ -1245,26 +2513,111 @@
       {
         "name": "Marangu-Tor",
         "at": "am Marangu-Tor",
-        "height": 1879
+        "height": 1879,
+        "photo": {
+          "file": "kilimandscharo-1879.webp",
+          "title": "Entrance to Kilimanjaro National Park.JPG",
+          "author": "Chris 73",
+          "notice": "Chris 73",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Entrance_to_Kilimanjaro_National_Park.JPG",
+          "proof": "Entrance gate (Marangu Gate) to the Kilimanjaro National Park"
+        }
       },
       {
         "name": "Mandara-Hütten",
         "at": "an den Mandara-Hütten",
-        "height": 2720
+        "height": 2720,
+        "halfway": {
+          "file": "kilimandscharo-2299.webp",
+          "title": "Water falls in the rainforest near Mt Kilimanjaro.JPG",
+          "author": "Chris 73",
+          "notice": "Chris 73",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Water_falls_in_the_rainforest_near_Mt_Kilimanjaro.JPG",
+          "proof": "Water fall in the rainforest near Mt. Kilimanjaro. Hinweis: Lage am Marangu-Weg nicht belegt"
+        },
+        "photo": {
+          "file": "kilimandscharo-2720.webp",
+          "title": "Mandara hut 2012 Mt-Krimanjaro.jpg",
+          "author": "Uziuzi",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Mandara_hut_2012_Mt-Krimanjaro.jpg",
+          "proof": "Mandara Hut, Speise- und Küchengebäude (japanische Beschreibung)"
+        }
       },
       {
         "name": "Horombo-Hütten",
         "at": "an den Horombo-Hütten",
-        "height": 3720
+        "height": 3720,
+        "halfway": {
+          "file": "kilimandscharo-3220.webp",
+          "title": "Kilimanjaro seen from Marangu route (16866692488).jpg",
+          "author": "Christoph Strässler",
+          "license": "CC BY-SA 2.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Kilimanjaro_seen_from_Marangu_route_(16866692488).jpg",
+          "proof": "Kilimanjaro seen from Marangu route"
+        },
+        "photo": {
+          "file": "kilimandscharo-3720.webp",
+          "title": "Horonbo hut 2012 Mt-Krimanjaro.jpg",
+          "author": "Uziuzi",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Horonbo_hut_2012_Mt-Krimanjaro.jpg",
+          "proof": "東アフリカ・キリマンジャロ山の山小屋　ホロンボハット"
+        }
       },
       {
         "name": "Kibo-Hütten",
         "at": "an den Kibo-Hütten",
-        "height": 4720
+        "height": 4720,
+        "halfway": {
+          "file": "kilimandscharo-4220.webp",
+          "title": "Mawenzi-from-Kibohut 16001200.jpg",
+          "author": "ProfessorX",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Mawenzi-from-Kibohut_16001200.jpg",
+          "proof": "Mawenzi ... Seen from Kibo hut (in foreground). Hinweis: Blick über den Sattel von der Kibo-Hütte, Hütte im Vordergrund"
+        },
+        "photo": {
+          "file": "kilimandscharo-4720.webp",
+          "title": "Kilimanjaro Kibo Hut.jpg",
+          "author": "Bbb",
+          "notice": "User: Bbb at wikivoyage shared",
+          "license": "CC BY-SA 1.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/1.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Kilimanjaro_Kibo_Hut.jpg",
+          "proof": "Kilimandscharo, Kibo Hütte"
+        }
       },
       {
         "name": "Gipfel",
-        "height": 5895
+        "height": 5895,
+        "halfway": {
+          "file": "kilimandscharo-5307.webp",
+          "title": "Kilimanjaro Caldera border.jpg",
+          "author": "Bbb",
+          "notice": "User: Bbb at wikivoyage shared",
+          "license": "CC BY-SA 1.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/1.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Kilimanjaro_Caldera_border.jpg",
+          "proof": "Kilimandscharo, Kraterrand und Mawenzi im Gegenlicht"
+        },
+        "photo": {
+          "file": "kilimandscharo-5895.webp",
+          "title": "Glacier at the peak of Mount Kilimanjaro at sunrise.jpg",
+          "author": "Roryjm0",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Glacier_at_the_peak_of_Mount_Kilimanjaro_at_sunrise.jpg",
+          "proof": "Photo of a glacier taken from the summit of Mount Kilimanjaro at sunrise"
+        }
       }
     ]
   },
@@ -1278,21 +2631,85 @@
       {
         "name": "Basislager",
         "at": "im Basislager",
-        "height": 2194
+        "height": 2194,
+        "photo": {
+          "file": "denali-2194.webp",
+          "title": "Mt. Hunter from NW (Kahilta Base Camp).jpg",
+          "author": "Nomdeploom",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Mt._Hunter_from_NW_(Kahilta_Base_Camp).jpg",
+          "proof": "The north side of Mt. Hunter seen from the NW: landing strip on the Kahiltna Glacier"
+        }
       },
       {
         "name": "Lager 3",
         "at": "in Lager 3",
-        "height": 4300
+        "height": 4300,
+        "halfway": {
+          "file": "denali-3247.webp",
+          "title": "Mount McKinley rises above the Alaska Range on the Kahiltna Glacier as team of eight Soldiers and one Army civilian begin their attempt to climb the mountain located 100 miles southwest of Fort Wainwright 130520-A-SO352-025.jpg",
+          "author": "John Pennell",
+          "notice": "U.S. Army photo by John Pennell/Released",
+          "license": "Public domain",
+          "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Mount_McKinley_rises_above_the_Alaska_Range_on_the_Kahiltna_Glacier_as_team_of_eight_Soldiers_and_one_Army_civilian_begin_their_attempt_to_climb_the_mountain_located_100_miles_southwest_of_Fort_Wainwright_130520-A-SO352-025.jpg",
+          "proof": "Mount McKinley rises above the Alaska Range on the Kahiltna Glacier"
+        },
+        "photo": {
+          "file": "denali-4300.webp",
+          "title": "High winds forecast at the 14,200-foot camp (3a0fd9d9-1dd8-b71c-0785-4aa4ddfa10a3).JPG",
+          "author": "NPS Photo",
+          "license": "Public domain",
+          "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:High_winds_forecast_at_the_14,200-foot_camp_(3a0fd9d9-1dd8-b71c-0785-4aa4ddfa10a3).JPG",
+          "proof": "tents and a sign with weather information ... at the 14,200-foot camp"
+        }
       },
       {
         "name": "Hochlager",
         "at": "im Hochlager",
-        "height": 5240
+        "height": 5240,
+        "halfway": {
+          "file": "denali-4770.webp",
+          "title": "McKinelyWestbuttress.jpg",
+          "author": "Edibobb",
+          "license": "CC BY 3.0",
+          "license_url": "https://creativecommons.org/licenses/by/3.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:McKinelyWestbuttress.jpg",
+          "proof": "Mount Denali West Buttress (Kamera ca. 5494 m, also etwas über dem Hochlager)"
+        },
+        "photo": {
+          "file": "denali-5240.webp",
+          "title": "Denali NE.jpg",
+          "author": "Edibobb",
+          "license": "CC BY 3.0",
+          "license_url": "https://creativecommons.org/licenses/by/3.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Denali_NE.jpg",
+          "proof": "Denali, from the northeast at 17,500 feet; Kamera ca. 5468 m. Hinweis: Blick aus der Höhe des Hochlagers, keine Zelte belegt"
+        }
       },
       {
         "name": "Gipfel",
-        "height": 6190
+        "height": 6190,
+        "halfway": {
+          "file": "denali-5715.webp",
+          "title": "Alaska's Mt Denali glaciers From 19,000 ft.jpg",
+          "author": "Cmccleanon",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Alaska's_Mt_Denali_glaciers_From_19,000_ft.jpg",
+          "proof": "The glacier range is shown here from 19,000ft"
+        },
+        "photo": {
+          "file": "denali-6190.webp",
+          "title": "Denali, Denali National Park and Preserve.jpg",
+          "author": "NPS Photo / Emily Mesner",
+          "license": "Public domain",
+          "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Denali,_Denali_National_Park_and_Preserve.jpg",
+          "proof": "Denali is North America's tallest mountain. Hinweis: Blick auf den Berg, nicht vom Gipfel"
+        }
       }
     ]
   },
@@ -1305,26 +2722,98 @@
     "stops": [
       {
         "name": "Puente del Inca",
-        "height": 2720
+        "height": 2720,
+        "photo": {
+          "file": "aconcagua-2720.webp",
+          "title": "Puente del Inca (Mendoza) 2022-11 (01).jpg",
+          "author": "Mauricio V. Genta",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Puente_del_Inca_(Mendoza)_2022-11_(01).jpg",
+          "proof": "Vista del Monumento Nacional Puente del Inca"
+        }
       },
       {
         "name": "Confluencia",
         "at": "in Confluencia",
-        "height": 3380
+        "height": 3380,
+        "photo": {
+          "file": "aconcagua-3380.webp",
+          "title": "Confluencia.JPG",
+          "author": "Radu.vatcu",
+          "license": "Public domain",
+          "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Confluencia.JPG",
+          "proof": "Confluencia camp near Aconcagua"
+        }
       },
       {
         "name": "Plaza de Mulas",
         "at": "auf der Plaza de Mulas",
-        "height": 4370
+        "height": 4370,
+        "halfway": {
+          "file": "aconcagua-3875.webp",
+          "title": "The trek in to aconcagua.jpg",
+          "author": "Winky (winkyintheuk)",
+          "license": "CC BY 2.0",
+          "license_url": "https://creativecommons.org/licenses/by/2.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:The_trek_in_to_aconcagua.jpg",
+          "proof": "Titel The trek in to aconcagua. Hinweis: Lage zwischen Confluencia und Plaza de Mulas nicht belegt"
+        },
+        "photo": {
+          "file": "aconcagua-4370.webp",
+          "title": "Plaza de Mulas 2008-02-05.JPG",
+          "author": "Radu Vatcu",
+          "license": "CC BY 2.5",
+          "license_url": "https://creativecommons.org/licenses/by/2.5/",
+          "page": "https://commons.wikimedia.org/wiki/File:Plaza_de_Mulas_2008-02-05.JPG",
+          "proof": "Plaza de Mulas near Aconcagua"
+        }
       },
       {
         "name": "Nido de Cóndores",
         "at": "am Nido de Cóndores",
-        "height": 5570
+        "height": 5570,
+        "halfway": {
+          "file": "aconcagua-4970.webp",
+          "title": "Canada 2008-02-11.JPG",
+          "author": "Radu Vatcu",
+          "license": "CC BY 2.5",
+          "license_url": "https://creativecommons.org/licenses/by/2.5/",
+          "page": "https://commons.wikimedia.org/wiki/File:Canada_2008-02-11.JPG",
+          "proof": "Canada and Plaza de Mulas camps near Aconcagua"
+        },
+        "photo": {
+          "file": "aconcagua-5570.webp",
+          "title": "Nido de Cóndores.jpg",
+          "author": "Ccarosio",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Nido_de_C%C3%B3ndores.jpg",
+          "proof": "Nido de Cóndores, campamento a los 5350 metros snm en el Cerro Aconcagua"
+        }
       },
       {
         "name": "Gipfel",
-        "height": 6961
+        "height": 6961,
+        "halfway": {
+          "file": "aconcagua-6265.webp",
+          "title": "Canaleta 13feb2008.JPG",
+          "author": "Radu.vatcu",
+          "license": "CC BY 3.0",
+          "license_url": "https://creativecommons.org/licenses/by/3.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Canaleta_13feb2008.JPG",
+          "proof": "Caneleta of Aconcagua (arabische Beschreibung spricht abweichend von Zelten im Lager 1)"
+        },
+        "photo": {
+          "file": "aconcagua-6961.webp",
+          "title": "Aconcagua SouthSummit2007.jpg",
+          "author": "Albert Backer",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Aconcagua_SouthSummit2007.jpg",
+          "proof": "South summit of Aconcagua with south face. Hinweis: Aufnahme vom Gipfelbereich nicht ausdrücklich belegt"
+        }
       }
     ]
   },
@@ -1338,11 +2827,38 @@
       {
         "name": "Basislager",
         "at": "im Basislager",
-        "height": 4965
+        "height": 4965,
+        "photo": {
+          "file": "k2-4965.webp",
+          "title": "Approaching K2 Base Camp.jpg",
+          "author": "Zacharie Grossen",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Approaching_K2_Base_Camp.jpg",
+          "proof": "Approaching K2 Base Camp; Kamera 35°49′46″N, 76°30′27″E"
+        }
       },
       {
         "name": "Gipfel",
-        "height": 8611
+        "height": 8611,
+        "halfway": {
+          "file": "k2-6788.webp",
+          "title": "K2-above-Bottleneck.jpg",
+          "author": "Rolf Zemp",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:K2-above-Bottleneck.jpg",
+          "proof": "K2 above the Bottleneck (8'200m)"
+        },
+        "photo": {
+          "file": "k2-8611.webp",
+          "title": "K2-view-from-the-top.jpg",
+          "author": "Rolf Zemp",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:K2-view-from-the-top.jpg",
+          "proof": "View from the top of K2 against China"
+        }
       }
     ]
   },
@@ -1355,31 +2871,113 @@
     "stops": [
       {
         "name": "Lukla",
-        "height": 2860
+        "height": 2860,
+        "photo": {
+          "file": "mount_everest-2860.webp",
+          "title": "Lukla and Lukla Airport, Nepal.jpg",
+          "author": "Vyacheslav Argenberg",
+          "notice": "© Vyacheslav Argenberg",
+          "license": "CC BY 4.0",
+          "license_url": "https://creativecommons.org/licenses/by/4.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Lukla_and_Lukla_Airport,_Nepal.jpg",
+          "proof": "Lukla, Solukhumbu, Nepal"
+        }
       },
       {
         "name": "Namche Bazar",
         "at": "in Namche Bazar",
-        "height": 3440
+        "height": 3440,
+        "photo": {
+          "file": "mount_everest-3440.webp",
+          "title": "Namche Bazaar Nepal.jpg",
+          "author": "Steve Hicks",
+          "license": "CC BY 2.0",
+          "license_url": "https://creativecommons.org/licenses/by/2.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Namche_Bazaar_Nepal.jpg",
+          "proof": "village of Namche Bazaar, at 3,440 metres, Kongde Ri in the background"
+        }
       },
       {
         "name": "Tengboche",
         "at": "in Tengboche",
-        "height": 3867
+        "height": 3867,
+        "photo": {
+          "file": "mount_everest-3867.webp",
+          "title": "Tengboche Monastery with Views of Mount Everest, Lhotse and Ama Dablam.jpg",
+          "author": "Rohit Sharma",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Tengboche_Monastery_with_Views_of_Mount_Everest,_Lhotse_and_Ama_Dablam.jpg",
+          "proof": "taken from inside a monastery in Tengboche; Everest, Lhotse, Ama Dablam"
+        }
       },
       {
         "name": "Basislager",
         "at": "im Basislager",
-        "height": 5364
+        "height": 5364,
+        "halfway": {
+          "file": "mount_everest-4615.webp",
+          "title": "Lobuche to Dughla-96-Tal-Dughla-2007-gje.jpg",
+          "author": "Gerd Eichmann",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Lobuche_to_Dughla-96-Tal-Dughla-2007-gje.jpg",
+          "proof": "Von Lobuche nach Dughla"
+        },
+        "photo": {
+          "file": "mount_everest-5364.webp",
+          "title": "Everest Lhotse, Nuptse and Khumbu glacier.jpg",
+          "author": "Nirojsedhai",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Everest_Lhotse,_Nuptse_and_Khumbu_glacier.jpg",
+          "proof": "Everest Base Camp on top of Khumbu glacier"
+        }
       },
       {
         "name": "Südsattel",
         "at": "auf dem Südsattel",
-        "height": 7906
+        "height": 7906,
+        "halfway": {
+          "file": "mount_everest-6635.webp",
+          "title": "Western Cwm - 14th May 2011.jpg",
+          "author": "Moving Mountains Trust",
+          "license": "CC BY 2.0",
+          "license_url": "https://creativecommons.org/licenses/by/2.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Western_Cwm_-_14th_May_2011.jpg",
+          "proof": "The Western Cwm below Mount Everest (left) and Lhotse (right)"
+        },
+        "photo": {
+          "file": "mount_everest-7906.webp",
+          "title": "Summit camp Everest.jpg",
+          "author": "Tirthakanji",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Summit_camp_Everest.jpg",
+          "proof": "Tents in the South Col (camp 4) on Mount Everest"
+        }
       },
       {
         "name": "Gipfel",
-        "height": 8849
+        "height": 8849,
+        "halfway": {
+          "file": "mount_everest-8377.webp",
+          "title": "Mount Everest a close view with south summit and yellow band.jpg",
+          "author": "Goutam1962",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Mount_Everest_a_close_view_with_south_summit_and_yellow_band.jpg",
+          "proof": "Mount Everest a close view with south summit and yellow band. Hinweis: Blick auf den Gipfelbereich, nicht vom Grat"
+        },
+        "photo": {
+          "file": "mount_everest-8849.webp",
+          "title": "Amanecer desde la cima del Everest por Carlos Pauner.JPG",
+          "author": "Carlos Pauner",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "page": "https://commons.wikimedia.org/wiki/File:Amanecer_desde_la_cima_del_Everest_por_Carlos_Pauner.JPG",
+          "proof": "Fotografía tomada desde la cima del Everest"
+        }
       }
     ]
   }
