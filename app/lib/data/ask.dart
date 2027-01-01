@@ -4,6 +4,7 @@ import '../features/meds/med_list.dart';
 import '../src/rust/api/ask.dart';
 import '../src/rust/api/therapy.dart' show ApptKind;
 import 'ask_texts.dart';
+import 'cabinet.dart';
 import 'db.dart';
 import 'gifts.dart';
 import 'health.dart';
@@ -18,6 +19,12 @@ import 'trips.dart';
 import 'wardrobe.dart';
 
 typedef AskFound = ({AskText source, String text, int start, int end, String? day, String? open});
+
+// vor der id einer Packung, damit sie nie als Medikament durchgeht
+const cabinetId = 'schrank:';
+
+// care.rs liest beides: Verband und Geräte sind dort nie Tabletten
+String shelfId(CabinetRow c) => '$cabinetId${c.kind == CabinetKind.supply ? 'verband:' : ''}${c.id}';
 
 bool delicateTask(Task t, MedicalCheck touchy) => t.homework || touchy(t.title);
 
@@ -56,7 +63,7 @@ extension AskRows on AppDb {
     return transaction(() async {
       final names = _Names();
       final own = await select(meds).get();
-      final touchy = medicalCheck(known, own);
+      final touchy = medicalCheck(known, await ownMedNames());
       for (final t in await liveTasks()) {
         names.add(AskTopic.tasks, t.title, id: t.id, delicate: delicateTask(t, touchy));
       }
@@ -87,6 +94,11 @@ extension AskRows on AppDb {
           for (final n in also) {
             names.add(AskTopic.meds, n, id: m.id);
           }
+        }
+      }
+      if ((await prefs()).cabinetOn) {
+        for (final c in await liveCabinet()) {
+          names.add(AskTopic.meds, c.name, id: shelfId(c));
         }
       }
       for (final c in await liveCheckups()) {

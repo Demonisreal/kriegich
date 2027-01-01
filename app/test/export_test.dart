@@ -89,6 +89,11 @@ const decided = {
   'pulse_hours': Goes.nowhere,
   'oxygen_nights': Goes.nowhere,
   'workouts': Goes.nowhere,
+  'cabinet_items': Goes.nowhere,
+  'energy_deals': Goes.json,
+  'meters': Goes.json,
+  'meter_readings': Goes.json,
+  'meter_rates': Goes.json,
   'places': Goes.nowhere,
   'focus_runs': Goes.nowhere,
   'wake_targets': Goes.json,
@@ -1250,7 +1255,7 @@ void main() {
       expect(find.textContaining('PlatformException'), findsNothing);
 
       fails = false;
-      await tester.ensureVisible(find.text('Teilen'));
+      await tester.scrollUntilVisible(find.text('Teilen'), 100);
       await tester.pump();
       await tester.tap(find.text('Teilen'));
       await until(tester, () => shared.isNotEmpty);
@@ -1314,6 +1319,7 @@ void main() {
     testWidgets('die Hinweise versprechen nicht zu viel', (tester) async {
       phone(tester);
       await show(tester, ExportScreen(db));
+      expect(find.textContaining('Gesundheitsakte und Hausapotheke kommen nie in den Export.'), findsOneWidget);
       expect(
         find.textContaining(
           'Es fehlen alle Fotos (Wecker, Kleidung, Pflanzen, Nachweise und Dein Monat), deine gemerkten Orte und '

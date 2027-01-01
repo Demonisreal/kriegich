@@ -633,9 +633,9 @@ void main() {
       await settle(tester);
     }
     expect(status(tester, 'Erinnerungen'), 'Aus · Ruhe von 22:00 bis 08:00');
-    expect(areas, '3 von 46 an');
+    expect(areas, '3 von 49 an');
     // ohne Schlaf stehen auch Schlaftagebuch und Uhr nicht da
-    expect(status(tester, 'Bereiche'), '2 von 44 an');
+    expect(status(tester, 'Bereiche'), '2 von 47 an');
     expect(status(tester, 'Kalender'), 'Noch keiner gewählt');
     expect(status(tester, 'Aussehen'), 'Dunkel');
     expect(status(tester, 'Sperre'), 'Mit Fingerabdruck oder PIN');
@@ -828,10 +828,11 @@ void main() {
             'Vorrat',
             'Preise',
             'Geld',
+            'Strom und Heizung',
+            'Sparen',
             'Pflanzen',
             'Kleiderschrank',
             'Zimmer',
-            'Sparen',
           ],
           'Unterwegs und Leute': [
             'Losgehen',
@@ -845,7 +846,15 @@ void main() {
             'Geschenke',
             'Auto',
           ],
-          'Für dich': ['Ideen für heute', 'Aktivitäten', 'Heute Abend', 'Etwas Neues', 'Dein Monat', 'Wochenrückblick'],
+          'Für dich': [
+            'Ideen für heute',
+            'Aktivitäten',
+            'Heute Abend',
+            'Etwas Neues',
+            'Dein Monat',
+            'Himmel',
+            'Wochenrückblick',
+          ],
           'Abend-Check': [
             'Stimmung',
             'Schlaf',
@@ -865,6 +874,7 @@ void main() {
             'Puls und Sauerstoff als Zahl',
             'Mein Plan',
             'Gesundheitsakte',
+            'Hausapotheke',
             'Angst-Protokoll',
           ],
           'Therapie': ['Nach der Stunde', 'Hausaufgaben', 'Situationen', 'Bewältigung und Freude', 'DBT-Werkzeuge'],

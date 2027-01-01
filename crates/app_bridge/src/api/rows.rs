@@ -21,6 +21,8 @@ pub enum RowKind {
     Car,
     Booklet,
     Plant,
+    Sky,
+    Cabinet,
     Idea,
 }
 
@@ -56,6 +58,8 @@ pub fn quiet_row(candidates: Vec<RowCandidate>, day_is_quiet: bool, back_today: 
             RowKind::Car => rows::RowKind::Car { days: c.days },
             RowKind::Booklet => rows::RowKind::Booklet,
             RowKind::Plant => rows::RowKind::Plant,
+            RowKind::Sky => rows::RowKind::Sky,
+            RowKind::Cabinet => rows::RowKind::Cabinet,
             RowKind::Idea => rows::RowKind::Idea,
         })
         .collect();

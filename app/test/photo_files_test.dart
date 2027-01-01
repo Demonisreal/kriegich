@@ -100,15 +100,53 @@ void main() {
   });
 
   test('der Ausschnitt geht mit seinem Foto und steht in keiner Sicherung', () async {
-    const cut = 'photos/clothes/a-cut.png';
-    expect(cutPath('photos/clothes/a.jpg'), cut);
-    expect(ownPhoto.hasMatch(cut), isFalse);
-    for (final path in ['photos/clothes/a.jpg', cut, 'photos/clothes/b-cut.png', 'photos/plants/a-cut.png']) {
+    const cuts = ['photos/clothes/a-cut.png', 'photos/clothes/a-lay-s.png', 'photos/clothes/a-lay.png'];
+    expect(cutPaths('photos/clothes/a.jpg'), cuts.toSet());
+    expect(cuts.where(ownPhoto.hasMatch), isEmpty);
+    const others = ['photos/clothes/b-cut.png', 'photos/clothes/b-lay.png', 'photos/plants/a-lay.png'];
+    for (final path in ['photos/clothes/a.jpg', ...cuts, ...others]) {
       put(path);
     }
     await files.drop(['photos/clothes/a.jpg', 'photos/plants/a.jpg']);
-    expect([there('photos/clothes/a.jpg'), there(cut)], [false, false]);
-    expect([there('photos/clothes/b-cut.png'), there('photos/plants/a-cut.png')], [true, true]);
+    expect([
+      for (final path in ['photos/clothes/a.jpg', ...cuts]) there(path),
+    ], everyElement(isFalse));
+    expect(others.map(there), everyElement(isTrue));
+  });
+
+  test('einen alten Ausschnitt löscht drop allein, Foto und neues Paar bleiben', () async {
+    const stay = ['photos/clothes/a.jpg', 'photos/clothes/a-lay-s.png', 'photos/clothes/a-lay.png'];
+    for (final path in [...stay, 'photos/clothes/a-cut.png']) {
+      put(path);
+    }
+    await files.drop(['photos/clothes/a-cut.png']);
+    expect(stay.map(there), everyElement(isTrue));
+    expect(there('photos/clothes/a-cut.png'), isFalse);
+  });
+
+  test('liegt noch schritt-vor-v22.db da, bleiben fremde Ausschnitte, die vom weggegebenen Teil gehen', () async {
+    final db = await bareDb(dir: dir);
+    addTearDown(db.close);
+    final jeans = clothFrom(clothIdea('Jeans')!, today: '2026-12-01');
+    await db.addCloth(jeans.copyWith(photo: const Value('photos/clothes/hier.jpg')));
+    final gone = await db.addCloth(jeans.copyWith(photo: const Value('photos/clothes/fort.jpg')));
+    await (db.update(db.clothes)..where((c) => c.id.equals(gone))).write(
+      ClothesCompanion(deletedAt: Value(start.subtract(const Duration(days: 31)))),
+    );
+    put('schritt-vor-v22.db');
+    for (final name in ['hier', 'fort', 'fremd']) {
+      for (final ending in ['.jpg', '-cut.png', '-lay-s.png', '-lay.png', '-lay.png.part']) {
+        put('photos/clothes/$name$ending');
+      }
+    }
+    await sweepPhotos(db, start);
+    expect(
+      Directory('${dir.path}/photos/clothes').listSync().map((f) => f.uri.pathSegments.last),
+      unorderedEquals([
+        for (final name in ['hier', 'fremd'])
+          for (final ending in ['.jpg', '-cut.png', '-lay-s.png', '-lay.png']) '$name$ending',
+      ]),
+    );
   });
 
   test('Ausschnitte: der von einem Foto bleibt, ein verwaister und ein halber gehen', () async {
@@ -117,14 +155,14 @@ void main() {
     await db.addCloth(
       clothFrom(clothIdea('Jeans')!, today: '2026-12-01').copyWith(photo: const Value('photos/clothes/jeans.jpg')),
     );
-    for (final name in ['jeans.jpg', 'jeans-cut.png', 'weg-cut.png', 'jeans-cut.png.part']) {
+    for (final name in ['jeans.jpg', 'jeans-lay.png', 'weg-lay.png', 'jeans-cut.png.part', 'jeans-lay-s.png.part']) {
       put('photos/clothes/$name');
     }
-    put('photos/clothes/neu-cut.png.part', at: start.add(const Duration(minutes: 1)));
+    put('photos/clothes/neu-lay.png.part', at: start.add(const Duration(minutes: 1)));
     await sweepPhotos(db, start);
     expect(
       Directory('${dir.path}/photos/clothes').listSync().map((f) => f.uri.pathSegments.last),
-      unorderedEquals(['jeans.jpg', 'jeans-cut.png', 'neu-cut.png.part']),
+      unorderedEquals(['jeans.jpg', 'jeans-lay.png', 'neu-lay.png.part']),
     );
   });
 
@@ -486,6 +524,8 @@ void main() {
       expect((await db.photoRows()).toSet(), {
         ('photos/clothes/jeans.jpg', null),
         ('photos/clothes/jeans-cut.png', null),
+        ('photos/clothes/jeans-lay-s.png', null),
+        ('photos/clothes/jeans-lay.png', null),
         ('photos/clothes/etikett.jpg', null),
         ('photos/plants/neu.jpg', null),
         ('photos/plants/alt.jpg', null),

@@ -308,35 +308,13 @@ class MonthPick extends StatelessWidget {
     final now = DateTime.parse(today);
     final picked = month == null ? null : DateTime.parse('$month-01');
     void set(int year, int month) => onChanged('$year-${'$month'.padLeft(2, '0')}');
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Wrap(
-          spacing: 8,
-          runSpacing: 8,
-          children: [
-            for (final (i, name) in monthNames.indexed)
-              PickChip(
-                name,
-                selected: picked?.month == i + 1,
-                onSelected: (_) => set(picked?.year ?? _year(i + 1), i + 1),
-              ),
-          ],
-        ),
-        const SizedBox(height: 12),
-        Wrap(
-          spacing: 8,
-          runSpacing: 8,
-          children: [
-            for (final year in {?picked?.year, for (var y = now.year - 1; y <= now.year + 3; y++) y}.toList()..sort())
-              PickChip(
-                '$year',
-                selected: picked?.year == year,
-                onSelected: (_) => set(year, picked?.month ?? now.month),
-              ),
-          ],
-        ),
-      ],
+    return MonthChips(
+      month: picked?.month,
+      year: picked?.year,
+      from: now.year - 1,
+      to: now.year + 3,
+      onMonth: (month) => set(picked?.year ?? _year(month), month),
+      onYear: (year) => set(year, picked?.month ?? now.month),
     );
   }
 
@@ -345,6 +323,51 @@ class MonthPick extends StatelessWidget {
     final now = DateTime.parse(today);
     return month < now.month ? now.year + 1 : now.year;
   }
+}
+
+// Monat und Jahr einzeln, was noch fehlt, entscheidet der Aufrufer
+class MonthChips extends StatelessWidget {
+  const MonthChips({
+    super.key,
+    required this.month,
+    required this.year,
+    required this.from,
+    required this.to,
+    required this.onMonth,
+    required this.onYear,
+  });
+
+  final int? month;
+  // steht auch da, wenn es außerhalb von from und to liegt
+  final int? year;
+  final int from;
+  final int to;
+  final ValueChanged<int> onMonth;
+  final ValueChanged<int> onYear;
+
+  @override
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      Wrap(
+        spacing: 8,
+        runSpacing: 8,
+        children: [
+          for (final (i, name) in monthNames.indexed)
+            PickChip(name, selected: month == i + 1, onSelected: (_) => onMonth(i + 1)),
+        ],
+      ),
+      const SizedBox(height: 12),
+      Wrap(
+        spacing: 8,
+        runSpacing: 8,
+        children: [
+          for (final y in {?year, for (var y = from; y <= to; y++) y}.toList()..sort())
+            PickChip('$y', selected: year == y, onSelected: (_) => onYear(y)),
+        ],
+      ),
+    ],
+  );
 }
 
 // unclear: im Feld steht etwas, das kein Kilometerstand ist

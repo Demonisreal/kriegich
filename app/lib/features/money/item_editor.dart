@@ -37,15 +37,15 @@ String _noticeText(_Notice n) => switch (n) {
   (:final count, :final unit) => '$count ${_unitNames[unit]}',
 };
 
-// was „Auto“ für einen neuen Posten schon weiß
-typedef CarDraft = ({String title, String carId});
+// was ein anderer Bereich für einen neuen Posten schon weiß
+typedef ItemDraft = ({String title, String? carId});
 
 Future<Done?> openMoneyItem(
   BuildContext context,
   AppDb db, {
   MoneyItem? item,
   Balance? stand,
-  CarDraft? draft,
+  ItemDraft? draft,
   required DateTime now,
 }) => Navigator.push(
   context,
@@ -61,7 +61,7 @@ class MoneyEditor extends StatefulWidget {
   final MoneyItem? item;
   // der letzte Kontostand
   final Balance? stand;
-  final CarDraft? draft;
+  final ItemDraft? draft;
   final DateTime now;
 
   @override
@@ -79,7 +79,7 @@ class _MoneyEditorState extends State<MoneyEditor> {
   late final _day = calendarDay(widget.now);
   // von Hand gewählt, danach ändert kein Vorschlag mehr daran
   late MoneyFlow? _picked = widget.item?.flow;
-  late int _every = widget.item?.everyMonths ?? (widget.draft == null ? 1 : 12);
+  late int _every = widget.item?.everyMonths ?? (widget.draft?.carId == null ? 1 : 12);
   // der nächste Tag; beim Bearbeiten bleibt der alte Anker, bis man ihn antippt
   late String? _next = switch (widget.item) {
     final item? when realDay(item.anchorDay) != null =>
@@ -101,7 +101,7 @@ class _MoneyEditorState extends State<MoneyEditor> {
   late int? _renew = widget.item?.renewMonths;
   late var _otherNotice = _notice != null && !_notices.contains(_notice);
   late final String _start = _shape();
-  late var _ofCar = widget.draft != null || widget.item?.carId != null;
+  late var _ofCar = widget.draft?.carId != null || widget.item?.carId != null;
   int? _tillDecember;
   var _busy = false;
   var _failed = false;
@@ -334,7 +334,7 @@ class _MoneyEditorState extends State<MoneyEditor> {
           decoration: const InputDecoration(hintText: 'Etwas anderes', counterText: ''),
         ),
       ),
-      if (widget.draft != null || widget.item?.carId != null)
+      if (widget.draft?.carId != null || widget.item?.carId != null)
         SwitchListTile(
           contentPadding: EdgeInsets.zero,
           value: _ofCar,

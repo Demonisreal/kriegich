@@ -34,6 +34,9 @@ import '../plants/plants.dart' show plantsHeading, plantsOff;
 import '../prices/prices.dart' show pricesHeading, pricesOff;
 import '../pulse/labels.dart' show beatName, beatOff, moveHeading, pulseOff;
 import '../purchases/purchases.dart' show lowHeading, lowOff, scanHeading, scanOff;
+import '../cabinet/cabinet.dart' show cabinetHeading, cabinetOff;
+import '../energy/energy.dart' show energyHeading, energyOff;
+import '../sky/sky.dart' show skyHeading, skyOff;
 import '../savings/savings.dart' show savingsHeading, savingsOff;
 import '../shell/suggestions.dart';
 import '../signs/signs.dart' show myPlan, signsOff;
@@ -136,6 +139,20 @@ Map<String, List<_Area>> _groups(Setting p) => {
       change: (on) => SettingsCompanion(moneyOn: Value(on)),
     ),
     (
+      name: energyHeading,
+      off: energyOff,
+      note: null,
+      on: p.energyOn,
+      change: (on) => SettingsCompanion(energyOn: Value(on)),
+    ),
+    (
+      name: savingsHeading,
+      off: savingsOff,
+      note: null,
+      on: p.savingsOn,
+      change: (on) => SettingsCompanion(savingsOn: Value(on)),
+    ),
+    (
       name: plantsHeading,
       off: plantsOff,
       note: null,
@@ -155,13 +172,6 @@ Map<String, List<_Area>> _groups(Setting p) => {
       note: null,
       on: p.makeoverOn,
       change: (on) => SettingsCompanion(makeoverOn: Value(on)),
-    ),
-    (
-      name: savingsHeading,
-      off: savingsOff,
-      note: null,
-      on: p.savingsOn,
-      change: (on) => SettingsCompanion(savingsOn: Value(on)),
     ),
   ],
   'Unterwegs und Leute': [
@@ -248,6 +258,7 @@ Map<String, List<_Area>> _groups(Setting p) => {
       on: p.monthOn,
       change: (on) => SettingsCompanion(monthOn: Value(on)),
     ),
+    (name: skyHeading, off: skyOff, note: null, on: p.skyOn, change: (on) => SettingsCompanion(skyOn: Value(on))),
     (
       name: 'Wochenrückblick',
       off: weekReviewOff,
@@ -347,6 +358,13 @@ Map<String, List<_Area>> _groups(Setting p) => {
       note: null,
       on: p.healthOn,
       change: (on) => SettingsCompanion(healthOn: Value(on)),
+    ),
+    (
+      name: cabinetHeading,
+      off: cabinetOff,
+      note: null,
+      on: p.cabinetOn,
+      change: (on) => SettingsCompanion(cabinetOn: Value(on)),
     ),
     (
       name: 'Angst-Protokoll',

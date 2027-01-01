@@ -53,6 +53,9 @@ enum AskPage {
   outings,
   makeover,
   prices,
+  cabinet,
+  energy,
+  sky,
 }
 
 // id und Tag nur, wo die Seite damit etwas anfängt
@@ -265,6 +268,7 @@ final askTexts = [
   const AskText('money_items', 'title', AskTopic.money, AskPage.money),
   AskText('save_goals', 'title', AskTopic.money, AskPage.savings, on: (p) => p.savingsOn),
   AskText('save_goals', 'note', AskTopic.money, AskPage.savings, about: 't.title', on: (p) => p.savingsOn),
+  AskText('meters', 'title', AskTopic.money, AskPage.energy, on: (p) => p.energyOn),
   const AskText(
     'appointments',
     'title',
@@ -377,6 +381,7 @@ final askTexts = [
     alive: '1',
     day: 'o.day',
   ),
+  AskText('cabinet_items', 'name', AskTopic.meds, AskPage.cabinet, on: (p) => p.cabinetOn),
   const AskText('moods', 'word', AskTopic.mood, AskPage.day, day: 't.day'),
   const AskText('anxiety_log', '"trigger"', AskTopic.anxiety, AskPage.day, day: 't.day'),
   const AskText('anxiety_log', 'helped', AskTopic.anxiety, AskPage.day, day: 't.day'),
@@ -411,13 +416,14 @@ const askSkips = {
       'settings.time_zone settings.reminder_level settings.theme_mode settings.read_calendar_ids '
       'settings.cal_keywords settings.questionnaires settings.region settings.formula settings.week_load '
       'settings.barber_asked settings.barber_quiet settings.office settings.film_never settings.hut_name '
-      'settings.dog_name settings.food_never',
+      'settings.dog_name settings.food_never settings.energy_task',
   'Puls, Sauerstoff und Training stehen nur auf ihrer Seite': 'workouts.kind',
   'Medikamente: eine Dosis ohne Namen beantwortet nichts, der Name wird durchsucht':
       'meds.dose dose_changes.from_dose dose_changes.to_dose dose_changes.from_plan dose_changes.to_plan '
       'med_slots.slots med_slots.pieces',
   'Blutwerte: eine Zahl ohne Namen beantwortet nichts, der Name wird durchsucht':
       'lab_values.raw lab_values.sign lab_values.unit lab_values.ref_low lab_values.ref_high',
+  'Hausapotheke: ein Ort ohne Namen beantwortet nichts, der Name wird durchsucht': 'cabinet_items.place_name',
   'Fragebögen und Tagebuchkarte: Antworten als Zahlen':
       'questionnaire_answers.answers diary_cards.values diary_cards.acted diary_cards.skills',
   'Listen als JSON':
@@ -427,7 +433,7 @@ const askSkips = {
       'journeys.packing journeys.leaving journeys.med_pieces morsels.sources wishes.seasons film_marks.genres '
       'cook_days.picks cook_runs.done cook_runs.waits makeovers.wishes makeovers.keep makeover_ideas.steps '
       'makeover_ideas.have makeover_ideas.buys fridge_rounds.here fridge_rounds.ideas pair_items.base '
-      'pair_items.mine',
+      'pair_items.mine energy_deals.advances',
   'Zu zweit: ein Name ohne Eintrag beantwortet nichts': 'pairs.label',
   'Prospekte: fremder Text, nur für die Einkaufsliste':
       'flyers.shop flyers.shop_key flyer_offers.raw flyer_offers.brand flyer_offers.name flyer_offers.also '
@@ -448,7 +454,9 @@ const askSkips = {
       'sign_notes.answer journeys.feel bath_steps.part bath_rounds.length wishes.kind proofs.kind film_marks.kind '
       'save_goals.state save_steps.way car_log.kind climb_picks.peak hut_picks.part cook_days.state outings.spot '
       'outings.kind outings.country outings.size outings.food outings.small_spot outing_marks.spot '
-      'outing_marks.mark outing_marks.title outing_marks.shown_on makeovers.kind makeover_ideas.state pairs.state',
+      'outing_marks.mark outing_marks.title outing_marks.shown_on makeovers.kind makeover_ideas.state pairs.state '
+      'cabinet_items.kind cabinet_items.place cabinet_items.expires meters.kind meters.purpose meters.unit '
+      'meter_readings.mark',
   'Technik':
       'subtasks.done_period completions.time_zone walks.zone completions.proof_data meds.restart_of area_switches.area '
       'hints_dismissed.what wake_refs.model wake_log.how diagnoses.key diagnoses.icd groceries.source_key '

@@ -95,7 +95,10 @@ enum Sym {
   lamp(_lamp, 8.5),
   wall(_wall, 4.5),
   car(_car),
-  mugs(_mugs, 3.5);
+  mugs(_mugs, 3.5),
+  plaster(_plaster, 4),
+  meter(_meter, 5),
+  sky(_sky, 3.5);
 
   const Sym(this._draw, [this.left = 6]);
 
@@ -1578,3 +1581,48 @@ void _tag(_Pen pen) => pen
         pen.spark,
       );
   });
+
+void _plaster(_Pen pen) => pen.tilt(
+  -40,
+  () => pen
+    ..box(1.5, 15.5, 45, 17, 8.5)
+    ..box(16, 15.5, 16, 17, 2, pen.spark),
+);
+
+// Gehäuse mit Zählwerk, darunter die Drehscheibe
+void _meter(_Pen pen) => pen
+  ..box(7, 3, 34, 37, 8)
+  ..box(13, 38, 6, 7, 1.5)
+  ..box(29, 38, 6, 7, 1.5)
+  ..box(12.5, 9, 23, 8, 2.5, pen.spark)
+  ..dot(24, 28, 7.5, pen.spark)
+  ..line(
+    _strokes([
+      [(24, 28), (27, 24.5)],
+    ]),
+    3.5,
+  );
+
+void _sky(_Pen pen) => pen
+  ..fill(
+    Path()
+      ..moveTo(3.5, 33)
+      ..lineTo(3.5, 28)
+      ..arcToPoint(const Offset(44.5, 28), radius: const Radius.circular(20.5))
+      ..lineTo(44.5, 33)
+      ..close(),
+  )
+  ..line(
+    _strokes([
+      [(5.5, 39.5), (42.5, 39.5)],
+    ]),
+    4,
+  )
+  ..fill(
+    Path()
+      ..moveTo(25, 12)
+      ..arcToPoint(const Offset(33, 25), radius: const Radius.circular(9), largeArc: true, clockwise: false)
+      ..arcToPoint(const Offset(25, 12), radius: const Radius.circular(8.4))
+      ..close(),
+    pen.spark,
+  );

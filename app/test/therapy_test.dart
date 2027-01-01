@@ -75,7 +75,7 @@ void main() {
 
   // hoch genug, damit Listen alles bauen
   Future<void> show(WidgetTester tester, Widget home, Finder ready, {double scale = 1}) async {
-    tester.view.physicalSize = const Size(1110, 14000);
+    tester.view.physicalSize = const Size(1110, 15000);
     tester.view.devicePixelRatio = 2.7;
     addTearDown(tester.view.reset);
     await tester.pumpWidget(

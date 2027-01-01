@@ -270,7 +270,7 @@ void main() {
       await settle(tester);
       expect(
         find.text(
-          'Deine Einträge sind wieder da. Bergtour, Hütte, Schlaf, Puls, Training oder Wege ließen sich nicht ganz übernehmen. '
+          'Deine Einträge sind wieder da. Bergtour, Hütte, Schlaf, Puls, Training, Wege oder Hausapotheke ließen sich nicht ganz übernehmen. '
           'Heb die Sicherung auf, die alte Datei bleibt auf dem Handy.',
         ),
         findsOneWidget,

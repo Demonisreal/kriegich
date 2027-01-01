@@ -1,8 +1,10 @@
+use std::collections::HashSet;
 use std::ops::RangeInclusive;
 use std::sync::LazyLock;
 
 use super::names::{among, fold, tokens};
-use super::{Name, Topic};
+use super::{Name, Topic, words};
+use crate::cabinet::basic_of;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
 pub(super) enum Care {
@@ -268,6 +270,18 @@ const PIECES: &str = "stück stk tabletten pillen";
 const YEARS: RangeInclusive<usize> = 1990..=2100;
 const FEW: usize = 3;
 
+// so schreibt ask.dart die ids der Hausapotheke
+const SHELF: &str = "schrank:";
+const SUPPLY: &str = "schrank:verband:";
+const PURPOSE: &str = "für gegen bei zum zur vor nach";
+const COMMON: &str = "einmal zweimal dreimal viermal mehrmals täglich stündlich wöchentlich tagsüber morgens mittags \
+    abends nachts sofort sicher schnell langsam direkt immer wenig genug grosse grosser grosses kleine kleiner kleines \
+    neue neuer neues alte alter altes starke starker starkes leichte leichter leichtes weisse schwarze grüne gelbe \
+    rote blaue kind kinder kindern baby familie frau frauen mann männer eltern hund katze reise urlaub unterwegs sonne \
+    sonnen auto haus zuhause sport arbeit schule büro garten haut auge augen nase nasen hals mund kopf bauch magen \
+    hand hände fuss füsse bein beine rücken zahn zähne haar haare körper wasser wein bier alkohol milch salz zucker \
+    kaffee geld euro";
+
 struct Sound {
     word: Vec<char>,
     open: bool,
@@ -296,6 +310,26 @@ static LISTS: LazyLock<Lists> = LazyLock::new(|| {
         packs: words(PACKS),
         finish: phrases(FINISH),
     }
+});
+
+// ein Alltagswort in einem Namen aus der Hausapotheke meint kein Mittel
+static EVERYDAY: LazyLock<HashSet<String>> = LazyLock::new(|| {
+    let frames = words::FRAMES.iter().flat_map(|f| f.need.iter().copied().chain([f.may]));
+    let areas = words::AREAS.iter().map(|(_, list)| *list);
+    let plain = [
+        COMMON,
+        words::FILLERS,
+        words::PLAIN,
+        words::DEEDS,
+        words::VERBS,
+        words::TIMES,
+        words::KEYWORDS,
+        words::ASKING,
+        words::ASKING_VERBS,
+        words::LINKS,
+    ];
+    let lists = frames.chain(areas).chain(plain);
+    lists.flat_map(str::split_whitespace).map(|w| Word::new(&fold(w)).key).collect()
 });
 
 struct Word {
@@ -402,7 +436,9 @@ impl Sound {
 
 pub(super) fn care(text: &str, names: &[Name]) -> Care {
     let mut said = spoken(text);
-    let level = swallowed(&said, names).max(calm(&mut said));
+    let (meds, shelf) = remedies(names);
+    // eine Packung hebt die Stufe nur an, nie senkt sie sie
+    let level = swallowed(&said, &meds, &[]).max(swallowed(&said, &meds, &shelf)).max(calm(&mut said));
     if level == Care::Only || spent(&said) {
         return Care::Only;
     }
@@ -484,12 +520,24 @@ fn count(word: &Word) -> Option<usize> {
     small.or_else(|| tens().then_some(usize::MAX))
 }
 
-fn swallowed(said: &[Word], names: &[Name]) -> Care {
-    let meds: Vec<Word> = names.iter().filter(|n| n.topic == Topic::Meds).flat_map(|n| spoken(&n.text)).collect();
+fn remedies(names: &[Name]) -> (Vec<Word>, Vec<Word>) {
+    let shelved = |n: &&Name| !n.ids.is_empty() && n.ids.iter().all(|id| id.starts_with(SHELF));
+    let (packs, meds): (Vec<&Name>, Vec<&Name>) = names.iter().filter(|n| n.topic == Topic::Meds).partition(shelved);
+    let supply = |n: &Name| n.ids.iter().all(|id| id.starts_with(SUPPLY)) || basic_of(&n.text).is_some();
+    let shelf = packs.into_iter().filter(|n| !supply(n)).flat_map(|n| {
+        let mut name = spoken(&n.text);
+        let purpose = name.iter().skip(1).position(|w| w.of(PURPOSE));
+        name.truncate(purpose.map_or(name.len(), |at| at + 1));
+        name
+    });
+    (meds.into_iter().flat_map(|n| spoken(&n.text)).collect(), shelf.collect())
+}
+
+fn swallowed(said: &[Word], meds: &[Word], shelf: &[Word]) -> Care {
     let own = |w: &Word| {
         let long = |w: &Word| w.sound.len() >= 4 && !w.sound[0].is_ascii_digit();
-        let meant = |med: &Word| med.sound.starts_with(&w.sound) || near(&w.sound, &med.sound);
-        long(w) && !w.exact && meds.iter().any(|med| long(med) && meant(med))
+        let meant = |med: &Word| long(med) && (med.sound.starts_with(&w.sound) || near(&w.sound, &med.sound));
+        long(w) && !w.exact && (meds.iter().any(meant) || !EVERYDAY.contains(&w.key) && shelf.iter().any(meant))
     };
     let drug = |w: &Word| LISTS.pills.iter().any(|sound| sound.heard(w)) || own(w);
     let pill = said.iter().any(drug);
@@ -511,7 +559,7 @@ fn swallowed(said: &[Word], names: &[Name]) -> Care {
         }
         let pieces = count(w).filter(|n| !YEARS.contains(n))?;
         let named = before.is_some_and(drug) && !next.is_some_and(|n| n.of(PIECES));
-        let strength = named && meds.iter().any(|m| m.key.trim_end_matches(char::is_alphabetic) == w.key);
+        let strength = named && meds.iter().chain(shelf).any(|m| m.key.trim_end_matches(char::is_alphabetic) == w.key);
         (!strength).then_some(if named { pieces.min(FEW) } else { pieces })
     });
     let amount = amount.max().unwrap_or(0);

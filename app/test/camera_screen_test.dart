@@ -155,6 +155,18 @@ void main() {
     expect(live(), 0);
   });
 
+  testWidgets('take reicht den Satz über dem Auslöser durch', (tester) async {
+    final db = (await tester.runAsync(() => bareDb(dir: Directory.systemTemp)))!;
+    addTearDown(() => tester.runAsync(db.close));
+    await open(tester);
+    await tester.tap(find.text('Ohne Foto weiter'));
+    await tester.pumpAndSettle();
+    final kit = PhotoKit(waker: waker, lens: _Lens.new);
+    kit.take(nav.currentContext!, db, title: 'Foto machen', note: 'Helles auf Dunkles.', folder: clothPhotos).ignore();
+    await tester.pumpAndSettle();
+    expect(find.text('Helles auf Dunkles.'), findsOneWidget);
+  });
+
   testWidgets('Doppeltipp auf den Auslöser macht ein Foto', (tester) async {
     await open(tester);
     await tester.tap(shutter);

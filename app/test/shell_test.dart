@@ -19,10 +19,12 @@ import 'package:schritt/data/plants.dart';
 import 'package:schritt/data/trips.dart';
 import 'package:schritt/data/walks.dart';
 import 'package:schritt/data/wardrobe.dart';
+import 'package:schritt/features/cabinet/cabinet_screen.dart';
 import 'package:schritt/features/account/server_scope.dart';
 import 'package:schritt/features/ask/ask_labels.dart';
 import 'package:schritt/features/ask/ask_screen.dart';
 import 'package:schritt/features/bath/bath_screen.dart';
+import 'package:schritt/features/energy/energy_screen.dart';
 import 'package:schritt/features/fridge/fridge_screen.dart';
 import 'package:schritt/features/health/health_screen.dart';
 import 'package:schritt/features/help/help_screen.dart';
@@ -56,6 +58,8 @@ import 'package:schritt/features/settings/settings_screen.dart';
 import 'package:schritt/features/shell/section_bar.dart';
 import 'package:schritt/features/shell/shell.dart';
 import 'package:schritt/features/signs/my_plan_screen.dart';
+import 'package:schritt/features/sky/sky.dart' show skyAsk, skyShort;
+import 'package:schritt/features/sky/sky_screen.dart';
 import 'package:schritt/features/sleep/sleep_screen.dart';
 import 'package:schritt/features/start/locked_out_screen.dart' show CantOpenScreen, slowAfter;
 import 'package:schritt/features/tasks/all_tasks_screen.dart';
@@ -92,6 +96,7 @@ import 'package:schritt/pair/pace.dart';
 import 'package:schritt/pair/together.dart';
 import 'package:schritt/src/rust/api/food.dart' show Effort;
 import 'package:schritt/src/rust/api/money.dart' show MoneyFlow, NoticeUnit;
+import 'package:schritt/src/rust/api/sky.dart' show skyNight;
 import 'package:schritt/src/rust/api/tag.dart';
 import 'package:schritt/src/rust/api/tasks.dart';
 import 'package:schritt/src/rust/api/therapy.dart';
@@ -387,6 +392,7 @@ void main() {
         ('Schlaf', SleepScreen),
         ('Geld', MoneyScreen),
         ('Sparen', SavingsScreen),
+        ('Strom und Heizung', EnergyScreen),
         ('Ideen für heute', IdeasScreen),
         ('Geschenke', GiftsScreen),
         ('Auto', CarScreen),
@@ -403,9 +409,11 @@ void main() {
         ('Bad', BathScreen),
         ('Etwas Neues', LearnScreen),
         ('Dein Monat', MonthScreen),
+        ('Himmel', SkyScreen),
         ('Verlauf', HistoryScreen),
         ('Aktivitäten', ActivitiesScreen),
         ('Gesundheitsakte', HealthScreen),
+        ('Hausapotheke', CabinetScreen),
         ('Hilfe', HelpScreen),
         ('Einstellungen', SettingsScreen),
       ]) {
@@ -916,10 +924,11 @@ void main() {
               'Vorrat',
               'Preise',
               'Geld',
+              'Strom und Heizung',
+              'Sparen',
               'Pflanzen',
               'Kleiderschrank',
               'Zimmer',
-              'Sparen',
               'Wand',
             ],
             'Unterwegs und Leute': [
@@ -940,6 +949,7 @@ void main() {
               'Filmregal',
               'Etwas Neues',
               'Dein Monat',
+              'Himmel',
               'Verlauf',
             ],
             'Gesundheit': [
@@ -953,6 +963,7 @@ void main() {
               'Puls und Bewegung',
               'Mein Plan',
               'Gesundheitsakte',
+              'Hausapotheke',
             ],
             'App': ['Hilfe', 'Einstellungen'],
           };
@@ -1068,6 +1079,7 @@ void main() {
         'Schlaf',
         'Geld',
         'Sparen',
+        'Strom und Heizung',
         'Ideen für heute',
         'Geschenke',
         'Auto',
@@ -1081,10 +1093,12 @@ void main() {
         'Bad',
         'Etwas Neues',
         'Dein Monat',
+        'Himmel',
         mapHeading,
         hutHeading,
         'Aktivitäten',
         'Gesundheitsakte',
+        'Hausapotheke',
       ]) {
         expect(status(tester, name), 'Aus', reason: name);
         expect(due(tester, name), isFalse, reason: name);
@@ -1104,6 +1118,9 @@ void main() {
       await tester.runAsync(() => db.savePrefs(const SettingsCompanion(sleepOn: Value(false))));
       await show(tester, ways: await map(tester));
       await go(tester, 'Mehr');
+      // hängt am Datum, die Wörter selbst prüft sky_screen_test
+      final prefs = (await tester.runAsync(db.prefs))!;
+      final sky = skyShort(skyNight(ask: skyAsk(prefs, null, berlin(today(), 7))));
       for (final (name, row, now) in [
         ('Medikamente', 'Medikamente in Kriegich', 'Noch keine'),
         ('Termine', 'Termine', 'Keine geplant'),
@@ -1114,6 +1131,7 @@ void main() {
         ('Schlaf', 'Schlafprogramm', 'Nicht angefangen'),
         ('Geld', 'Geld', 'Noch kein Stand'),
         ('Sparen', 'Sparen', 'Noch kein Wunsch'),
+        ('Strom und Heizung', 'Strom und Heizung', 'Noch kein Zähler'),
         ('Ideen für heute', 'Ideen für heute', 'Noch keine'),
         ('Geschenke', 'Geschenke', 'Noch niemand eingetragen'),
         ('Auto', 'Auto', 'Noch nichts eingetragen'),
@@ -1129,10 +1147,12 @@ void main() {
         (tvHeading, tvHeading, 'Nicht verbunden'),
         ('Etwas Neues', 'Etwas Neues', 'Such dir ein Thema'),
         ('Dein Monat', 'Dein Monat', 'Wird gerade gefüllt'),
+        ('Himmel', 'Himmel', sky),
         (mapHeading, mapHeading, 'Noch kein Weg'),
         (hutHeading, hutHeading, bareHut),
         ('Aktivitäten', 'Aktivitäten', 'Was dir guttut'),
         ('Gesundheitsakte', 'Gesundheitsakte', 'Noch leer'),
+        ('Hausapotheke', 'Hausapotheke', 'Noch leer'),
       ]) {
         expect(status(tester, name), 'Aus', reason: name);
         await openTile(tester, name);
@@ -1746,6 +1766,7 @@ void main() {
           code: 61,
           sun: const [],
           forecast: (zone: 'Europe/Berlin', days: [DayForecast(startS: start, max: 6, min: 2, rain: 80)]),
+          clouds: const [],
         );
       final store = Keystore()..plugIn();
       addTearDown(store.unplug);
@@ -1783,6 +1804,7 @@ void main() {
             code: 61,
             sun: const [],
             forecast: (zone: 'Europe/Berlin', days: [DayForecast(startS: start, max: 6, min: 2, rain: 80)]),
+            clouds: const [],
           );
         final store = Keystore()..plugIn();
         addTearDown(store.unplug);

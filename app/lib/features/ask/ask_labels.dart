@@ -155,11 +155,20 @@ String pageName(AskPage page) => switch (page) {
   AskPage.outings => 'Ausflüge',
   AskPage.makeover => 'Zimmer',
   AskPage.prices => 'Preise',
+  AskPage.cabinet => 'Hausapotheke',
+  AskPage.energy => 'Strom und Heizung',
+  AskPage.sky => 'Himmel',
 };
 
 // diese Seiten haben kein eigenes Thema, sonst stünde bei einem Sparwunsch „Geld“
 String sourceName(AskText source) => switch (source.page) {
-  AskPage.shelf || AskPage.car || AskPage.savings || AskPage.outings || AskPage.makeover => pageName(source.page),
+  AskPage.shelf ||
+  AskPage.car ||
+  AskPage.savings ||
+  AskPage.energy ||
+  AskPage.cabinet ||
+  AskPage.outings ||
+  AskPage.makeover => pageName(source.page),
   _ => areaName(source.topic),
 };
 

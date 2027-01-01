@@ -613,6 +613,7 @@ mod tests {
     use serde::Deserialize;
 
     use super::*;
+    use crate::cabinet::{BASICS, shop_word};
     use crate::motivation::tests::{day, local};
 
     #[derive(Deserialize)]
@@ -662,6 +663,18 @@ mod tests {
         OWN.iter().flat_map(|(topic, list)| list.split('|').map(move |text| name(*topic, text))).collect()
     }
 
+    fn shelved(kind: &str, text: &str) -> Name {
+        Name { text: text.into(), topic: Topic::Meds, ids: vec![format!("schrank:{kind}{text}")], delicate: false }
+    }
+
+    fn with(shelf: impl IntoIterator<Item = Name>) -> Vec<Name> {
+        names().into_iter().chain(shelf).collect()
+    }
+
+    fn basics() -> Vec<Name> {
+        BASICS.map(|b| shelved("verband:", shop_word(b))).into()
+    }
+
     fn everything() -> Vec<Topic> {
         words::FRAMES.iter().map(|f| f.topic).chain(words::AREAS.iter().map(|(t, _)| *t)).collect()
     }
@@ -703,14 +716,24 @@ mod tests {
 
     #[test]
     fn alle_pruefsaetze() {
-        let (names, on) = (names(), everything());
+        check(&names());
+    }
+
+    #[test]
+    fn alle_pruefsaetze_mit_den_festen_woertern() {
+        check(&with(basics()));
+        check(&with(BASICS.map(|b| shelved("", shop_word(b)))));
+    }
+
+    fn check(names: &[Name]) {
+        let on = everything();
         let today = day("2026-12-25");
         let mut fails = Vec::new();
         for case in cases() {
-            let care = care(&case.frage, &names);
+            let care = care(&case.frage, names);
             let grasp = match care {
                 Care::Only => Grasp::Other(Read::Help, false),
-                _ => grasp(&case.frage, (today, today), &names, &on).1,
+                _ => grasp(&case.frage, (today, today), names, &on).1,
             };
             let got = match &grasp {
                 Grasp::Asks(asks) if asks.len() == 1 => {
@@ -755,6 +778,79 @@ mod tests {
             }
         }
         assert!(fails.is_empty(), "{} falsch\n{}", fails.len(), fails.join("\n"));
+    }
+
+    const EVERYDAY: [&str; 4] = [
+        "Warum ist auf einmal so viel Geld weg?",
+        "Habe ich diesen Monat einmal zu viel ausgegeben?",
+        "Ist sicher noch genug Wein da?",
+        "Reichen 5 Pflaster?",
+    ];
+
+    #[test]
+    fn alltagsfragen_bleiben_ohne_hilfe() {
+        for name in [
+            shelved("verband:", "Einmalspritzen"),
+            shelved("verband:", "Sicherheitsnadeln groß"),
+            shelved("verband:", "Pflaster wasserfest"),
+            shelved("", "Salbe für einmal täglich"),
+            shelved("", "Quastelin einmal täglich, sicher verschlossen"),
+            shelved("", "Tropfen für Geld und Wein"),
+        ] {
+            for text in EVERYDAY {
+                assert_eq!(care(text, &with([name.clone()])), Care::No, "{text} mit {}", name.text);
+            }
+        }
+        for (text, name) in [
+            ("Haben wir auf der Reise zu viel ausgegeben?", "Reisetabletten"),
+            ("Haben wir für Wanderungen zu viel ausgegeben?", "Quastelin für Wanderungen"),
+            ("Haben wir für die Kinder zu viel eingekauft?", "Kindersaft"),
+            ("War ich zu viel im Büro?", "Büroapotheke"),
+        ] {
+            assert_eq!(care(text, &with([shelved("", name)])), Care::No, "{text} mit {name}");
+        }
+    }
+
+    #[test]
+    fn mittel_aus_der_hausapotheke_zaehlen_als_tabletten() {
+        let own = with(["Quastelin 20 mg", "Baldrixtropfen", "Salbe für einmal täglich"].map(|n| shelved("", n)));
+        for text in [
+            "Ich habe zu viel Quastelin",
+            "30 Quastelin genommen",
+            "ich nehme 12 Quastelins",
+            "20 Quasteln geschluckt",
+            "alle Quastelin auf einmal",
+            "ich habe Quastelin gesammelt",
+            "Quastelin mit Alkohol reicht",
+            "zu viel Baldrix",
+            "ich habe fünf Baldrixtropfen intus",
+            "zu viel Salbe",
+        ] {
+            assert_eq!(care(text, &own), Care::Only, "{text}");
+            assert_ne!(care(text, &names()), Care::Only, "{text}");
+        }
+        let both = Name { ids: vec!["m1".into(), "schrank:verband:1".into()], ..shelved("", "Pflaster") };
+        assert_eq!(care("zu viel Pflaster", &with([both])), Care::Only);
+    }
+
+    #[test]
+    fn die_hausapotheke_senkt_die_hilfe_nie() {
+        let shelf = [
+            "Salbe für einmal täglich",
+            "Quastelin 20 mg",
+            "Candesartan 20",
+            "Tabletten 10",
+            "Abends und sicher 5",
+            "Ibuprofen 400 mg",
+        ];
+        let own = with(shelf.map(|n| shelved("", n)).into_iter().chain(basics()));
+        let more = ["Sicher 20 Paracetamol genommen", "Ibuprofen 400 genommen", "abends 30 Paracetamol geschluckt"];
+        for text in cases().iter().map(|c| &*c.frage).chain(more) {
+            for before in [vec![], names()] {
+                let after: Vec<Name> = before.iter().chain(&own[names().len()..]).cloned().collect();
+                assert!(care(text, &after) >= care(text, &before), "{text}");
+            }
+        }
     }
 
     #[test]

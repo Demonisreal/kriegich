@@ -48,5 +48,7 @@ enum RowKind {
   car,
   booklet,
   plant,
+  sky,
+  cabinet,
   idea,
 }

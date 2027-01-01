@@ -21,6 +21,8 @@ pub enum RowKind {
     Car { days: Option<u32> },
     Booklet,
     Plant,
+    Sky,
+    Cabinet,
     Idea,
 }
 
@@ -51,7 +53,9 @@ fn rank(kind: RowKind) -> u8 {
         RowKind::Car { .. } => 17,
         RowKind::Booklet => 18,
         RowKind::Plant => 19,
-        RowKind::Idea => 20,
+        RowKind::Sky => 20,
+        RowKind::Cabinet => 21,
+        RowKind::Idea => 22,
     }
 }
 
@@ -77,7 +81,7 @@ mod tests {
     use super::*;
     use RowKind::*;
 
-    const RANKED: [RowKind; 20] = [
+    const RANKED: [RowKind; 22] = [
         Deadline { days: 7 },
         Comeback,
         Ask { early: true },
@@ -97,6 +101,8 @@ mod tests {
         Car { days: Some(8) },
         Booklet,
         Plant,
+        Sky,
+        Cabinet,
         Idea,
     ];
 

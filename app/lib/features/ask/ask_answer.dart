@@ -3,6 +3,7 @@ import 'package:drift/drift.dart';
 import '../../calendar/calendar.dart' show appDayOf, dayStart;
 import '../../data/ask.dart';
 import '../../data/ask_texts.dart';
+import '../../data/cabinet.dart';
 import '../../data/db.dart';
 import '../../data/journeys.dart';
 import '../../data/medical_words.dart';
@@ -15,6 +16,7 @@ import '../../src/rust/api/ask.dart';
 import '../../src/rust/api/motivation.dart';
 import '../../src/rust/api/plants.dart' show PlantAct;
 import '../../symbols.dart';
+import '../cabinet/cabinet.dart' show cabinetLine;
 import '../food/food.dart' show amountText;
 import '../history/labels.dart' show hoursText;
 import '../meds/med_editor_screen.dart' show pieceText;
@@ -72,6 +74,7 @@ class Answerer {
     (AskTopic.purchases, _) => _bought(ask),
     (AskTopic.foodMoney, _) => _food(ask),
     (AskTopic.spending, _) => _spent(ask),
+    (AskTopic.meds, _) when _onlyCabinet(ask) => _shelved(ask),
     (AskTopic.meds, AskWant.stock) => _stock(ask),
     (AskTopic.meds, AskWant.taken) => _taken(ask),
     (AskTopic.meds, _) => _lastDose(ask),
@@ -432,6 +435,30 @@ class Answerer {
 
   AskLine _med(Med m, String meta) =>
       (title: medWithDose(m), meta: meta, sym: Sym.pill, place: (page: AskPage.meds, id: m.id, day: null));
+
+  // ohne eigenen Zweig gälte die Frage allen Medikamenten
+  bool _onlyCabinet(Asked ask) {
+    final ids = _ids(ask);
+    return ids.isNotEmpty && ids.every((id) => id.startsWith(cabinetId));
+  }
+
+  Future<AskAnswer> _shelved(Asked ask) async {
+    final ids = _ids(ask);
+    final advice = ask.want != AskWant.stock && ask.want != AskWant.taken;
+    return AskAnswer(
+      advice ? noAdvice : 'Das steht nur in deiner Hausapotheke.',
+      lines: [
+        for (final c in await db.liveCabinet())
+          if (ids.contains(shelfId(c)))
+            (
+              title: c.name,
+              meta: ['Hausapotheke', c.missing ? 'Fehlt' : cabinetLine(c)].where((part) => part.isNotEmpty).join(' · '),
+              sym: Sym.plaster,
+              place: (page: AskPage.cabinet, id: null, day: null),
+            ),
+      ],
+    );
+  }
 
   Future<AskAnswer> _stock(Asked ask) async {
     final ids = _ids(ask);

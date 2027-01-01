@@ -7,6 +7,7 @@ import 'package:timezone/data/latest.dart' as tzdata;
 import 'package:timezone/timezone.dart' as tz;
 
 import '../data/bath.dart';
+import '../data/cabinet.dart';
 import '../data/car_tables.dart';
 import '../data/db.dart';
 import '../data/gifts.dart';
@@ -32,8 +33,10 @@ import '../features/therapy/questionnaires.dart';
 import '../features/today/today.dart';
 import '../features/wardrobe/wardrobe.dart';
 import '../src/rust/api/bath.dart' show BathLength;
+import '../src/rust/api/energy.dart' show MeterKind, MeterPurpose, MeterUnit, ReadingMark;
 import '../src/rust/api/food.dart' show Effort;
 import '../src/rust/api/gifts.dart' show GiftState;
+import '../src/rust/api/money.dart' show MoneyFlow;
 import '../src/rust/api/signs.dart' show SignKind;
 import '../src/rust/api/tasks.dart' show RepeatKind;
 import '../src/rust/api/therapy.dart';
@@ -688,6 +691,7 @@ Future<void> fillSample(
       );
     }
     await _fillHome(db, today);
+    await _fillCabinet(db, today);
     await _fillStash(db, today, soup);
 
     for (final (kind, body) in const [
@@ -758,6 +762,7 @@ Future<void> fillSample(
       ),
     );
     await _fillSavings(db, today, at);
+    await _fillEnergy(db, today, at);
     await _fillClimb(db, today, at);
     await _fillPlans(db, today, at, soup);
     await _fillPulse(db, today, at);
@@ -839,6 +844,69 @@ Future<void> _fillSavings(AppDb db, String today, _At at) async {
           updatedAt: at(paid, 16, 0),
         ),
       ]);
+  });
+}
+
+Future<void> _fillEnergy(AppDb db, String today, _At at) async {
+  final deal = newId(), meter = newId(), advance = newId();
+  final begun = daysBefore(today, 200);
+  await db.batch((b) {
+    b
+      ..insert(
+        db.moneyItems,
+        MoneyItemsCompanion.insert(
+          id: advance,
+          title: 'Strom',
+          cents: 7500,
+          flow: MoneyFlow.cost,
+          anchorDay: begun,
+          updatedAt: at(begun, 18, 0),
+        ),
+      )
+      ..insert(
+        db.energyDeals,
+        EnergyDealsCompanion.insert(
+          id: deal,
+          itemId: Value(advance),
+          startDay: Value(begun),
+          advances: Value('[{"from":"$begun","cents":7500}]'),
+          updatedAt: at(begun, 18, 0),
+        ),
+      )
+      ..insert(
+        db.meters,
+        MetersCompanion.insert(
+          id: meter,
+          title: 'Strom',
+          kind: MeterKind.power,
+          purpose: MeterPurpose.daily,
+          unit: MeterUnit.kwh,
+          dealId: Value(deal),
+          updatedAt: at(begun, 18, 0),
+        ),
+      )
+      ..insertAll(db.meterReadings, [
+        for (final (back, high) in const [(565, 40100000), (200, 42300000), (95, 42930000), (8, 43450000)])
+          MeterReadingsCompanion.insert(
+            id: newId(),
+            meterId: meter,
+            day: daysBefore(today, back),
+            high: high,
+            mark: ReadingMark.read,
+            updatedAt: at(daysBefore(today, back), 18, 0),
+          ),
+      ])
+      ..insert(
+        db.meterRates,
+        MeterRatesCompanion.insert(
+          id: newId(),
+          meterId: meter,
+          fromDay: daysBefore(today, 565),
+          high: 34500,
+          base: const Value(12000),
+          updatedAt: at(begun, 18, 0),
+        ),
+      );
   });
 }
 
@@ -1063,4 +1131,23 @@ Future<void> _fillHome(AppDb db, String today) async {
       ],
     }),
   );
+}
+
+// eine abgelaufene Packung, eine Lücke, und jede Art von Ort
+Future<void> _fillCabinet(AppDb db, String today) async {
+  await db.savePrefs(const SettingsCompanion(cabinetOn: Value(true)));
+  String month(int ahead) => _after(today, ahead * 30).substring(0, 7);
+  for (final (kind, name, place, placeName, expires) in [
+    (CabinetKind.remedy, 'Beispielin 200', CabinetPlace.bath, '', month(-3)),
+    (CabinetKind.remedy, 'Nasenspray', CabinetPlace.bedroom, '', month(7)),
+    (CabinetKind.remedy, 'Mustertropfen', CabinetPlace.fridge, '', month(20)),
+    (CabinetKind.supply, 'Pflaster', CabinetPlace.other, 'Rucksack', null),
+    (CabinetKind.supply, 'Fieberthermometer', CabinetPlace.bath, '', null),
+    (CabinetKind.supply, 'Mullbinden', CabinetPlace.bath, '', null),
+  ]) {
+    await db.saveCabinet((kind: kind, name: name, place: place, placeName: placeName, expires: expires));
+  }
+  await db.missCabinet((await db.liveCabinet()).firstWhere((c) => c.name == 'Mullbinden'));
+  // sonst wäre „Heute“ nach dem Eintragen 90 Tage still
+  await (await db.quietCabinet(today)).undo();
 }

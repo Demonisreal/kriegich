@@ -1066,6 +1066,48 @@ class $SettingsTable extends Settings with TableInfo<$SettingsTable, Setting> {
     defaultConstraints: GeneratedColumn.constraintIsAlways('CHECK ("together_on" IN (0, 1))'),
     defaultValue: const Constant(true),
   );
+  static const VerificationMeta _cabinetOnMeta = const VerificationMeta('cabinetOn');
+  @override
+  late final GeneratedColumn<bool> cabinetOn = GeneratedColumn<bool>(
+    'cabinet_on',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways('CHECK ("cabinet_on" IN (0, 1))'),
+    defaultValue: const Constant(true),
+  );
+  static const VerificationMeta _skyOnMeta = const VerificationMeta('skyOn');
+  @override
+  late final GeneratedColumn<bool> skyOn = GeneratedColumn<bool>(
+    'sky_on',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways('CHECK ("sky_on" IN (0, 1))'),
+    defaultValue: const Constant(true),
+  );
+  static const VerificationMeta _energyOnMeta = const VerificationMeta('energyOn');
+  @override
+  late final GeneratedColumn<bool> energyOn = GeneratedColumn<bool>(
+    'energy_on',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways('CHECK ("energy_on" IN (0, 1))'),
+    defaultValue: const Constant(true),
+  );
+  static const VerificationMeta _energyTaskMeta = const VerificationMeta('energyTask');
+  @override
+  late final GeneratedColumn<String> energyTask = GeneratedColumn<String>(
+    'energy_task',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -1170,6 +1212,10 @@ class $SettingsTable extends Settings with TableInfo<$SettingsTable, Setting> {
     pricesOn,
     secondShopCents,
     togetherOn,
+    cabinetOn,
+    skyOn,
+    energyOn,
+    energyTask,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -1498,6 +1544,18 @@ class $SettingsTable extends Settings with TableInfo<$SettingsTable, Setting> {
     if (data.containsKey('together_on')) {
       context.handle(_togetherOnMeta, togetherOn.isAcceptableOrUnknown(data['together_on']!, _togetherOnMeta));
     }
+    if (data.containsKey('cabinet_on')) {
+      context.handle(_cabinetOnMeta, cabinetOn.isAcceptableOrUnknown(data['cabinet_on']!, _cabinetOnMeta));
+    }
+    if (data.containsKey('sky_on')) {
+      context.handle(_skyOnMeta, skyOn.isAcceptableOrUnknown(data['sky_on']!, _skyOnMeta));
+    }
+    if (data.containsKey('energy_on')) {
+      context.handle(_energyOnMeta, energyOn.isAcceptableOrUnknown(data['energy_on']!, _energyOnMeta));
+    }
+    if (data.containsKey('energy_task')) {
+      context.handle(_energyTaskMeta, energyTask.isAcceptableOrUnknown(data['energy_task']!, _energyTaskMeta));
+    }
     return context;
   }
 
@@ -1637,6 +1695,10 @@ class $SettingsTable extends Settings with TableInfo<$SettingsTable, Setting> {
         data['${effectivePrefix}second_shop_cents'],
       )!,
       togetherOn: attachedDatabase.typeMapping.read(DriftSqlType.bool, data['${effectivePrefix}together_on'])!,
+      cabinetOn: attachedDatabase.typeMapping.read(DriftSqlType.bool, data['${effectivePrefix}cabinet_on'])!,
+      skyOn: attachedDatabase.typeMapping.read(DriftSqlType.bool, data['${effectivePrefix}sky_on'])!,
+      energyOn: attachedDatabase.typeMapping.read(DriftSqlType.bool, data['${effectivePrefix}energy_on'])!,
+      energyTask: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}energy_task']),
     );
   }
 
@@ -1765,6 +1827,10 @@ class Setting extends DataClass implements Insertable<Setting> {
   final bool pricesOn;
   final int secondShopCents;
   final bool togetherOn;
+  final bool cabinetOn;
+  final bool skyOn;
+  final bool energyOn;
+  final String? energyTask;
   const Setting({
     required this.id,
     required this.timeZone,
@@ -1868,6 +1934,10 @@ class Setting extends DataClass implements Insertable<Setting> {
     required this.pricesOn,
     required this.secondShopCents,
     required this.togetherOn,
+    required this.cabinetOn,
+    required this.skyOn,
+    required this.energyOn,
+    this.energyTask,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -2018,6 +2088,12 @@ class Setting extends DataClass implements Insertable<Setting> {
     map['prices_on'] = Variable<bool>(pricesOn);
     map['second_shop_cents'] = Variable<int>(secondShopCents);
     map['together_on'] = Variable<bool>(togetherOn);
+    map['cabinet_on'] = Variable<bool>(cabinetOn);
+    map['sky_on'] = Variable<bool>(skyOn);
+    map['energy_on'] = Variable<bool>(energyOn);
+    if (!nullToAbsent || energyTask != null) {
+      map['energy_task'] = Variable<String>(energyTask);
+    }
     return map;
   }
 
@@ -2125,6 +2201,10 @@ class Setting extends DataClass implements Insertable<Setting> {
       pricesOn: Value(pricesOn),
       secondShopCents: Value(secondShopCents),
       togetherOn: Value(togetherOn),
+      cabinetOn: Value(cabinetOn),
+      skyOn: Value(skyOn),
+      energyOn: Value(energyOn),
+      energyTask: energyTask == null && nullToAbsent ? const Value.absent() : Value(energyTask),
     );
   }
 
@@ -2235,6 +2315,10 @@ class Setting extends DataClass implements Insertable<Setting> {
       pricesOn: serializer.fromJson<bool>(json['pricesOn']),
       secondShopCents: serializer.fromJson<int>(json['secondShopCents']),
       togetherOn: serializer.fromJson<bool>(json['togetherOn']),
+      cabinetOn: serializer.fromJson<bool>(json['cabinetOn']),
+      skyOn: serializer.fromJson<bool>(json['skyOn']),
+      energyOn: serializer.fromJson<bool>(json['energyOn']),
+      energyTask: serializer.fromJson<String?>(json['energyTask']),
     );
   }
   @override
@@ -2343,6 +2427,10 @@ class Setting extends DataClass implements Insertable<Setting> {
       'pricesOn': serializer.toJson<bool>(pricesOn),
       'secondShopCents': serializer.toJson<int>(secondShopCents),
       'togetherOn': serializer.toJson<bool>(togetherOn),
+      'cabinetOn': serializer.toJson<bool>(cabinetOn),
+      'skyOn': serializer.toJson<bool>(skyOn),
+      'energyOn': serializer.toJson<bool>(energyOn),
+      'energyTask': serializer.toJson<String?>(energyTask),
     };
   }
 
@@ -2449,6 +2537,10 @@ class Setting extends DataClass implements Insertable<Setting> {
     bool? pricesOn,
     int? secondShopCents,
     bool? togetherOn,
+    bool? cabinetOn,
+    bool? skyOn,
+    bool? energyOn,
+    Value<String?> energyTask = const Value.absent(),
   }) => Setting(
     id: id ?? this.id,
     timeZone: timeZone ?? this.timeZone,
@@ -2552,6 +2644,10 @@ class Setting extends DataClass implements Insertable<Setting> {
     pricesOn: pricesOn ?? this.pricesOn,
     secondShopCents: secondShopCents ?? this.secondShopCents,
     togetherOn: togetherOn ?? this.togetherOn,
+    cabinetOn: cabinetOn ?? this.cabinetOn,
+    skyOn: skyOn ?? this.skyOn,
+    energyOn: energyOn ?? this.energyOn,
+    energyTask: energyTask.present ? energyTask.value : this.energyTask,
   );
   Setting copyWithCompanion(SettingsCompanion data) {
     return Setting(
@@ -2657,6 +2753,10 @@ class Setting extends DataClass implements Insertable<Setting> {
       pricesOn: data.pricesOn.present ? data.pricesOn.value : this.pricesOn,
       secondShopCents: data.secondShopCents.present ? data.secondShopCents.value : this.secondShopCents,
       togetherOn: data.togetherOn.present ? data.togetherOn.value : this.togetherOn,
+      cabinetOn: data.cabinetOn.present ? data.cabinetOn.value : this.cabinetOn,
+      skyOn: data.skyOn.present ? data.skyOn.value : this.skyOn,
+      energyOn: data.energyOn.present ? data.energyOn.value : this.energyOn,
+      energyTask: data.energyTask.present ? data.energyTask.value : this.energyTask,
     );
   }
 
@@ -2764,7 +2864,11 @@ class Setting extends DataClass implements Insertable<Setting> {
           ..write('foodNever: $foodNever, ')
           ..write('pricesOn: $pricesOn, ')
           ..write('secondShopCents: $secondShopCents, ')
-          ..write('togetherOn: $togetherOn')
+          ..write('togetherOn: $togetherOn, ')
+          ..write('cabinetOn: $cabinetOn, ')
+          ..write('skyOn: $skyOn, ')
+          ..write('energyOn: $energyOn, ')
+          ..write('energyTask: $energyTask')
           ..write(')'))
         .toString();
   }
@@ -2873,6 +2977,10 @@ class Setting extends DataClass implements Insertable<Setting> {
     pricesOn,
     secondShopCents,
     togetherOn,
+    cabinetOn,
+    skyOn,
+    energyOn,
+    energyTask,
   ]);
   @override
   bool operator ==(Object other) =>
@@ -2979,7 +3087,11 @@ class Setting extends DataClass implements Insertable<Setting> {
           other.foodNever == this.foodNever &&
           other.pricesOn == this.pricesOn &&
           other.secondShopCents == this.secondShopCents &&
-          other.togetherOn == this.togetherOn);
+          other.togetherOn == this.togetherOn &&
+          other.cabinetOn == this.cabinetOn &&
+          other.skyOn == this.skyOn &&
+          other.energyOn == this.energyOn &&
+          other.energyTask == this.energyTask);
 }
 
 class SettingsCompanion extends UpdateCompanion<Setting> {
@@ -3085,6 +3197,10 @@ class SettingsCompanion extends UpdateCompanion<Setting> {
   final Value<bool> pricesOn;
   final Value<int> secondShopCents;
   final Value<bool> togetherOn;
+  final Value<bool> cabinetOn;
+  final Value<bool> skyOn;
+  final Value<bool> energyOn;
+  final Value<String?> energyTask;
   const SettingsCompanion({
     this.id = const Value.absent(),
     this.timeZone = const Value.absent(),
@@ -3188,6 +3304,10 @@ class SettingsCompanion extends UpdateCompanion<Setting> {
     this.pricesOn = const Value.absent(),
     this.secondShopCents = const Value.absent(),
     this.togetherOn = const Value.absent(),
+    this.cabinetOn = const Value.absent(),
+    this.skyOn = const Value.absent(),
+    this.energyOn = const Value.absent(),
+    this.energyTask = const Value.absent(),
   });
   SettingsCompanion.insert({
     this.id = const Value.absent(),
@@ -3292,6 +3412,10 @@ class SettingsCompanion extends UpdateCompanion<Setting> {
     this.pricesOn = const Value.absent(),
     this.secondShopCents = const Value.absent(),
     this.togetherOn = const Value.absent(),
+    this.cabinetOn = const Value.absent(),
+    this.skyOn = const Value.absent(),
+    this.energyOn = const Value.absent(),
+    this.energyTask = const Value.absent(),
   });
   static Insertable<Setting> custom({
     Expression<int>? id,
@@ -3396,6 +3520,10 @@ class SettingsCompanion extends UpdateCompanion<Setting> {
     Expression<bool>? pricesOn,
     Expression<int>? secondShopCents,
     Expression<bool>? togetherOn,
+    Expression<bool>? cabinetOn,
+    Expression<bool>? skyOn,
+    Expression<bool>? energyOn,
+    Expression<String>? energyTask,
   }) {
     return RawValuesInsertable({
       if (id != null) 'id': id,
@@ -3500,6 +3628,10 @@ class SettingsCompanion extends UpdateCompanion<Setting> {
       if (pricesOn != null) 'prices_on': pricesOn,
       if (secondShopCents != null) 'second_shop_cents': secondShopCents,
       if (togetherOn != null) 'together_on': togetherOn,
+      if (cabinetOn != null) 'cabinet_on': cabinetOn,
+      if (skyOn != null) 'sky_on': skyOn,
+      if (energyOn != null) 'energy_on': energyOn,
+      if (energyTask != null) 'energy_task': energyTask,
     });
   }
 
@@ -3606,6 +3738,10 @@ class SettingsCompanion extends UpdateCompanion<Setting> {
     Value<bool>? pricesOn,
     Value<int>? secondShopCents,
     Value<bool>? togetherOn,
+    Value<bool>? cabinetOn,
+    Value<bool>? skyOn,
+    Value<bool>? energyOn,
+    Value<String?>? energyTask,
   }) {
     return SettingsCompanion(
       id: id ?? this.id,
@@ -3710,6 +3846,10 @@ class SettingsCompanion extends UpdateCompanion<Setting> {
       pricesOn: pricesOn ?? this.pricesOn,
       secondShopCents: secondShopCents ?? this.secondShopCents,
       togetherOn: togetherOn ?? this.togetherOn,
+      cabinetOn: cabinetOn ?? this.cabinetOn,
+      skyOn: skyOn ?? this.skyOn,
+      energyOn: energyOn ?? this.energyOn,
+      energyTask: energyTask ?? this.energyTask,
     );
   }
 
@@ -4022,6 +4162,18 @@ class SettingsCompanion extends UpdateCompanion<Setting> {
     if (togetherOn.present) {
       map['together_on'] = Variable<bool>(togetherOn.value);
     }
+    if (cabinetOn.present) {
+      map['cabinet_on'] = Variable<bool>(cabinetOn.value);
+    }
+    if (skyOn.present) {
+      map['sky_on'] = Variable<bool>(skyOn.value);
+    }
+    if (energyOn.present) {
+      map['energy_on'] = Variable<bool>(energyOn.value);
+    }
+    if (energyTask.present) {
+      map['energy_task'] = Variable<String>(energyTask.value);
+    }
     return map;
   }
 
@@ -4129,7 +4281,11 @@ class SettingsCompanion extends UpdateCompanion<Setting> {
           ..write('foodNever: $foodNever, ')
           ..write('pricesOn: $pricesOn, ')
           ..write('secondShopCents: $secondShopCents, ')
-          ..write('togetherOn: $togetherOn')
+          ..write('togetherOn: $togetherOn, ')
+          ..write('cabinetOn: $cabinetOn, ')
+          ..write('skyOn: $skyOn, ')
+          ..write('energyOn: $energyOn, ')
+          ..write('energyTask: $energyTask')
           ..write(')'))
         .toString();
   }
@@ -61614,6 +61770,2375 @@ class FlyerNamesCompanion extends UpdateCompanion<FlyerName> {
   }
 }
 
+class $CabinetItemsTable extends CabinetItems with TableInfo<$CabinetItemsTable, CabinetRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $CabinetItemsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  late final GeneratedColumnWithTypeConverter<CabinetKind, String> kind = GeneratedColumn<String>(
+    'kind',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  ).withConverter<CabinetKind>($CabinetItemsTable.$converterkind);
+  static const VerificationMeta _nameMeta = const VerificationMeta('name');
+  @override
+  late final GeneratedColumn<String> name = GeneratedColumn<String>(
+    'name',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  late final GeneratedColumnWithTypeConverter<CabinetPlace?, String> place = GeneratedColumn<String>(
+    'place',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  ).withConverter<CabinetPlace?>($CabinetItemsTable.$converterplacen);
+  static const VerificationMeta _placeNameMeta = const VerificationMeta('placeName');
+  @override
+  late final GeneratedColumn<String> placeName = GeneratedColumn<String>(
+    'place_name',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(''),
+  );
+  static const VerificationMeta _expiresMeta = const VerificationMeta('expires');
+  @override
+  late final GeneratedColumn<String> expires = GeneratedColumn<String>(
+    'expires',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _missingMeta = const VerificationMeta('missing');
+  @override
+  late final GeneratedColumn<bool> missing = GeneratedColumn<bool>(
+    'missing',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways('CHECK ("missing" IN (0, 1))'),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta('updatedAt');
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _deletedAtMeta = const VerificationMeta('deletedAt');
+  @override
+  late final GeneratedColumn<DateTime> deletedAt = GeneratedColumn<DateTime>(
+    'deleted_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [id, kind, name, place, placeName, expires, missing, updatedAt, deletedAt];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'cabinet_items';
+  @override
+  VerificationContext validateIntegrity(Insertable<CabinetRow> instance, {bool isInserting = false}) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('name')) {
+      context.handle(_nameMeta, name.isAcceptableOrUnknown(data['name']!, _nameMeta));
+    } else if (isInserting) {
+      context.missing(_nameMeta);
+    }
+    if (data.containsKey('place_name')) {
+      context.handle(_placeNameMeta, placeName.isAcceptableOrUnknown(data['place_name']!, _placeNameMeta));
+    }
+    if (data.containsKey('expires')) {
+      context.handle(_expiresMeta, expires.isAcceptableOrUnknown(data['expires']!, _expiresMeta));
+    }
+    if (data.containsKey('missing')) {
+      context.handle(_missingMeta, missing.isAcceptableOrUnknown(data['missing']!, _missingMeta));
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(_updatedAtMeta, updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta));
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    if (data.containsKey('deleted_at')) {
+      context.handle(_deletedAtMeta, deletedAt.isAcceptableOrUnknown(data['deleted_at']!, _deletedAtMeta));
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  CabinetRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return CabinetRow(
+      id: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}id'])!,
+      kind: $CabinetItemsTable.$converterkind.fromSql(
+        attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}kind'])!,
+      ),
+      name: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}name'])!,
+      place: $CabinetItemsTable.$converterplacen.fromSql(
+        attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}place']),
+      ),
+      placeName: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}place_name'])!,
+      expires: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}expires']),
+      missing: attachedDatabase.typeMapping.read(DriftSqlType.bool, data['${effectivePrefix}missing'])!,
+      updatedAt: attachedDatabase.typeMapping.read(DriftSqlType.dateTime, data['${effectivePrefix}updated_at'])!,
+      deletedAt: attachedDatabase.typeMapping.read(DriftSqlType.dateTime, data['${effectivePrefix}deleted_at']),
+    );
+  }
+
+  @override
+  $CabinetItemsTable createAlias(String alias) {
+    return $CabinetItemsTable(attachedDatabase, alias);
+  }
+
+  static JsonTypeConverter2<CabinetKind, String, String> $converterkind = const EnumNameConverter<CabinetKind>(
+    CabinetKind.values,
+  );
+  static JsonTypeConverter2<CabinetPlace, String, String> $converterplace = const EnumNameConverter<CabinetPlace>(
+    CabinetPlace.values,
+  );
+  static JsonTypeConverter2<CabinetPlace?, String?, String?> $converterplacen = JsonTypeConverter2.asNullable(
+    $converterplace,
+  );
+}
+
+class CabinetRow extends DataClass implements Insertable<CabinetRow> {
+  final String id;
+  final CabinetKind kind;
+  final String name;
+  final CabinetPlace? place;
+  final String placeName;
+  final String? expires;
+  final bool missing;
+  final DateTime updatedAt;
+  final DateTime? deletedAt;
+  const CabinetRow({
+    required this.id,
+    required this.kind,
+    required this.name,
+    this.place,
+    required this.placeName,
+    this.expires,
+    required this.missing,
+    required this.updatedAt,
+    this.deletedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    {
+      map['kind'] = Variable<String>($CabinetItemsTable.$converterkind.toSql(kind));
+    }
+    map['name'] = Variable<String>(name);
+    if (!nullToAbsent || place != null) {
+      map['place'] = Variable<String>($CabinetItemsTable.$converterplacen.toSql(place));
+    }
+    map['place_name'] = Variable<String>(placeName);
+    if (!nullToAbsent || expires != null) {
+      map['expires'] = Variable<String>(expires);
+    }
+    map['missing'] = Variable<bool>(missing);
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    if (!nullToAbsent || deletedAt != null) {
+      map['deleted_at'] = Variable<DateTime>(deletedAt);
+    }
+    return map;
+  }
+
+  CabinetItemsCompanion toCompanion(bool nullToAbsent) {
+    return CabinetItemsCompanion(
+      id: Value(id),
+      kind: Value(kind),
+      name: Value(name),
+      place: place == null && nullToAbsent ? const Value.absent() : Value(place),
+      placeName: Value(placeName),
+      expires: expires == null && nullToAbsent ? const Value.absent() : Value(expires),
+      missing: Value(missing),
+      updatedAt: Value(updatedAt),
+      deletedAt: deletedAt == null && nullToAbsent ? const Value.absent() : Value(deletedAt),
+    );
+  }
+
+  factory CabinetRow.fromJson(Map<String, dynamic> json, {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return CabinetRow(
+      id: serializer.fromJson<String>(json['id']),
+      kind: $CabinetItemsTable.$converterkind.fromJson(serializer.fromJson<String>(json['kind'])),
+      name: serializer.fromJson<String>(json['name']),
+      place: $CabinetItemsTable.$converterplacen.fromJson(serializer.fromJson<String?>(json['place'])),
+      placeName: serializer.fromJson<String>(json['placeName']),
+      expires: serializer.fromJson<String?>(json['expires']),
+      missing: serializer.fromJson<bool>(json['missing']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+      deletedAt: serializer.fromJson<DateTime?>(json['deletedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'kind': serializer.toJson<String>($CabinetItemsTable.$converterkind.toJson(kind)),
+      'name': serializer.toJson<String>(name),
+      'place': serializer.toJson<String?>($CabinetItemsTable.$converterplacen.toJson(place)),
+      'placeName': serializer.toJson<String>(placeName),
+      'expires': serializer.toJson<String?>(expires),
+      'missing': serializer.toJson<bool>(missing),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+      'deletedAt': serializer.toJson<DateTime?>(deletedAt),
+    };
+  }
+
+  CabinetRow copyWith({
+    String? id,
+    CabinetKind? kind,
+    String? name,
+    Value<CabinetPlace?> place = const Value.absent(),
+    String? placeName,
+    Value<String?> expires = const Value.absent(),
+    bool? missing,
+    DateTime? updatedAt,
+    Value<DateTime?> deletedAt = const Value.absent(),
+  }) => CabinetRow(
+    id: id ?? this.id,
+    kind: kind ?? this.kind,
+    name: name ?? this.name,
+    place: place.present ? place.value : this.place,
+    placeName: placeName ?? this.placeName,
+    expires: expires.present ? expires.value : this.expires,
+    missing: missing ?? this.missing,
+    updatedAt: updatedAt ?? this.updatedAt,
+    deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
+  );
+  CabinetRow copyWithCompanion(CabinetItemsCompanion data) {
+    return CabinetRow(
+      id: data.id.present ? data.id.value : this.id,
+      kind: data.kind.present ? data.kind.value : this.kind,
+      name: data.name.present ? data.name.value : this.name,
+      place: data.place.present ? data.place.value : this.place,
+      placeName: data.placeName.present ? data.placeName.value : this.placeName,
+      expires: data.expires.present ? data.expires.value : this.expires,
+      missing: data.missing.present ? data.missing.value : this.missing,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('CabinetRow(')
+          ..write('id: $id, ')
+          ..write('kind: $kind, ')
+          ..write('name: $name, ')
+          ..write('place: $place, ')
+          ..write('placeName: $placeName, ')
+          ..write('expires: $expires, ')
+          ..write('missing: $missing, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, kind, name, place, placeName, expires, missing, updatedAt, deletedAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is CabinetRow &&
+          other.id == this.id &&
+          other.kind == this.kind &&
+          other.name == this.name &&
+          other.place == this.place &&
+          other.placeName == this.placeName &&
+          other.expires == this.expires &&
+          other.missing == this.missing &&
+          other.updatedAt == this.updatedAt &&
+          other.deletedAt == this.deletedAt);
+}
+
+class CabinetItemsCompanion extends UpdateCompanion<CabinetRow> {
+  final Value<String> id;
+  final Value<CabinetKind> kind;
+  final Value<String> name;
+  final Value<CabinetPlace?> place;
+  final Value<String> placeName;
+  final Value<String?> expires;
+  final Value<bool> missing;
+  final Value<DateTime> updatedAt;
+  final Value<DateTime?> deletedAt;
+  final Value<int> rowid;
+  const CabinetItemsCompanion({
+    this.id = const Value.absent(),
+    this.kind = const Value.absent(),
+    this.name = const Value.absent(),
+    this.place = const Value.absent(),
+    this.placeName = const Value.absent(),
+    this.expires = const Value.absent(),
+    this.missing = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  CabinetItemsCompanion.insert({
+    required String id,
+    required CabinetKind kind,
+    required String name,
+    this.place = const Value.absent(),
+    this.placeName = const Value.absent(),
+    this.expires = const Value.absent(),
+    this.missing = const Value.absent(),
+    required DateTime updatedAt,
+    this.deletedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       kind = Value(kind),
+       name = Value(name),
+       updatedAt = Value(updatedAt);
+  static Insertable<CabinetRow> custom({
+    Expression<String>? id,
+    Expression<String>? kind,
+    Expression<String>? name,
+    Expression<String>? place,
+    Expression<String>? placeName,
+    Expression<String>? expires,
+    Expression<bool>? missing,
+    Expression<DateTime>? updatedAt,
+    Expression<DateTime>? deletedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (kind != null) 'kind': kind,
+      if (name != null) 'name': name,
+      if (place != null) 'place': place,
+      if (placeName != null) 'place_name': placeName,
+      if (expires != null) 'expires': expires,
+      if (missing != null) 'missing': missing,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (deletedAt != null) 'deleted_at': deletedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  CabinetItemsCompanion copyWith({
+    Value<String>? id,
+    Value<CabinetKind>? kind,
+    Value<String>? name,
+    Value<CabinetPlace?>? place,
+    Value<String>? placeName,
+    Value<String?>? expires,
+    Value<bool>? missing,
+    Value<DateTime>? updatedAt,
+    Value<DateTime?>? deletedAt,
+    Value<int>? rowid,
+  }) {
+    return CabinetItemsCompanion(
+      id: id ?? this.id,
+      kind: kind ?? this.kind,
+      name: name ?? this.name,
+      place: place ?? this.place,
+      placeName: placeName ?? this.placeName,
+      expires: expires ?? this.expires,
+      missing: missing ?? this.missing,
+      updatedAt: updatedAt ?? this.updatedAt,
+      deletedAt: deletedAt ?? this.deletedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (kind.present) {
+      map['kind'] = Variable<String>($CabinetItemsTable.$converterkind.toSql(kind.value));
+    }
+    if (name.present) {
+      map['name'] = Variable<String>(name.value);
+    }
+    if (place.present) {
+      map['place'] = Variable<String>($CabinetItemsTable.$converterplacen.toSql(place.value));
+    }
+    if (placeName.present) {
+      map['place_name'] = Variable<String>(placeName.value);
+    }
+    if (expires.present) {
+      map['expires'] = Variable<String>(expires.value);
+    }
+    if (missing.present) {
+      map['missing'] = Variable<bool>(missing.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    if (deletedAt.present) {
+      map['deleted_at'] = Variable<DateTime>(deletedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('CabinetItemsCompanion(')
+          ..write('id: $id, ')
+          ..write('kind: $kind, ')
+          ..write('name: $name, ')
+          ..write('place: $place, ')
+          ..write('placeName: $placeName, ')
+          ..write('expires: $expires, ')
+          ..write('missing: $missing, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $EnergyDealsTable extends EnergyDeals with TableInfo<$EnergyDealsTable, EnergyDeal> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $EnergyDealsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _itemIdMeta = const VerificationMeta('itemId');
+  @override
+  late final GeneratedColumn<String> itemId = GeneratedColumn<String>(
+    'item_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _startDayMeta = const VerificationMeta('startDay');
+  @override
+  late final GeneratedColumn<String> startDay = GeneratedColumn<String>(
+    'start_day',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _endDayMeta = const VerificationMeta('endDay');
+  @override
+  late final GeneratedColumn<String> endDay = GeneratedColumn<String>(
+    'end_day',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _freeMonthMeta = const VerificationMeta('freeMonth');
+  @override
+  late final GeneratedColumn<int> freeMonth = GeneratedColumn<int>(
+    'free_month',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _advancesMeta = const VerificationMeta('advances');
+  @override
+  late final GeneratedColumn<String> advances = GeneratedColumn<String>(
+    'advances',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('[]'),
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta('updatedAt');
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _deletedAtMeta = const VerificationMeta('deletedAt');
+  @override
+  late final GeneratedColumn<DateTime> deletedAt = GeneratedColumn<DateTime>(
+    'deleted_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [id, itemId, startDay, endDay, freeMonth, advances, updatedAt, deletedAt];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'energy_deals';
+  @override
+  VerificationContext validateIntegrity(Insertable<EnergyDeal> instance, {bool isInserting = false}) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('item_id')) {
+      context.handle(_itemIdMeta, itemId.isAcceptableOrUnknown(data['item_id']!, _itemIdMeta));
+    }
+    if (data.containsKey('start_day')) {
+      context.handle(_startDayMeta, startDay.isAcceptableOrUnknown(data['start_day']!, _startDayMeta));
+    }
+    if (data.containsKey('end_day')) {
+      context.handle(_endDayMeta, endDay.isAcceptableOrUnknown(data['end_day']!, _endDayMeta));
+    }
+    if (data.containsKey('free_month')) {
+      context.handle(_freeMonthMeta, freeMonth.isAcceptableOrUnknown(data['free_month']!, _freeMonthMeta));
+    }
+    if (data.containsKey('advances')) {
+      context.handle(_advancesMeta, advances.isAcceptableOrUnknown(data['advances']!, _advancesMeta));
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(_updatedAtMeta, updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta));
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    if (data.containsKey('deleted_at')) {
+      context.handle(_deletedAtMeta, deletedAt.isAcceptableOrUnknown(data['deleted_at']!, _deletedAtMeta));
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  EnergyDeal map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return EnergyDeal(
+      id: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}id'])!,
+      itemId: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}item_id']),
+      startDay: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}start_day']),
+      endDay: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}end_day']),
+      freeMonth: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}free_month']),
+      advances: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}advances'])!,
+      updatedAt: attachedDatabase.typeMapping.read(DriftSqlType.dateTime, data['${effectivePrefix}updated_at'])!,
+      deletedAt: attachedDatabase.typeMapping.read(DriftSqlType.dateTime, data['${effectivePrefix}deleted_at']),
+    );
+  }
+
+  @override
+  $EnergyDealsTable createAlias(String alias) {
+    return $EnergyDealsTable(attachedDatabase, alias);
+  }
+}
+
+class EnergyDeal extends DataClass implements Insertable<EnergyDeal> {
+  final String id;
+  final String? itemId;
+  final String? startDay;
+  final String? endDay;
+  final int? freeMonth;
+  final String advances;
+  final DateTime updatedAt;
+  final DateTime? deletedAt;
+  const EnergyDeal({
+    required this.id,
+    this.itemId,
+    this.startDay,
+    this.endDay,
+    this.freeMonth,
+    required this.advances,
+    required this.updatedAt,
+    this.deletedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    if (!nullToAbsent || itemId != null) {
+      map['item_id'] = Variable<String>(itemId);
+    }
+    if (!nullToAbsent || startDay != null) {
+      map['start_day'] = Variable<String>(startDay);
+    }
+    if (!nullToAbsent || endDay != null) {
+      map['end_day'] = Variable<String>(endDay);
+    }
+    if (!nullToAbsent || freeMonth != null) {
+      map['free_month'] = Variable<int>(freeMonth);
+    }
+    map['advances'] = Variable<String>(advances);
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    if (!nullToAbsent || deletedAt != null) {
+      map['deleted_at'] = Variable<DateTime>(deletedAt);
+    }
+    return map;
+  }
+
+  EnergyDealsCompanion toCompanion(bool nullToAbsent) {
+    return EnergyDealsCompanion(
+      id: Value(id),
+      itemId: itemId == null && nullToAbsent ? const Value.absent() : Value(itemId),
+      startDay: startDay == null && nullToAbsent ? const Value.absent() : Value(startDay),
+      endDay: endDay == null && nullToAbsent ? const Value.absent() : Value(endDay),
+      freeMonth: freeMonth == null && nullToAbsent ? const Value.absent() : Value(freeMonth),
+      advances: Value(advances),
+      updatedAt: Value(updatedAt),
+      deletedAt: deletedAt == null && nullToAbsent ? const Value.absent() : Value(deletedAt),
+    );
+  }
+
+  factory EnergyDeal.fromJson(Map<String, dynamic> json, {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return EnergyDeal(
+      id: serializer.fromJson<String>(json['id']),
+      itemId: serializer.fromJson<String?>(json['itemId']),
+      startDay: serializer.fromJson<String?>(json['startDay']),
+      endDay: serializer.fromJson<String?>(json['endDay']),
+      freeMonth: serializer.fromJson<int?>(json['freeMonth']),
+      advances: serializer.fromJson<String>(json['advances']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+      deletedAt: serializer.fromJson<DateTime?>(json['deletedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'itemId': serializer.toJson<String?>(itemId),
+      'startDay': serializer.toJson<String?>(startDay),
+      'endDay': serializer.toJson<String?>(endDay),
+      'freeMonth': serializer.toJson<int?>(freeMonth),
+      'advances': serializer.toJson<String>(advances),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+      'deletedAt': serializer.toJson<DateTime?>(deletedAt),
+    };
+  }
+
+  EnergyDeal copyWith({
+    String? id,
+    Value<String?> itemId = const Value.absent(),
+    Value<String?> startDay = const Value.absent(),
+    Value<String?> endDay = const Value.absent(),
+    Value<int?> freeMonth = const Value.absent(),
+    String? advances,
+    DateTime? updatedAt,
+    Value<DateTime?> deletedAt = const Value.absent(),
+  }) => EnergyDeal(
+    id: id ?? this.id,
+    itemId: itemId.present ? itemId.value : this.itemId,
+    startDay: startDay.present ? startDay.value : this.startDay,
+    endDay: endDay.present ? endDay.value : this.endDay,
+    freeMonth: freeMonth.present ? freeMonth.value : this.freeMonth,
+    advances: advances ?? this.advances,
+    updatedAt: updatedAt ?? this.updatedAt,
+    deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
+  );
+  EnergyDeal copyWithCompanion(EnergyDealsCompanion data) {
+    return EnergyDeal(
+      id: data.id.present ? data.id.value : this.id,
+      itemId: data.itemId.present ? data.itemId.value : this.itemId,
+      startDay: data.startDay.present ? data.startDay.value : this.startDay,
+      endDay: data.endDay.present ? data.endDay.value : this.endDay,
+      freeMonth: data.freeMonth.present ? data.freeMonth.value : this.freeMonth,
+      advances: data.advances.present ? data.advances.value : this.advances,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('EnergyDeal(')
+          ..write('id: $id, ')
+          ..write('itemId: $itemId, ')
+          ..write('startDay: $startDay, ')
+          ..write('endDay: $endDay, ')
+          ..write('freeMonth: $freeMonth, ')
+          ..write('advances: $advances, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, itemId, startDay, endDay, freeMonth, advances, updatedAt, deletedAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is EnergyDeal &&
+          other.id == this.id &&
+          other.itemId == this.itemId &&
+          other.startDay == this.startDay &&
+          other.endDay == this.endDay &&
+          other.freeMonth == this.freeMonth &&
+          other.advances == this.advances &&
+          other.updatedAt == this.updatedAt &&
+          other.deletedAt == this.deletedAt);
+}
+
+class EnergyDealsCompanion extends UpdateCompanion<EnergyDeal> {
+  final Value<String> id;
+  final Value<String?> itemId;
+  final Value<String?> startDay;
+  final Value<String?> endDay;
+  final Value<int?> freeMonth;
+  final Value<String> advances;
+  final Value<DateTime> updatedAt;
+  final Value<DateTime?> deletedAt;
+  final Value<int> rowid;
+  const EnergyDealsCompanion({
+    this.id = const Value.absent(),
+    this.itemId = const Value.absent(),
+    this.startDay = const Value.absent(),
+    this.endDay = const Value.absent(),
+    this.freeMonth = const Value.absent(),
+    this.advances = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  EnergyDealsCompanion.insert({
+    required String id,
+    this.itemId = const Value.absent(),
+    this.startDay = const Value.absent(),
+    this.endDay = const Value.absent(),
+    this.freeMonth = const Value.absent(),
+    this.advances = const Value.absent(),
+    required DateTime updatedAt,
+    this.deletedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       updatedAt = Value(updatedAt);
+  static Insertable<EnergyDeal> custom({
+    Expression<String>? id,
+    Expression<String>? itemId,
+    Expression<String>? startDay,
+    Expression<String>? endDay,
+    Expression<int>? freeMonth,
+    Expression<String>? advances,
+    Expression<DateTime>? updatedAt,
+    Expression<DateTime>? deletedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (itemId != null) 'item_id': itemId,
+      if (startDay != null) 'start_day': startDay,
+      if (endDay != null) 'end_day': endDay,
+      if (freeMonth != null) 'free_month': freeMonth,
+      if (advances != null) 'advances': advances,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (deletedAt != null) 'deleted_at': deletedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  EnergyDealsCompanion copyWith({
+    Value<String>? id,
+    Value<String?>? itemId,
+    Value<String?>? startDay,
+    Value<String?>? endDay,
+    Value<int?>? freeMonth,
+    Value<String>? advances,
+    Value<DateTime>? updatedAt,
+    Value<DateTime?>? deletedAt,
+    Value<int>? rowid,
+  }) {
+    return EnergyDealsCompanion(
+      id: id ?? this.id,
+      itemId: itemId ?? this.itemId,
+      startDay: startDay ?? this.startDay,
+      endDay: endDay ?? this.endDay,
+      freeMonth: freeMonth ?? this.freeMonth,
+      advances: advances ?? this.advances,
+      updatedAt: updatedAt ?? this.updatedAt,
+      deletedAt: deletedAt ?? this.deletedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (itemId.present) {
+      map['item_id'] = Variable<String>(itemId.value);
+    }
+    if (startDay.present) {
+      map['start_day'] = Variable<String>(startDay.value);
+    }
+    if (endDay.present) {
+      map['end_day'] = Variable<String>(endDay.value);
+    }
+    if (freeMonth.present) {
+      map['free_month'] = Variable<int>(freeMonth.value);
+    }
+    if (advances.present) {
+      map['advances'] = Variable<String>(advances.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    if (deletedAt.present) {
+      map['deleted_at'] = Variable<DateTime>(deletedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('EnergyDealsCompanion(')
+          ..write('id: $id, ')
+          ..write('itemId: $itemId, ')
+          ..write('startDay: $startDay, ')
+          ..write('endDay: $endDay, ')
+          ..write('freeMonth: $freeMonth, ')
+          ..write('advances: $advances, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $MetersTable extends Meters with TableInfo<$MetersTable, MeterRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $MetersTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _titleMeta = const VerificationMeta('title');
+  @override
+  late final GeneratedColumn<String> title = GeneratedColumn<String>(
+    'title',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  late final GeneratedColumnWithTypeConverter<MeterKind, String> kind = GeneratedColumn<String>(
+    'kind',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  ).withConverter<MeterKind>($MetersTable.$converterkind);
+  @override
+  late final GeneratedColumnWithTypeConverter<MeterPurpose, String> purpose = GeneratedColumn<String>(
+    'purpose',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  ).withConverter<MeterPurpose>($MetersTable.$converterpurpose);
+  @override
+  late final GeneratedColumnWithTypeConverter<MeterUnit, String> unit = GeneratedColumn<String>(
+    'unit',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  ).withConverter<MeterUnit>($MetersTable.$converterunit);
+  static const VerificationMeta _twoMeta = const VerificationMeta('two');
+  @override
+  late final GeneratedColumn<bool> two = GeneratedColumn<bool>(
+    'two',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways('CHECK ("two" IN (0, 1))'),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _dealIdMeta = const VerificationMeta('dealId');
+  @override
+  late final GeneratedColumn<String> dealId = GeneratedColumn<String>(
+    'deal_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways('REFERENCES energy_deals (id)'),
+  );
+  static const VerificationMeta _fineDayMeta = const VerificationMeta('fineDay');
+  @override
+  late final GeneratedColumn<String> fineDay = GeneratedColumn<String>(
+    'fine_day',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _goneDayMeta = const VerificationMeta('goneDay');
+  @override
+  late final GeneratedColumn<String> goneDay = GeneratedColumn<String>(
+    'gone_day',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta('updatedAt');
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _deletedAtMeta = const VerificationMeta('deletedAt');
+  @override
+  late final GeneratedColumn<DateTime> deletedAt = GeneratedColumn<DateTime>(
+    'deleted_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    title,
+    kind,
+    purpose,
+    unit,
+    two,
+    dealId,
+    fineDay,
+    goneDay,
+    updatedAt,
+    deletedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'meters';
+  @override
+  VerificationContext validateIntegrity(Insertable<MeterRow> instance, {bool isInserting = false}) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('title')) {
+      context.handle(_titleMeta, title.isAcceptableOrUnknown(data['title']!, _titleMeta));
+    } else if (isInserting) {
+      context.missing(_titleMeta);
+    }
+    if (data.containsKey('two')) {
+      context.handle(_twoMeta, two.isAcceptableOrUnknown(data['two']!, _twoMeta));
+    }
+    if (data.containsKey('deal_id')) {
+      context.handle(_dealIdMeta, dealId.isAcceptableOrUnknown(data['deal_id']!, _dealIdMeta));
+    }
+    if (data.containsKey('fine_day')) {
+      context.handle(_fineDayMeta, fineDay.isAcceptableOrUnknown(data['fine_day']!, _fineDayMeta));
+    }
+    if (data.containsKey('gone_day')) {
+      context.handle(_goneDayMeta, goneDay.isAcceptableOrUnknown(data['gone_day']!, _goneDayMeta));
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(_updatedAtMeta, updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta));
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    if (data.containsKey('deleted_at')) {
+      context.handle(_deletedAtMeta, deletedAt.isAcceptableOrUnknown(data['deleted_at']!, _deletedAtMeta));
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  MeterRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return MeterRow(
+      id: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}id'])!,
+      title: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}title'])!,
+      kind: $MetersTable.$converterkind.fromSql(
+        attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}kind'])!,
+      ),
+      purpose: $MetersTable.$converterpurpose.fromSql(
+        attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}purpose'])!,
+      ),
+      unit: $MetersTable.$converterunit.fromSql(
+        attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}unit'])!,
+      ),
+      two: attachedDatabase.typeMapping.read(DriftSqlType.bool, data['${effectivePrefix}two'])!,
+      dealId: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}deal_id']),
+      fineDay: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}fine_day']),
+      goneDay: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}gone_day']),
+      updatedAt: attachedDatabase.typeMapping.read(DriftSqlType.dateTime, data['${effectivePrefix}updated_at'])!,
+      deletedAt: attachedDatabase.typeMapping.read(DriftSqlType.dateTime, data['${effectivePrefix}deleted_at']),
+    );
+  }
+
+  @override
+  $MetersTable createAlias(String alias) {
+    return $MetersTable(attachedDatabase, alias);
+  }
+
+  static JsonTypeConverter2<MeterKind, String, String> $converterkind = const EnumNameConverter<MeterKind>(
+    MeterKind.values,
+  );
+  static JsonTypeConverter2<MeterPurpose, String, String> $converterpurpose = const EnumNameConverter<MeterPurpose>(
+    MeterPurpose.values,
+  );
+  static JsonTypeConverter2<MeterUnit, String, String> $converterunit = const EnumNameConverter<MeterUnit>(
+    MeterUnit.values,
+  );
+}
+
+class MeterRow extends DataClass implements Insertable<MeterRow> {
+  final String id;
+  final String title;
+  final MeterKind kind;
+  final MeterPurpose purpose;
+  final MeterUnit unit;
+  final bool two;
+  final String? dealId;
+  final String? fineDay;
+  final String? goneDay;
+  final DateTime updatedAt;
+  final DateTime? deletedAt;
+  const MeterRow({
+    required this.id,
+    required this.title,
+    required this.kind,
+    required this.purpose,
+    required this.unit,
+    required this.two,
+    this.dealId,
+    this.fineDay,
+    this.goneDay,
+    required this.updatedAt,
+    this.deletedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['title'] = Variable<String>(title);
+    {
+      map['kind'] = Variable<String>($MetersTable.$converterkind.toSql(kind));
+    }
+    {
+      map['purpose'] = Variable<String>($MetersTable.$converterpurpose.toSql(purpose));
+    }
+    {
+      map['unit'] = Variable<String>($MetersTable.$converterunit.toSql(unit));
+    }
+    map['two'] = Variable<bool>(two);
+    if (!nullToAbsent || dealId != null) {
+      map['deal_id'] = Variable<String>(dealId);
+    }
+    if (!nullToAbsent || fineDay != null) {
+      map['fine_day'] = Variable<String>(fineDay);
+    }
+    if (!nullToAbsent || goneDay != null) {
+      map['gone_day'] = Variable<String>(goneDay);
+    }
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    if (!nullToAbsent || deletedAt != null) {
+      map['deleted_at'] = Variable<DateTime>(deletedAt);
+    }
+    return map;
+  }
+
+  MetersCompanion toCompanion(bool nullToAbsent) {
+    return MetersCompanion(
+      id: Value(id),
+      title: Value(title),
+      kind: Value(kind),
+      purpose: Value(purpose),
+      unit: Value(unit),
+      two: Value(two),
+      dealId: dealId == null && nullToAbsent ? const Value.absent() : Value(dealId),
+      fineDay: fineDay == null && nullToAbsent ? const Value.absent() : Value(fineDay),
+      goneDay: goneDay == null && nullToAbsent ? const Value.absent() : Value(goneDay),
+      updatedAt: Value(updatedAt),
+      deletedAt: deletedAt == null && nullToAbsent ? const Value.absent() : Value(deletedAt),
+    );
+  }
+
+  factory MeterRow.fromJson(Map<String, dynamic> json, {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return MeterRow(
+      id: serializer.fromJson<String>(json['id']),
+      title: serializer.fromJson<String>(json['title']),
+      kind: $MetersTable.$converterkind.fromJson(serializer.fromJson<String>(json['kind'])),
+      purpose: $MetersTable.$converterpurpose.fromJson(serializer.fromJson<String>(json['purpose'])),
+      unit: $MetersTable.$converterunit.fromJson(serializer.fromJson<String>(json['unit'])),
+      two: serializer.fromJson<bool>(json['two']),
+      dealId: serializer.fromJson<String?>(json['dealId']),
+      fineDay: serializer.fromJson<String?>(json['fineDay']),
+      goneDay: serializer.fromJson<String?>(json['goneDay']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+      deletedAt: serializer.fromJson<DateTime?>(json['deletedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'title': serializer.toJson<String>(title),
+      'kind': serializer.toJson<String>($MetersTable.$converterkind.toJson(kind)),
+      'purpose': serializer.toJson<String>($MetersTable.$converterpurpose.toJson(purpose)),
+      'unit': serializer.toJson<String>($MetersTable.$converterunit.toJson(unit)),
+      'two': serializer.toJson<bool>(two),
+      'dealId': serializer.toJson<String?>(dealId),
+      'fineDay': serializer.toJson<String?>(fineDay),
+      'goneDay': serializer.toJson<String?>(goneDay),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+      'deletedAt': serializer.toJson<DateTime?>(deletedAt),
+    };
+  }
+
+  MeterRow copyWith({
+    String? id,
+    String? title,
+    MeterKind? kind,
+    MeterPurpose? purpose,
+    MeterUnit? unit,
+    bool? two,
+    Value<String?> dealId = const Value.absent(),
+    Value<String?> fineDay = const Value.absent(),
+    Value<String?> goneDay = const Value.absent(),
+    DateTime? updatedAt,
+    Value<DateTime?> deletedAt = const Value.absent(),
+  }) => MeterRow(
+    id: id ?? this.id,
+    title: title ?? this.title,
+    kind: kind ?? this.kind,
+    purpose: purpose ?? this.purpose,
+    unit: unit ?? this.unit,
+    two: two ?? this.two,
+    dealId: dealId.present ? dealId.value : this.dealId,
+    fineDay: fineDay.present ? fineDay.value : this.fineDay,
+    goneDay: goneDay.present ? goneDay.value : this.goneDay,
+    updatedAt: updatedAt ?? this.updatedAt,
+    deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
+  );
+  MeterRow copyWithCompanion(MetersCompanion data) {
+    return MeterRow(
+      id: data.id.present ? data.id.value : this.id,
+      title: data.title.present ? data.title.value : this.title,
+      kind: data.kind.present ? data.kind.value : this.kind,
+      purpose: data.purpose.present ? data.purpose.value : this.purpose,
+      unit: data.unit.present ? data.unit.value : this.unit,
+      two: data.two.present ? data.two.value : this.two,
+      dealId: data.dealId.present ? data.dealId.value : this.dealId,
+      fineDay: data.fineDay.present ? data.fineDay.value : this.fineDay,
+      goneDay: data.goneDay.present ? data.goneDay.value : this.goneDay,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('MeterRow(')
+          ..write('id: $id, ')
+          ..write('title: $title, ')
+          ..write('kind: $kind, ')
+          ..write('purpose: $purpose, ')
+          ..write('unit: $unit, ')
+          ..write('two: $two, ')
+          ..write('dealId: $dealId, ')
+          ..write('fineDay: $fineDay, ')
+          ..write('goneDay: $goneDay, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, title, kind, purpose, unit, two, dealId, fineDay, goneDay, updatedAt, deletedAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is MeterRow &&
+          other.id == this.id &&
+          other.title == this.title &&
+          other.kind == this.kind &&
+          other.purpose == this.purpose &&
+          other.unit == this.unit &&
+          other.two == this.two &&
+          other.dealId == this.dealId &&
+          other.fineDay == this.fineDay &&
+          other.goneDay == this.goneDay &&
+          other.updatedAt == this.updatedAt &&
+          other.deletedAt == this.deletedAt);
+}
+
+class MetersCompanion extends UpdateCompanion<MeterRow> {
+  final Value<String> id;
+  final Value<String> title;
+  final Value<MeterKind> kind;
+  final Value<MeterPurpose> purpose;
+  final Value<MeterUnit> unit;
+  final Value<bool> two;
+  final Value<String?> dealId;
+  final Value<String?> fineDay;
+  final Value<String?> goneDay;
+  final Value<DateTime> updatedAt;
+  final Value<DateTime?> deletedAt;
+  final Value<int> rowid;
+  const MetersCompanion({
+    this.id = const Value.absent(),
+    this.title = const Value.absent(),
+    this.kind = const Value.absent(),
+    this.purpose = const Value.absent(),
+    this.unit = const Value.absent(),
+    this.two = const Value.absent(),
+    this.dealId = const Value.absent(),
+    this.fineDay = const Value.absent(),
+    this.goneDay = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  MetersCompanion.insert({
+    required String id,
+    required String title,
+    required MeterKind kind,
+    required MeterPurpose purpose,
+    required MeterUnit unit,
+    this.two = const Value.absent(),
+    this.dealId = const Value.absent(),
+    this.fineDay = const Value.absent(),
+    this.goneDay = const Value.absent(),
+    required DateTime updatedAt,
+    this.deletedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       title = Value(title),
+       kind = Value(kind),
+       purpose = Value(purpose),
+       unit = Value(unit),
+       updatedAt = Value(updatedAt);
+  static Insertable<MeterRow> custom({
+    Expression<String>? id,
+    Expression<String>? title,
+    Expression<String>? kind,
+    Expression<String>? purpose,
+    Expression<String>? unit,
+    Expression<bool>? two,
+    Expression<String>? dealId,
+    Expression<String>? fineDay,
+    Expression<String>? goneDay,
+    Expression<DateTime>? updatedAt,
+    Expression<DateTime>? deletedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (title != null) 'title': title,
+      if (kind != null) 'kind': kind,
+      if (purpose != null) 'purpose': purpose,
+      if (unit != null) 'unit': unit,
+      if (two != null) 'two': two,
+      if (dealId != null) 'deal_id': dealId,
+      if (fineDay != null) 'fine_day': fineDay,
+      if (goneDay != null) 'gone_day': goneDay,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (deletedAt != null) 'deleted_at': deletedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  MetersCompanion copyWith({
+    Value<String>? id,
+    Value<String>? title,
+    Value<MeterKind>? kind,
+    Value<MeterPurpose>? purpose,
+    Value<MeterUnit>? unit,
+    Value<bool>? two,
+    Value<String?>? dealId,
+    Value<String?>? fineDay,
+    Value<String?>? goneDay,
+    Value<DateTime>? updatedAt,
+    Value<DateTime?>? deletedAt,
+    Value<int>? rowid,
+  }) {
+    return MetersCompanion(
+      id: id ?? this.id,
+      title: title ?? this.title,
+      kind: kind ?? this.kind,
+      purpose: purpose ?? this.purpose,
+      unit: unit ?? this.unit,
+      two: two ?? this.two,
+      dealId: dealId ?? this.dealId,
+      fineDay: fineDay ?? this.fineDay,
+      goneDay: goneDay ?? this.goneDay,
+      updatedAt: updatedAt ?? this.updatedAt,
+      deletedAt: deletedAt ?? this.deletedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (title.present) {
+      map['title'] = Variable<String>(title.value);
+    }
+    if (kind.present) {
+      map['kind'] = Variable<String>($MetersTable.$converterkind.toSql(kind.value));
+    }
+    if (purpose.present) {
+      map['purpose'] = Variable<String>($MetersTable.$converterpurpose.toSql(purpose.value));
+    }
+    if (unit.present) {
+      map['unit'] = Variable<String>($MetersTable.$converterunit.toSql(unit.value));
+    }
+    if (two.present) {
+      map['two'] = Variable<bool>(two.value);
+    }
+    if (dealId.present) {
+      map['deal_id'] = Variable<String>(dealId.value);
+    }
+    if (fineDay.present) {
+      map['fine_day'] = Variable<String>(fineDay.value);
+    }
+    if (goneDay.present) {
+      map['gone_day'] = Variable<String>(goneDay.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    if (deletedAt.present) {
+      map['deleted_at'] = Variable<DateTime>(deletedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('MetersCompanion(')
+          ..write('id: $id, ')
+          ..write('title: $title, ')
+          ..write('kind: $kind, ')
+          ..write('purpose: $purpose, ')
+          ..write('unit: $unit, ')
+          ..write('two: $two, ')
+          ..write('dealId: $dealId, ')
+          ..write('fineDay: $fineDay, ')
+          ..write('goneDay: $goneDay, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $MeterReadingsTable extends MeterReadings with TableInfo<$MeterReadingsTable, MeterReading> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $MeterReadingsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _meterIdMeta = const VerificationMeta('meterId');
+  @override
+  late final GeneratedColumn<String> meterId = GeneratedColumn<String>(
+    'meter_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways('REFERENCES meters (id)'),
+  );
+  static const VerificationMeta _dayMeta = const VerificationMeta('day');
+  @override
+  late final GeneratedColumn<String> day = GeneratedColumn<String>(
+    'day',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _highMeta = const VerificationMeta('high');
+  @override
+  late final GeneratedColumn<int> high = GeneratedColumn<int>(
+    'high',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _lowMeta = const VerificationMeta('low');
+  @override
+  late final GeneratedColumn<int> low = GeneratedColumn<int>(
+    'low',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  @override
+  late final GeneratedColumnWithTypeConverter<ReadingMark, String> mark = GeneratedColumn<String>(
+    'mark',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  ).withConverter<ReadingMark>($MeterReadingsTable.$convertermark);
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta('updatedAt');
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _deletedAtMeta = const VerificationMeta('deletedAt');
+  @override
+  late final GeneratedColumn<DateTime> deletedAt = GeneratedColumn<DateTime>(
+    'deleted_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [id, meterId, day, high, low, mark, updatedAt, deletedAt];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'meter_readings';
+  @override
+  VerificationContext validateIntegrity(Insertable<MeterReading> instance, {bool isInserting = false}) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('meter_id')) {
+      context.handle(_meterIdMeta, meterId.isAcceptableOrUnknown(data['meter_id']!, _meterIdMeta));
+    } else if (isInserting) {
+      context.missing(_meterIdMeta);
+    }
+    if (data.containsKey('day')) {
+      context.handle(_dayMeta, day.isAcceptableOrUnknown(data['day']!, _dayMeta));
+    } else if (isInserting) {
+      context.missing(_dayMeta);
+    }
+    if (data.containsKey('high')) {
+      context.handle(_highMeta, high.isAcceptableOrUnknown(data['high']!, _highMeta));
+    } else if (isInserting) {
+      context.missing(_highMeta);
+    }
+    if (data.containsKey('low')) {
+      context.handle(_lowMeta, low.isAcceptableOrUnknown(data['low']!, _lowMeta));
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(_updatedAtMeta, updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta));
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    if (data.containsKey('deleted_at')) {
+      context.handle(_deletedAtMeta, deletedAt.isAcceptableOrUnknown(data['deleted_at']!, _deletedAtMeta));
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  MeterReading map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return MeterReading(
+      id: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}id'])!,
+      meterId: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}meter_id'])!,
+      day: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}day'])!,
+      high: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}high'])!,
+      low: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}low']),
+      mark: $MeterReadingsTable.$convertermark.fromSql(
+        attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}mark'])!,
+      ),
+      updatedAt: attachedDatabase.typeMapping.read(DriftSqlType.dateTime, data['${effectivePrefix}updated_at'])!,
+      deletedAt: attachedDatabase.typeMapping.read(DriftSqlType.dateTime, data['${effectivePrefix}deleted_at']),
+    );
+  }
+
+  @override
+  $MeterReadingsTable createAlias(String alias) {
+    return $MeterReadingsTable(attachedDatabase, alias);
+  }
+
+  static JsonTypeConverter2<ReadingMark, String, String> $convertermark = const EnumNameConverter<ReadingMark>(
+    ReadingMark.values,
+  );
+}
+
+class MeterReading extends DataClass implements Insertable<MeterReading> {
+  final String id;
+  final String meterId;
+  final String day;
+  final int high;
+  final int? low;
+  final ReadingMark mark;
+  final DateTime updatedAt;
+  final DateTime? deletedAt;
+  const MeterReading({
+    required this.id,
+    required this.meterId,
+    required this.day,
+    required this.high,
+    this.low,
+    required this.mark,
+    required this.updatedAt,
+    this.deletedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['meter_id'] = Variable<String>(meterId);
+    map['day'] = Variable<String>(day);
+    map['high'] = Variable<int>(high);
+    if (!nullToAbsent || low != null) {
+      map['low'] = Variable<int>(low);
+    }
+    {
+      map['mark'] = Variable<String>($MeterReadingsTable.$convertermark.toSql(mark));
+    }
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    if (!nullToAbsent || deletedAt != null) {
+      map['deleted_at'] = Variable<DateTime>(deletedAt);
+    }
+    return map;
+  }
+
+  MeterReadingsCompanion toCompanion(bool nullToAbsent) {
+    return MeterReadingsCompanion(
+      id: Value(id),
+      meterId: Value(meterId),
+      day: Value(day),
+      high: Value(high),
+      low: low == null && nullToAbsent ? const Value.absent() : Value(low),
+      mark: Value(mark),
+      updatedAt: Value(updatedAt),
+      deletedAt: deletedAt == null && nullToAbsent ? const Value.absent() : Value(deletedAt),
+    );
+  }
+
+  factory MeterReading.fromJson(Map<String, dynamic> json, {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return MeterReading(
+      id: serializer.fromJson<String>(json['id']),
+      meterId: serializer.fromJson<String>(json['meterId']),
+      day: serializer.fromJson<String>(json['day']),
+      high: serializer.fromJson<int>(json['high']),
+      low: serializer.fromJson<int?>(json['low']),
+      mark: $MeterReadingsTable.$convertermark.fromJson(serializer.fromJson<String>(json['mark'])),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+      deletedAt: serializer.fromJson<DateTime?>(json['deletedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'meterId': serializer.toJson<String>(meterId),
+      'day': serializer.toJson<String>(day),
+      'high': serializer.toJson<int>(high),
+      'low': serializer.toJson<int?>(low),
+      'mark': serializer.toJson<String>($MeterReadingsTable.$convertermark.toJson(mark)),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+      'deletedAt': serializer.toJson<DateTime?>(deletedAt),
+    };
+  }
+
+  MeterReading copyWith({
+    String? id,
+    String? meterId,
+    String? day,
+    int? high,
+    Value<int?> low = const Value.absent(),
+    ReadingMark? mark,
+    DateTime? updatedAt,
+    Value<DateTime?> deletedAt = const Value.absent(),
+  }) => MeterReading(
+    id: id ?? this.id,
+    meterId: meterId ?? this.meterId,
+    day: day ?? this.day,
+    high: high ?? this.high,
+    low: low.present ? low.value : this.low,
+    mark: mark ?? this.mark,
+    updatedAt: updatedAt ?? this.updatedAt,
+    deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
+  );
+  MeterReading copyWithCompanion(MeterReadingsCompanion data) {
+    return MeterReading(
+      id: data.id.present ? data.id.value : this.id,
+      meterId: data.meterId.present ? data.meterId.value : this.meterId,
+      day: data.day.present ? data.day.value : this.day,
+      high: data.high.present ? data.high.value : this.high,
+      low: data.low.present ? data.low.value : this.low,
+      mark: data.mark.present ? data.mark.value : this.mark,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('MeterReading(')
+          ..write('id: $id, ')
+          ..write('meterId: $meterId, ')
+          ..write('day: $day, ')
+          ..write('high: $high, ')
+          ..write('low: $low, ')
+          ..write('mark: $mark, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, meterId, day, high, low, mark, updatedAt, deletedAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is MeterReading &&
+          other.id == this.id &&
+          other.meterId == this.meterId &&
+          other.day == this.day &&
+          other.high == this.high &&
+          other.low == this.low &&
+          other.mark == this.mark &&
+          other.updatedAt == this.updatedAt &&
+          other.deletedAt == this.deletedAt);
+}
+
+class MeterReadingsCompanion extends UpdateCompanion<MeterReading> {
+  final Value<String> id;
+  final Value<String> meterId;
+  final Value<String> day;
+  final Value<int> high;
+  final Value<int?> low;
+  final Value<ReadingMark> mark;
+  final Value<DateTime> updatedAt;
+  final Value<DateTime?> deletedAt;
+  final Value<int> rowid;
+  const MeterReadingsCompanion({
+    this.id = const Value.absent(),
+    this.meterId = const Value.absent(),
+    this.day = const Value.absent(),
+    this.high = const Value.absent(),
+    this.low = const Value.absent(),
+    this.mark = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  MeterReadingsCompanion.insert({
+    required String id,
+    required String meterId,
+    required String day,
+    required int high,
+    this.low = const Value.absent(),
+    required ReadingMark mark,
+    required DateTime updatedAt,
+    this.deletedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       meterId = Value(meterId),
+       day = Value(day),
+       high = Value(high),
+       mark = Value(mark),
+       updatedAt = Value(updatedAt);
+  static Insertable<MeterReading> custom({
+    Expression<String>? id,
+    Expression<String>? meterId,
+    Expression<String>? day,
+    Expression<int>? high,
+    Expression<int>? low,
+    Expression<String>? mark,
+    Expression<DateTime>? updatedAt,
+    Expression<DateTime>? deletedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (meterId != null) 'meter_id': meterId,
+      if (day != null) 'day': day,
+      if (high != null) 'high': high,
+      if (low != null) 'low': low,
+      if (mark != null) 'mark': mark,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (deletedAt != null) 'deleted_at': deletedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  MeterReadingsCompanion copyWith({
+    Value<String>? id,
+    Value<String>? meterId,
+    Value<String>? day,
+    Value<int>? high,
+    Value<int?>? low,
+    Value<ReadingMark>? mark,
+    Value<DateTime>? updatedAt,
+    Value<DateTime?>? deletedAt,
+    Value<int>? rowid,
+  }) {
+    return MeterReadingsCompanion(
+      id: id ?? this.id,
+      meterId: meterId ?? this.meterId,
+      day: day ?? this.day,
+      high: high ?? this.high,
+      low: low ?? this.low,
+      mark: mark ?? this.mark,
+      updatedAt: updatedAt ?? this.updatedAt,
+      deletedAt: deletedAt ?? this.deletedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (meterId.present) {
+      map['meter_id'] = Variable<String>(meterId.value);
+    }
+    if (day.present) {
+      map['day'] = Variable<String>(day.value);
+    }
+    if (high.present) {
+      map['high'] = Variable<int>(high.value);
+    }
+    if (low.present) {
+      map['low'] = Variable<int>(low.value);
+    }
+    if (mark.present) {
+      map['mark'] = Variable<String>($MeterReadingsTable.$convertermark.toSql(mark.value));
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    if (deletedAt.present) {
+      map['deleted_at'] = Variable<DateTime>(deletedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('MeterReadingsCompanion(')
+          ..write('id: $id, ')
+          ..write('meterId: $meterId, ')
+          ..write('day: $day, ')
+          ..write('high: $high, ')
+          ..write('low: $low, ')
+          ..write('mark: $mark, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $MeterRatesTable extends MeterRates with TableInfo<$MeterRatesTable, MeterRate> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $MeterRatesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _meterIdMeta = const VerificationMeta('meterId');
+  @override
+  late final GeneratedColumn<String> meterId = GeneratedColumn<String>(
+    'meter_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways('REFERENCES meters (id)'),
+  );
+  static const VerificationMeta _fromDayMeta = const VerificationMeta('fromDay');
+  @override
+  late final GeneratedColumn<String> fromDay = GeneratedColumn<String>(
+    'from_day',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _highMeta = const VerificationMeta('high');
+  @override
+  late final GeneratedColumn<int> high = GeneratedColumn<int>(
+    'high',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _lowMeta = const VerificationMeta('low');
+  @override
+  late final GeneratedColumn<int> low = GeneratedColumn<int>(
+    'low',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _baseMeta = const VerificationMeta('base');
+  @override
+  late final GeneratedColumn<int> base = GeneratedColumn<int>(
+    'base',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _heatValueMeta = const VerificationMeta('heatValue');
+  @override
+  late final GeneratedColumn<int> heatValue = GeneratedColumn<int>(
+    'heat_value',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _stateMeta = const VerificationMeta('state');
+  @override
+  late final GeneratedColumn<int> state = GeneratedColumn<int>(
+    'state',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta('updatedAt');
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _deletedAtMeta = const VerificationMeta('deletedAt');
+  @override
+  late final GeneratedColumn<DateTime> deletedAt = GeneratedColumn<DateTime>(
+    'deleted_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [id, meterId, fromDay, high, low, base, heatValue, state, updatedAt, deletedAt];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'meter_rates';
+  @override
+  VerificationContext validateIntegrity(Insertable<MeterRate> instance, {bool isInserting = false}) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('meter_id')) {
+      context.handle(_meterIdMeta, meterId.isAcceptableOrUnknown(data['meter_id']!, _meterIdMeta));
+    } else if (isInserting) {
+      context.missing(_meterIdMeta);
+    }
+    if (data.containsKey('from_day')) {
+      context.handle(_fromDayMeta, fromDay.isAcceptableOrUnknown(data['from_day']!, _fromDayMeta));
+    } else if (isInserting) {
+      context.missing(_fromDayMeta);
+    }
+    if (data.containsKey('high')) {
+      context.handle(_highMeta, high.isAcceptableOrUnknown(data['high']!, _highMeta));
+    } else if (isInserting) {
+      context.missing(_highMeta);
+    }
+    if (data.containsKey('low')) {
+      context.handle(_lowMeta, low.isAcceptableOrUnknown(data['low']!, _lowMeta));
+    }
+    if (data.containsKey('base')) {
+      context.handle(_baseMeta, base.isAcceptableOrUnknown(data['base']!, _baseMeta));
+    }
+    if (data.containsKey('heat_value')) {
+      context.handle(_heatValueMeta, heatValue.isAcceptableOrUnknown(data['heat_value']!, _heatValueMeta));
+    }
+    if (data.containsKey('state')) {
+      context.handle(_stateMeta, state.isAcceptableOrUnknown(data['state']!, _stateMeta));
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(_updatedAtMeta, updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta));
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    if (data.containsKey('deleted_at')) {
+      context.handle(_deletedAtMeta, deletedAt.isAcceptableOrUnknown(data['deleted_at']!, _deletedAtMeta));
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  MeterRate map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return MeterRate(
+      id: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}id'])!,
+      meterId: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}meter_id'])!,
+      fromDay: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}from_day'])!,
+      high: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}high'])!,
+      low: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}low']),
+      base: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}base'])!,
+      heatValue: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}heat_value']),
+      state: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}state']),
+      updatedAt: attachedDatabase.typeMapping.read(DriftSqlType.dateTime, data['${effectivePrefix}updated_at'])!,
+      deletedAt: attachedDatabase.typeMapping.read(DriftSqlType.dateTime, data['${effectivePrefix}deleted_at']),
+    );
+  }
+
+  @override
+  $MeterRatesTable createAlias(String alias) {
+    return $MeterRatesTable(attachedDatabase, alias);
+  }
+}
+
+class MeterRate extends DataClass implements Insertable<MeterRate> {
+  final String id;
+  final String meterId;
+  final String fromDay;
+  final int high;
+  final int? low;
+  final int base;
+  final int? heatValue;
+  final int? state;
+  final DateTime updatedAt;
+  final DateTime? deletedAt;
+  const MeterRate({
+    required this.id,
+    required this.meterId,
+    required this.fromDay,
+    required this.high,
+    this.low,
+    required this.base,
+    this.heatValue,
+    this.state,
+    required this.updatedAt,
+    this.deletedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['meter_id'] = Variable<String>(meterId);
+    map['from_day'] = Variable<String>(fromDay);
+    map['high'] = Variable<int>(high);
+    if (!nullToAbsent || low != null) {
+      map['low'] = Variable<int>(low);
+    }
+    map['base'] = Variable<int>(base);
+    if (!nullToAbsent || heatValue != null) {
+      map['heat_value'] = Variable<int>(heatValue);
+    }
+    if (!nullToAbsent || state != null) {
+      map['state'] = Variable<int>(state);
+    }
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    if (!nullToAbsent || deletedAt != null) {
+      map['deleted_at'] = Variable<DateTime>(deletedAt);
+    }
+    return map;
+  }
+
+  MeterRatesCompanion toCompanion(bool nullToAbsent) {
+    return MeterRatesCompanion(
+      id: Value(id),
+      meterId: Value(meterId),
+      fromDay: Value(fromDay),
+      high: Value(high),
+      low: low == null && nullToAbsent ? const Value.absent() : Value(low),
+      base: Value(base),
+      heatValue: heatValue == null && nullToAbsent ? const Value.absent() : Value(heatValue),
+      state: state == null && nullToAbsent ? const Value.absent() : Value(state),
+      updatedAt: Value(updatedAt),
+      deletedAt: deletedAt == null && nullToAbsent ? const Value.absent() : Value(deletedAt),
+    );
+  }
+
+  factory MeterRate.fromJson(Map<String, dynamic> json, {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return MeterRate(
+      id: serializer.fromJson<String>(json['id']),
+      meterId: serializer.fromJson<String>(json['meterId']),
+      fromDay: serializer.fromJson<String>(json['fromDay']),
+      high: serializer.fromJson<int>(json['high']),
+      low: serializer.fromJson<int?>(json['low']),
+      base: serializer.fromJson<int>(json['base']),
+      heatValue: serializer.fromJson<int?>(json['heatValue']),
+      state: serializer.fromJson<int?>(json['state']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+      deletedAt: serializer.fromJson<DateTime?>(json['deletedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'meterId': serializer.toJson<String>(meterId),
+      'fromDay': serializer.toJson<String>(fromDay),
+      'high': serializer.toJson<int>(high),
+      'low': serializer.toJson<int?>(low),
+      'base': serializer.toJson<int>(base),
+      'heatValue': serializer.toJson<int?>(heatValue),
+      'state': serializer.toJson<int?>(state),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+      'deletedAt': serializer.toJson<DateTime?>(deletedAt),
+    };
+  }
+
+  MeterRate copyWith({
+    String? id,
+    String? meterId,
+    String? fromDay,
+    int? high,
+    Value<int?> low = const Value.absent(),
+    int? base,
+    Value<int?> heatValue = const Value.absent(),
+    Value<int?> state = const Value.absent(),
+    DateTime? updatedAt,
+    Value<DateTime?> deletedAt = const Value.absent(),
+  }) => MeterRate(
+    id: id ?? this.id,
+    meterId: meterId ?? this.meterId,
+    fromDay: fromDay ?? this.fromDay,
+    high: high ?? this.high,
+    low: low.present ? low.value : this.low,
+    base: base ?? this.base,
+    heatValue: heatValue.present ? heatValue.value : this.heatValue,
+    state: state.present ? state.value : this.state,
+    updatedAt: updatedAt ?? this.updatedAt,
+    deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
+  );
+  MeterRate copyWithCompanion(MeterRatesCompanion data) {
+    return MeterRate(
+      id: data.id.present ? data.id.value : this.id,
+      meterId: data.meterId.present ? data.meterId.value : this.meterId,
+      fromDay: data.fromDay.present ? data.fromDay.value : this.fromDay,
+      high: data.high.present ? data.high.value : this.high,
+      low: data.low.present ? data.low.value : this.low,
+      base: data.base.present ? data.base.value : this.base,
+      heatValue: data.heatValue.present ? data.heatValue.value : this.heatValue,
+      state: data.state.present ? data.state.value : this.state,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('MeterRate(')
+          ..write('id: $id, ')
+          ..write('meterId: $meterId, ')
+          ..write('fromDay: $fromDay, ')
+          ..write('high: $high, ')
+          ..write('low: $low, ')
+          ..write('base: $base, ')
+          ..write('heatValue: $heatValue, ')
+          ..write('state: $state, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, meterId, fromDay, high, low, base, heatValue, state, updatedAt, deletedAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is MeterRate &&
+          other.id == this.id &&
+          other.meterId == this.meterId &&
+          other.fromDay == this.fromDay &&
+          other.high == this.high &&
+          other.low == this.low &&
+          other.base == this.base &&
+          other.heatValue == this.heatValue &&
+          other.state == this.state &&
+          other.updatedAt == this.updatedAt &&
+          other.deletedAt == this.deletedAt);
+}
+
+class MeterRatesCompanion extends UpdateCompanion<MeterRate> {
+  final Value<String> id;
+  final Value<String> meterId;
+  final Value<String> fromDay;
+  final Value<int> high;
+  final Value<int?> low;
+  final Value<int> base;
+  final Value<int?> heatValue;
+  final Value<int?> state;
+  final Value<DateTime> updatedAt;
+  final Value<DateTime?> deletedAt;
+  final Value<int> rowid;
+  const MeterRatesCompanion({
+    this.id = const Value.absent(),
+    this.meterId = const Value.absent(),
+    this.fromDay = const Value.absent(),
+    this.high = const Value.absent(),
+    this.low = const Value.absent(),
+    this.base = const Value.absent(),
+    this.heatValue = const Value.absent(),
+    this.state = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  MeterRatesCompanion.insert({
+    required String id,
+    required String meterId,
+    required String fromDay,
+    required int high,
+    this.low = const Value.absent(),
+    this.base = const Value.absent(),
+    this.heatValue = const Value.absent(),
+    this.state = const Value.absent(),
+    required DateTime updatedAt,
+    this.deletedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       meterId = Value(meterId),
+       fromDay = Value(fromDay),
+       high = Value(high),
+       updatedAt = Value(updatedAt);
+  static Insertable<MeterRate> custom({
+    Expression<String>? id,
+    Expression<String>? meterId,
+    Expression<String>? fromDay,
+    Expression<int>? high,
+    Expression<int>? low,
+    Expression<int>? base,
+    Expression<int>? heatValue,
+    Expression<int>? state,
+    Expression<DateTime>? updatedAt,
+    Expression<DateTime>? deletedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (meterId != null) 'meter_id': meterId,
+      if (fromDay != null) 'from_day': fromDay,
+      if (high != null) 'high': high,
+      if (low != null) 'low': low,
+      if (base != null) 'base': base,
+      if (heatValue != null) 'heat_value': heatValue,
+      if (state != null) 'state': state,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (deletedAt != null) 'deleted_at': deletedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  MeterRatesCompanion copyWith({
+    Value<String>? id,
+    Value<String>? meterId,
+    Value<String>? fromDay,
+    Value<int>? high,
+    Value<int?>? low,
+    Value<int>? base,
+    Value<int?>? heatValue,
+    Value<int?>? state,
+    Value<DateTime>? updatedAt,
+    Value<DateTime?>? deletedAt,
+    Value<int>? rowid,
+  }) {
+    return MeterRatesCompanion(
+      id: id ?? this.id,
+      meterId: meterId ?? this.meterId,
+      fromDay: fromDay ?? this.fromDay,
+      high: high ?? this.high,
+      low: low ?? this.low,
+      base: base ?? this.base,
+      heatValue: heatValue ?? this.heatValue,
+      state: state ?? this.state,
+      updatedAt: updatedAt ?? this.updatedAt,
+      deletedAt: deletedAt ?? this.deletedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (meterId.present) {
+      map['meter_id'] = Variable<String>(meterId.value);
+    }
+    if (fromDay.present) {
+      map['from_day'] = Variable<String>(fromDay.value);
+    }
+    if (high.present) {
+      map['high'] = Variable<int>(high.value);
+    }
+    if (low.present) {
+      map['low'] = Variable<int>(low.value);
+    }
+    if (base.present) {
+      map['base'] = Variable<int>(base.value);
+    }
+    if (heatValue.present) {
+      map['heat_value'] = Variable<int>(heatValue.value);
+    }
+    if (state.present) {
+      map['state'] = Variable<int>(state.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    if (deletedAt.present) {
+      map['deleted_at'] = Variable<DateTime>(deletedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('MeterRatesCompanion(')
+          ..write('id: $id, ')
+          ..write('meterId: $meterId, ')
+          ..write('fromDay: $fromDay, ')
+          ..write('high: $high, ')
+          ..write('low: $low, ')
+          ..write('base: $base, ')
+          ..write('heatValue: $heatValue, ')
+          ..write('state: $state, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 class $SyncStateTable extends SyncState with TableInfo<$SyncStateTable, SyncStateData> {
   @override
   final GeneratedDatabase attachedDatabase;
@@ -62897,6 +65422,11 @@ abstract class _$AppDb extends GeneratedDatabase {
   late final $FlyersTable flyers = $FlyersTable(this);
   late final $FlyerOffersTable flyerOffers = $FlyerOffersTable(this);
   late final $FlyerNamesTable flyerNames = $FlyerNamesTable(this);
+  late final $CabinetItemsTable cabinetItems = $CabinetItemsTable(this);
+  late final $EnergyDealsTable energyDeals = $EnergyDealsTable(this);
+  late final $MetersTable meters = $MetersTable(this);
+  late final $MeterReadingsTable meterReadings = $MeterReadingsTable(this);
+  late final $MeterRatesTable meterRates = $MeterRatesTable(this);
   late final $SyncStateTable syncState = $SyncStateTable(this);
   late final $OutboxTable outbox = $OutboxTable(this);
   late final Index intakesLive = Index(
@@ -63055,6 +65585,11 @@ abstract class _$AppDb extends GeneratedDatabase {
     flyers,
     flyerOffers,
     flyerNames,
+    cabinetItems,
+    energyDeals,
+    meters,
+    meterReadings,
+    meterRates,
     syncState,
     outbox,
     intakesLive,
@@ -63171,6 +65706,10 @@ typedef $$SettingsTableCreateCompanionBuilder = SettingsCompanion Function({
   Value<bool> pricesOn,
   Value<int> secondShopCents,
   Value<bool> togetherOn,
+  Value<bool> cabinetOn,
+  Value<bool> skyOn,
+  Value<bool> energyOn,
+  Value<String?> energyTask,
 });
 typedef $$SettingsTableUpdateCompanionBuilder = SettingsCompanion Function({
   Value<int> id,
@@ -63275,6 +65814,10 @@ typedef $$SettingsTableUpdateCompanionBuilder = SettingsCompanion Function({
   Value<bool> pricesOn,
   Value<int> secondShopCents,
   Value<bool> togetherOn,
+  Value<bool> cabinetOn,
+  Value<bool> skyOn,
+  Value<bool> energyOn,
+  Value<String?> energyTask,
 });
 
 class $$SettingsTableFilterComposer extends Composer<_$AppDb, $SettingsTable> {
@@ -63582,6 +66125,17 @@ class $$SettingsTableFilterComposer extends Composer<_$AppDb, $SettingsTable> {
 
   ColumnFilters<bool> get togetherOn =>
       $composableBuilder(column: $table.togetherOn, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<bool> get cabinetOn =>
+      $composableBuilder(column: $table.cabinetOn, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<bool> get skyOn => $composableBuilder(column: $table.skyOn, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<bool> get energyOn =>
+      $composableBuilder(column: $table.energyOn, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get energyTask =>
+      $composableBuilder(column: $table.energyTask, builder: (column) => ColumnFilters(column));
 }
 
 class $$SettingsTableOrderingComposer extends Composer<_$AppDb, $SettingsTable> {
@@ -63896,6 +66450,18 @@ class $$SettingsTableOrderingComposer extends Composer<_$AppDb, $SettingsTable> 
 
   ColumnOrderings<bool> get togetherOn =>
       $composableBuilder(column: $table.togetherOn, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<bool> get cabinetOn =>
+      $composableBuilder(column: $table.cabinetOn, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<bool> get skyOn =>
+      $composableBuilder(column: $table.skyOn, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<bool> get energyOn =>
+      $composableBuilder(column: $table.energyOn, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get energyTask =>
+      $composableBuilder(column: $table.energyTask, builder: (column) => ColumnOrderings(column));
 }
 
 class $$SettingsTableAnnotationComposer extends Composer<_$AppDb, $SettingsTable> {
@@ -64130,6 +66696,14 @@ class $$SettingsTableAnnotationComposer extends Composer<_$AppDb, $SettingsTable
       $composableBuilder(column: $table.secondShopCents, builder: (column) => column);
 
   GeneratedColumn<bool> get togetherOn => $composableBuilder(column: $table.togetherOn, builder: (column) => column);
+
+  GeneratedColumn<bool> get cabinetOn => $composableBuilder(column: $table.cabinetOn, builder: (column) => column);
+
+  GeneratedColumn<bool> get skyOn => $composableBuilder(column: $table.skyOn, builder: (column) => column);
+
+  GeneratedColumn<bool> get energyOn => $composableBuilder(column: $table.energyOn, builder: (column) => column);
+
+  GeneratedColumn<String> get energyTask => $composableBuilder(column: $table.energyTask, builder: (column) => column);
 }
 
 class $$SettingsTableTableManager
@@ -64259,6 +66833,10 @@ class $$SettingsTableTableManager
                 Value<bool> pricesOn = const Value.absent(),
                 Value<int> secondShopCents = const Value.absent(),
                 Value<bool> togetherOn = const Value.absent(),
+                Value<bool> cabinetOn = const Value.absent(),
+                Value<bool> skyOn = const Value.absent(),
+                Value<bool> energyOn = const Value.absent(),
+                Value<String?> energyTask = const Value.absent(),
               }) => SettingsCompanion(
                 id: id,
                 timeZone: timeZone,
@@ -64362,6 +66940,10 @@ class $$SettingsTableTableManager
                 pricesOn: pricesOn,
                 secondShopCents: secondShopCents,
                 togetherOn: togetherOn,
+                cabinetOn: cabinetOn,
+                skyOn: skyOn,
+                energyOn: energyOn,
+                energyTask: energyTask,
               ),
           createCompanionCallback:
               ({
@@ -64467,6 +67049,10 @@ class $$SettingsTableTableManager
                 Value<bool> pricesOn = const Value.absent(),
                 Value<int> secondShopCents = const Value.absent(),
                 Value<bool> togetherOn = const Value.absent(),
+                Value<bool> cabinetOn = const Value.absent(),
+                Value<bool> skyOn = const Value.absent(),
+                Value<bool> energyOn = const Value.absent(),
+                Value<String?> energyTask = const Value.absent(),
               }) => SettingsCompanion.insert(
                 id: id,
                 timeZone: timeZone,
@@ -64570,6 +67156,10 @@ class $$SettingsTableTableManager
                 pricesOn: pricesOn,
                 secondShopCents: secondShopCents,
                 togetherOn: togetherOn,
+                cabinetOn: cabinetOn,
+                skyOn: skyOn,
+                energyOn: energyOn,
+                energyTask: energyTask,
               ),
           withReferenceMapper: (p0) => p0
               .map(
@@ -101735,6 +104325,1580 @@ typedef $$FlyerNamesTableProcessedTableManager =
       FlyerName,
       PrefetchHooks Function({bool groceryId})
     >;
+typedef $$CabinetItemsTableCreateCompanionBuilder = CabinetItemsCompanion Function({
+  required String id,
+  required CabinetKind kind,
+  required String name,
+  Value<CabinetPlace?> place,
+  Value<String> placeName,
+  Value<String?> expires,
+  Value<bool> missing,
+  required DateTime updatedAt,
+  Value<DateTime?> deletedAt,
+  Value<int> rowid,
+});
+typedef $$CabinetItemsTableUpdateCompanionBuilder = CabinetItemsCompanion Function({
+  Value<String> id,
+  Value<CabinetKind> kind,
+  Value<String> name,
+  Value<CabinetPlace?> place,
+  Value<String> placeName,
+  Value<String?> expires,
+  Value<bool> missing,
+  Value<DateTime> updatedAt,
+  Value<DateTime?> deletedAt,
+  Value<int> rowid,
+});
+
+class $$CabinetItemsTableFilterComposer extends Composer<_$AppDb, $CabinetItemsTable> {
+  $$CabinetItemsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(column: $table.id, builder: (column) => ColumnFilters(column));
+
+  ColumnWithTypeConverterFilters<CabinetKind, CabinetKind, String> get kind =>
+      $composableBuilder(column: $table.kind, builder: (column) => ColumnWithTypeConverterFilters(column));
+
+  ColumnFilters<String> get name => $composableBuilder(column: $table.name, builder: (column) => ColumnFilters(column));
+
+  ColumnWithTypeConverterFilters<CabinetPlace?, CabinetPlace, String> get place =>
+      $composableBuilder(column: $table.place, builder: (column) => ColumnWithTypeConverterFilters(column));
+
+  ColumnFilters<String> get placeName =>
+      $composableBuilder(column: $table.placeName, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get expires =>
+      $composableBuilder(column: $table.expires, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<bool> get missing =>
+      $composableBuilder(column: $table.missing, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get deletedAt =>
+      $composableBuilder(column: $table.deletedAt, builder: (column) => ColumnFilters(column));
+}
+
+class $$CabinetItemsTableOrderingComposer extends Composer<_$AppDb, $CabinetItemsTable> {
+  $$CabinetItemsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(column: $table.id, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get kind =>
+      $composableBuilder(column: $table.kind, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get name =>
+      $composableBuilder(column: $table.name, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get place =>
+      $composableBuilder(column: $table.place, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get placeName =>
+      $composableBuilder(column: $table.placeName, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get expires =>
+      $composableBuilder(column: $table.expires, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<bool> get missing =>
+      $composableBuilder(column: $table.missing, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get deletedAt =>
+      $composableBuilder(column: $table.deletedAt, builder: (column) => ColumnOrderings(column));
+}
+
+class $$CabinetItemsTableAnnotationComposer extends Composer<_$AppDb, $CabinetItemsTable> {
+  $$CabinetItemsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id => $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumnWithTypeConverter<CabinetKind, String> get kind =>
+      $composableBuilder(column: $table.kind, builder: (column) => column);
+
+  GeneratedColumn<String> get name => $composableBuilder(column: $table.name, builder: (column) => column);
+
+  GeneratedColumnWithTypeConverter<CabinetPlace?, String> get place =>
+      $composableBuilder(column: $table.place, builder: (column) => column);
+
+  GeneratedColumn<String> get placeName => $composableBuilder(column: $table.placeName, builder: (column) => column);
+
+  GeneratedColumn<String> get expires => $composableBuilder(column: $table.expires, builder: (column) => column);
+
+  GeneratedColumn<bool> get missing => $composableBuilder(column: $table.missing, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get updatedAt => $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get deletedAt => $composableBuilder(column: $table.deletedAt, builder: (column) => column);
+}
+
+class $$CabinetItemsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDb,
+          $CabinetItemsTable,
+          CabinetRow,
+          $$CabinetItemsTableFilterComposer,
+          $$CabinetItemsTableOrderingComposer,
+          $$CabinetItemsTableAnnotationComposer,
+          $$CabinetItemsTableCreateCompanionBuilder,
+          $$CabinetItemsTableUpdateCompanionBuilder,
+          (CabinetRow, BaseReferences<_$AppDb, $CabinetItemsTable, CabinetRow>),
+          CabinetRow,
+          PrefetchHooks Function()
+        > {
+  $$CabinetItemsTableTableManager(_$AppDb db, $CabinetItemsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () => $$CabinetItemsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () => $$CabinetItemsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () => $$CabinetItemsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<CabinetKind> kind = const Value.absent(),
+                Value<String> name = const Value.absent(),
+                Value<CabinetPlace?> place = const Value.absent(),
+                Value<String> placeName = const Value.absent(),
+                Value<String?> expires = const Value.absent(),
+                Value<bool> missing = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<DateTime?> deletedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => CabinetItemsCompanion(
+                id: id,
+                kind: kind,
+                name: name,
+                place: place,
+                placeName: placeName,
+                expires: expires,
+                missing: missing,
+                updatedAt: updatedAt,
+                deletedAt: deletedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required CabinetKind kind,
+                required String name,
+                Value<CabinetPlace?> place = const Value.absent(),
+                Value<String> placeName = const Value.absent(),
+                Value<String?> expires = const Value.absent(),
+                Value<bool> missing = const Value.absent(),
+                required DateTime updatedAt,
+                Value<DateTime?> deletedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => CabinetItemsCompanion.insert(
+                id: id,
+                kind: kind,
+                name: name,
+                place: place,
+                placeName: placeName,
+                expires: expires,
+                missing: missing,
+                updatedAt: updatedAt,
+                deletedAt: deletedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$CabinetItemsTable, CabinetRow>(table),
+                  BaseReferences<_$AppDb, $CabinetItemsTable, CabinetRow>(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$CabinetItemsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDb,
+      $CabinetItemsTable,
+      CabinetRow,
+      $$CabinetItemsTableFilterComposer,
+      $$CabinetItemsTableOrderingComposer,
+      $$CabinetItemsTableAnnotationComposer,
+      $$CabinetItemsTableCreateCompanionBuilder,
+      $$CabinetItemsTableUpdateCompanionBuilder,
+      (CabinetRow, BaseReferences<_$AppDb, $CabinetItemsTable, CabinetRow>),
+      CabinetRow,
+      PrefetchHooks Function()
+    >;
+typedef $$EnergyDealsTableCreateCompanionBuilder = EnergyDealsCompanion Function({
+  required String id,
+  Value<String?> itemId,
+  Value<String?> startDay,
+  Value<String?> endDay,
+  Value<int?> freeMonth,
+  Value<String> advances,
+  required DateTime updatedAt,
+  Value<DateTime?> deletedAt,
+  Value<int> rowid,
+});
+typedef $$EnergyDealsTableUpdateCompanionBuilder = EnergyDealsCompanion Function({
+  Value<String> id,
+  Value<String?> itemId,
+  Value<String?> startDay,
+  Value<String?> endDay,
+  Value<int?> freeMonth,
+  Value<String> advances,
+  Value<DateTime> updatedAt,
+  Value<DateTime?> deletedAt,
+  Value<int> rowid,
+});
+
+final class $$EnergyDealsTableReferences extends BaseReferences<_$AppDb, $EnergyDealsTable, EnergyDeal> {
+  $$EnergyDealsTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static MultiTypedResultKey<$MetersTable, List<MeterRow>> _metersRefsTable(_$AppDb db) =>
+      MultiTypedResultKey.fromTable(db.meters, aliasName: 'energy_deals__id__meters__deal_id');
+
+  $$MetersTableProcessedTableManager get metersRefs {
+    final manager = $$MetersTableTableManager(
+      $_db,
+      $_db.meters,
+    ).filter((f) => f.dealId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_metersRefsTable($_db));
+    return ProcessedTableManager(manager.$state.copyWith(prefetchedData: cache));
+  }
+}
+
+class $$EnergyDealsTableFilterComposer extends Composer<_$AppDb, $EnergyDealsTable> {
+  $$EnergyDealsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(column: $table.id, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get itemId =>
+      $composableBuilder(column: $table.itemId, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get startDay =>
+      $composableBuilder(column: $table.startDay, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get endDay =>
+      $composableBuilder(column: $table.endDay, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<int> get freeMonth =>
+      $composableBuilder(column: $table.freeMonth, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get advances =>
+      $composableBuilder(column: $table.advances, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get deletedAt =>
+      $composableBuilder(column: $table.deletedAt, builder: (column) => ColumnFilters(column));
+
+  Expression<bool> metersRefs(Expression<bool> Function($$MetersTableFilterComposer f) f) {
+    final $$MetersTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.meters,
+      getReferencedColumn: (t) => t.dealId,
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$MetersTableFilterComposer(
+            $db: $db,
+            $table: $db.meters,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+}
+
+class $$EnergyDealsTableOrderingComposer extends Composer<_$AppDb, $EnergyDealsTable> {
+  $$EnergyDealsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(column: $table.id, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get itemId =>
+      $composableBuilder(column: $table.itemId, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get startDay =>
+      $composableBuilder(column: $table.startDay, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get endDay =>
+      $composableBuilder(column: $table.endDay, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get freeMonth =>
+      $composableBuilder(column: $table.freeMonth, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get advances =>
+      $composableBuilder(column: $table.advances, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get deletedAt =>
+      $composableBuilder(column: $table.deletedAt, builder: (column) => ColumnOrderings(column));
+}
+
+class $$EnergyDealsTableAnnotationComposer extends Composer<_$AppDb, $EnergyDealsTable> {
+  $$EnergyDealsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id => $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get itemId => $composableBuilder(column: $table.itemId, builder: (column) => column);
+
+  GeneratedColumn<String> get startDay => $composableBuilder(column: $table.startDay, builder: (column) => column);
+
+  GeneratedColumn<String> get endDay => $composableBuilder(column: $table.endDay, builder: (column) => column);
+
+  GeneratedColumn<int> get freeMonth => $composableBuilder(column: $table.freeMonth, builder: (column) => column);
+
+  GeneratedColumn<String> get advances => $composableBuilder(column: $table.advances, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get updatedAt => $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get deletedAt => $composableBuilder(column: $table.deletedAt, builder: (column) => column);
+
+  Expression<T> metersRefs<T extends Object>(Expression<T> Function($$MetersTableAnnotationComposer a) f) {
+    final $$MetersTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.meters,
+      getReferencedColumn: (t) => t.dealId,
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$MetersTableAnnotationComposer(
+            $db: $db,
+            $table: $db.meters,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+}
+
+class $$EnergyDealsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDb,
+          $EnergyDealsTable,
+          EnergyDeal,
+          $$EnergyDealsTableFilterComposer,
+          $$EnergyDealsTableOrderingComposer,
+          $$EnergyDealsTableAnnotationComposer,
+          $$EnergyDealsTableCreateCompanionBuilder,
+          $$EnergyDealsTableUpdateCompanionBuilder,
+          (EnergyDeal, $$EnergyDealsTableReferences),
+          EnergyDeal,
+          PrefetchHooks Function({bool metersRefs})
+        > {
+  $$EnergyDealsTableTableManager(_$AppDb db, $EnergyDealsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () => $$EnergyDealsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () => $$EnergyDealsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () => $$EnergyDealsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String?> itemId = const Value.absent(),
+                Value<String?> startDay = const Value.absent(),
+                Value<String?> endDay = const Value.absent(),
+                Value<int?> freeMonth = const Value.absent(),
+                Value<String> advances = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<DateTime?> deletedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => EnergyDealsCompanion(
+                id: id,
+                itemId: itemId,
+                startDay: startDay,
+                endDay: endDay,
+                freeMonth: freeMonth,
+                advances: advances,
+                updatedAt: updatedAt,
+                deletedAt: deletedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                Value<String?> itemId = const Value.absent(),
+                Value<String?> startDay = const Value.absent(),
+                Value<String?> endDay = const Value.absent(),
+                Value<int?> freeMonth = const Value.absent(),
+                Value<String> advances = const Value.absent(),
+                required DateTime updatedAt,
+                Value<DateTime?> deletedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => EnergyDealsCompanion.insert(
+                id: id,
+                itemId: itemId,
+                startDay: startDay,
+                endDay: endDay,
+                freeMonth: freeMonth,
+                advances: advances,
+                updatedAt: updatedAt,
+                deletedAt: deletedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (e.readTable<$EnergyDealsTable, EnergyDeal>(table), $$EnergyDealsTableReferences(db, table, e)),
+              )
+              .toList(),
+          prefetchHooksCallback: ({metersRefs = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [if (metersRefs) db.meters],
+              addJoins: null,
+              getPrefetchedDataCallback: (items) async {
+                return [
+                  if (metersRefs)
+                    await $_getPrefetchedDataByColumns<EnergyDeal, $EnergyDealsTable, MeterRow, $MetersTable>(
+                      currentTable: table,
+                      referencedTable: $$EnergyDealsTableReferences._metersRefsTable(db),
+                      managerFromTypedResult: (p0) => $$EnergyDealsTableReferences(db, table, p0).metersRefs,
+                      currentColumn: 'id',
+                      referencedColumn: 'deal_id',
+                      typedResults: items,
+                    ),
+                ];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$EnergyDealsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDb,
+      $EnergyDealsTable,
+      EnergyDeal,
+      $$EnergyDealsTableFilterComposer,
+      $$EnergyDealsTableOrderingComposer,
+      $$EnergyDealsTableAnnotationComposer,
+      $$EnergyDealsTableCreateCompanionBuilder,
+      $$EnergyDealsTableUpdateCompanionBuilder,
+      (EnergyDeal, $$EnergyDealsTableReferences),
+      EnergyDeal,
+      PrefetchHooks Function({bool metersRefs})
+    >;
+typedef $$MetersTableCreateCompanionBuilder = MetersCompanion Function({
+  required String id,
+  required String title,
+  required MeterKind kind,
+  required MeterPurpose purpose,
+  required MeterUnit unit,
+  Value<bool> two,
+  Value<String?> dealId,
+  Value<String?> fineDay,
+  Value<String?> goneDay,
+  required DateTime updatedAt,
+  Value<DateTime?> deletedAt,
+  Value<int> rowid,
+});
+typedef $$MetersTableUpdateCompanionBuilder = MetersCompanion Function({
+  Value<String> id,
+  Value<String> title,
+  Value<MeterKind> kind,
+  Value<MeterPurpose> purpose,
+  Value<MeterUnit> unit,
+  Value<bool> two,
+  Value<String?> dealId,
+  Value<String?> fineDay,
+  Value<String?> goneDay,
+  Value<DateTime> updatedAt,
+  Value<DateTime?> deletedAt,
+  Value<int> rowid,
+});
+
+final class $$MetersTableReferences extends BaseReferences<_$AppDb, $MetersTable, MeterRow> {
+  $$MetersTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static $EnergyDealsTable _dealIdTable(_$AppDb db) => db.energyDeals.createAlias('meters__deal_id__energy_deals__id');
+
+  $$EnergyDealsTableProcessedTableManager? get dealId {
+    final $_column = $_itemColumn<String>('deal_id');
+    if ($_column == null) return null;
+    final manager = $$EnergyDealsTableTableManager($_db, $_db.energyDeals).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_dealIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(manager.$state.copyWith(prefetchedData: [item]));
+  }
+
+  static MultiTypedResultKey<$MeterReadingsTable, List<MeterReading>> _meterReadingsRefsTable(_$AppDb db) =>
+      MultiTypedResultKey.fromTable(db.meterReadings, aliasName: 'meters__id__meter_readings__meter_id');
+
+  $$MeterReadingsTableProcessedTableManager get meterReadingsRefs {
+    final manager = $$MeterReadingsTableTableManager(
+      $_db,
+      $_db.meterReadings,
+    ).filter((f) => f.meterId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_meterReadingsRefsTable($_db));
+    return ProcessedTableManager(manager.$state.copyWith(prefetchedData: cache));
+  }
+
+  static MultiTypedResultKey<$MeterRatesTable, List<MeterRate>> _meterRatesRefsTable(_$AppDb db) =>
+      MultiTypedResultKey.fromTable(db.meterRates, aliasName: 'meters__id__meter_rates__meter_id');
+
+  $$MeterRatesTableProcessedTableManager get meterRatesRefs {
+    final manager = $$MeterRatesTableTableManager(
+      $_db,
+      $_db.meterRates,
+    ).filter((f) => f.meterId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_meterRatesRefsTable($_db));
+    return ProcessedTableManager(manager.$state.copyWith(prefetchedData: cache));
+  }
+}
+
+class $$MetersTableFilterComposer extends Composer<_$AppDb, $MetersTable> {
+  $$MetersTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(column: $table.id, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get title =>
+      $composableBuilder(column: $table.title, builder: (column) => ColumnFilters(column));
+
+  ColumnWithTypeConverterFilters<MeterKind, MeterKind, String> get kind =>
+      $composableBuilder(column: $table.kind, builder: (column) => ColumnWithTypeConverterFilters(column));
+
+  ColumnWithTypeConverterFilters<MeterPurpose, MeterPurpose, String> get purpose =>
+      $composableBuilder(column: $table.purpose, builder: (column) => ColumnWithTypeConverterFilters(column));
+
+  ColumnWithTypeConverterFilters<MeterUnit, MeterUnit, String> get unit =>
+      $composableBuilder(column: $table.unit, builder: (column) => ColumnWithTypeConverterFilters(column));
+
+  ColumnFilters<bool> get two => $composableBuilder(column: $table.two, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get fineDay =>
+      $composableBuilder(column: $table.fineDay, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get goneDay =>
+      $composableBuilder(column: $table.goneDay, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get deletedAt =>
+      $composableBuilder(column: $table.deletedAt, builder: (column) => ColumnFilters(column));
+
+  $$EnergyDealsTableFilterComposer get dealId {
+    final $$EnergyDealsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.dealId,
+      referencedTable: $db.energyDeals,
+      getReferencedColumn: (t) => t.id,
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$EnergyDealsTableFilterComposer(
+            $db: $db,
+            $table: $db.energyDeals,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  Expression<bool> meterReadingsRefs(Expression<bool> Function($$MeterReadingsTableFilterComposer f) f) {
+    final $$MeterReadingsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.meterReadings,
+      getReferencedColumn: (t) => t.meterId,
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$MeterReadingsTableFilterComposer(
+            $db: $db,
+            $table: $db.meterReadings,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> meterRatesRefs(Expression<bool> Function($$MeterRatesTableFilterComposer f) f) {
+    final $$MeterRatesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.meterRates,
+      getReferencedColumn: (t) => t.meterId,
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$MeterRatesTableFilterComposer(
+            $db: $db,
+            $table: $db.meterRates,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+}
+
+class $$MetersTableOrderingComposer extends Composer<_$AppDb, $MetersTable> {
+  $$MetersTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(column: $table.id, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get title =>
+      $composableBuilder(column: $table.title, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get kind =>
+      $composableBuilder(column: $table.kind, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get purpose =>
+      $composableBuilder(column: $table.purpose, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get unit =>
+      $composableBuilder(column: $table.unit, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<bool> get two => $composableBuilder(column: $table.two, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get fineDay =>
+      $composableBuilder(column: $table.fineDay, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get goneDay =>
+      $composableBuilder(column: $table.goneDay, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get deletedAt =>
+      $composableBuilder(column: $table.deletedAt, builder: (column) => ColumnOrderings(column));
+
+  $$EnergyDealsTableOrderingComposer get dealId {
+    final $$EnergyDealsTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.dealId,
+      referencedTable: $db.energyDeals,
+      getReferencedColumn: (t) => t.id,
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$EnergyDealsTableOrderingComposer(
+            $db: $db,
+            $table: $db.energyDeals,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$MetersTableAnnotationComposer extends Composer<_$AppDb, $MetersTable> {
+  $$MetersTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id => $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get title => $composableBuilder(column: $table.title, builder: (column) => column);
+
+  GeneratedColumnWithTypeConverter<MeterKind, String> get kind =>
+      $composableBuilder(column: $table.kind, builder: (column) => column);
+
+  GeneratedColumnWithTypeConverter<MeterPurpose, String> get purpose =>
+      $composableBuilder(column: $table.purpose, builder: (column) => column);
+
+  GeneratedColumnWithTypeConverter<MeterUnit, String> get unit =>
+      $composableBuilder(column: $table.unit, builder: (column) => column);
+
+  GeneratedColumn<bool> get two => $composableBuilder(column: $table.two, builder: (column) => column);
+
+  GeneratedColumn<String> get fineDay => $composableBuilder(column: $table.fineDay, builder: (column) => column);
+
+  GeneratedColumn<String> get goneDay => $composableBuilder(column: $table.goneDay, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get updatedAt => $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get deletedAt => $composableBuilder(column: $table.deletedAt, builder: (column) => column);
+
+  $$EnergyDealsTableAnnotationComposer get dealId {
+    final $$EnergyDealsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.dealId,
+      referencedTable: $db.energyDeals,
+      getReferencedColumn: (t) => t.id,
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$EnergyDealsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.energyDeals,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  Expression<T> meterReadingsRefs<T extends Object>(
+    Expression<T> Function($$MeterReadingsTableAnnotationComposer a) f,
+  ) {
+    final $$MeterReadingsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.meterReadings,
+      getReferencedColumn: (t) => t.meterId,
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$MeterReadingsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.meterReadings,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<T> meterRatesRefs<T extends Object>(Expression<T> Function($$MeterRatesTableAnnotationComposer a) f) {
+    final $$MeterRatesTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.meterRates,
+      getReferencedColumn: (t) => t.meterId,
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$MeterRatesTableAnnotationComposer(
+            $db: $db,
+            $table: $db.meterRates,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+}
+
+class $$MetersTableTableManager
+    extends
+        RootTableManager<
+          _$AppDb,
+          $MetersTable,
+          MeterRow,
+          $$MetersTableFilterComposer,
+          $$MetersTableOrderingComposer,
+          $$MetersTableAnnotationComposer,
+          $$MetersTableCreateCompanionBuilder,
+          $$MetersTableUpdateCompanionBuilder,
+          (MeterRow, $$MetersTableReferences),
+          MeterRow,
+          PrefetchHooks Function({bool dealId, bool meterReadingsRefs, bool meterRatesRefs})
+        > {
+  $$MetersTableTableManager(_$AppDb db, $MetersTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () => $$MetersTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () => $$MetersTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () => $$MetersTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> title = const Value.absent(),
+                Value<MeterKind> kind = const Value.absent(),
+                Value<MeterPurpose> purpose = const Value.absent(),
+                Value<MeterUnit> unit = const Value.absent(),
+                Value<bool> two = const Value.absent(),
+                Value<String?> dealId = const Value.absent(),
+                Value<String?> fineDay = const Value.absent(),
+                Value<String?> goneDay = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<DateTime?> deletedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => MetersCompanion(
+                id: id,
+                title: title,
+                kind: kind,
+                purpose: purpose,
+                unit: unit,
+                two: two,
+                dealId: dealId,
+                fineDay: fineDay,
+                goneDay: goneDay,
+                updatedAt: updatedAt,
+                deletedAt: deletedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String title,
+                required MeterKind kind,
+                required MeterPurpose purpose,
+                required MeterUnit unit,
+                Value<bool> two = const Value.absent(),
+                Value<String?> dealId = const Value.absent(),
+                Value<String?> fineDay = const Value.absent(),
+                Value<String?> goneDay = const Value.absent(),
+                required DateTime updatedAt,
+                Value<DateTime?> deletedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => MetersCompanion.insert(
+                id: id,
+                title: title,
+                kind: kind,
+                purpose: purpose,
+                unit: unit,
+                two: two,
+                dealId: dealId,
+                fineDay: fineDay,
+                goneDay: goneDay,
+                updatedAt: updatedAt,
+                deletedAt: deletedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (e.readTable<$MetersTable, MeterRow>(table), $$MetersTableReferences(db, table, e)))
+              .toList(),
+          prefetchHooksCallback: ({dealId = false, meterReadingsRefs = false, meterRatesRefs = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [if (meterReadingsRefs) db.meterReadings, if (meterRatesRefs) db.meterRates],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (dealId) {
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.dealId,
+                        referencedTable: $$MetersTableReferences._dealIdTable(db),
+                        referencedColumn: $$MetersTableReferences._dealIdTable(db).id,
+                      ) as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [
+                  if (meterReadingsRefs)
+                    await $_getPrefetchedDataByColumns<MeterRow, $MetersTable, MeterReading, $MeterReadingsTable>(
+                      currentTable: table,
+                      referencedTable: $$MetersTableReferences._meterReadingsRefsTable(db),
+                      managerFromTypedResult: (p0) => $$MetersTableReferences(db, table, p0).meterReadingsRefs,
+                      currentColumn: 'id',
+                      referencedColumn: 'meter_id',
+                      typedResults: items,
+                    ),
+                  if (meterRatesRefs)
+                    await $_getPrefetchedDataByColumns<MeterRow, $MetersTable, MeterRate, $MeterRatesTable>(
+                      currentTable: table,
+                      referencedTable: $$MetersTableReferences._meterRatesRefsTable(db),
+                      managerFromTypedResult: (p0) => $$MetersTableReferences(db, table, p0).meterRatesRefs,
+                      currentColumn: 'id',
+                      referencedColumn: 'meter_id',
+                      typedResults: items,
+                    ),
+                ];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$MetersTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDb,
+      $MetersTable,
+      MeterRow,
+      $$MetersTableFilterComposer,
+      $$MetersTableOrderingComposer,
+      $$MetersTableAnnotationComposer,
+      $$MetersTableCreateCompanionBuilder,
+      $$MetersTableUpdateCompanionBuilder,
+      (MeterRow, $$MetersTableReferences),
+      MeterRow,
+      PrefetchHooks Function({bool dealId, bool meterReadingsRefs, bool meterRatesRefs})
+    >;
+typedef $$MeterReadingsTableCreateCompanionBuilder = MeterReadingsCompanion Function({
+  required String id,
+  required String meterId,
+  required String day,
+  required int high,
+  Value<int?> low,
+  required ReadingMark mark,
+  required DateTime updatedAt,
+  Value<DateTime?> deletedAt,
+  Value<int> rowid,
+});
+typedef $$MeterReadingsTableUpdateCompanionBuilder = MeterReadingsCompanion Function({
+  Value<String> id,
+  Value<String> meterId,
+  Value<String> day,
+  Value<int> high,
+  Value<int?> low,
+  Value<ReadingMark> mark,
+  Value<DateTime> updatedAt,
+  Value<DateTime?> deletedAt,
+  Value<int> rowid,
+});
+
+final class $$MeterReadingsTableReferences extends BaseReferences<_$AppDb, $MeterReadingsTable, MeterReading> {
+  $$MeterReadingsTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static $MetersTable _meterIdTable(_$AppDb db) => db.meters.createAlias('meter_readings__meter_id__meters__id');
+
+  $$MetersTableProcessedTableManager get meterId {
+    final $_column = $_itemColumn<String>('meter_id')!;
+
+    final manager = $$MetersTableTableManager($_db, $_db.meters).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_meterIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(manager.$state.copyWith(prefetchedData: [item]));
+  }
+}
+
+class $$MeterReadingsTableFilterComposer extends Composer<_$AppDb, $MeterReadingsTable> {
+  $$MeterReadingsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(column: $table.id, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get day => $composableBuilder(column: $table.day, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<int> get high => $composableBuilder(column: $table.high, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<int> get low => $composableBuilder(column: $table.low, builder: (column) => ColumnFilters(column));
+
+  ColumnWithTypeConverterFilters<ReadingMark, ReadingMark, String> get mark =>
+      $composableBuilder(column: $table.mark, builder: (column) => ColumnWithTypeConverterFilters(column));
+
+  ColumnFilters<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get deletedAt =>
+      $composableBuilder(column: $table.deletedAt, builder: (column) => ColumnFilters(column));
+
+  $$MetersTableFilterComposer get meterId {
+    final $$MetersTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.meterId,
+      referencedTable: $db.meters,
+      getReferencedColumn: (t) => t.id,
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$MetersTableFilterComposer(
+            $db: $db,
+            $table: $db.meters,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$MeterReadingsTableOrderingComposer extends Composer<_$AppDb, $MeterReadingsTable> {
+  $$MeterReadingsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(column: $table.id, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get day =>
+      $composableBuilder(column: $table.day, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get high =>
+      $composableBuilder(column: $table.high, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get low => $composableBuilder(column: $table.low, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get mark =>
+      $composableBuilder(column: $table.mark, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get deletedAt =>
+      $composableBuilder(column: $table.deletedAt, builder: (column) => ColumnOrderings(column));
+
+  $$MetersTableOrderingComposer get meterId {
+    final $$MetersTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.meterId,
+      referencedTable: $db.meters,
+      getReferencedColumn: (t) => t.id,
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$MetersTableOrderingComposer(
+            $db: $db,
+            $table: $db.meters,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$MeterReadingsTableAnnotationComposer extends Composer<_$AppDb, $MeterReadingsTable> {
+  $$MeterReadingsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id => $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get day => $composableBuilder(column: $table.day, builder: (column) => column);
+
+  GeneratedColumn<int> get high => $composableBuilder(column: $table.high, builder: (column) => column);
+
+  GeneratedColumn<int> get low => $composableBuilder(column: $table.low, builder: (column) => column);
+
+  GeneratedColumnWithTypeConverter<ReadingMark, String> get mark =>
+      $composableBuilder(column: $table.mark, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get updatedAt => $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get deletedAt => $composableBuilder(column: $table.deletedAt, builder: (column) => column);
+
+  $$MetersTableAnnotationComposer get meterId {
+    final $$MetersTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.meterId,
+      referencedTable: $db.meters,
+      getReferencedColumn: (t) => t.id,
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$MetersTableAnnotationComposer(
+            $db: $db,
+            $table: $db.meters,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$MeterReadingsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDb,
+          $MeterReadingsTable,
+          MeterReading,
+          $$MeterReadingsTableFilterComposer,
+          $$MeterReadingsTableOrderingComposer,
+          $$MeterReadingsTableAnnotationComposer,
+          $$MeterReadingsTableCreateCompanionBuilder,
+          $$MeterReadingsTableUpdateCompanionBuilder,
+          (MeterReading, $$MeterReadingsTableReferences),
+          MeterReading,
+          PrefetchHooks Function({bool meterId})
+        > {
+  $$MeterReadingsTableTableManager(_$AppDb db, $MeterReadingsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () => $$MeterReadingsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () => $$MeterReadingsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () => $$MeterReadingsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> meterId = const Value.absent(),
+                Value<String> day = const Value.absent(),
+                Value<int> high = const Value.absent(),
+                Value<int?> low = const Value.absent(),
+                Value<ReadingMark> mark = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<DateTime?> deletedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => MeterReadingsCompanion(
+                id: id,
+                meterId: meterId,
+                day: day,
+                high: high,
+                low: low,
+                mark: mark,
+                updatedAt: updatedAt,
+                deletedAt: deletedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String meterId,
+                required String day,
+                required int high,
+                Value<int?> low = const Value.absent(),
+                required ReadingMark mark,
+                required DateTime updatedAt,
+                Value<DateTime?> deletedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => MeterReadingsCompanion.insert(
+                id: id,
+                meterId: meterId,
+                day: day,
+                high: high,
+                low: low,
+                mark: mark,
+                updatedAt: updatedAt,
+                deletedAt: deletedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$MeterReadingsTable, MeterReading>(table),
+                  $$MeterReadingsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({meterId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (meterId) {
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.meterId,
+                        referencedTable: $$MeterReadingsTableReferences._meterIdTable(db),
+                        referencedColumn: $$MeterReadingsTableReferences._meterIdTable(db).id,
+                      ) as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$MeterReadingsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDb,
+      $MeterReadingsTable,
+      MeterReading,
+      $$MeterReadingsTableFilterComposer,
+      $$MeterReadingsTableOrderingComposer,
+      $$MeterReadingsTableAnnotationComposer,
+      $$MeterReadingsTableCreateCompanionBuilder,
+      $$MeterReadingsTableUpdateCompanionBuilder,
+      (MeterReading, $$MeterReadingsTableReferences),
+      MeterReading,
+      PrefetchHooks Function({bool meterId})
+    >;
+typedef $$MeterRatesTableCreateCompanionBuilder = MeterRatesCompanion Function({
+  required String id,
+  required String meterId,
+  required String fromDay,
+  required int high,
+  Value<int?> low,
+  Value<int> base,
+  Value<int?> heatValue,
+  Value<int?> state,
+  required DateTime updatedAt,
+  Value<DateTime?> deletedAt,
+  Value<int> rowid,
+});
+typedef $$MeterRatesTableUpdateCompanionBuilder = MeterRatesCompanion Function({
+  Value<String> id,
+  Value<String> meterId,
+  Value<String> fromDay,
+  Value<int> high,
+  Value<int?> low,
+  Value<int> base,
+  Value<int?> heatValue,
+  Value<int?> state,
+  Value<DateTime> updatedAt,
+  Value<DateTime?> deletedAt,
+  Value<int> rowid,
+});
+
+final class $$MeterRatesTableReferences extends BaseReferences<_$AppDb, $MeterRatesTable, MeterRate> {
+  $$MeterRatesTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static $MetersTable _meterIdTable(_$AppDb db) => db.meters.createAlias('meter_rates__meter_id__meters__id');
+
+  $$MetersTableProcessedTableManager get meterId {
+    final $_column = $_itemColumn<String>('meter_id')!;
+
+    final manager = $$MetersTableTableManager($_db, $_db.meters).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_meterIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(manager.$state.copyWith(prefetchedData: [item]));
+  }
+}
+
+class $$MeterRatesTableFilterComposer extends Composer<_$AppDb, $MeterRatesTable> {
+  $$MeterRatesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(column: $table.id, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get fromDay =>
+      $composableBuilder(column: $table.fromDay, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<int> get high => $composableBuilder(column: $table.high, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<int> get low => $composableBuilder(column: $table.low, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<int> get base => $composableBuilder(column: $table.base, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<int> get heatValue =>
+      $composableBuilder(column: $table.heatValue, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<int> get state => $composableBuilder(column: $table.state, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get deletedAt =>
+      $composableBuilder(column: $table.deletedAt, builder: (column) => ColumnFilters(column));
+
+  $$MetersTableFilterComposer get meterId {
+    final $$MetersTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.meterId,
+      referencedTable: $db.meters,
+      getReferencedColumn: (t) => t.id,
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$MetersTableFilterComposer(
+            $db: $db,
+            $table: $db.meters,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$MeterRatesTableOrderingComposer extends Composer<_$AppDb, $MeterRatesTable> {
+  $$MeterRatesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(column: $table.id, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get fromDay =>
+      $composableBuilder(column: $table.fromDay, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get high =>
+      $composableBuilder(column: $table.high, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get low => $composableBuilder(column: $table.low, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get base =>
+      $composableBuilder(column: $table.base, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get heatValue =>
+      $composableBuilder(column: $table.heatValue, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get state =>
+      $composableBuilder(column: $table.state, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get deletedAt =>
+      $composableBuilder(column: $table.deletedAt, builder: (column) => ColumnOrderings(column));
+
+  $$MetersTableOrderingComposer get meterId {
+    final $$MetersTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.meterId,
+      referencedTable: $db.meters,
+      getReferencedColumn: (t) => t.id,
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$MetersTableOrderingComposer(
+            $db: $db,
+            $table: $db.meters,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$MeterRatesTableAnnotationComposer extends Composer<_$AppDb, $MeterRatesTable> {
+  $$MeterRatesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id => $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get fromDay => $composableBuilder(column: $table.fromDay, builder: (column) => column);
+
+  GeneratedColumn<int> get high => $composableBuilder(column: $table.high, builder: (column) => column);
+
+  GeneratedColumn<int> get low => $composableBuilder(column: $table.low, builder: (column) => column);
+
+  GeneratedColumn<int> get base => $composableBuilder(column: $table.base, builder: (column) => column);
+
+  GeneratedColumn<int> get heatValue => $composableBuilder(column: $table.heatValue, builder: (column) => column);
+
+  GeneratedColumn<int> get state => $composableBuilder(column: $table.state, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get updatedAt => $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get deletedAt => $composableBuilder(column: $table.deletedAt, builder: (column) => column);
+
+  $$MetersTableAnnotationComposer get meterId {
+    final $$MetersTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.meterId,
+      referencedTable: $db.meters,
+      getReferencedColumn: (t) => t.id,
+      builder: (joinBuilder, {$addJoinBuilderToRootComposer, $removeJoinBuilderFromRootComposer}) =>
+          $$MetersTableAnnotationComposer(
+            $db: $db,
+            $table: $db.meters,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer: $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$MeterRatesTableTableManager
+    extends
+        RootTableManager<
+          _$AppDb,
+          $MeterRatesTable,
+          MeterRate,
+          $$MeterRatesTableFilterComposer,
+          $$MeterRatesTableOrderingComposer,
+          $$MeterRatesTableAnnotationComposer,
+          $$MeterRatesTableCreateCompanionBuilder,
+          $$MeterRatesTableUpdateCompanionBuilder,
+          (MeterRate, $$MeterRatesTableReferences),
+          MeterRate,
+          PrefetchHooks Function({bool meterId})
+        > {
+  $$MeterRatesTableTableManager(_$AppDb db, $MeterRatesTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () => $$MeterRatesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () => $$MeterRatesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () => $$MeterRatesTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> meterId = const Value.absent(),
+                Value<String> fromDay = const Value.absent(),
+                Value<int> high = const Value.absent(),
+                Value<int?> low = const Value.absent(),
+                Value<int> base = const Value.absent(),
+                Value<int?> heatValue = const Value.absent(),
+                Value<int?> state = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<DateTime?> deletedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => MeterRatesCompanion(
+                id: id,
+                meterId: meterId,
+                fromDay: fromDay,
+                high: high,
+                low: low,
+                base: base,
+                heatValue: heatValue,
+                state: state,
+                updatedAt: updatedAt,
+                deletedAt: deletedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String meterId,
+                required String fromDay,
+                required int high,
+                Value<int?> low = const Value.absent(),
+                Value<int> base = const Value.absent(),
+                Value<int?> heatValue = const Value.absent(),
+                Value<int?> state = const Value.absent(),
+                required DateTime updatedAt,
+                Value<DateTime?> deletedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => MeterRatesCompanion.insert(
+                id: id,
+                meterId: meterId,
+                fromDay: fromDay,
+                high: high,
+                low: low,
+                base: base,
+                heatValue: heatValue,
+                state: state,
+                updatedAt: updatedAt,
+                deletedAt: deletedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (e.readTable<$MeterRatesTable, MeterRate>(table), $$MeterRatesTableReferences(db, table, e)))
+              .toList(),
+          prefetchHooksCallback: ({meterId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (meterId) {
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.meterId,
+                        referencedTable: $$MeterRatesTableReferences._meterIdTable(db),
+                        referencedColumn: $$MeterRatesTableReferences._meterIdTable(db).id,
+                      ) as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$MeterRatesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDb,
+      $MeterRatesTable,
+      MeterRate,
+      $$MeterRatesTableFilterComposer,
+      $$MeterRatesTableOrderingComposer,
+      $$MeterRatesTableAnnotationComposer,
+      $$MeterRatesTableCreateCompanionBuilder,
+      $$MeterRatesTableUpdateCompanionBuilder,
+      (MeterRate, $$MeterRatesTableReferences),
+      MeterRate,
+      PrefetchHooks Function({bool meterId})
+    >;
 typedef $$SyncStateTableCreateCompanionBuilder = SyncStateCompanion Function({
   Value<int> id,
   Value<String> phase,
@@ -102366,6 +106530,11 @@ class $AppDbManager {
   $$FlyersTableTableManager get flyers => $$FlyersTableTableManager(_db, _db.flyers);
   $$FlyerOffersTableTableManager get flyerOffers => $$FlyerOffersTableTableManager(_db, _db.flyerOffers);
   $$FlyerNamesTableTableManager get flyerNames => $$FlyerNamesTableTableManager(_db, _db.flyerNames);
+  $$CabinetItemsTableTableManager get cabinetItems => $$CabinetItemsTableTableManager(_db, _db.cabinetItems);
+  $$EnergyDealsTableTableManager get energyDeals => $$EnergyDealsTableTableManager(_db, _db.energyDeals);
+  $$MetersTableTableManager get meters => $$MetersTableTableManager(_db, _db.meters);
+  $$MeterReadingsTableTableManager get meterReadings => $$MeterReadingsTableTableManager(_db, _db.meterReadings);
+  $$MeterRatesTableTableManager get meterRates => $$MeterRatesTableTableManager(_db, _db.meterRates);
   $$SyncStateTableTableManager get syncState => $$SyncStateTableTableManager(_db, _db.syncState);
   $$OutboxTableTableManager get outbox => $$OutboxTableTableManager(_db, _db.outbox);
 }

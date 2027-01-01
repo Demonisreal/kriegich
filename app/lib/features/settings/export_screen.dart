@@ -106,7 +106,10 @@ class _ExportScreenState extends State<ExportScreen> {
             ExportFormat.csv => 'Die Dateien sind nicht verschlüsselt und enthalten auch Diagnosen und Protokolle.',
           }, style: type.bodyLarge),
           const SizedBox(height: 4),
-          Text('Verschlüsselt ist nur die Sicherung. Die Gesundheitsakte kommt nie in den Export.', style: note),
+          Text(
+            'Verschlüsselt ist nur die Sicherung. Gesundheitsakte und Hausapotheke kommen nie in den Export.',
+            style: note,
+          ),
           const SizedBox(height: 16),
           if (hint != null) ...[
             Semantics(liveRegion: true, child: Text(hint, style: type.bodyLarge)),

@@ -24,6 +24,12 @@ import '../ask/ask_labels.dart' show askHeading, askState;
 import '../ask/ask_screen.dart';
 import '../bath/bath_device.dart' show PhoneBath;
 import '../bath/bath_screen.dart';
+import '../cabinet/cabinet.dart' show cabinetHeading, cabinetStatus;
+import '../cabinet/cabinet_screen.dart';
+import '../energy/energy.dart' show energyHeading, energyStatus;
+import '../energy/energy_screen.dart';
+import '../sky/sky.dart' show skyHeading, skyStatus;
+import '../sky/sky_screen.dart';
 import '../car/car.dart' show carHeading, carStatus;
 import '../car/car_screen.dart';
 import '../climb/climb.dart' show climbHeading, climbStatus;
@@ -191,6 +197,9 @@ class _MoreScreenState extends State<MoreScreen> {
   String? _move;
   _Status? _money;
   _Status? _savings;
+  String? _cabinet;
+  String? _energy;
+  String? _night;
   _Status? _ideas;
   _Status? _gifts;
   _Status? _car;
@@ -347,6 +356,9 @@ class _MoreScreenState extends State<MoreScreen> {
     final climb = await _own(climbStatus(db, widget.now()));
     final hut = await _own(hutStatus(db));
     final mate = await _own(pairStatus(db));
+    final cabinet = await _own(cabinetStatus(db));
+    final energy = await _own(energyStatus(db, now: widget.now()));
+    final night = await _own(skyStatus(db, weather: widget.weather, now: widget.now()));
     if (!mounted || mine != _loads) return;
     setState(() {
       _meds = _medStatus(today, on: medsOn, meds: meds);
@@ -372,6 +384,9 @@ class _MoreScreenState extends State<MoreScreen> {
       _fridge = fridge;
       _shop = shop;
       _mate = mate;
+      _cabinet = cabinet;
+      _energy = energy;
+      _night = night;
       _prices = prices;
       _week = week;
       _visits = visits;
@@ -647,6 +662,14 @@ class _MoreScreenState extends State<MoreScreen> {
         ),
       ),
     );
+    final energy = MoreTile(
+      wide: single,
+      sym: Sym.meter,
+      name: energyHeading,
+      status: _energy,
+      symbol: 48,
+      onTap: () => _go(EnergyScreen(db: db, now: widget.now)),
+    );
     final ideas = MoreTile(
       wide: single,
       sym: Sym.bulb,
@@ -765,6 +788,14 @@ class _MoreScreenState extends State<MoreScreen> {
       symbol: 48,
       onTap: () => _go(ClimbScreen(db: db, ways: widget.ways, daily: widget.daily, now: widget.now)),
     );
+    final cabinet = MoreTile(
+      wide: single,
+      sym: Sym.plaster,
+      name: cabinetHeading,
+      status: _cabinet,
+      symbol: 48,
+      onTap: () => _go(CabinetScreen(db: db)),
+    );
     final health = MoreTile(
       wide: single,
       sym: Sym.doctor,
@@ -875,6 +906,14 @@ class _MoreScreenState extends State<MoreScreen> {
       symbol: 48,
       onTap: () => _go(WallScreen(db: db, calendars: widget.calendars, weather: widget.weather, now: widget.now)),
     );
+    final sky = MoreTile(
+      wide: single,
+      sym: Sym.sky,
+      name: skyHeading,
+      status: _night,
+      symbol: 48,
+      onTap: () => _go(SkyScreen(db: db, weather: widget.weather, now: widget.now)),
+    );
     final history = MoreTile(
       wide: single,
       sym: Sym.history,
@@ -973,6 +1012,9 @@ class _MoreScreenState extends State<MoreScreen> {
       AskPage.outings => outing.onTap(),
       AskPage.makeover => makeover.onTap(),
       AskPage.prices => prices.onTap(),
+      AskPage.cabinet => cabinet.onTap(),
+      AskPage.energy => energy.onTap(),
+      AskPage.sky => sky.onTap(),
     };
     final ask = MoreTile(
       wide: single,
@@ -1003,9 +1045,9 @@ class _MoreScreenState extends State<MoreScreen> {
                   ...row(week, shop),
                   ...row(fridge, stash),
                   ...row(prices, money),
+                  ...row(energy, savings),
                   ...row(plants, wardrobe),
-                  ...row(makeover, savings),
-                  wall,
+                  ...row(makeover, wall),
                 ],
               ),
               (
@@ -1019,7 +1061,10 @@ class _MoreScreenState extends State<MoreScreen> {
                   if (together == null) car else ...row(car, together),
                 ],
               ),
-              ('Für dich', [...row(ideas, activities), ...row(evening, shelf), ...row(learn, month), history]),
+              (
+                'Für dich',
+                [...row(ideas, activities), ...row(evening, shelf), ...row(learn, month), ...row(sky, history)],
+              ),
               (
                 'Gesundheit',
                 [
@@ -1032,7 +1077,7 @@ class _MoreScreenState extends State<MoreScreen> {
                   ...row(sleep, bath),
                   move,
                   if (_planOn) plan,
-                  health,
+                  ...row(health, cabinet),
                 ],
               ),
               ('App', row(help, settings)),

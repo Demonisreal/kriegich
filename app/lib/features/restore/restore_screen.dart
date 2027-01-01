@@ -349,6 +349,7 @@ class _RestoreScreenState extends State<RestoreScreen> {
               null => 'Das ersetzt alles, was jetzt in Kriegich steht.',
               _ => 'Das ersetzt alles, was jetzt in Kriegich steht. Für die Gesundheitsakte wählst du unten.',
             },
+            'Die Hausapotheke wird zusammengeführt.',
             if (mine != null)
               isToday
                   ? 'Dein letzter Eintrag hier ist von heute, ${_time(mine)}.'

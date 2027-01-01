@@ -316,8 +316,8 @@ class _Private extends StatelessWidget {
     heading: 'Bleibt immer bei dir',
     children: [
       Soft(
-        'Stimmung, Medikamente, Therapie, Gewicht, Gesundheitsakte, Schlaf, Geld, deine Wege und wie dein Tag läuft. '
-        'Die andere Person sieht davon nichts. Du siehst es bei ihr auch nicht.',
+        'Stimmung, Medikamente, Therapie, Gewicht, Gesundheitsakte, Hausapotheke, Schlaf, Geld, deine Wege '
+        'und wie dein Tag läuft. Die andere Person sieht davon nichts. Du siehst es bei ihr auch nicht.',
       ),
     ],
   );

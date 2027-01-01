@@ -438,6 +438,7 @@ void main() {
       await fillPair(a.db);
       // Antworten zu Angeboten mit Fassung 22
       await fillFlyers(a.db);
+      await fillEnergy(a.db);
       await a.db.refuseFilm('Kater Uwe', const FilmId(series: true, number: 900002));
       final pairNow = PairSecrets(id: 'paar', key: sealer.newMaster(), mark: markOf(sealer.newMaster()));
       await writeSecrets(pairNow);
@@ -826,6 +827,17 @@ void main() {
       expect((await a.db.fridgeRound())!.things.single.name, 'Quark');
     });
 
+    test('die Hausapotheke geht nie auf den Server, auch nicht, ob sie an ist', () async {
+      await fillCabinet(a.db);
+      await a.db.savePrefs(const SettingsCompanion(cabinetOn: Value(false)));
+      await setUpA();
+      final master = sealer.parseRecovery(recovery);
+      expect({for (final r in server.records.values) r.tbl}, isNot(contains(sealer.tableTag(master, 'cabinet_items'))));
+      expect((await onServer())['settings']!.values.single.keys, isNot(contains('cabinet_on')));
+      await a.db.customStatement("UPDATE cabinet_items SET name = 'Anderes' WHERE id = 'mittel'");
+      expect(await a.db.customSelect('SELECT 1 FROM outbox').get(), isEmpty);
+    });
+
     test('Angebote bleiben auf ihrem Handy, die Antworten dazu kommen aufs neue', () async {
       await fillFlyers(a.db);
       await setUpA();
@@ -880,7 +892,7 @@ void main() {
       },
     );
 
-    test('jeder gesendete Datensatz trägt Fassung 21, daran bricht eine ältere App vor dem Schreiben ab', () async {
+    test('jeder gesendete Datensatz trägt seine Fassung, daran bricht eine ältere App vor dem Schreiben ab', () async {
       await setUpA();
       await fill20(a.db);
       await fillPair(a.db);
@@ -892,7 +904,7 @@ void main() {
           for (final r in server.records.values)
             if (r.tbl == tag) SealItem(table: name, id: r.id, deleted: r.deleted, body: r.sealed),
         ]);
-        expect({for (final o in sent) (jsonDecode(o.body) as Map)['_v']}, {22}, reason: name);
+        expect({for (final o in sent) (jsonDecode(o.body) as Map)['_v']}, {AppDb.newest}, reason: name);
       }
     });
   });

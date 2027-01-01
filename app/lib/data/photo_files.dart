@@ -28,9 +28,18 @@ final ownPhoto = RegExp(r'^(wake/thumbs|photos/(clothes|plants|month|health|savi
 final _unsaved = RegExp('^$proofPhotos/[A-Za-z0-9-]+\\.jpg\$');
 
 // freigestellt aus dem Foto daneben, lässt sich jederzeit neu machen und steht deshalb in keiner Sicherung
-final _cutPath = RegExp('^$clothPhotos/[A-Za-z0-9-]+-cut\\.png\$');
+final _cutPath = RegExp('^$clothPhotos/[A-Za-z0-9-]+-(cut|lay|lay-s)\\.png\$');
 
-String cutPath(String photo) => photo.replaceFirst(RegExp(r'\.jpg$'), '-cut.png');
+String _beside(String photo, String ending) => photo.replaceFirst(RegExp(r'\.jpg$'), ending);
+
+// eine Größe und ohne Saum, steht nur noch da, bis das neue Paar fertig ist
+String cutPath(String photo) => _beside(photo, '-cut.png');
+
+String layPath(String photo) => _beside(photo, '-lay.png');
+
+String smallLayPath(String photo) => _beside(photo, '-lay-s.png');
+
+Set<String> cutPaths(String photo) => {cutPath(photo), smallLayPath(photo), layPath(photo)};
 
 bool isProofPhoto(String path) => _unsaved.hasMatch(path);
 
@@ -78,7 +87,7 @@ class PhotoFiles {
   // erst nach der Transaktion, sonst wäre das Bild weg, obwohl die Zeile bleibt
   Future<void> drop(Iterable<String> paths) async {
     for (final path in paths.where(_erasable)) {
-      for (final name in {path, if (path.startsWith('$clothPhotos/')) cutPath(path)}) {
+      for (final name in {path, if (path.startsWith('$clothPhotos/')) ...cutPaths(path)}) {
         final file = File('${base.path}/$name');
         if (await file.exists()) await file.delete();
       }
@@ -162,7 +171,8 @@ extension PhotoRows on AppDb {
 
   Future<List<(String, DateTime?)>> photoRows() async => [
     for (final c in await select(clothes).get())
-      for (final path in [?c.photo, if (c.photo case final photo?) cutPath(photo), ?c.labelPhoto]) (path, c.deletedAt),
+      for (final path in [?c.photo, if (c.photo case final photo?) ...cutPaths(photo), ?c.labelPhoto])
+        (path, c.deletedAt),
     for (final p in await select(plants).get())
       if (p.photo case final path?) (path, p.deletedAt),
     // geht die Pflanze, gehen auch ihre älteren Fotos
@@ -187,12 +197,14 @@ extension PhotoRows on AppDb {
   ];
 }
 
+final _halfCut = RegExp(r'-(cut|lay|lay-s)\.png\.part$');
+
 // hier wurde die App mitten im Freistellen beendet; was seit dem Start läuft, bleibt
 Future<void> _clearHalfCuts(Directory base, DateTime before) async {
   final dir = Directory('${base.path}/$clothPhotos');
   if (!await dir.exists()) return;
   await for (final file in dir.list()) {
-    if (file is! File || !file.path.endsWith('-cut.png.part')) continue;
+    if (file is! File || !_halfCut.hasMatch(file.path)) continue;
     if ((await file.lastModified()).isBefore(before)) await file.delete();
   }
 }

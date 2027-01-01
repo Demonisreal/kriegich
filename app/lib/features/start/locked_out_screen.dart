@@ -109,8 +109,8 @@ class _LockedOutScreenState extends State<LockedOutScreen> {
           ? 'Neu anfangen hat nicht geklappt. Deine Daten sind noch da. Starte das Handy neu und versuch es noch mal, '
                 'oder such nach einem Update. Nur wenn beides auf Dauer nicht hilft: In den Android-Einstellungen '
                 'unter Apps, Kriegich, Speicher lassen sich die Daten löschen. Das löscht alle Einträge auf diesem '
-                'Handy endgültig. Danach kannst du eine gespeicherte Sicherung einspielen. Die Gesundheitsakte kommt '
-                'nur zurück, wenn sie darin steht.'
+                'Handy endgültig. Danach kannst du eine gespeicherte Sicherung einspielen. Gesundheitsakte und '
+                'Hausapotheke kommen nur zurück, wenn sie darin stehen.'
           : widget.unreadable
           ? 'Dein Handy kann den Schlüssel dazu im Moment nicht lesen. Deine Daten sind noch da. Starte das Handy neu '
                 'oder hol ein Update. Neu anfangen ist der letzte Ausweg, auch dabei wird nichts gelöscht.'

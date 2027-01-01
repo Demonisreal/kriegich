@@ -6,6 +6,7 @@ import '../features/today/today.dart' show daysBefore;
 import '../src/rust/api/booklet.dart';
 import 'cause.dart';
 import 'db.dart';
+import 'energy.dart';
 import 'medical_words.dart';
 import 'money.dart';
 import 'photo_files.dart' show savingPhotos;
@@ -18,7 +19,7 @@ const monthFolder = 'photos/month';
 const _shown = [Area.haushalt, Area.essen, Area.sonstiges];
 
 // Bereiche melden hier die Aufgaben, die nie ins Heft gehören, etwa Kündigungen aus Geld
-final privateTasks = <Future<Set<String>> Function(AppDb db)>[(db) => db.cancelTasks()];
+final privateTasks = <Future<Set<String>> Function(AppDb db)>[(db) => db.cancelTasks(), (db) => db.energyTasks()];
 
 // `taken` ist der Tag der Aufnahme, null heißt unbekannt
 typedef PickedPhoto = ({String path, String? taken});

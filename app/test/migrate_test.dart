@@ -24,6 +24,8 @@ import 'package:schritt/data/outing_tables.dart';
 import 'package:schritt/data/prices.dart';
 import 'package:schritt/data/proofs.dart';
 import 'package:schritt/data/pulse_tables.dart';
+import 'package:schritt/src/rust/api/cabinet.dart' show CabinetKind;
+import 'package:schritt/src/rust/api/energy.dart' show MeterKind;
 import 'package:schritt/src/rust/api/food.dart' show Effort;
 import 'package:schritt/src/rust/api/tasks.dart' show RepeatKind;
 import 'package:schritt/src/rust/api/wardrobe.dart' show Care;
@@ -32,7 +34,7 @@ import 'package:sqlite3/sqlite3.dart';
 
 import 'drift/app/generated/schema.dart';
 import 'fake_server.dart' show someRow;
-import 'new_areas.dart' show fillFlyers, fillPair;
+import 'new_areas.dart' show fillCabinet, fillEnergy, fillFlyers, fillPair;
 
 const key = '000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f';
 
@@ -41,14 +43,14 @@ class NextDb extends AppDb {
   NextDb(super.e, {super.dir});
 
   @override
-  int get schemaVersion => 23;
+  int get schemaVersion => 24;
 
   @override
   MigrationStepWithVersion get upgrades => (from, db) async {
-    if (from < 22) return super.upgrades(from, db);
+    if (from < 23) return super.upgrades(from, db);
     await db.customStatement('ALTER TABLE goals ADD COLUMN why TEXT');
     await db.customStatement("UPDATE goals SET why = 'neu', goal = 9");
-    return 23;
+    return 24;
   };
 }
 
@@ -193,6 +195,13 @@ class TwentyFirstDb extends AppDb {
   int get schemaVersion => 21;
 }
 
+class TwentySecondDb extends AppDb {
+  TwentySecondDb(super.e, {super.dir});
+
+  @override
+  int get schemaVersion => 22;
+}
+
 class BrokenDb extends NextDb {
   BrokenDb(super.e, {super.dir});
 
@@ -209,9 +218,9 @@ class OrphanDb extends NextDb {
 
   @override
   MigrationStepWithVersion get upgrades => (from, db) async {
-    if (from < 22) return super.upgrades(from, db);
+    if (from < 23) return super.upgrades(from, db);
     await db.customStatement('DELETE FROM meds');
-    return 23;
+    return 24;
   };
 }
 
@@ -219,11 +228,11 @@ class EmptyNextDb extends AppDb {
   EmptyNextDb(super.e, {super.dir});
 
   @override
-  int get schemaVersion => 23;
+  int get schemaVersion => 24;
 
   @override
   MigrationStepWithVersion get upgrades =>
-      (from, db) async => from < 22 ? super.upgrades(from, db) : 23;
+      (from, db) async => from < 23 ? super.upgrades(from, db) : 24;
 }
 
 // stirbt nach der Umstellung, bevor die App etwas davon hat
@@ -265,7 +274,7 @@ void main() {
   setUp(() {
     dir = Directory.systemTemp.createTempSync('schritt_migrate_');
     file = File('test/assets/db/schritt-v1.db').copySync('${dir.path}/schritt.db');
-    copy = File('${dir.path}/schritt-vor-v23.db');
+    copy = File('${dir.path}/schritt-vor-v24.db');
   });
   tearDown(() => dir.deleteSync(recursive: true));
 
@@ -325,7 +334,7 @@ void main() {
     expect(await db.liveTasks(), isNotEmpty);
     expect(await db.liveMeds(), isNotEmpty);
     expect((await db.select(db.moods).get()).length, greaterThan(20));
-    await SchemaVerifier(GeneratedHelper()).migrateAndValidate(db, 22);
+    await SchemaVerifier(GeneratedHelper()).migrateAndValidate(db, 23);
     await db.close();
   });
 
@@ -361,6 +370,7 @@ void main() {
   ];
   const fromV20 = ['fridge_rounds', 'pairs', 'pair_items'];
   const fromV21 = ['flyers', 'flyer_offers', 'flyer_names'];
+  const fromV22 = ['cabinet_items', 'energy_deals', 'meters', 'meter_readings', 'meter_rates'];
   const fromV10 = [
     'sleep_programs', 'money_items', 'balances', 'expenses', 'ways', 'trips', //
     'gift_people', 'gifts', 'ideas', 'idea_log', 'clothes', 'clothes_log', 'plants', 'plant_log',
@@ -381,6 +391,8 @@ void main() {
   const prefs20 = [null, null, 1, 10000, null, 1, 1, 1, null, null, 1, 1, 1, 1, 1, 1];
   // Kühlschrank auf mit leerer Nie-Liste, Preise mit zweitem Laden ab 5 €, Zu zweit
   const prefs21 = [1, '[]', 1, 500, 1];
+  // Hausapotheke, Himmel, Strom und Heizung ohne Aufgabe
+  const prefs22 = [1, 1, 1, null];
   // Schlafprogramm, Geld mit Monatsbeginn am letzten Tag, Losgehen, Geschenke, Ideen, Kleidung, Pflanzen, Akte,
   // geht bald leer, Vorrat, Einkaufen, Woche mit 20 min und Ruhetag Sonntag, Besuch, Mein Plan,
   // Wegfahren, Bad mit Musik ohne Aufgabe und Friseur alle 6 Wochen, Etwas Neues, Dein Monat, Deine Wege, Kassenbons,
@@ -388,7 +400,7 @@ void main() {
   const areaPrefs = [
     1, 1, 31, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, null, 7, 1, 1, 2, 14, //
     1, 1, 1, null, 6, null, null, null, 1, 1, 1,
-    1, 'neat', 1, ...prefs20, ...prefs21,
+    1, 'neat', 1, ...prefs20, ...prefs21, ...prefs22,
   ];
 
   const dentistOnly = [('Zahnarzt', dentist, 6, null)];
@@ -443,6 +455,9 @@ void main() {
       p.fridgeOn,
       p.pricesOn,
       p.togetherOn,
+      p.cabinetOn,
+      p.skyOn,
+      p.energyOn,
     ], everyElement(isTrue));
     expect([for (final c in await db.liveCheckups()) (c.title, c.preset, c.months, c.lastDay)], dentistOnly);
     expect((p.wakeOn, p.calendarOn, p.watchOn, p.tensionAt, p.openedAt), (wake, false, false, 70, null));
@@ -469,7 +484,7 @@ void main() {
     expect({for (final a in all) (a.count, a.gapMin, a.shuffle, a.targetId)}, {(1, 5, true, 'w')});
   }
 
-  test('von Fassung 1 auf 22: alte Zeilen unverändert, neue Bereiche an und leer', () async {
+  test('von Fassung 1 auf 23: alte Zeilen unverändert, neue Bereiche an und leer', () async {
     addAlarm();
     final before = dump(file);
     final db = await AppDb.open(file, key);
@@ -483,7 +498,7 @@ void main() {
     await db.close();
 
     final after = dump(file);
-    expect(after['fassung'], 22);
+    expect(after['fassung'], 23);
     kept(before, after);
     for (final table in [
       ...fromV2,
@@ -501,13 +516,14 @@ void main() {
       ...fromV19,
       ...fromV20,
       ...fromV21,
+      ...fromV22,
     ]) {
       expect(after[table], isEmpty, reason: table);
     }
-    expect(dump(File('${dir.path}/schritt-vor-v22.db')), before);
+    expect(dump(File('${dir.path}/schritt-vor-v23.db')), before);
   });
 
-  test('von Fassung 2 auf 22: was in Fassung 2 eingetragen wurde, bleibt', () async {
+  test('von Fassung 2 auf 23: was in Fassung 2 eingetragen wurde, bleibt', () async {
     final second = await AppDb.openAs(file, key, SecondDb.new);
     // die Abfragen von drift kennen schon die neueste Fassung, darum roh
     const at = '2026-12-01T08:00:00.000Z';
@@ -537,19 +553,19 @@ void main() {
     final entry = (await db.activityLogBetween('2036-12-01', '2036-12-01')).single;
     expect((entry.before, entry.mastery, entry.pleasure), (2, null, null));
     expect((await db.weightsBetween('2036-12-01', '2036-12-01')).single.weightG, 80500);
-    await SchemaVerifier(GeneratedHelper()).migrateAndValidate(db, 22);
+    await SchemaVerifier(GeneratedHelper()).migrateAndValidate(db, 23);
     await db.close();
 
     final after = dump(file);
-    expect(after['fassung'], 22);
+    expect(after['fassung'], 23);
     kept(before, after);
     for (final table in [...fromV3, ...fromV4, ...fromV5, ...fromV6, ...fromV8, ...fromV9, ...fromV10, ...fromV12]) {
       expect(after[table], isEmpty, reason: table);
     }
-    expect(dump(File('${dir.path}/schritt-vor-v22.db')), before);
+    expect(dump(File('${dir.path}/schritt-vor-v23.db')), before);
   });
 
-  test('von Fassung 3 auf 22: Therapie-Einträge bleiben, alte Wecker bleiben Einzelwecker', () async {
+  test('von Fassung 3 auf 23: Therapie-Einträge bleiben, alte Wecker bleiben Einzelwecker', () async {
     final third = await AppDb.openAs(file, key, ThirdDb.new);
     const at = '2026-12-10T08:00:00.000Z';
     final task = (await third.customSelect('SELECT id FROM tasks LIMIT 1').getSingle()).read<String>('id');
@@ -581,19 +597,19 @@ void main() {
     await singleAlarms(db);
     expect((await db.situationsBetween('2036-12-10', '2036-12-10')).single.feeling, 'Enge');
     expect((await db.taskRatingsBetween('2036-12-10', '2036-12-10')).single.mastery, 6);
-    await SchemaVerifier(GeneratedHelper()).migrateAndValidate(db, 22);
+    await SchemaVerifier(GeneratedHelper()).migrateAndValidate(db, 23);
     await db.close();
 
     final after = dump(file);
-    expect(after['fassung'], 22);
+    expect(after['fassung'], 23);
     kept(before, after);
     for (final table in [...fromV4, ...fromV5, ...fromV6, ...fromV8, ...fromV9, ...fromV10, ...fromV12]) {
       expect(after[table], isEmpty, reason: table);
     }
-    expect(dump(File('${dir.path}/schritt-vor-v22.db')), before);
+    expect(dump(File('${dir.path}/schritt-vor-v23.db')), before);
   });
 
-  test('von Fassung 4 auf 22: Bereiche einmal an, Medikamente ab heute, danach gilt die eigene Wahl', () async {
+  test('von Fassung 4 auf 23: Bereiche einmal an, Medikamente ab heute, danach gilt die eigene Wahl', () async {
     final fourth = await AppDb.openAs(file, key, FourthDb.new);
     const at = '2026-12-20T08:00:00.000Z';
     for (final sql in [
@@ -622,12 +638,12 @@ void main() {
     expect([for (final s in switches) (s.on, s.fromDay)], [(true, today)]);
     final yesterday = DateTime.parse('${today}T12:00Z').subtract(const Duration(days: 1));
     expect(await db.medsOn(yesterday.toIso8601String().substring(0, 10)), isFalse);
-    await SchemaVerifier(GeneratedHelper()).migrateAndValidate(db, 22);
+    await SchemaVerifier(GeneratedHelper()).migrateAndValidate(db, 23);
     await db.savePrefs(const SettingsCompanion(moodOn: Value(false), wakeOn: Value(false)));
     await db.setMedsOn(false, today);
     await db.close();
     kept(before, dump(file));
-    expect(dump(File('${dir.path}/schritt-vor-v22.db')), before);
+    expect(dump(File('${dir.path}/schritt-vor-v23.db')), before);
 
     db = await AppDb.open(file, key);
     prefs = await db.prefs();
@@ -635,7 +651,7 @@ void main() {
     await db.close();
   });
 
-  test('von Fassung 5 auf 22: Bereiche bleiben, wie sie sind, Nächte ohne Meldung der Uhr', () async {
+  test('von Fassung 5 auf 23: Bereiche bleiben, wie sie sind, Nächte ohne Meldung der Uhr', () async {
     final fifth = await AppDb.openAs(file, key, FifthDb.new);
     const at = '2026-12-21T08:00:00.000Z';
     for (final sql in [
@@ -656,7 +672,7 @@ void main() {
     expect((night.minutes, night.source, night.rested), (400, SleepSource.diary, 4));
     expect({for (final n in await db.select(db.sleep).get()) n.watchMin}, {null});
     expect(await db.lastWatchNight(), isNull);
-    await SchemaVerifier(GeneratedHelper()).migrateAndValidate(db, 22);
+    await SchemaVerifier(GeneratedHelper()).migrateAndValidate(db, 23);
     await db.close();
     final after = dump(file);
     // die neuen Spalten hängen hinten an, auch bei den Einstellungen
@@ -665,10 +681,10 @@ void main() {
       expect([for (final row in rows) row.take((before[table]! as List<List<Object?>>).first.length)], before[table]);
     }
     kept(before, after);
-    expect(dump(File('${dir.path}/schritt-vor-v22.db')), before);
+    expect(dump(File('${dir.path}/schritt-vor-v23.db')), before);
   });
 
-  test('von Fassung 5 auf 22: Haushalt an und leer, eigene Wahl und alte Aufgaben unverändert', () async {
+  test('von Fassung 5 auf 23: Haushalt an und leer, eigene Wahl und alte Aufgaben unverändert', () async {
     final fifth = await AppDb.openAs(file, key, FifthDb.new);
     const at = '2026-12-21T08:00:00.000Z';
     final task = (await fifth.customSelect('SELECT id FROM tasks LIMIT 1').getSingle()).read<String>('id');
@@ -696,17 +712,17 @@ void main() {
     expect((old.homework, old.repeatKind, old.everyN), (true, RepeatKind.everyNDays, 9));
     expect(await db.liveRooms(), isEmpty);
     expect((prefs.foodOn, (await db.liveDishes()).length), (true, 0));
-    await SchemaVerifier(GeneratedHelper()).migrateAndValidate(db, 22);
+    await SchemaVerifier(GeneratedHelper()).migrateAndValidate(db, 23);
     await db.close();
 
     final after = dump(file);
-    expect(after['fassung'], 22);
+    expect(after['fassung'], 23);
     kept(before, after);
     expect(after['area_switches'], before['area_switches']);
-    expect(dump(File('${dir.path}/schritt-vor-v22.db')), before);
+    expect(dump(File('${dir.path}/schritt-vor-v23.db')), before);
   });
 
-  test('von Fassung 6 auf 22: Essen an und leer, Räume und eigene Wahl unverändert', () async {
+  test('von Fassung 6 auf 23: Essen an und leer, Räume und eigene Wahl unverändert', () async {
     final sixth = await AppDb.openAs(file, key, SixthDb.new);
     const at = '2026-12-22T08:00:00.000Z';
     final task = (await sixth.customSelect('SELECT id FROM tasks LIMIT 1').getSingle()).read<String>('id');
@@ -729,7 +745,7 @@ void main() {
     expect((await db.liveRooms()).single.name, 'Bad');
     final old = (await db.allTasks()).firstWhere((t) => t.id == task);
     expect((old.roomId, old.minutes), ('r', 10));
-    await SchemaVerifier(GeneratedHelper()).migrateAndValidate(db, 22);
+    await SchemaVerifier(GeneratedHelper()).migrateAndValidate(db, 23);
     // die neuen Tabellen nehmen gleich etwas an
     await db
         .into(db.dishes)
@@ -741,7 +757,7 @@ void main() {
     await db.close();
 
     final after = dump(file);
-    expect(after['fassung'], 22);
+    expect(after['fassung'], 23);
     kept(before, after);
     expect(after['area_switches'], before['area_switches']);
     final settings = (after['settings']! as List<List<Object?>>).single;
@@ -756,10 +772,10 @@ void main() {
     for (final table in [...fromV6, ...fromV8, ...fromV9, ...fromV10, ...fromV12]) {
       expect(after[table], isEmpty, reason: table);
     }
-    expect(dump(File('${dir.path}/schritt-vor-v22.db')), before);
+    expect(dump(File('${dir.path}/schritt-vor-v23.db')), before);
   });
 
-  test('von Fassung 7 auf 22: jeder Wecker wechselt den Gegenstand, sonst bleibt alles', () async {
+  test('von Fassung 7 auf 23: jeder Wecker wechselt den Gegenstand, sonst bleibt alles', () async {
     final seventh = await AppDb.openAs(file, key, SeventhDb.new);
     const at = '2026-12-22T08:00:00.000Z';
     for (final sql in [
@@ -794,20 +810,20 @@ void main() {
     expect(await db.shuffleNews(), isTrue);
     await db.closeShuffleNews();
     expect(await db.shuffleNews(), isFalse);
-    await SchemaVerifier(GeneratedHelper()).migrateAndValidate(db, 22);
+    await SchemaVerifier(GeneratedHelper()).migrateAndValidate(db, 23);
     await db.close();
 
     final after = dump(file);
-    expect(after['fassung'], 22);
+    expect(after['fassung'], 23);
     kept(before, after);
     expect(after['settings'], [
       [...(before['settings']! as List<List<Object?>>).single, null, null, ...kcalPrefs, ...areaPrefs],
     ]);
     expect(after['area_switches'], before['area_switches']);
-    expect(dump(File('${dir.path}/schritt-vor-v22.db')), before);
+    expect(dump(File('${dir.path}/schritt-vor-v23.db')), before);
   });
 
-  test('von Fassung 8 auf 22: Medikamente mit festen Zeiten, nichts verschoben, alles andere unverändert', () async {
+  test('von Fassung 8 auf 23: Medikamente mit festen Zeiten, nichts verschoben, alles andere unverändert', () async {
     final eighth = await AppDb.openAs(file, key, EighthDb.new);
     const at = '2026-12-22T08:00:00.000Z';
     final task = (await eighth.customSelect('SELECT id FROM tasks LIMIT 1').getSingle()).read<String>('id');
@@ -852,7 +868,7 @@ void main() {
     expect(await db.livePlanItems(PlanStage.crisis), isEmpty);
     expect((await db.liveAlarms()).single.shuffle, isFalse);
     expect(await db.shuffleNews(), isTrue);
-    await SchemaVerifier(GeneratedHelper()).migrateAndValidate(db, 22);
+    await SchemaVerifier(GeneratedHelper()).migrateAndValidate(db, 23);
     // die neuen Tabellen nehmen gleich etwas an
     await db.savePlanItem(stage: PlanStage.crisis, kind: PlanKind.help, body: 'Rausgehen');
     await db
@@ -864,7 +880,7 @@ void main() {
     await db.close();
 
     final after = dump(file);
-    expect(after['fassung'], 22);
+    expect(after['fassung'], 23);
     kept(before, after);
     expect(after['settings'], [
       [...(before['settings']! as List<List<Object?>>).single, null, null, ...kcalPrefs, ...areaPrefs],
@@ -873,10 +889,10 @@ void main() {
     for (final table in [...fromV8, ...fromV9, ...fromV10, ...fromV12]) {
       expect(after[table], isEmpty, reason: table);
     }
-    expect(dump(File('${dir.path}/schritt-vor-v22.db')), before);
+    expect(dump(File('${dir.path}/schritt-vor-v23.db')), before);
   });
 
-  test('von Fassung 9 auf 22: Kalorien aus, alte Töpfe und Mahlzeiten bleiben lesbar', () async {
+  test('von Fassung 9 auf 23: Kalorien aus, alte Töpfe und Mahlzeiten bleiben lesbar', () async {
     final ninth = await AppDb.openAs(file, key, NinthDb.new);
     const at = '2026-12-22T08:00:00.000Z';
     final task = (await ninth.customSelect('SELECT id FROM tasks LIMIT 1').getSingle()).read<String>('id');
@@ -906,7 +922,7 @@ void main() {
     final db = await AppDb.open(file, key);
     expect((await db.potsBetween('2036-12-01', '2036-12-01')).single.parts, parts);
     expect((await db.liveMeals()).single.share, 1.5);
-    await SchemaVerifier(GeneratedHelper()).migrateAndValidate(db, 22);
+    await SchemaVerifier(GeneratedHelper()).migrateAndValidate(db, 23);
     // die neue Tabelle nimmt gleich etwas an, jede Nummer nur einmal
     const pack = "INSERT INTO barcodes (id, ean, grocery_id, updated_at) VALUES (?, '4001', 'h', '$at')";
     await db.customStatement(pack, ['a']);
@@ -915,7 +931,7 @@ void main() {
     await db.close();
 
     final after = dump(file);
-    expect(after['fassung'], 22);
+    expect(after['fassung'], 23);
     kept(before, after);
     expect(after['settings'], [
       [...(before['settings']! as List<List<Object?>>).single, ...kcalPrefs, ...areaPrefs],
@@ -933,10 +949,10 @@ void main() {
     for (final table in [...fromV9, ...fromV10, ...fromV12]) {
       expect(after[table], isEmpty, reason: table);
     }
-    expect(dump(File('${dir.path}/schritt-vor-v22.db')), before);
+    expect(dump(File('${dir.path}/schritt-vor-v23.db')), before);
   });
 
-  test('von Fassung 10 auf 22: neue Bereiche leer, Wecker, Medikamente, Erinnerungen und Nächte wie vorher', () async {
+  test('von Fassung 10 auf 23: neue Bereiche leer, Wecker, Medikamente, Erinnerungen und Nächte wie vorher', () async {
     final tenth = await AppDb.openAs(file, key, TenthDb.new);
     const at = '2026-12-22T08:00:00.000Z';
     final task = (await tenth.customSelect('SELECT id FROM tasks LIMIT 1').getSingle()).read<String>('id');
@@ -995,7 +1011,7 @@ void main() {
       [for (final a in (await db.activeWake()).alarms) (a.id, a.timeMin, a.count, a.escapeMin, a.shuffle, a.targetId)],
       [('r', 390, 4, 7, false, 'w')],
     );
-    await SchemaVerifier(GeneratedHelper()).migrateAndValidate(db, 22);
+    await SchemaVerifier(GeneratedHelper()).migrateAndValidate(db, 23);
     // jede neue Tabelle nimmt gleich etwas an, ein zweites laufendes Programm nicht
     const run =
         'INSERT INTO sleep_programs (id, start_day, until_day, up_min, floor_min, updated_at) '
@@ -1069,7 +1085,7 @@ void main() {
     await db.close();
 
     final after = dump(file);
-    expect(after['fassung'], 22);
+    expect(after['fassung'], 23);
     kept(before, after);
     expect(after['settings'], [
       [...(before['settings']! as List<List<Object?>>).single, ...areaPrefs],
@@ -1078,10 +1094,10 @@ void main() {
     for (final table in fromV10) {
       expect(after[table], isEmpty, reason: table);
     }
-    expect(dump(File('${dir.path}/schritt-vor-v22.db')), before);
+    expect(dump(File('${dir.path}/schritt-vor-v23.db')), before);
   });
 
-  test('von Fassung 11 auf 22: Medikamente ohne eigene Zahlen, Einnahmen mit bekannter Uhrzeit', () async {
+  test('von Fassung 11 auf 23: Medikamente ohne eigene Zahlen, Einnahmen mit bekannter Uhrzeit', () async {
     final eleventh = await AppDb.openAs(file, key, EleventhDb.new);
     const at = '2026-12-22T08:00:00.000Z';
     for (final sql in [
@@ -1108,20 +1124,20 @@ void main() {
     expect({for (final s in await db.select(db.medSlots).get()) s.pieces}, {null});
     expect([for (final c in await db.doseChangesOf('m')) (c.fromPlan, c.toPlan, c.toPerIntake)], [(null, null, 1.5)]);
     expect({for (final t in await db.select(db.intakes).get()) t.timeKnown}, {true});
-    await SchemaVerifier(GeneratedHelper()).migrateAndValidate(db, 22);
+    await SchemaVerifier(GeneratedHelper()).migrateAndValidate(db, 23);
     await db.close();
 
     final after = dump(file);
-    expect(after['fassung'], 22);
+    expect(after['fassung'], 23);
     kept(before, after);
     expect(after['settings'], [
-      [...(before['settings']! as List<List<Object?>>).single, 1, 'neat', 1, ...prefs20, ...prefs21],
+      [...(before['settings']! as List<List<Object?>>).single, 1, 'neat', 1, ...prefs20, ...prefs21, ...prefs22],
     ]);
     expect(after['area_switches'], before['area_switches']);
-    expect(dump(File('${dir.path}/schritt-vor-v22.db')), before);
+    expect(dump(File('${dir.path}/schritt-vor-v23.db')), before);
   });
 
-  test('von Fassung 12 auf 22: Abgleich aus und leer, Nährwerte leer, alles andere unverändert', () async {
+  test('von Fassung 12 auf 23: Abgleich aus und leer, Nährwerte leer, alles andere unverändert', () async {
     final twelfth = await AppDb.openAs(file, key, TwelfthDb.new);
     const at = '2026-12-22T08:00:00.000Z';
     const parts = '[{"name":"Mehl","grams":500.0,"kcal100":340.0}]';
@@ -1166,11 +1182,11 @@ void main() {
     expect((await db.askedClothes()).keys, ['j']);
     await db.customStatement('DELETE FROM cloth_matches');
     await db.customStatement('DELETE FROM clothes_asked');
-    await SchemaVerifier(GeneratedHelper()).migrateAndValidate(db, 22);
+    await SchemaVerifier(GeneratedHelper()).migrateAndValidate(db, 23);
     await db.close();
 
     final after = dump(file);
-    expect(after['fassung'], 22);
+    expect(after['fassung'], 23);
     kept(before, after);
     expect(((after['settings']! as List).single as List).take(settings.length), settings);
     expect(after['area_switches'], before['area_switches']);
@@ -1178,10 +1194,10 @@ void main() {
       expect(after[table], isEmpty, reason: table);
     }
     expect('${after['schema']}', isNot(contains('TRIGGER')));
-    expect(dump(File('${dir.path}/schritt-vor-v22.db')), before);
+    expect(dump(File('${dir.path}/schritt-vor-v23.db')), before);
   });
 
-  test('von Fassung 13 auf 22: Akte bekommt leere Tabellen, Kassenbons an, alles andere unverändert', () async {
+  test('von Fassung 13 auf 23: Akte bekommt leere Tabellen, Kassenbons an, alles andere unverändert', () async {
     final thirteenth = await AppDb.openAs(file, key, ThirteenthDb.new);
     const at = '2026-12-23T08:00:00.000Z';
     for (final sql in [
@@ -1212,23 +1228,23 @@ void main() {
     expect([for (final l in lines) (l.unclear, l.wrong)], [(false, false), (true, false), (true, false)]);
     final (:seen, shops: _, day: _) = await db.knownPrices();
     expect(seen.map((id, prices) => MapEntry(id, prices.single.cents)), {'milch': 189});
-    await SchemaVerifier(GeneratedHelper()).migrateAndValidate(db, 22);
+    await SchemaVerifier(GeneratedHelper()).migrateAndValidate(db, 23);
     await db.close();
 
     final after = dump(file);
-    expect(after['fassung'], 22);
+    expect(after['fassung'], 23);
     // nach jeder Umstellung ist der Vollvergleich neu fällig
     kept({...before}..remove('sync_state'), after);
     final settings = (before['settings']! as List).single as List;
-    expect((after['settings']! as List).single, [...settings, 1, 'neat', 1, ...prefs20, ...prefs21]);
+    expect((after['settings']! as List).single, [...settings, 1, 'neat', 1, ...prefs20, ...prefs21, ...prefs22]);
     expect(after['area_switches'], before['area_switches']);
     for (final table in fromV13) {
       expect(after[table], isEmpty, reason: table);
     }
-    expect(dump(File('${dir.path}/schritt-vor-v22.db')), before);
+    expect(dump(File('${dir.path}/schritt-vor-v23.db')), before);
   });
 
-  test('von Fassung 14 auf 22: jeder Wecker klingelt weiter wie bisher, keiner gilt nur für einen Tag', () async {
+  test('von Fassung 14 auf 23: jeder Wecker klingelt weiter wie bisher, keiner gilt nur für einen Tag', () async {
     final fourteenth = await AppDb.openAs(file, key, FourteenthDb.new);
     const at = '2026-12-23T08:00:00.000Z';
     for (final sql in [
@@ -1256,21 +1272,21 @@ void main() {
       (390, 31, 'w', 7, true, 4, 10, false),
     );
     expect(all['t']!.on, isFalse);
-    await SchemaVerifier(GeneratedHelper()).migrateAndValidate(db, 22);
+    await SchemaVerifier(GeneratedHelper()).migrateAndValidate(db, 23);
     await db.close();
 
     final after = dump(file);
-    expect(after['fassung'], 22);
+    expect(after['fassung'], 23);
     kept({...before}..remove('sync_state'), after);
     expect(after['settings'], [
-      [...(before['settings']! as List<List<Object?>>).single, 'neat', 1, ...prefs20, ...prefs21],
+      [...(before['settings']! as List<List<Object?>>).single, 'neat', 1, ...prefs20, ...prefs21, ...prefs22],
     ]);
     expect(after['area_switches'], before['area_switches']);
-    expect(dump(File('${dir.path}/schritt-vor-v22.db')), before);
+    expect(dump(File('${dir.path}/schritt-vor-v23.db')), before);
   });
 
   // sicherung-v15.db hat Aufgaben je Modus, Abschlüsse je Art und ein geschriebenes proof_data
-  test('von Fassung 15 auf 22: jeder Abschluss bleibt Wort für Wort, Nachweise, Orte und Sitzung leer', () async {
+  test('von Fassung 15 auf 23: jeder Abschluss bleibt Wort für Wort, Nachweise, Orte und Sitzung leer', () async {
     final fifteenth = await AppDb.openAs(file, key, FifteenthDb.new);
     const at = '2026-12-23T08:00:00.000Z';
     for (final mode in Proof.values) {
@@ -1302,21 +1318,21 @@ void main() {
       expect((await db.task(mode.name)).proofMode, mode);
       expect(await db.proofsOf(mode.name), isEmpty);
     }
-    await SchemaVerifier(GeneratedHelper()).migrateAndValidate(db, 22);
+    await SchemaVerifier(GeneratedHelper()).migrateAndValidate(db, 23);
     await db.close();
 
     final after = dump(file);
-    expect(after['fassung'], 22);
+    expect(after['fassung'], 23);
     kept({...before}..remove('sync_state'), after);
     expect(after['completions'], before['completions']);
     expect(after['settings'], [
-      [...(before['settings']! as List<List<Object?>>).single, 'neat', 1, ...prefs20, ...prefs21],
+      [...(before['settings']! as List<List<Object?>>).single, 'neat', 1, ...prefs20, ...prefs21, ...prefs22],
     ]);
     expect(after['area_switches'], before['area_switches']);
     for (final table in fromV15) {
       expect(after[table], isEmpty, reason: table);
     }
-    expect(dump(File('${dir.path}/schritt-vor-v22.db')), before);
+    expect(dump(File('${dir.path}/schritt-vor-v23.db')), before);
   });
 
   test('bricht die Umstellung auf 16 ab, bleibt Fassung 15 mit allen Zeilen', () async {
@@ -1336,7 +1352,7 @@ void main() {
     expect('${after['schema']}', isNot(contains('timer_min')));
   });
 
-  test('von Fassung 16 auf 22: Kleidung und Outfits bleiben, Note und „Wie schick?“ leer, keine Nickerchen', () async {
+  test('von Fassung 16 auf 23: Kleidung und Outfits bleiben, Note und „Wie schick?“ leer, keine Nickerchen', () async {
     final sixteenth = await AppDb.openAs(file, key, SixteenthDb.new);
     const at = '2026-12-23T08:00:00.000Z';
     for (final sql in [
@@ -1368,18 +1384,18 @@ void main() {
     );
     final prefs = await db.prefs();
     expect((prefs.office, prefs.wardrobeOn, prefs.dailyGoal), (Office.neat, false, 3));
-    await SchemaVerifier(GeneratedHelper()).migrateAndValidate(db, 22);
+    await SchemaVerifier(GeneratedHelper()).migrateAndValidate(db, 23);
     await db.close();
 
     final after = dump(file);
-    expect(after['fassung'], 22);
+    expect(after['fassung'], 23);
     kept({...before}..remove('sync_state'), after);
     expect(after['settings'], [
-      [...(before['settings']! as List<List<Object?>>).single, 'neat', 1, ...prefs20, ...prefs21],
+      [...(before['settings']! as List<List<Object?>>).single, 'neat', 1, ...prefs20, ...prefs21, ...prefs22],
     ]);
     expect(after['area_switches'], before['area_switches']);
     expect(after['naps'], isEmpty);
-    expect(dump(File('${dir.path}/schritt-vor-v22.db')), before);
+    expect(dump(File('${dir.path}/schritt-vor-v23.db')), before);
   });
 
   test('bricht die Umstellung auf 17 ab, bleibt Fassung 16 mit allen Zeilen', () async {
@@ -1396,7 +1412,7 @@ void main() {
     expect(before['fassung'], 16);
   });
 
-  test('von Fassung 17 auf 22: Reisen, Wege, Läden und Nickerchen bleiben, keine Abfahrt, keine Haken', () async {
+  test('von Fassung 17 auf 23: Reisen, Wege, Läden und Nickerchen bleiben, keine Abfahrt, keine Haken', () async {
     final seventeenth = await AppDb.openAs(file, key, SeventeenthDb.new);
     const at = '2026-12-24T08:00:00.000Z';
     for (final sql in [
@@ -1428,7 +1444,7 @@ void main() {
     expect((await db.liveShops()).single.aisles, '["bread"]');
     final prefs = await db.prefs();
     expect((prefs.tvOn, prefs.journeyOn, prefs.tripsOn, prefs.office), (true, false, false, Office.smart));
-    await SchemaVerifier(GeneratedHelper()).migrateAndValidate(db, 22);
+    await SchemaVerifier(GeneratedHelper()).migrateAndValidate(db, 23);
     // beide neuen Tabellen und der Verweis nehmen gleich etwas an, ein Weg, den es nicht gibt, nicht
     await db.customStatement("UPDATE journeys SET trip_id = 't' WHERE id = 'berge'");
     await expectLater(db.customStatement("UPDATE journeys SET trip_id = 'fehlt' WHERE id = 'ohne'"), throwsA(anything));
@@ -1446,7 +1462,7 @@ void main() {
     await db.close();
 
     final after = dump(file);
-    expect(after['fassung'], 22);
+    expect(after['fassung'], 23);
     // die Proben oben legen im Zähler der outbox eine leere Zeile an
     kept(
       {...before}
@@ -1455,13 +1471,13 @@ void main() {
       after,
     );
     expect(after['settings'], [
-      [...(before['settings']! as List<List<Object?>>).single, 1, ...prefs20, ...prefs21],
+      [...(before['settings']! as List<List<Object?>>).single, 1, ...prefs20, ...prefs21, ...prefs22],
     ]);
     expect(after['area_switches'], before['area_switches']);
     for (final table in fromV17) {
       expect(after[table], isEmpty, reason: table);
     }
-    expect(dump(File('${dir.path}/schritt-vor-v22.db')), before);
+    expect(dump(File('${dir.path}/schritt-vor-v23.db')), before);
   });
 
   test('eine laufende stille Sitzung aus Fassung 17 läuft weiter, Verweise und Trigger bleiben heil', () async {
@@ -1478,7 +1494,7 @@ void main() {
     final run = (await db.focusRun())!;
     expect((run.taskId, run.stepId, run.localDay, run.minutes), ('lueften', 'schritt', '2026-12-24', 25));
     expect((run.startAt, run.gapMin, run.runId), (null, null, null));
-    await SchemaVerifier(GeneratedHelper()).migrateAndValidate(db, 22);
+    await SchemaVerifier(GeneratedHelper()).migrateAndValidate(db, 23);
     Future<Object?> pragma(String name) async => (await db.customSelect('PRAGMA $name').getSingle()).data.values.single;
     expect((await pragma('foreign_keys'), await pragma('legacy_alter_table')), (1, 0));
     expect(await db.customSelect('PRAGMA foreign_key_check').get(), isEmpty);
@@ -1527,7 +1543,7 @@ void main() {
     expect(before['fassung'], 17);
   });
 
-  test('von Fassung 18 auf 22: Ziele, Wege und Gesehenes bleiben, keine Autobahn, kein Ort, keine Wünsche', () async {
+  test('von Fassung 18 auf 23: Ziele, Wege und Gesehenes bleiben, keine Autobahn, kein Ort, keine Wünsche', () async {
     final eighteenth = await AppDb.openAs(file, key, EighteenthDb.new);
     const at = '2026-12-24T18:00:00.000Z';
     for (final sql in [
@@ -1555,7 +1571,7 @@ void main() {
     expect((await db.select(db.watched).getSingle()).series, 'Leuchtturm Nord');
     final prefs = await db.prefs();
     expect((prefs.tvOn, prefs.tripsOn, prefs.office, prefs.dailyGoal), (false, false, Office.smart, 3));
-    await SchemaVerifier(GeneratedHelper()).migrateAndValidate(db, 22);
+    await SchemaVerifier(GeneratedHelper()).migrateAndValidate(db, 23);
     // die neue Tabelle nimmt gleich etwas an, auch nur einen Titel
     await db.customStatement("INSERT INTO wishes (id, title, updated_at) VALUES ('a', 'Testfilm', '$at')");
     final wish = await db.select(db.wishes).getSingle();
@@ -1564,7 +1580,7 @@ void main() {
     await db.close();
 
     final after = dump(file);
-    expect(after['fassung'], 22);
+    expect(after['fassung'], 23);
     // die Probe oben legt im Zähler der outbox eine leere Zeile an
     kept(
       {...before}
@@ -1573,13 +1589,13 @@ void main() {
       after,
     );
     expect(after['settings'], [
-      [...(before['settings']! as List<List<Object?>>).single, ...prefs20, ...prefs21],
+      [...(before['settings']! as List<List<Object?>>).single, ...prefs20, ...prefs21, ...prefs22],
     ]);
     expect(after['area_switches'], before['area_switches']);
     for (final table in fromV18) {
       expect(after[table], isEmpty, reason: table);
     }
-    expect(dump(File('${dir.path}/schritt-vor-v22.db')), before);
+    expect(dump(File('${dir.path}/schritt-vor-v23.db')), before);
   });
 
   test('bricht die Umstellung auf 19 ab, bleibt Fassung 18 mit allen Zeilen', () async {
@@ -1619,7 +1635,7 @@ void main() {
     return tables;
   }
 
-  test('von Fassung 19 auf 22: keine Zeile aus keiner Tabelle geht verloren', () async {
+  test('von Fassung 19 auf 23: keine Zeile aus keiner Tabelle geht verloren', () async {
     final nineteenth = await AppDb.openAs(file, key, NineteenthDb.new);
     await nineteenth.customStatement(
       "UPDATE settings SET tv_on = 0, trips_on = 0, office = 'smart', daily_goal = 3, time_zone = 'Asia/Bangkok'",
@@ -1642,20 +1658,20 @@ void main() {
     expect((prefs.hutName, prefs.dogName, prefs.pulseShown, prefs.askOn), (null, null, true, true));
     expect({for (final d in await db.customSelect('SELECT timing FROM dishes').get()) d.data['timing']}, {null});
     expect({for (final w in await db.customSelect('SELECT zone FROM walks').get()) w.data['zone']}, {'Asia/Bangkok'});
-    await SchemaVerifier(GeneratedHelper()).migrateAndValidate(db, 22);
+    await SchemaVerifier(GeneratedHelper()).migrateAndValidate(db, 23);
     await db.close();
 
     final after = dump(file);
-    expect(after['fassung'], 22);
+    expect(after['fassung'], 23);
     kept({...before}..remove('sync_state'), after);
     expect(after['settings'], [
-      [...(before['settings']! as List<List<Object?>>).single, ...prefs20, ...prefs21],
+      [...(before['settings']! as List<List<Object?>>).single, ...prefs20, ...prefs21, ...prefs22],
     ]);
     expect(after['area_switches'], before['area_switches']);
     for (final table in fromV19) {
       expect(after[table], isEmpty, reason: table);
     }
-    expect(dump(File('${dir.path}/schritt-vor-v22.db')), before);
+    expect(dump(File('${dir.path}/schritt-vor-v23.db')), before);
   });
 
   test('nach der Umstellung auf 20 nimmt jede neue Tabelle etwas an, ein Verweis ins Leere nicht', () async {
@@ -1725,7 +1741,7 @@ void main() {
     expect(before['fassung'], 19);
   });
 
-  test('von Fassung 20 auf 22: keine Zeile aus keiner Tabelle geht verloren', () async {
+  test('von Fassung 20 auf 23: keine Zeile aus keiner Tabelle geht verloren', () async {
     final twentieth = await AppDb.openAs(file, key, TwentiethDb.new);
     await twentieth.customStatement(
       "UPDATE settings SET ask_on = 0, stash_on = 0, film_never = '[27]', savings_keep_cents = 20000, daily_goal = 3",
@@ -1742,20 +1758,20 @@ void main() {
     final prefs = await db.prefs();
     expect((prefs.askOn, prefs.stashOn, prefs.filmNever, prefs.savingsKeepCents), (false, false, '[27]', 20000));
     expect((prefs.fridgeOn, prefs.foodNever, prefs.pricesOn, prefs.secondShopCents), (true, '[]', true, 500));
-    await SchemaVerifier(GeneratedHelper()).migrateAndValidate(db, 22);
+    await SchemaVerifier(GeneratedHelper()).migrateAndValidate(db, 23);
     await db.close();
 
     final after = dump(file);
-    expect(after['fassung'], 22);
+    expect(after['fassung'], 23);
     kept({...before}..remove('sync_state'), after);
     expect(after['settings'], [
-      [...(before['settings']! as List<List<Object?>>).single, ...prefs21],
+      [...(before['settings']! as List<List<Object?>>).single, ...prefs21, ...prefs22],
     ]);
     expect(after['area_switches'], before['area_switches']);
     for (final table in fromV20) {
       expect(after[table], isEmpty, reason: table);
     }
-    expect(dump(File('${dir.path}/schritt-vor-v22.db')), before);
+    expect(dump(File('${dir.path}/schritt-vor-v23.db')), before);
 
     // die neuen Tabellen nehmen gleich etwas an
     final again = await AppDb.open(file, key);
@@ -1787,7 +1803,7 @@ void main() {
     expect(before['fassung'], 20);
   });
 
-  test('von Fassung 21 auf 22: keine Zeile aus keiner Tabelle geht verloren, Angebote sind leer', () async {
+  test('von Fassung 21 auf 23: keine Zeile aus keiner Tabelle geht verloren, Angebote sind leer', () async {
     final twentyFirst = await AppDb.openAs(file, key, TwentyFirstDb.new);
     await twentyFirst.customStatement("UPDATE settings SET prices_on = 0, food_never = '[\"Rosenkohl\"]'");
     final tables = await cram(twentyFirst);
@@ -1802,18 +1818,20 @@ void main() {
     final db = await AppDb.open(file, key);
     final prefs = await db.prefs();
     expect((prefs.pricesOn, prefs.foodNever), (false, '["Rosenkohl"]'));
-    await SchemaVerifier(GeneratedHelper()).migrateAndValidate(db, 22);
+    await SchemaVerifier(GeneratedHelper()).migrateAndValidate(db, 23);
     await db.close();
 
     final after = dump(file);
-    expect(after['fassung'], 22);
+    expect(after['fassung'], 23);
     kept({...before}..remove('sync_state'), after);
-    expect(after['settings'], before['settings']);
+    expect(after['settings'], [
+      [...(before['settings']! as List<List<Object?>>).single, ...prefs22],
+    ]);
     expect(after['area_switches'], before['area_switches']);
-    for (final table in fromV21) {
+    for (final table in [...fromV21, ...fromV22]) {
       expect(after[table], isEmpty, reason: table);
     }
-    expect(dump(File('${dir.path}/schritt-vor-v22.db')), before);
+    expect(dump(File('${dir.path}/schritt-vor-v23.db')), before);
 
     // die neuen Tabellen nehmen gleich etwas an, ein Verweis ins Leere nicht
     final again = await AppDb.open(file, key);
@@ -1840,6 +1858,66 @@ void main() {
     await expectLater(AppDb.open(file, key), throwsA(anything));
     expect(dump(file), before);
     expect(before['fassung'], 21);
+  });
+
+  test('von Fassung 22 auf 23: keine Zeile aus keiner Tabelle geht verloren, Hausapotheke und Zähler leer', () async {
+    final twentySecond = await AppDb.openAs(file, key, TwentySecondDb.new);
+    await twentySecond.customStatement('UPDATE settings SET prices_on = 0, together_on = 0');
+    final tables = await cram(twentySecond);
+    await twentySecond.close();
+    final before = dump(file);
+    expect(before['fassung'], 22);
+    expect(tables, containsAll(fromV21));
+    for (final table in tables) {
+      expect(before[table], isNotEmpty, reason: table);
+    }
+
+    final db = await AppDb.open(file, key);
+    final prefs = await db.prefs();
+    expect((prefs.pricesOn, prefs.togetherOn, prefs.cabinetOn, prefs.energyOn), (false, false, true, true));
+    await SchemaVerifier(GeneratedHelper()).migrateAndValidate(db, 23);
+    await db.close();
+
+    final after = dump(file);
+    expect(after['fassung'], 23);
+    kept({...before}..remove('sync_state'), after);
+    expect(after['settings'], [
+      [...(before['settings']! as List<List<Object?>>).single, ...prefs22],
+    ]);
+    expect(after['area_switches'], before['area_switches']);
+    for (final table in fromV22) {
+      expect(after[table], isEmpty, reason: table);
+    }
+    expect(dump(File('${dir.path}/schritt-vor-v23.db')), before);
+
+    // die neuen Tabellen nehmen gleich etwas an, ein Verweis ins Leere nicht
+    final again = await AppDb.open(file, key);
+    await fillCabinet(again);
+    await fillEnergy(again);
+    for (final sql in [
+      "UPDATE meters SET deal_id = 'fehlt'",
+      "UPDATE meter_readings SET meter_id = 'fehlt'",
+      "UPDATE meter_rates SET meter_id = 'fehlt'",
+    ]) {
+      await expectLater(again.customStatement(sql), throwsA(anything), reason: sql);
+    }
+    expect((await again.select(again.meters).getSingle()).kind, MeterKind.power);
+    expect({for (final c in await again.select(again.cabinetItems).get()) c.kind}, CabinetKind.values.toSet());
+    await again.close();
+  });
+
+  test('bricht die Umstellung auf 23 ab, bleibt Fassung 22 mit allen Zeilen', () async {
+    await (await AppDb.openAs(file, key, TwentySecondDb.new)).close();
+    // der Name ist schon vergeben, also scheitert erst der letzte Schritt
+    final raw = sqlite3.open(file.path);
+    unlock(raw, key);
+    raw
+      ..execute('CREATE INDEX meter_rates ON tasks (title)')
+      ..close();
+    final before = dump(file);
+    await expectLater(AppDb.open(file, key), throwsA(anything));
+    expect(dump(file), before);
+    expect(before['fassung'], 22);
   });
 
   test('die Trigger liegen nur in der Verbindung und tun ohne Einrichtung nichts', () async {
@@ -1872,7 +1950,7 @@ void main() {
     await db.customStatement('UPDATE sync_state SET check_due = 4000000000, checking = 1');
     await db.close();
     await expectLater(AppDb.openAs(file, key, DyingNextDb.new), throwsA(anything));
-    expect(dump(file)['fassung'], 23);
+    expect(dump(file)['fassung'], 24);
     final next = await AppDb.openAs(file, key, EmptyNextDb.new);
     final state = await next.select(next.syncState).getSingle();
     expect((state.checkDue, state.checking), (0, false));
@@ -1927,7 +2005,7 @@ void main() {
     await db.close();
 
     final after = dump(file);
-    expect(after['fassung'], 23);
+    expect(after['fassung'], 24);
     expect(after['completions'], before['completions']);
     expect((after['goals']! as List).first, contains('neu'));
 
@@ -1962,7 +2040,7 @@ void main() {
     copy.writeAsStringSync('schon da');
     await (await AppDb.openAs(file, key, NextDb.new)).close();
     expect(copy.readAsStringSync(), 'schon da');
-    expect(dump(file)['fassung'], 23);
+    expect(dump(file)['fassung'], 24);
   });
 
   test('Rest einer abgebrochenen Kopie stört nicht', () async {

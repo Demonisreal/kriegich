@@ -9,6 +9,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:schritt/data/cabinet.dart';
 import 'package:schritt/data/db.dart';
 import 'package:schritt/data/photo_files.dart';
 import 'package:schritt/data/plate.dart';
@@ -65,10 +66,10 @@ void main() {
   });
 
   // 400 g zu 230 kcal in zwei Portionen, also 460 je Portion
-  Future<Pot> chili({String name = 'Chili', String? on}) async {
+  Future<Pot> chili({String name = 'Chili', String? on, String more = ''}) async {
     final id = await db.saveDish(
       DishesCompanion(name: Value(name), effort: const Value(Effort.cook), servings: const Value(2)),
-      '400 g Hackfleisch\n1 Dose Bohnen',
+      '400 g Hackfleisch\n1 Dose Bohnen$more',
     );
     final line = (await db.dishLines(id)).first;
     await db.pickKcal(
@@ -615,6 +616,48 @@ void main() {
           'ingredients': ['Hackfleisch', 'Bohnen aus der Dose'],
         },
       ]);
+    });
+
+    testWidgets('kein Mittel, weder als Name noch als Zutat', (tester) async {
+      await tester.runAsync(() async {
+        await chili(
+          name: 'Suppe',
+          more: '\n1 TL Beispielin\n1 Ibuprofen\n1 Aspirin\n1 Päckchen Dr. Oetker Vanillezucker',
+        );
+        await chili(name: 'Tee mit Beispielin');
+        await db.saveMed(
+          MedsCompanion(name: const Value('Beispielin 20 mg'), perIntake: const Value(1), startDay: Value(day)),
+          [8 * 60],
+        );
+      });
+      await open(tester);
+      await shoot(tester);
+      final pot = (server.body['pots']! as List).single as Map<String, Object?>;
+      // die Nummer zählt weiter über alle Töpfe, sonst meint die Antwort einen anderen
+      expect((pot['ref'], pot['name']), (2, 'Suppe'));
+      expect(pot['ingredients'], ['Hackfleisch', 'Bohnen aus der Dose', 'Dr. Oetker Vanillezucker']);
+      expect(
+        server.asked.single.body.toLowerCase(),
+        allOf([
+          for (final drug in ['beispielin', 'ibuprofen', 'aspirin']) isNot(contains(drug)),
+        ]),
+      );
+    });
+
+    testWidgets('auch kein Name aus der Hausapotheke, selbst weggeworfen und mit ausgeschaltetem Bereich', (
+      tester,
+    ) async {
+      await tester.runAsync(() async {
+        await chili(name: 'Suppe', more: '\n1 TL Quastelin');
+        await chili(name: 'Tee mit Quastelin');
+        await db.saveCabinet((kind: CabinetKind.remedy, name: 'Quastelin', place: null, placeName: '', expires: null));
+        await db.dropCabinet(await db.liveCabinet());
+        await db.savePrefs(const SettingsCompanion(cabinetOn: Value(false)));
+      });
+      await open(tester);
+      await shoot(tester);
+      expect(((server.body['pots']! as List).single as Map<String, Object?>)['name'], 'Suppe');
+      expect(server.asked.single.body, isNot(contains('Quastelin')));
     });
 
     testWidgets('höchstens 20 Töpfe, die neuesten', (tester) async {

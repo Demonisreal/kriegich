@@ -22,7 +22,7 @@ import '../therapy/questionnaires.dart';
 
 enum ExportFormat { json, csv }
 
-// gilt nur auf diesem Gerät; Fotos vom Wecker, ungeprüfte Bons, Mikas Wege, Orte und Puls gehen auch nicht mit
+// gilt nur auf diesem Gerät; Fotos vom Wecker, ungeprüfte Bons, Mikas Wege, Orte, Puls und Hausapotheke auch nicht
 const notExported = {
   'cal_links',
   'hints_dismissed',
@@ -42,6 +42,7 @@ const notExported = {
   'pulse_hours',
   'oxygen_nights',
   'workouts',
+  'cabinet_items',
   'sync_state',
   'outbox',
   ...healthTables,

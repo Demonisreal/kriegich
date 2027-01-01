@@ -759,7 +759,7 @@ class FakeUpdater implements Updater {
 
 // ohne Netz; überall Nebel, bis der Test etwas anderes sagt
 class FakeWeather implements WeatherService {
-  Sky next = (code: 45, sun: const [], forecast: null);
+  Sky next = (code: 45, sun: const [], forecast: null, clouds: const []);
   var places = const <Place>[];
   // kein Netz, für Wetter und Suche
   var broken = false;
@@ -1217,6 +1217,7 @@ Future<DatedDb> bareDb({Directory? dir}) async {
     "week_plan_on = 0, visit_on = 0, signs_on = 0, journey_on = 0, bath_on = 0, learn_on = 0, month_on = 0, "
     "map_on = 0, tv_on = 0, savings_on = 0, car_on = 0, climb_on = 0, hut_on = 0, batch_on = 0, outings_on = 0, "
     "makeover_on = 0, pulse_on = 0, ask_on = 0, fridge_on = 0, prices_on = 0, together_on = 0, "
+    "cabinet_on = 0, sky_on = 0, energy_on = 0, "
     "questionnaires = '[]'",
   );
   await db.customStatement('DELETE FROM area_switches');

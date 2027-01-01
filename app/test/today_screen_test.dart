@@ -19,6 +19,8 @@ import 'package:schritt/data/month.dart';
 import 'package:schritt/data/plants.dart';
 import 'package:schritt/data/signs.dart';
 import 'package:schritt/data/trips.dart';
+import 'package:schritt/features/cabinet/cabinet.dart' show cabinetOver;
+import 'package:schritt/features/cabinet/cabinet_screen.dart';
 import 'package:schritt/features/car/car_screen.dart';
 import 'package:schritt/features/car/due.dart' show carPayload;
 import 'package:schritt/features/gifts/gift_row.dart';
@@ -1886,6 +1888,9 @@ void main() {
       ]) {
         expect([for (final row in all) row.evaluate().length], [for (final row in all) row == asking ? 1 : 0]);
         await tap(tester, away);
+        // im Februar ist die Meldung eine Zeile höher und läge über dem nächsten Knopf
+        tester.state<ScaffoldMessengerState>(find.byType(ScaffoldMessenger).first).removeCurrentSnackBar();
+        await tester.pump();
       }
       for (final row in all) {
         expect(row, findsNothing);
@@ -2092,6 +2097,31 @@ void main() {
       expect(checkup, findsOneWidget);
       await tap(tester, 'Ansehen');
       expect(find.byType(HealthScreen), findsOneWidget);
+    });
+
+    testWidgets('die Hausapotheke fragt ohne Namen, „Später“ und „Ansehen“ machen sie ruhig', (tester) async {
+      await seed(tester);
+      await tester.runAsync(() async {
+        await db.savePrefs(const SettingsCompanion(cabinetOn: Value(true)));
+        await db.customStatement(
+          'INSERT INTO cabinet_items (id, kind, name, expires, updated_at) '
+          "VALUES ('alt', 'remedy', 'Quastelin', '2020-11', '2020-01-01T00:00:00.000Z')",
+        );
+      });
+      await show(tester, counted: false);
+      final row = find.text(cabinetOver);
+      expect(row, findsOneWidget);
+      expect(find.textContaining('Quastelin'), findsNothing);
+      await tap(tester, 'Später');
+      expect(row, findsNothing);
+      expect(find.textContaining('Ruhig bis'), findsOneWidget);
+      await tap(tester, 'Rückgängig');
+      expect(row, findsOneWidget);
+      await tap(tester, 'Ansehen');
+      expect(find.byType(CabinetScreen), findsOneWidget);
+      await tester.tap(find.byType(BackButton));
+      await settle(tester);
+      expect(row, findsNothing);
     });
 
     testWidgets('die Pflanze öffnet ihre Seite und von dort die Hilfe, gegossen ist die Zeile weg', (tester) async {

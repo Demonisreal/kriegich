@@ -44,7 +44,7 @@ flutter_rust_bridge::frb_generated_boilerplate!(
     default_rust_auto_opaque = RustAutoOpaqueMoi,
 );
 pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_VERSION: &str = "2.13.0";
-pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_CONTENT_HASH: i32 = 289206382;
+pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_CONTENT_HASH: i32 = -1127023053;
 
 // Section: executor
 
@@ -2318,6 +2318,253 @@ fn wire__crate__api__calendar__busy_days_impl(
         },
     )
 }
+fn wire__crate__api__cabinet__cabinet_basic_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "cabinet_basic",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_name = <String>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, ()>((move || {
+                let output_ok = Ok::<_, ()>(crate::api::cabinet::cabinet_basic(api_name))?;
+                std::result::Result::Ok(output_ok)
+            })())
+        },
+    )
+}
+fn wire__crate__api__cabinet__cabinet_hidden_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "cabinet_hidden",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_names = <Vec<String>>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, ()>((move || {
+                let output_ok = Ok::<_, ()>(crate::api::cabinet::cabinet_hidden(api_names))?;
+                std::result::Result::Ok(output_ok)
+            })())
+        },
+    )
+}
+fn wire__crate__api__cabinet__cabinet_keeps_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "cabinet_keeps",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_expires = <Option<String>>::sse_decode(&mut deserializer);
+            let api_today = <String>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, String>((move || {
+                let output_ok = crate::api::cabinet::cabinet_keeps(api_expires, api_today)?;
+                std::result::Result::Ok(output_ok)
+            })())
+        },
+    )
+}
+fn wire__crate__api__cabinet__cabinet_merge_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "cabinet_merge",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_phone = <Vec<crate::api::cabinet::CabinetStamp>>::sse_decode(&mut deserializer);
+            let api_saved = <Vec<crate::api::cabinet::CabinetStamp>>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, ()>((move || {
+                let output_ok =
+                    Ok::<_, ()>(crate::api::cabinet::cabinet_merge(api_phone, api_saved))?;
+                std::result::Result::Ok(output_ok)
+            })())
+        },
+    )
+}
+fn wire__crate__api__cabinet__cabinet_quiet_until_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "cabinet_quiet_until",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_today = <String>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, String>((move || {
+                let output_ok = crate::api::cabinet::cabinet_quiet_until(api_today)?;
+                std::result::Result::Ok(output_ok)
+            })())
+        },
+    )
+}
+fn wire__crate__api__cabinet__cabinet_shelf_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "cabinet_shelf",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_items = <Vec<crate::api::cabinet::CabinetItem>>::sse_decode(&mut deserializer);
+            let api_today = <String>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, String>((move || {
+                let output_ok = crate::api::cabinet::cabinet_shelf(api_items, api_today)?;
+                std::result::Result::Ok(output_ok)
+            })())
+        },
+    )
+}
+fn wire__crate__api__cabinet__cabinet_speaks_up_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "cabinet_speaks_up",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_items = <Vec<crate::api::cabinet::CabinetItem>>::sse_decode(&mut deserializer);
+            let api_today = <String>::sse_decode(&mut deserializer);
+            let api_quiet_until = <Option<String>>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, String>((move || {
+                let output_ok =
+                    crate::api::cabinet::cabinet_speaks_up(api_items, api_today, api_quiet_until)?;
+                std::result::Result::Ok(output_ok)
+            })())
+        },
+    )
+}
+fn wire__crate__api__cabinet__cabinet_word_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "cabinet_word",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_basic = <crate::api::cabinet::CabinetBasic>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, ()>((move || {
+                let output_ok = Ok::<_, ()>(crate::api::cabinet::cabinet_word(api_basic))?;
+                std::result::Result::Ok(output_ok)
+            })())
+        },
+    )
+}
 fn wire__crate__api__tasks__can_shift_impl(
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -3243,6 +3490,121 @@ fn wire__crate__api__wardrobe__cloth_outfit_impl(
         },
     )
 }
+fn wire__crate__api__wardrobe__cloth_outfits_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "cloth_outfits",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_clothes = <Vec<crate::api::wardrobe::Cloth>>::sse_decode(&mut deserializer);
+            let api_log = <Vec<crate::api::wardrobe::ClothMark>>::sse_decode(&mut deserializer);
+            let api_matches =
+                <Vec<crate::api::wardrobe::ClothMatch>>::sse_decode(&mut deserializer);
+            let api_refused = <Vec<Vec<String>>>::sse_decode(&mut deserializer);
+            let api_worn = <Vec<String>>::sse_decode(&mut deserializer);
+            let api_ask = <crate::api::wardrobe::ClothAsk>::sse_decode(&mut deserializer);
+            let api_most = <u32>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, String>((move || {
+                let output_ok = crate::api::wardrobe::cloth_outfits(
+                    api_clothes,
+                    api_log,
+                    api_matches,
+                    api_refused,
+                    api_worn,
+                    api_ask,
+                    api_most,
+                )?;
+                std::result::Result::Ok(output_ok)
+            })())
+        },
+    )
+}
+fn wire__crate__api__wardrobe__cloth_same_look_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "cloth_same_look",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_clothes = <Vec<crate::api::wardrobe::Cloth>>::sse_decode(&mut deserializer);
+            let api_a = <Vec<String>>::sse_decode(&mut deserializer);
+            let api_b = <Vec<String>>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, ()>((move || {
+                let output_ok = Ok::<_, ()>(crate::api::wardrobe::cloth_same_look(
+                    api_clothes,
+                    api_a,
+                    api_b,
+                ))?;
+                std::result::Result::Ok(output_ok)
+            })())
+        },
+    )
+}
+fn wire__crate__api__wardrobe__cloth_shelves_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "cloth_shelves",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_clothes = <Vec<crate::api::wardrobe::Cloth>>::sse_decode(&mut deserializer);
+            let api_log = <Vec<crate::api::wardrobe::ClothMark>>::sse_decode(&mut deserializer);
+            let api_keep = <Vec<String>>::sse_decode(&mut deserializer);
+            let api_ask = <crate::api::wardrobe::ClothAsk>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, String>((move || {
+                let output_ok =
+                    crate::api::wardrobe::cloth_shelves(api_clothes, api_log, api_keep, api_ask)?;
+                std::result::Result::Ok(output_ok)
+            })())
+        },
+    )
+}
 fn wire__crate__api__wardrobe__cloth_trip_impl(
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -3992,6 +4354,171 @@ fn wire__crate__api__food__ean_impl(
             deserializer.end();
             transform_result_sse::<_, ()>((move || {
                 let output_ok = Ok::<_, ()>(crate::api::food::ean(api_digits))?;
+                std::result::Result::Ok(output_ok)
+            })())
+        },
+    )
+}
+fn wire__crate__api__energy__energy_changed_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "energy_changed",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_meter = <crate::api::energy::MeterFact>::sse_decode(&mut deserializer);
+            let api_fine = <Option<String>>::sse_decode(&mut deserializer);
+            let api_today = <String>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, String>((move || {
+                let output_ok = crate::api::energy::energy_changed(api_meter, api_fine, api_today)?;
+                std::result::Result::Ok(output_ok)
+            })())
+        },
+    )
+}
+fn wire__crate__api__energy__energy_last_day_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "energy_last_day",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_start = <String>::sse_decode(&mut deserializer);
+            let api_end = <Option<String>>::sse_decode(&mut deserializer);
+            let api_cancelled = <Option<String>>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, String>((move || {
+                let output_ok =
+                    crate::api::energy::energy_last_day(api_start, api_end, api_cancelled)?;
+                std::result::Result::Ok(output_ok)
+            })())
+        },
+    )
+}
+fn wire__crate__api__energy__energy_month_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "energy_month",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_meter = <crate::api::energy::MeterFact>::sse_decode(&mut deserializer);
+            let api_today = <String>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, String>((move || {
+                let output_ok = crate::api::energy::energy_month(api_meter, api_today)?;
+                std::result::Result::Ok(output_ok)
+            })())
+        },
+    )
+}
+fn wire__crate__api__energy__energy_settle_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "energy_settle",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_bill = <crate::api::energy::EnergyBill>::sse_decode(&mut deserializer);
+            let api_meters = <Vec<crate::api::energy::MeterFact>>::sse_decode(&mut deserializer);
+            let api_paid_by = <crate::api::money::MoneyFact>::sse_decode(&mut deserializer);
+            let api_today = <String>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, String>((move || {
+                let output_ok = crate::api::energy::energy_settle(
+                    api_bill,
+                    api_meters,
+                    api_paid_by,
+                    api_today,
+                )?;
+                std::result::Result::Ok(output_ok)
+            })())
+        },
+    )
+}
+fn wire__crate__api__energy__energy_year_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "energy_year",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_meter = <crate::api::energy::MeterFact>::sse_decode(&mut deserializer);
+            let api_today = <String>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, String>((move || {
+                let output_ok = crate::api::energy::energy_year(api_meter, api_today)?;
                 std::result::Result::Ok(output_ok)
             })())
         },
@@ -6022,6 +6549,67 @@ fn wire__crate__api__food__merge_shopping_impl(
                     api_dish_servings,
                     api_servings,
                 ))?;
+                std::result::Result::Ok(output_ok)
+            })())
+        },
+    )
+}
+fn wire__crate__api__energy__meter_doubt_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "meter_doubt",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_meter = <crate::api::energy::MeterFact>::sse_decode(&mut deserializer);
+            let api_fresh = <crate::api::energy::MeterStand>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, String>((move || {
+                let output_ok = crate::api::energy::meter_doubt(api_meter, api_fresh)?;
+                std::result::Result::Ok(output_ok)
+            })())
+        },
+    )
+}
+fn wire__crate__api__energy__meter_stretches_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "meter_stretches",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_stands = <Vec<crate::api::energy::MeterStand>>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, String>((move || {
+                let output_ok = crate::api::energy::meter_stretches(api_stands)?;
                 std::result::Result::Ok(output_ok)
             })())
         },
@@ -10123,6 +10711,159 @@ fn wire__crate__api__therapy__skill_band_impl(
         },
     )
 }
+fn wire__crate__api__sky__sky_moon_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "sky_moon",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_now_ms = <i64>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, String>((move || {
+                let output_ok = crate::api::sky::sky_moon(api_now_ms)?;
+                std::result::Result::Ok(output_ok)
+            })())
+        },
+    )
+}
+fn wire__crate__api__sky__sky_night_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "sky_night",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_ask = <crate::api::sky::SkyAsk>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, String>((move || {
+                let output_ok = crate::api::sky::sky_night(api_ask)?;
+                std::result::Result::Ok(output_ok)
+            })())
+        },
+    )
+}
+fn wire__crate__api__sky__sky_row_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "sky_row",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_ask = <crate::api::sky::SkyAsk>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, String>((move || {
+                let output_ok = crate::api::sky::sky_row(api_ask)?;
+                std::result::Result::Ok(output_ok)
+            })())
+        },
+    )
+}
+fn wire__crate__api__sky__sky_shower_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "sky_shower",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_now_ms = <i64>::sse_decode(&mut deserializer);
+            let api_time_zone = <String>::sse_decode(&mut deserializer);
+            let api_day_start_min = <u32>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, String>((move || {
+                let output_ok =
+                    crate::api::sky::sky_shower(api_now_ms, api_time_zone, api_day_start_min)?;
+                std::result::Result::Ok(output_ok)
+            })())
+        },
+    )
+}
+fn wire__crate__api__sky__sky_sun_eclipse_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "sky_sun_eclipse",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_ask = <crate::api::sky::SkyAsk>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, String>((move || {
+                let output_ok = crate::api::sky::sky_sun_eclipse(api_ask)?;
+                std::result::Result::Ok(output_ok)
+            })())
+        },
+    )
+}
 fn wire__crate__api__sleep_plan__sleep_covers_impl(
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -11117,6 +11858,38 @@ fn wire__crate__api__prices__unit_price_impl(
             deserializer.end();
             transform_result_sse::<_, String>((move || {
                 let output_ok = crate::api::prices::unit_price(api_cents, api_pack)?;
+                std::result::Result::Ok(output_ok)
+            })())
+        },
+    )
+}
+fn wire__crate__api__energy__unlikely_gas_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "unlikely_gas",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_heat_value = <i64>::sse_decode(&mut deserializer);
+            let api_state = <Option<i64>>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, ()>((move || {
+                let output_ok =
+                    Ok::<_, ()>(crate::api::energy::unlikely_gas(api_heat_value, api_state))?;
                 std::result::Result::Ok(output_ok)
             })())
         },
@@ -13140,6 +13913,112 @@ impl SseDecode for crate::api::purchases::BuyFact {
     }
 }
 
+impl SseDecode for crate::api::cabinet::CabinetBasic {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <i32>::sse_decode(deserializer);
+        return match inner {
+            0 => crate::api::cabinet::CabinetBasic::Plaster,
+            1 => crate::api::cabinet::CabinetBasic::Thermometer,
+            2 => crate::api::cabinet::CabinetBasic::GauzeBandage,
+            3 => crate::api::cabinet::CabinetBasic::ElasticBandage,
+            4 => crate::api::cabinet::CabinetBasic::DressingPack,
+            5 => crate::api::cabinet::CabinetBasic::TriangularBandage,
+            6 => crate::api::cabinet::CabinetBasic::ColdPack,
+            7 => crate::api::cabinet::CabinetBasic::Scissors,
+            8 => crate::api::cabinet::CabinetBasic::Tweezers,
+            9 => crate::api::cabinet::CabinetBasic::SafetyPins,
+            10 => crate::api::cabinet::CabinetBasic::Gloves,
+            11 => crate::api::cabinet::CabinetBasic::Disinfectant,
+            _ => unreachable!("Invalid variant for CabinetBasic: {}", inner),
+        };
+    }
+}
+
+impl SseDecode for crate::api::cabinet::CabinetItem {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_id = <String>::sse_decode(deserializer);
+        let mut var_name = <String>::sse_decode(deserializer);
+        let mut var_kind = <crate::api::cabinet::CabinetKind>::sse_decode(deserializer);
+        let mut var_expires = <Option<String>>::sse_decode(deserializer);
+        let mut var_missing = <bool>::sse_decode(deserializer);
+        return crate::api::cabinet::CabinetItem {
+            id: var_id,
+            name: var_name,
+            kind: var_kind,
+            expires: var_expires,
+            missing: var_missing,
+        };
+    }
+}
+
+impl SseDecode for crate::api::cabinet::CabinetKeeps {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_lastDay = <Option<String>>::sse_decode(deserializer);
+        let mut var_over = <bool>::sse_decode(deserializer);
+        return crate::api::cabinet::CabinetKeeps {
+            last_day: var_lastDay,
+            over: var_over,
+        };
+    }
+}
+
+impl SseDecode for crate::api::cabinet::CabinetKind {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <i32>::sse_decode(deserializer);
+        return match inner {
+            0 => crate::api::cabinet::CabinetKind::Remedy,
+            1 => crate::api::cabinet::CabinetKind::Supply,
+            _ => unreachable!("Invalid variant for CabinetKind: {}", inner),
+        };
+    }
+}
+
+impl SseDecode for crate::api::cabinet::CabinetPick {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_id = <String>::sse_decode(deserializer);
+        let mut var_saved = <bool>::sse_decode(deserializer);
+        return crate::api::cabinet::CabinetPick {
+            id: var_id,
+            saved: var_saved,
+        };
+    }
+}
+
+impl SseDecode for crate::api::cabinet::CabinetShelf {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_over = <Vec<String>>::sse_decode(deserializer);
+        let mut var_remedies = <Vec<String>>::sse_decode(deserializer);
+        let mut var_supplies = <Vec<String>>::sse_decode(deserializer);
+        let mut var_missing = <Vec<String>>::sse_decode(deserializer);
+        let mut var_open = <Vec<crate::api::cabinet::CabinetBasic>>::sse_decode(deserializer);
+        return crate::api::cabinet::CabinetShelf {
+            over: var_over,
+            remedies: var_remedies,
+            supplies: var_supplies,
+            missing: var_missing,
+            open: var_open,
+        };
+    }
+}
+
+impl SseDecode for crate::api::cabinet::CabinetStamp {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_id = <String>::sse_decode(deserializer);
+        let mut var_changedMs = <i64>::sse_decode(deserializer);
+        return crate::api::cabinet::CabinetStamp {
+            id: var_id,
+            changed_ms: var_changedMs,
+        };
+    }
+}
+
 impl SseDecode for crate::api::money::CancelInfo {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -13614,6 +14493,18 @@ impl SseDecode for crate::api::wardrobe::ClothCandidate {
     }
 }
 
+impl SseDecode for crate::api::wardrobe::ClothChoice {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_outfits = <Vec<crate::api::wardrobe::Outfit>>::sse_decode(deserializer);
+        let mut var_more = <bool>::sse_decode(deserializer);
+        return crate::api::wardrobe::ClothChoice {
+            outfits: var_outfits,
+            more: var_more,
+        };
+    }
+}
+
 impl SseDecode for crate::api::journey::ClothCount {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -13689,6 +14580,32 @@ impl SseDecode for crate::api::wardrobe::ClothPart {
             5 => crate::api::wardrobe::ClothPart::Shoes,
             6 => crate::api::wardrobe::ClothPart::Extra,
             _ => unreachable!("Invalid variant for ClothPart: {}", inner),
+        };
+    }
+}
+
+impl SseDecode for crate::api::wardrobe::ClothShelf {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_part_ = <crate::api::wardrobe::ClothPart>::sse_decode(deserializer);
+        let mut var_ids = <Vec<String>>::sse_decode(deserializer);
+        let mut var_fitting = <u32>::sse_decode(deserializer);
+        return crate::api::wardrobe::ClothShelf {
+            part: var_part_,
+            ids: var_ids,
+            fitting: var_fitting,
+        };
+    }
+}
+
+impl SseDecode for crate::api::sky::CloudHour {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_atMs = <i64>::sse_decode(deserializer);
+        let mut var_cover = <u8>::sse_decode(deserializer);
+        return crate::api::sky::CloudHour {
+            at_ms: var_atMs,
+            cover: var_cover,
         };
     }
 }
@@ -14398,6 +15315,162 @@ impl SseDecode for crate::api::stats::ElevatedFact {
     }
 }
 
+impl SseDecode for crate::api::energy::EnergyAdvance {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_from = <String>::sse_decode(deserializer);
+        let mut var_cents = <i64>::sse_decode(deserializer);
+        return crate::api::energy::EnergyAdvance {
+            from: var_from,
+            cents: var_cents,
+        };
+    }
+}
+
+impl SseDecode for crate::api::energy::EnergyBill {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_start = <String>::sse_decode(deserializer);
+        let mut var_end = <Option<String>>::sse_decode(deserializer);
+        let mut var_freeMonth = <Option<u32>>::sse_decode(deserializer);
+        let mut var_advances = <Vec<crate::api::energy::EnergyAdvance>>::sse_decode(deserializer);
+        return crate::api::energy::EnergyBill {
+            start: var_start,
+            end: var_end,
+            free_month: var_freeMonth,
+            advances: var_advances,
+        };
+    }
+}
+
+impl SseDecode for crate::api::energy::EnergyChange {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_since = <String>::sse_decode(deserializer);
+        let mut var_less = <bool>::sse_decode(deserializer);
+        let mut var_now = <i64>::sse_decode(deserializer);
+        let mut var_expected = <i64>::sse_decode(deserializer);
+        return crate::api::energy::EnergyChange {
+            since: var_since,
+            less: var_less,
+            now: var_now,
+            expected: var_expected,
+        };
+    }
+}
+
+impl SseDecode for crate::api::energy::EnergyMonth {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_cents = <Option<i64>>::sse_decode(deserializer);
+        let mut var_quiet = <Option<crate::api::energy::EnergyQuiet>>::sse_decode(deserializer);
+        return crate::api::energy::EnergyMonth {
+            cents: var_cents,
+            quiet: var_quiet,
+        };
+    }
+}
+
+impl SseDecode for crate::api::energy::EnergyOutcome {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_settled = <Option<crate::api::energy::EnergySettled>>::sse_decode(deserializer);
+        let mut var_quiet = <Option<crate::api::energy::EnergyQuiet>>::sse_decode(deserializer);
+        return crate::api::energy::EnergyOutcome {
+            settled: var_settled,
+            quiet: var_quiet,
+        };
+    }
+}
+
+impl SseDecode for crate::api::energy::EnergyQuiet {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_why = <crate::api::energy::EnergyWhy>::sse_decode(deserializer);
+        let mut var_meter = <Option<u32>>::sse_decode(deserializer);
+        let mut var_day = <Option<String>>::sse_decode(deserializer);
+        let mut var_until = <Option<String>>::sse_decode(deserializer);
+        let mut var_cents = <Option<i64>>::sse_decode(deserializer);
+        return crate::api::energy::EnergyQuiet {
+            why: var_why,
+            meter: var_meter,
+            day: var_day,
+            until: var_until,
+            cents: var_cents,
+        };
+    }
+}
+
+impl SseDecode for crate::api::energy::EnergySettled {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_end = <String>::sse_decode(deserializer);
+        let mut var_cost = <i64>::sse_decode(deserializer);
+        let mut var_paid = <i64>::sse_decode(deserializer);
+        let mut var_count = <u32>::sse_decode(deserializer);
+        let mut var_verdict = <crate::api::energy::EnergyVerdict>::sse_decode(deserializer);
+        let mut var_apart = <i64>::sse_decode(deserializer);
+        return crate::api::energy::EnergySettled {
+            end: var_end,
+            cost: var_cost,
+            paid: var_paid,
+            count: var_count,
+            verdict: var_verdict,
+            apart: var_apart,
+        };
+    }
+}
+
+impl SseDecode for crate::api::energy::EnergyVerdict {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <i32>::sse_decode(deserializer);
+        return match inner {
+            0 => crate::api::energy::EnergyVerdict::Fits,
+            1 => crate::api::energy::EnergyVerdict::Short,
+            2 => crate::api::energy::EnergyVerdict::Left,
+            _ => unreachable!("Invalid variant for EnergyVerdict: {}", inner),
+        };
+    }
+}
+
+impl SseDecode for crate::api::energy::EnergyWhy {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <i32>::sse_decode(deserializer);
+        return match inner {
+            0 => crate::api::energy::EnergyWhy::NoReading,
+            1 => crate::api::energy::EnergyWhy::Odd,
+            2 => crate::api::energy::EnergyWhy::Early,
+            3 => crate::api::energy::EnergyWhy::Old,
+            4 => crate::api::energy::EnergyWhy::NoPrice,
+            5 => crate::api::energy::EnergyWhy::LatePrice,
+            6 => crate::api::energy::EnergyWhy::NoHeatValue,
+            7 => crate::api::energy::EnergyWhy::Gap,
+            8 => crate::api::energy::EnergyWhy::GuessedStart,
+            9 => crate::api::energy::EnergyWhy::AskAdvance,
+            10 => crate::api::energy::EnergyWhy::PeriodOver,
+            11 => crate::api::energy::EnergyWhy::EndFirst,
+            12 => crate::api::energy::EnergyWhy::Cancelled,
+            _ => unreachable!("Invalid variant for EnergyWhy: {}", inner),
+        };
+    }
+}
+
+impl SseDecode for crate::api::energy::EnergyYear {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_high = <Option<i64>>::sse_decode(deserializer);
+        let mut var_low = <Option<i64>>::sse_decode(deserializer);
+        let mut var_quiet = <Option<crate::api::energy::EnergyQuiet>>::sse_decode(deserializer);
+        return crate::api::energy::EnergyYear {
+            high: var_high,
+            low: var_low,
+            quiet: var_quiet,
+        };
+    }
+}
+
 impl SseDecode for crate::api::motivation::EventKind {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -14423,6 +15496,24 @@ impl SseDecode for f64 {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
         deserializer.cursor.read_f64::<NativeEndian>().unwrap()
+    }
+}
+
+impl SseDecode for crate::api::sky::Facing {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <i32>::sse_decode(deserializer);
+        return match inner {
+            0 => crate::api::sky::Facing::N,
+            1 => crate::api::sky::Facing::NE,
+            2 => crate::api::sky::Facing::E,
+            3 => crate::api::sky::Facing::SE,
+            4 => crate::api::sky::Facing::S,
+            5 => crate::api::sky::Facing::SW,
+            6 => crate::api::sky::Facing::W,
+            7 => crate::api::sky::Facing::NW,
+            _ => unreachable!("Invalid variant for Facing: {}", inner),
+        };
     }
 }
 
@@ -16397,6 +17488,58 @@ impl SseDecode for Vec<crate::api::purchases::BuyFact> {
     }
 }
 
+impl SseDecode for Vec<crate::api::cabinet::CabinetBasic> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = Vec::with_capacity(len_ as usize);
+        for idx_ in 0..len_ {
+            ans_.push(<crate::api::cabinet::CabinetBasic>::sse_decode(
+                deserializer,
+            ));
+        }
+        return ans_;
+    }
+}
+
+impl SseDecode for Vec<crate::api::cabinet::CabinetItem> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = Vec::with_capacity(len_ as usize);
+        for idx_ in 0..len_ {
+            ans_.push(<crate::api::cabinet::CabinetItem>::sse_decode(deserializer));
+        }
+        return ans_;
+    }
+}
+
+impl SseDecode for Vec<crate::api::cabinet::CabinetPick> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = Vec::with_capacity(len_ as usize);
+        for idx_ in 0..len_ {
+            ans_.push(<crate::api::cabinet::CabinetPick>::sse_decode(deserializer));
+        }
+        return ans_;
+    }
+}
+
+impl SseDecode for Vec<crate::api::cabinet::CabinetStamp> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = Vec::with_capacity(len_ as usize);
+        for idx_ in 0..len_ {
+            ans_.push(<crate::api::cabinet::CabinetStamp>::sse_decode(
+                deserializer,
+            ));
+        }
+        return ans_;
+    }
+}
+
 impl SseDecode for Vec<crate::api::car::CarCost> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -16562,6 +17705,30 @@ impl SseDecode for Vec<crate::api::wardrobe::ClothPart> {
         let mut ans_ = Vec::with_capacity(len_ as usize);
         for idx_ in 0..len_ {
             ans_.push(<crate::api::wardrobe::ClothPart>::sse_decode(deserializer));
+        }
+        return ans_;
+    }
+}
+
+impl SseDecode for Vec<crate::api::wardrobe::ClothShelf> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = Vec::with_capacity(len_ as usize);
+        for idx_ in 0..len_ {
+            ans_.push(<crate::api::wardrobe::ClothShelf>::sse_decode(deserializer));
+        }
+        return ans_;
+    }
+}
+
+impl SseDecode for Vec<crate::api::sky::CloudHour> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = Vec::with_capacity(len_ as usize);
+        for idx_ in 0..len_ {
+            ans_.push(<crate::api::sky::CloudHour>::sse_decode(deserializer));
         }
         return ans_;
     }
@@ -16946,6 +18113,20 @@ impl SseDecode for Vec<crate::api::stats::ElevatedFact> {
         let mut ans_ = Vec::with_capacity(len_ as usize);
         for idx_ in 0..len_ {
             ans_.push(<crate::api::stats::ElevatedFact>::sse_decode(deserializer));
+        }
+        return ans_;
+    }
+}
+
+impl SseDecode for Vec<crate::api::energy::EnergyAdvance> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = Vec::with_capacity(len_ as usize);
+        for idx_ in 0..len_ {
+            ans_.push(<crate::api::energy::EnergyAdvance>::sse_decode(
+                deserializer,
+            ));
         }
         return ans_;
     }
@@ -17629,6 +18810,54 @@ impl SseDecode for Vec<crate::api::journey::MedStand> {
     }
 }
 
+impl SseDecode for Vec<crate::api::energy::MeterFact> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = Vec::with_capacity(len_ as usize);
+        for idx_ in 0..len_ {
+            ans_.push(<crate::api::energy::MeterFact>::sse_decode(deserializer));
+        }
+        return ans_;
+    }
+}
+
+impl SseDecode for Vec<crate::api::energy::MeterPrice> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = Vec::with_capacity(len_ as usize);
+        for idx_ in 0..len_ {
+            ans_.push(<crate::api::energy::MeterPrice>::sse_decode(deserializer));
+        }
+        return ans_;
+    }
+}
+
+impl SseDecode for Vec<crate::api::energy::MeterStand> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = Vec::with_capacity(len_ as usize);
+        for idx_ in 0..len_ {
+            ans_.push(<crate::api::energy::MeterStand>::sse_decode(deserializer));
+        }
+        return ans_;
+    }
+}
+
+impl SseDecode for Vec<crate::api::energy::MeterStretch> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = Vec::with_capacity(len_ as usize);
+        for idx_ in 0..len_ {
+            ans_.push(<crate::api::energy::MeterStretch>::sse_decode(deserializer));
+        }
+        return ans_;
+    }
+}
+
 impl SseDecode for Vec<crate::api::stats::MilestoneHit> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -17918,6 +19147,18 @@ impl SseDecode for Vec<Option<u8>> {
         let mut ans_ = Vec::with_capacity(len_ as usize);
         for idx_ in 0..len_ {
             ans_.push(<Option<u8>>::sse_decode(deserializer));
+        }
+        return ans_;
+    }
+}
+
+impl SseDecode for Vec<crate::api::wardrobe::Outfit> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = Vec::with_capacity(len_ as usize);
+        for idx_ in 0..len_ {
+            ans_.push(<crate::api::wardrobe::Outfit>::sse_decode(deserializer));
         }
         return ans_;
     }
@@ -18819,6 +20060,30 @@ impl SseDecode for Vec<crate::api::prices::Skipped> {
     }
 }
 
+impl SseDecode for Vec<crate::api::sky::SkyPlanet> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = Vec::with_capacity(len_ as usize);
+        for idx_ in 0..len_ {
+            ans_.push(<crate::api::sky::SkyPlanet>::sse_decode(deserializer));
+        }
+        return ans_;
+    }
+}
+
+impl SseDecode for Vec<crate::api::sky::SkyStars> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = Vec::with_capacity(len_ as usize);
+        for idx_ in 0..len_ {
+            ans_.push(<crate::api::sky::SkyStars>::sse_decode(deserializer));
+        }
+        return ans_;
+    }
+}
+
 impl SseDecode for Vec<crate::api::stats::SleepDay> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -19522,6 +20787,170 @@ impl SseDecode for crate::api::journey::MedStand {
     }
 }
 
+impl SseDecode for crate::api::sky::Meteors {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <i32>::sse_decode(deserializer);
+        return match inner {
+            0 => crate::api::sky::Meteors::Perseids,
+            1 => crate::api::sky::Meteors::Geminids,
+            _ => unreachable!("Invalid variant for Meteors: {}", inner),
+        };
+    }
+}
+
+impl SseDecode for crate::api::energy::MeterDoubt {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <i32>::sse_decode(deserializer);
+        return match inner {
+            0 => crate::api::energy::MeterDoubt::Below,
+            1 => crate::api::energy::MeterDoubt::Above,
+            2 => crate::api::energy::MeterDoubt::TooMuch,
+            _ => unreachable!("Invalid variant for MeterDoubt: {}", inner),
+        };
+    }
+}
+
+impl SseDecode for crate::api::energy::MeterFact {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_kind = <crate::api::energy::MeterKind>::sse_decode(deserializer);
+        let mut var_purpose = <crate::api::energy::MeterPurpose>::sse_decode(deserializer);
+        let mut var_unit = <crate::api::energy::MeterUnit>::sse_decode(deserializer);
+        let mut var_stands = <Vec<crate::api::energy::MeterStand>>::sse_decode(deserializer);
+        let mut var_prices = <Vec<crate::api::energy::MeterPrice>>::sse_decode(deserializer);
+        return crate::api::energy::MeterFact {
+            kind: var_kind,
+            purpose: var_purpose,
+            unit: var_unit,
+            stands: var_stands,
+            prices: var_prices,
+        };
+    }
+}
+
+impl SseDecode for crate::api::energy::MeterKind {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <i32>::sse_decode(deserializer);
+        return match inner {
+            0 => crate::api::energy::MeterKind::Power,
+            1 => crate::api::energy::MeterKind::Gas,
+            2 => crate::api::energy::MeterKind::Water,
+            3 => crate::api::energy::MeterKind::Heat,
+            _ => unreachable!("Invalid variant for MeterKind: {}", inner),
+        };
+    }
+}
+
+impl SseDecode for crate::api::energy::MeterPrice {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_from = <String>::sse_decode(deserializer);
+        let mut var_high = <i64>::sse_decode(deserializer);
+        let mut var_low = <Option<i64>>::sse_decode(deserializer);
+        let mut var_base = <i64>::sse_decode(deserializer);
+        let mut var_heatValue = <Option<i64>>::sse_decode(deserializer);
+        let mut var_state = <Option<i64>>::sse_decode(deserializer);
+        return crate::api::energy::MeterPrice {
+            from: var_from,
+            high: var_high,
+            low: var_low,
+            base: var_base,
+            heat_value: var_heatValue,
+            state: var_state,
+        };
+    }
+}
+
+impl SseDecode for crate::api::energy::MeterPurpose {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <i32>::sse_decode(deserializer);
+        return match inner {
+            0 => crate::api::energy::MeterPurpose::Daily,
+            1 => crate::api::energy::MeterPurpose::Heating,
+            2 => crate::api::energy::MeterPurpose::Both,
+            3 => crate::api::energy::MeterPurpose::Unknown,
+            _ => unreachable!("Invalid variant for MeterPurpose: {}", inner),
+        };
+    }
+}
+
+impl SseDecode for crate::api::energy::MeterQuestion {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_doubt = <crate::api::energy::MeterDoubt>::sse_decode(deserializer);
+        let mut var_stand = <Option<crate::api::energy::MeterStand>>::sse_decode(deserializer);
+        let mut var_perDay = <Option<i64>>::sse_decode(deserializer);
+        let mut var_usual = <Option<i64>>::sse_decode(deserializer);
+        return crate::api::energy::MeterQuestion {
+            doubt: var_doubt,
+            stand: var_stand,
+            per_day: var_perDay,
+            usual: var_usual,
+        };
+    }
+}
+
+impl SseDecode for crate::api::energy::MeterStand {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_day = <String>::sse_decode(deserializer);
+        let mut var_high = <i64>::sse_decode(deserializer);
+        let mut var_low = <Option<i64>>::sse_decode(deserializer);
+        let mut var_mark = <crate::api::energy::ReadingMark>::sse_decode(deserializer);
+        return crate::api::energy::MeterStand {
+            day: var_day,
+            high: var_high,
+            low: var_low,
+            mark: var_mark,
+        };
+    }
+}
+
+impl SseDecode for crate::api::energy::MeterStretch {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_from = <String>::sse_decode(deserializer);
+        let mut var_to = <String>::sse_decode(deserializer);
+        let mut var_high = <i64>::sse_decode(deserializer);
+        let mut var_low = <Option<i64>>::sse_decode(deserializer);
+        return crate::api::energy::MeterStretch {
+            from: var_from,
+            to: var_to,
+            high: var_high,
+            low: var_low,
+        };
+    }
+}
+
+impl SseDecode for crate::api::energy::MeterStretches {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_parts = <Vec<crate::api::energy::MeterStretch>>::sse_decode(deserializer);
+        let mut var_odd = <Vec<String>>::sse_decode(deserializer);
+        return crate::api::energy::MeterStretches {
+            parts: var_parts,
+            odd: var_odd,
+        };
+    }
+}
+
+impl SseDecode for crate::api::energy::MeterUnit {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <i32>::sse_decode(deserializer);
+        return match inner {
+            0 => crate::api::energy::MeterUnit::Kwh,
+            1 => crate::api::energy::MeterUnit::Mwh,
+            2 => crate::api::energy::MeterUnit::M3,
+            _ => unreachable!("Invalid variant for MeterUnit: {}", inner),
+        };
+    }
+}
+
 impl SseDecode for crate::api::stats::MilestoneHit {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -19713,6 +21142,56 @@ impl SseDecode for crate::api::stats::MoodWeek {
             mood: var_mood,
             drive: var_drive,
             days: var_days,
+        };
+    }
+}
+
+impl SseDecode for crate::api::sky::MoonEclipse {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_fromMs = <Option<i64>>::sse_decode(deserializer);
+        let mut var_deepestMs = <i64>::sse_decode(deserializer);
+        let mut var_total = <bool>::sse_decode(deserializer);
+        let mut var_late_ = <bool>::sse_decode(deserializer);
+        return crate::api::sky::MoonEclipse {
+            from_ms: var_fromMs,
+            deepest_ms: var_deepestMs,
+            total: var_total,
+            late: var_late_,
+        };
+    }
+}
+
+impl SseDecode for crate::api::sky::MoonNight {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_shape = <crate::api::sky::MoonShape>::sse_decode(deserializer);
+        let mut var_waxing = <bool>::sse_decode(deserializer);
+        let mut var_seen = <Option<crate::api::sky::SkySeen>>::sse_decode(deserializer);
+        let mut var_rise = <Option<crate::api::sky::SkyEdge>>::sse_decode(deserializer);
+        let mut var_gone = <bool>::sse_decode(deserializer);
+        return crate::api::sky::MoonNight {
+            shape: var_shape,
+            waxing: var_waxing,
+            seen: var_seen,
+            rise: var_rise,
+            gone: var_gone,
+        };
+    }
+}
+
+impl SseDecode for crate::api::sky::MoonShape {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <i32>::sse_decode(deserializer);
+        return match inner {
+            0 => crate::api::sky::MoonShape::New,
+            1 => crate::api::sky::MoonShape::Crescent,
+            2 => crate::api::sky::MoonShape::Half,
+            3 => crate::api::sky::MoonShape::Gibbous,
+            4 => crate::api::sky::MoonShape::NearlyFull,
+            5 => crate::api::sky::MoonShape::Full,
+            _ => unreachable!("Invalid variant for MoonShape: {}", inner),
         };
     }
 }
@@ -20219,6 +21698,19 @@ impl SseDecode for Option<bool> {
     }
 }
 
+impl SseDecode for Option<crate::api::cabinet::CabinetBasic> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        if (<bool>::sse_decode(deserializer)) {
+            return Some(<crate::api::cabinet::CabinetBasic>::sse_decode(
+                deserializer,
+            ));
+        } else {
+            return None;
+        }
+    }
+}
+
 impl SseDecode for Option<crate::api::money::CancelInfo> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -20380,6 +21872,41 @@ impl SseDecode for Option<crate::api::wardrobe::DressVerdict> {
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
         if (<bool>::sse_decode(deserializer)) {
             return Some(<crate::api::wardrobe::DressVerdict>::sse_decode(
+                deserializer,
+            ));
+        } else {
+            return None;
+        }
+    }
+}
+
+impl SseDecode for Option<crate::api::energy::EnergyChange> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        if (<bool>::sse_decode(deserializer)) {
+            return Some(<crate::api::energy::EnergyChange>::sse_decode(deserializer));
+        } else {
+            return None;
+        }
+    }
+}
+
+impl SseDecode for Option<crate::api::energy::EnergyQuiet> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        if (<bool>::sse_decode(deserializer)) {
+            return Some(<crate::api::energy::EnergyQuiet>::sse_decode(deserializer));
+        } else {
+            return None;
+        }
+    }
+}
+
+impl SseDecode for Option<crate::api::energy::EnergySettled> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        if (<bool>::sse_decode(deserializer)) {
+            return Some(<crate::api::energy::EnergySettled>::sse_decode(
                 deserializer,
             ));
         } else {
@@ -20707,6 +22234,41 @@ impl SseDecode for Option<crate::api::journey::MedPack> {
     }
 }
 
+impl SseDecode for Option<crate::api::sky::Meteors> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        if (<bool>::sse_decode(deserializer)) {
+            return Some(<crate::api::sky::Meteors>::sse_decode(deserializer));
+        } else {
+            return None;
+        }
+    }
+}
+
+impl SseDecode for Option<crate::api::energy::MeterQuestion> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        if (<bool>::sse_decode(deserializer)) {
+            return Some(<crate::api::energy::MeterQuestion>::sse_decode(
+                deserializer,
+            ));
+        } else {
+            return None;
+        }
+    }
+}
+
+impl SseDecode for Option<crate::api::energy::MeterStand> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        if (<bool>::sse_decode(deserializer)) {
+            return Some(<crate::api::energy::MeterStand>::sse_decode(deserializer));
+        } else {
+            return None;
+        }
+    }
+}
+
 impl SseDecode for Option<crate::api::money::MoneyDue> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -20734,6 +22296,17 @@ impl SseDecode for Option<crate::api::money::MoneyStand> {
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
         if (<bool>::sse_decode(deserializer)) {
             return Some(<crate::api::money::MoneyStand>::sse_decode(deserializer));
+        } else {
+            return None;
+        }
+    }
+}
+
+impl SseDecode for Option<crate::api::sky::MoonEclipse> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        if (<bool>::sse_decode(deserializer)) {
+            return Some(<crate::api::sky::MoonEclipse>::sse_decode(deserializer));
         } else {
             return None;
         }
@@ -21008,6 +22581,83 @@ impl SseDecode for Option<crate::api::walks::Sketch> {
     }
 }
 
+impl SseDecode for Option<crate::api::sky::SkyClouds> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        if (<bool>::sse_decode(deserializer)) {
+            return Some(<crate::api::sky::SkyClouds>::sse_decode(deserializer));
+        } else {
+            return None;
+        }
+    }
+}
+
+impl SseDecode for Option<crate::api::sky::SkyEdge> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        if (<bool>::sse_decode(deserializer)) {
+            return Some(<crate::api::sky::SkyEdge>::sse_decode(deserializer));
+        } else {
+            return None;
+        }
+    }
+}
+
+impl SseDecode for Option<crate::api::sky::SkyNear> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        if (<bool>::sse_decode(deserializer)) {
+            return Some(<crate::api::sky::SkyNear>::sse_decode(deserializer));
+        } else {
+            return None;
+        }
+    }
+}
+
+impl SseDecode for Option<crate::api::sky::SkyNight> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        if (<bool>::sse_decode(deserializer)) {
+            return Some(<crate::api::sky::SkyNight>::sse_decode(deserializer));
+        } else {
+            return None;
+        }
+    }
+}
+
+impl SseDecode for Option<crate::api::sky::SkyRow> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        if (<bool>::sse_decode(deserializer)) {
+            return Some(<crate::api::sky::SkyRow>::sse_decode(deserializer));
+        } else {
+            return None;
+        }
+    }
+}
+
+impl SseDecode for Option<crate::api::sky::SkySeen> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        if (<bool>::sse_decode(deserializer)) {
+            return Some(<crate::api::sky::SkySeen>::sse_decode(deserializer));
+        } else {
+            return None;
+        }
+    }
+}
+
+impl SseDecode for Option<crate::api::sky::SkyShower> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        if (<bool>::sse_decode(deserializer)) {
+            return Some(<crate::api::sky::SkyShower>::sse_decode(deserializer));
+        } else {
+            return None;
+        }
+    }
+}
+
 impl SseDecode for Option<crate::api::sleep_plan::SleepBase> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -21081,6 +22731,17 @@ impl SseDecode for Option<crate::api::motivation::Stock> {
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
         if (<bool>::sse_decode(deserializer)) {
             return Some(<crate::api::motivation::Stock>::sse_decode(deserializer));
+        } else {
+            return None;
+        }
+    }
+}
+
+impl SseDecode for Option<crate::api::sky::SunEclipse> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        if (<bool>::sse_decode(deserializer)) {
+            return Some(<crate::api::sky::SunEclipse>::sse_decode(deserializer));
         } else {
             return None;
         }
@@ -21202,6 +22863,17 @@ impl SseDecode for Option<crate::api::prices::UsualPrice> {
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
         if (<bool>::sse_decode(deserializer)) {
             return Some(<crate::api::prices::UsualPrice>::sse_decode(deserializer));
+        } else {
+            return None;
+        }
+    }
+}
+
+impl SseDecode for Option<crate::api::sky::Wanderer> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        if (<bool>::sse_decode(deserializer)) {
+            return Some(<crate::api::sky::Wanderer>::sse_decode(deserializer));
         } else {
             return None;
         }
@@ -22356,6 +24028,19 @@ impl SseDecode for crate::api::food::ReadIngredient {
     }
 }
 
+impl SseDecode for crate::api::energy::ReadingMark {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <i32>::sse_decode(deserializer);
+        return match inner {
+            0 => crate::api::energy::ReadingMark::Read,
+            1 => crate::api::energy::ReadingMark::Guessed,
+            2 => crate::api::energy::ReadingMark::Fresh,
+            _ => unreachable!("Invalid variant for ReadingMark: {}", inner),
+        };
+    }
+}
+
 impl SseDecode for crate::api::food::ReadyDish {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -22714,7 +24399,9 @@ impl SseDecode for crate::api::rows::RowKind {
             17 => crate::api::rows::RowKind::Car,
             18 => crate::api::rows::RowKind::Booklet,
             19 => crate::api::rows::RowKind::Plant,
-            20 => crate::api::rows::RowKind::Idea,
+            20 => crate::api::rows::RowKind::Sky,
+            21 => crate::api::rows::RowKind::Cabinet,
+            22 => crate::api::rows::RowKind::Idea,
             _ => unreachable!("Invalid variant for RowKind: {}", inner),
         };
     }
@@ -23574,6 +25261,227 @@ impl SseDecode for crate::api::prices::Skipped {
     }
 }
 
+impl SseDecode for crate::api::sky::SkyAsk {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_nowMs = <i64>::sse_decode(deserializer);
+        let mut var_timeZone = <String>::sse_decode(deserializer);
+        let mut var_dayStartMin = <u32>::sse_decode(deserializer);
+        let mut var_lat = <Option<f64>>::sse_decode(deserializer);
+        let mut var_lon = <Option<f64>>::sse_decode(deserializer);
+        let mut var_clouds = <Vec<crate::api::sky::CloudHour>>::sse_decode(deserializer);
+        let mut var_cloudsMs = <Option<i64>>::sse_decode(deserializer);
+        return crate::api::sky::SkyAsk {
+            now_ms: var_nowMs,
+            time_zone: var_timeZone,
+            day_start_min: var_dayStartMin,
+            lat: var_lat,
+            lon: var_lon,
+            clouds: var_clouds,
+            clouds_ms: var_cloudsMs,
+        };
+    }
+}
+
+impl SseDecode for crate::api::sky::SkyClouds {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <i32>::sse_decode(deserializer);
+        return match inner {
+            0 => crate::api::sky::SkyClouds::Clear,
+            1 => crate::api::sky::SkyClouds::Mixed,
+            2 => crate::api::sky::SkyClouds::Overcast,
+            _ => unreachable!("Invalid variant for SkyClouds: {}", inner),
+        };
+    }
+}
+
+impl SseDecode for crate::api::sky::SkyEdge {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_atMs = <i64>::sse_decode(deserializer);
+        let mut var_facing = <crate::api::sky::Facing>::sse_decode(deserializer);
+        return crate::api::sky::SkyEdge {
+            at_ms: var_atMs,
+            facing: var_facing,
+        };
+    }
+}
+
+impl SseDecode for crate::api::sky::SkyFigure {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <i32>::sse_decode(deserializer);
+        return match inner {
+            0 => crate::api::sky::SkyFigure::Plough,
+            1 => crate::api::sky::SkyFigure::Cassiopeia,
+            2 => crate::api::sky::SkyFigure::Orion,
+            3 => crate::api::sky::SkyFigure::Vega,
+            4 => crate::api::sky::SkyFigure::Arcturus,
+            5 => crate::api::sky::SkyFigure::Regulus,
+            6 => crate::api::sky::SkyFigure::Capella,
+            7 => crate::api::sky::SkyFigure::Sirius,
+            8 => crate::api::sky::SkyFigure::Pegasus,
+            _ => unreachable!("Invalid variant for SkyFigure: {}", inner),
+        };
+    }
+}
+
+impl SseDecode for crate::api::sky::SkyHeight {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <i32>::sse_decode(deserializer);
+        return match inner {
+            0 => crate::api::sky::SkyHeight::Low,
+            1 => crate::api::sky::SkyHeight::Half,
+            2 => crate::api::sky::SkyHeight::High,
+            3 => crate::api::sky::SkyHeight::Overhead,
+            _ => unreachable!("Invalid variant for SkyHeight: {}", inner),
+        };
+    }
+}
+
+impl SseDecode for crate::api::sky::SkyMoon {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_shape = <crate::api::sky::MoonShape>::sse_decode(deserializer);
+        let mut var_waxing = <bool>::sse_decode(deserializer);
+        return crate::api::sky::SkyMoon {
+            shape: var_shape,
+            waxing: var_waxing,
+        };
+    }
+}
+
+impl SseDecode for crate::api::sky::SkyNear {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_planet = <crate::api::sky::Wanderer>::sse_decode(deserializer);
+        let mut var_fromMs = <Option<i64>>::sse_decode(deserializer);
+        return crate::api::sky::SkyNear {
+            planet: var_planet,
+            from_ms: var_fromMs,
+        };
+    }
+}
+
+impl SseDecode for crate::api::sky::SkyNight {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_day = <String>::sse_decode(deserializer);
+        let mut var_guessed = <bool>::sse_decode(deserializer);
+        let mut var_sunset = <Option<crate::api::sky::SkyEdge>>::sse_decode(deserializer);
+        let mut var_starsMs = <Option<i64>>::sse_decode(deserializer);
+        let mut var_lateStars = <bool>::sse_decode(deserializer);
+        let mut var_moon = <crate::api::sky::MoonNight>::sse_decode(deserializer);
+        let mut var_nearMoon = <Option<crate::api::sky::SkyNear>>::sse_decode(deserializer);
+        let mut var_planets = <Vec<crate::api::sky::SkyPlanet>>::sse_decode(deserializer);
+        let mut var_figures = <Vec<crate::api::sky::SkyStars>>::sse_decode(deserializer);
+        let mut var_shower = <Option<crate::api::sky::SkyShower>>::sse_decode(deserializer);
+        let mut var_eclipse = <Option<crate::api::sky::MoonEclipse>>::sse_decode(deserializer);
+        let mut var_clouds = <Option<crate::api::sky::SkyClouds>>::sse_decode(deserializer);
+        return crate::api::sky::SkyNight {
+            day: var_day,
+            guessed: var_guessed,
+            sunset: var_sunset,
+            stars_ms: var_starsMs,
+            late_stars: var_lateStars,
+            moon: var_moon,
+            near_moon: var_nearMoon,
+            planets: var_planets,
+            figures: var_figures,
+            shower: var_shower,
+            eclipse: var_eclipse,
+            clouds: var_clouds,
+        };
+    }
+}
+
+impl SseDecode for crate::api::sky::SkyPlanet {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_planet = <crate::api::sky::Wanderer>::sse_decode(deserializer);
+        let mut var_seen = <crate::api::sky::SkySeen>::sse_decode(deserializer);
+        return crate::api::sky::SkyPlanet {
+            planet: var_planet,
+            seen: var_seen,
+        };
+    }
+}
+
+impl SseDecode for crate::api::sky::SkyRow {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_kind = <crate::api::sky::SkyRowKind>::sse_decode(deserializer);
+        let mut var_meteors = <Option<crate::api::sky::Meteors>>::sse_decode(deserializer);
+        let mut var_planet = <Option<crate::api::sky::Wanderer>>::sse_decode(deserializer);
+        return crate::api::sky::SkyRow {
+            kind: var_kind,
+            meteors: var_meteors,
+            planet: var_planet,
+        };
+    }
+}
+
+impl SseDecode for crate::api::sky::SkyRowKind {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <i32>::sse_decode(deserializer);
+        return match inner {
+            0 => crate::api::sky::SkyRowKind::Eclipse,
+            1 => crate::api::sky::SkyRowKind::Shower,
+            2 => crate::api::sky::SkyRowKind::Near,
+            _ => unreachable!("Invalid variant for SkyRowKind: {}", inner),
+        };
+    }
+}
+
+impl SseDecode for crate::api::sky::SkySeen {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_facing = <crate::api::sky::Facing>::sse_decode(deserializer);
+        let mut var_height = <crate::api::sky::SkyHeight>::sse_decode(deserializer);
+        let mut var_fromMs = <Option<i64>>::sse_decode(deserializer);
+        let mut var_untilMs = <Option<i64>>::sse_decode(deserializer);
+        let mut var_clears = <bool>::sse_decode(deserializer);
+        return crate::api::sky::SkySeen {
+            facing: var_facing,
+            height: var_height,
+            from_ms: var_fromMs,
+            until_ms: var_untilMs,
+            clears: var_clears,
+        };
+    }
+}
+
+impl SseDecode for crate::api::sky::SkyShower {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_meteors = <crate::api::sky::Meteors>::sse_decode(deserializer);
+        let mut var_peak = <bool>::sse_decode(deserializer);
+        let mut var_brightMoon = <bool>::sse_decode(deserializer);
+        return crate::api::sky::SkyShower {
+            meteors: var_meteors,
+            peak: var_peak,
+            bright_moon: var_brightMoon,
+        };
+    }
+}
+
+impl SseDecode for crate::api::sky::SkyStars {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_figure = <crate::api::sky::SkyFigure>::sse_decode(deserializer);
+        let mut var_facing = <crate::api::sky::Facing>::sse_decode(deserializer);
+        let mut var_height = <crate::api::sky::SkyHeight>::sse_decode(deserializer);
+        return crate::api::sky::SkyStars {
+            figure: var_figure,
+            facing: var_facing,
+            height: var_height,
+        };
+    }
+}
+
 impl SseDecode for crate::api::sleep_plan::SleepBase {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -24050,6 +25958,22 @@ impl SseDecode for crate::api::therapy::Substance {
             1 => crate::api::therapy::Substance::Alcohol,
             2 => crate::api::therapy::Substance::Nicotine,
             _ => unreachable!("Invalid variant for Substance: {}", inner),
+        };
+    }
+}
+
+impl SseDecode for crate::api::sky::SunEclipse {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_day = <String>::sse_decode(deserializer);
+        let mut var_fromMs = <i64>::sse_decode(deserializer);
+        let mut var_deepestMs = <i64>::sse_decode(deserializer);
+        let mut var_low = <bool>::sse_decode(deserializer);
+        return crate::api::sky::SunEclipse {
+            day: var_day,
+            from_ms: var_fromMs,
+            deepest_ms: var_deepestMs,
+            low: var_low,
         };
     }
 }
@@ -24808,6 +26732,21 @@ impl SseDecode for crate::api::wall::WallViewOut {
     }
 }
 
+impl SseDecode for crate::api::sky::Wanderer {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <i32>::sse_decode(deserializer);
+        return match inner {
+            0 => crate::api::sky::Wanderer::Mercury,
+            1 => crate::api::sky::Wanderer::Venus,
+            2 => crate::api::sky::Wanderer::Mars,
+            3 => crate::api::sky::Wanderer::Jupiter,
+            4 => crate::api::sky::Wanderer::Saturn,
+            _ => unreachable!("Invalid variant for Wanderer: {}", inner),
+        };
+    }
+}
+
 impl SseDecode for crate::api::prices::Wanted {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -25130,63 +27069,63 @@ fn pde_ffi_dispatcher_primary_impl(
         45 => wire__crate__api__batch__batch_fit_impl(port, ptr, rust_vec_len, data_len),
         47 => wire__crate__api__batch__batch_plan_impl(port, ptr, rust_vec_len, data_len),
         56 => wire__crate__api__calendar__busy_days_impl(port, ptr, rust_vec_len, data_len),
-        72 => wire__crate__api__climb__climb_day_steps_impl(port, ptr, rust_vec_len, data_len),
-        97 => wire__crate__api__motivation__day_statuses_impl(port, ptr, rust_vec_len, data_len),
-        119 => wire__crate__api__flyer__flyer_parts_impl(port, ptr, rust_vec_len, data_len),
-        151 => wire__crate__api__tag__init_app_impl(port, ptr, rust_vec_len, data_len),
-        188 => wire__crate__api__seal__open_many_impl(port, ptr, rust_vec_len, data_len),
-        219 => wire__crate__api__photo__photo_cover_impl(port, ptr, rust_vec_len, data_len),
-        223 => wire__crate__api__photo__photo_shrink_impl(port, ptr, rust_vec_len, data_len),
-        227 => wire__crate__api__motivation__pieces_left_impl(port, ptr, rust_vec_len, data_len),
-        228 => wire__crate__api__remind__ping_meds_impl(port, ptr, rust_vec_len, data_len),
-        229 => wire__crate__api__remind__plan_impl(port, ptr, rust_vec_len, data_len),
-        238 => wire__crate__api__pulse__pulse_fresh_hours_impl(port, ptr, rust_vec_len, data_len),
-        241 => wire__crate__api__questionnaire__questionnaire_check_impl(
+        80 => wire__crate__api__climb__climb_day_steps_impl(port, ptr, rust_vec_len, data_len),
+        108 => wire__crate__api__motivation__day_statuses_impl(port, ptr, rust_vec_len, data_len),
+        135 => wire__crate__api__flyer__flyer_parts_impl(port, ptr, rust_vec_len, data_len),
+        167 => wire__crate__api__tag__init_app_impl(port, ptr, rust_vec_len, data_len),
+        206 => wire__crate__api__seal__open_many_impl(port, ptr, rust_vec_len, data_len),
+        237 => wire__crate__api__photo__photo_cover_impl(port, ptr, rust_vec_len, data_len),
+        241 => wire__crate__api__photo__photo_shrink_impl(port, ptr, rust_vec_len, data_len),
+        245 => wire__crate__api__motivation__pieces_left_impl(port, ptr, rust_vec_len, data_len),
+        246 => wire__crate__api__remind__ping_meds_impl(port, ptr, rust_vec_len, data_len),
+        247 => wire__crate__api__remind__plan_impl(port, ptr, rust_vec_len, data_len),
+        256 => wire__crate__api__pulse__pulse_fresh_hours_impl(port, ptr, rust_vec_len, data_len),
+        259 => wire__crate__api__questionnaire__questionnaire_check_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        243 => wire__crate__api__questionnaire__questionnaire_pdf_rows_impl(
+        261 => wire__crate__api__questionnaire__questionnaire_pdf_rows_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        245 => wire__crate__api__questionnaire__questionnaire_score_impl(
+        263 => wire__crate__api__questionnaire__questionnaire_score_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        246 => wire__crate__api__questionnaire__questionnaire_series_impl(
+        264 => wire__crate__api__questionnaire__questionnaire_series_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        251 => wire__crate__api__walks__read_walk_impl(port, ptr, rust_vec_len, data_len),
-        259 => wire__crate__api__photo__receipt_photo_impl(port, ptr, rust_vec_len, data_len),
-        264 => wire__crate__api__food__recipe_from_page_impl(port, ptr, rust_vec_len, data_len),
-        266 => wire__crate__api__stats__report_impl(port, ptr, rust_vec_len, data_len),
-        272 => wire__crate__api__watch__samsung_sleep_impl(port, ptr, rust_vec_len, data_len),
-        281 => wire__crate__api__seal__seal_many_impl(port, ptr, rust_vec_len, data_len),
-        289 => wire__crate__api__signs__sign_notice_impl(port, ptr, rust_vec_len, data_len),
-        290 => wire__crate__api__signs__sign_tries_impl(port, ptr, rust_vec_len, data_len),
-        292 => wire__crate__api__walks__sketch_alone_impl(port, ptr, rust_vec_len, data_len),
-        301 => wire__crate__api__motivation__standing_impl(port, ptr, rust_vec_len, data_len),
-        302 => wire__crate__api__stats__stats_impl(port, ptr, rust_vec_len, data_len),
-        306 => wire__crate__api__motivation__stock_impl(port, ptr, rust_vec_len, data_len),
-        313 => wire__crate__api__therapy__therapy_impl(port, ptr, rust_vec_len, data_len),
-        327 => wire__crate__api__wake__wake_calibrate_impl(port, ptr, rust_vec_len, data_len),
-        328 => wire__crate__api__wake__wake_check_impl(port, ptr, rust_vec_len, data_len),
-        329 => wire__crate__api__wake__wake_embed_impl(port, ptr, rust_vec_len, data_len),
-        331 => wire__crate__api__wake__wake_load_impl(port, ptr, rust_vec_len, data_len),
-        333 => wire__crate__api__wake__wake_next_slots_impl(port, ptr, rust_vec_len, data_len),
-        336 => wire__crate__api__wake__wake_shuffle_impl(port, ptr, rust_vec_len, data_len),
-        338 => wire__crate__api__wake__wake_thumb_impl(port, ptr, rust_vec_len, data_len),
-        347 => wire__crate__api__stats__week_review_impl(port, ptr, rust_vec_len, data_len),
-        349 => wire__crate__api__work__work_look_impl(port, ptr, rust_vec_len, data_len),
+        269 => wire__crate__api__walks__read_walk_impl(port, ptr, rust_vec_len, data_len),
+        277 => wire__crate__api__photo__receipt_photo_impl(port, ptr, rust_vec_len, data_len),
+        282 => wire__crate__api__food__recipe_from_page_impl(port, ptr, rust_vec_len, data_len),
+        284 => wire__crate__api__stats__report_impl(port, ptr, rust_vec_len, data_len),
+        290 => wire__crate__api__watch__samsung_sleep_impl(port, ptr, rust_vec_len, data_len),
+        299 => wire__crate__api__seal__seal_many_impl(port, ptr, rust_vec_len, data_len),
+        307 => wire__crate__api__signs__sign_notice_impl(port, ptr, rust_vec_len, data_len),
+        308 => wire__crate__api__signs__sign_tries_impl(port, ptr, rust_vec_len, data_len),
+        310 => wire__crate__api__walks__sketch_alone_impl(port, ptr, rust_vec_len, data_len),
+        324 => wire__crate__api__motivation__standing_impl(port, ptr, rust_vec_len, data_len),
+        325 => wire__crate__api__stats__stats_impl(port, ptr, rust_vec_len, data_len),
+        329 => wire__crate__api__motivation__stock_impl(port, ptr, rust_vec_len, data_len),
+        336 => wire__crate__api__therapy__therapy_impl(port, ptr, rust_vec_len, data_len),
+        351 => wire__crate__api__wake__wake_calibrate_impl(port, ptr, rust_vec_len, data_len),
+        352 => wire__crate__api__wake__wake_check_impl(port, ptr, rust_vec_len, data_len),
+        353 => wire__crate__api__wake__wake_embed_impl(port, ptr, rust_vec_len, data_len),
+        355 => wire__crate__api__wake__wake_load_impl(port, ptr, rust_vec_len, data_len),
+        357 => wire__crate__api__wake__wake_next_slots_impl(port, ptr, rust_vec_len, data_len),
+        360 => wire__crate__api__wake__wake_shuffle_impl(port, ptr, rust_vec_len, data_len),
+        362 => wire__crate__api__wake__wake_thumb_impl(port, ptr, rust_vec_len, data_len),
+        371 => wire__crate__api__stats__week_review_impl(port, ptr, rust_vec_len, data_len),
+        373 => wire__crate__api__work__work_look_impl(port, ptr, rust_vec_len, data_len),
         _ => unreachable!(),
     }
 }
@@ -25240,266 +27179,290 @@ fn pde_ffi_dispatcher_sync_impl(
         53 => wire__crate__api__gifts__book_gift_impl(ptr, rust_vec_len, data_len),
         54 => wire__crate__api__booklet__booklet_impl(ptr, rust_vec_len, data_len),
         55 => wire__crate__api__booklet__booklet_due_impl(ptr, rust_vec_len, data_len),
-        57 => wire__crate__api__tasks__can_shift_impl(ptr, rust_vec_len, data_len),
-        58 => wire__crate__api__car__car_doubt_impl(ptr, rust_vec_len, data_len),
-        59 => wire__crate__api__car__car_inspection_impl(ptr, rust_vec_len, data_len),
-        60 => wire__crate__api__car__car_km_conflict_impl(ptr, rust_vec_len, data_len),
-        61 => wire__crate__api__car__car_ml_or_price_impl(ptr, rust_vec_len, data_len),
-        62 => wire__crate__api__car__car_month_impl(ptr, rust_vec_len, data_len),
-        63 => wire__crate__api__car__car_next_plaque_impl(ptr, rust_vec_len, data_len),
-        64 => wire__crate__api__car__car_ping_days_impl(ptr, rust_vec_len, data_len),
-        65 => wire__crate__api__car__car_service_impl(ptr, rust_vec_len, data_len),
-        66 => wire__crate__api__car__car_tires_impl(ptr, rust_vec_len, data_len),
-        67 => wire__crate__api__car__car_usage_impl(ptr, rust_vec_len, data_len),
-        68 => wire__crate__api__shop__cart_total_impl(ptr, rust_vec_len, data_len),
-        69 => wire__crate__api__household__chore_pick_impl(ptr, rust_vec_len, data_len),
-        70 => wire__crate__api__week__chore_today_impl(ptr, rust_vec_len, data_len),
-        71 => wire__crate__api__climb__climb_choose_impl(ptr, rust_vec_len, data_len),
-        73 => wire__crate__api__climb__climb_larger_impl(ptr, rust_vec_len, data_len),
-        74 => wire__crate__api__climb__climb_merge_impl(ptr, rust_vec_len, data_len),
-        75 => wire__crate__api__climb__climb_meters_impl(ptr, rust_vec_len, data_len),
-        76 => wire__crate__api__climb__climb_now_impl(ptr, rust_vec_len, data_len),
-        77 => wire__crate__api__climb__climb_span_impl(ptr, rust_vec_len, data_len),
-        78 => wire__crate__api__climb__climb_stops_impl(ptr, rust_vec_len, data_len),
-        79 => wire__crate__api__wardrobe__cloth_basket_impl(ptr, rust_vec_len, data_len),
-        80 => wire__crate__api__wardrobe__cloth_combine_impl(ptr, rust_vec_len, data_len),
-        81 => wire__crate__api__journey__cloth_count_impl(ptr, rust_vec_len, data_len),
-        82 => wire__crate__api__wardrobe__cloth_dress_impl(ptr, rust_vec_len, data_len),
-        83 => wire__crate__api__wardrobe__cloth_feel_impl(ptr, rust_vec_len, data_len),
-        84 => wire__crate__api__wardrobe__cloth_outfit_impl(ptr, rust_vec_len, data_len),
-        85 => wire__crate__api__wardrobe__cloth_trip_impl(ptr, rust_vec_len, data_len),
-        86 => wire__crate__api__wardrobe__cloth_trip_swap_impl(ptr, rust_vec_len, data_len),
-        87 => wire__crate__api__comeback__comeback_impl(ptr, rust_vec_len, data_len),
-        88 => wire__crate__api__prices__compare_shops_impl(ptr, rust_vec_len, data_len),
-        89 => wire__crate__api__food__cook_steps_impl(ptr, rust_vec_len, data_len),
-        90 => wire__crate__api__outing__country_name_impl(ptr, rust_vec_len, data_len),
-        91 => wire__crate__api__motivation__cover_slots_impl(ptr, rust_vec_len, data_len),
-        92 => wire__crate__api__tag__day_at_impl(ptr, rust_vec_len, data_len),
-        93 => wire__crate__api__food__day_average_impl(ptr, rust_vec_len, data_len),
-        94 => wire__crate__api__food__day_macros_impl(ptr, rust_vec_len, data_len),
-        95 => wire__crate__api__watch__day_nap_impl(ptr, rust_vec_len, data_len),
-        96 => wire__crate__api__late__day_span_impl(ptr, rust_vec_len, data_len),
-        98 => wire__crate__api__food__day_sum_impl(ptr, rust_vec_len, data_len),
-        99 => wire__crate__api__weather__day_weather_impl(ptr, rust_vec_len, data_len),
-        100 => wire__crate__api__therapy__diary_offer_impl(ptr, rust_vec_len, data_len),
-        101 => wire__crate__api__shop__dish_cost_impl(ptr, rust_vec_len, data_len),
-        102 => wire__crate__api__food__dish_stats_impl(ptr, rust_vec_len, data_len),
-        103 => wire__crate__api__therapy__dose_day_bounds_impl(ptr, rust_vec_len, data_len),
-        104 => wire__crate__api__tasks__due_info_impl(ptr, rust_vec_len, data_len),
-        105 => wire__crate__api__health__due_on_impl(ptr, rust_vec_len, data_len),
-        106 => wire__crate__api__food__ean_impl(ptr, rust_vec_len, data_len),
-        107 => wire__crate__api__tag__evening_check_due_impl(ptr, rust_vec_len, data_len),
-        108 => wire__crate__api__watch__evening_only_impl(ptr, rust_vec_len, data_len),
-        109 => wire__crate__api__tasks__fetch_back_impl(ptr, rust_vec_len, data_len),
-        110 => wire__crate__api__suggest__film_genre_ids_impl(ptr, rust_vec_len, data_len),
-        111 => wire__crate__api__suggest__film_genres_impl(ptr, rust_vec_len, data_len),
-        112 => wire__crate__api__suggest__film_mood_genres_impl(ptr, rust_vec_len, data_len),
-        113 => wire__crate__api__suggest__film_space_impl(ptr, rust_vec_len, data_len),
-        114 => wire__crate__api__plants__first_watered_impl(ptr, rust_vec_len, data_len),
-        115 => wire__crate__api__flyer__flyer_days_impl(ptr, rust_vec_len, data_len),
-        116 => wire__crate__api__flyer__flyer_fits_impl(ptr, rust_vec_len, data_len),
-        117 => wire__crate__api__flyer__flyer_merge_impl(ptr, rust_vec_len, data_len),
-        118 => wire__crate__api__flyer__flyer_offer_days_impl(ptr, rust_vec_len, data_len),
-        120 => wire__crate__api__flyer__flyer_take_impl(ptr, rust_vec_len, data_len),
-        121 => wire__crate__api__flyer__flyer_worth_impl(ptr, rust_vec_len, data_len),
-        122 => wire__crate__api__motivation__follow_slots_impl(ptr, rust_vec_len, data_len),
-        123 => wire__crate__api__food__food_by_key_impl(ptr, rust_vec_len, data_len),
-        124 => wire__crate__api__fridge__food_only_impl(ptr, rust_vec_len, data_len),
-        125 => wire__crate__api__food__food_row_impl(ptr, rust_vec_len, data_len),
-        126 => wire__crate__api__food__food_search_impl(ptr, rust_vec_len, data_len),
-        127 => wire__crate__api__stash__freeze_hint_impl(ptr, rust_vec_len, data_len),
-        128 => wire__crate__api__fridge__fridge_dishes_impl(ptr, rust_vec_len, data_len),
-        129 => wire__crate__api__fridge__fridge_names_impl(ptr, rust_vec_len, data_len),
-        130 => wire__crate__api__fridge__fridge_start_impl(ptr, rust_vec_len, data_len),
-        131 => wire__crate__api__car__fuel_on_impl(ptr, rust_vec_len, data_len),
-        132 => wire__crate__api__calendar__full_day_hint_impl(ptr, rust_vec_len, data_len),
-        133 => wire__crate__api__gifts__gift_cards_impl(ptr, rust_vec_len, data_len),
-        134 => wire__crate__api__gifts__gift_hint_impl(ptr, rust_vec_len, data_len),
-        135 => wire__crate__api__gifts__gift_price_impl(ptr, rust_vec_len, data_len),
-        136 => wire__crate__api__food__grams_impl(ptr, rust_vec_len, data_len),
-        137 => wire__crate__api__home__home_trial_impl(ptr, rust_vec_len, data_len),
-        138 => wire__crate__api__therapy__homework_span_impl(ptr, rust_vec_len, data_len),
-        139 => wire__crate__api__hut__hut_choose_impl(ptr, rust_vec_len, data_len),
-        140 => wire__crate__api__hut__hut_hands_impl(ptr, rust_vec_len, data_len),
-        141 => wire__crate__api__hut__hut_light_impl(ptr, rust_vec_len, data_len),
-        142 => wire__crate__api__hut__hut_merge_impl(ptr, rust_vec_len, data_len),
-        143 => wire__crate__api__hut__hut_now_impl(ptr, rust_vec_len, data_len),
-        144 => wire__crate__api__hut__hut_parts_impl(ptr, rust_vec_len, data_len),
-        145 => wire__crate__api__hut__hut_span_impl(ptr, rust_vec_len, data_len),
-        146 => wire__crate__api__day__idea_impl(ptr, rust_vec_len, data_len),
-        147 => wire__crate__api__ideas__idea_energy_impl(ptr, rust_vec_len, data_len),
-        148 => wire__crate__api__fridge__idea_fits_impl(ptr, rust_vec_len, data_len),
-        149 => wire__crate__api__late__in_last_24h_impl(ptr, rust_vec_len, data_len),
-        150 => wire__crate__api__food__ingredient_line_impl(ptr, rust_vec_len, data_len),
-        152 => wire__crate__api__journey__journey_row_impl(ptr, rust_vec_len, data_len),
-        153 => wire__crate__api__batch__keep_for_impl(ptr, rust_vec_len, data_len),
-        154 => wire__crate__api__batch__keep_kinds_impl(ptr, rust_vec_len, data_len),
-        155 => wire__crate__api__seal__key_check_impl(ptr, rust_vec_len, data_len),
-        156 => wire__crate__api__seal__key_id_impl(ptr, rust_vec_len, data_len),
-        157 => wire__crate__api__late__late_slots_impl(ptr, rust_vec_len, data_len),
-        158 => wire__crate__api__share_text__list_text_impl(ptr, rust_vec_len, data_len),
-        159 => wire__crate__api__week__load_from_impl(ptr, rust_vec_len, data_len),
-        160 => wire__crate__api__food__longest_ago_impl(ptr, rust_vec_len, data_len),
-        161 => wire__crate__api__food__macro_average_impl(ptr, rust_vec_len, data_len),
-        162 => wire__crate__api__food__match_ingredients_impl(ptr, rust_vec_len, data_len),
-        163 => wire__crate__api__food__may_lose_impl(ptr, rust_vec_len, data_len),
-        164 => wire__crate__api__outing__maybe_holiday_impl(ptr, rust_vec_len, data_len),
-        165 => wire__crate__api__food__meal_kcal_impl(ptr, rust_vec_len, data_len),
-        166 => wire__crate__api__food__meal_macros_impl(ptr, rust_vec_len, data_len),
-        167 => wire__crate__api__journey__med_pack_impl(ptr, rust_vec_len, data_len),
-        168 => wire__crate__api__pulse__merge_moves_impl(ptr, rust_vec_len, data_len),
-        169 => wire__crate__api__food__merge_shopping_impl(ptr, rust_vec_len, data_len),
-        170 => wire__crate__api__tag__millis_until_next_day_impl(ptr, rust_vec_len, data_len),
-        171 => wire__crate__api__money__money_ask_impl(ptr, rust_vec_len, data_len),
-        172 => wire__crate__api__money__money_cancel_impl(ptr, rust_vec_len, data_len),
-        173 => wire__crate__api__money__money_end_anchor_impl(ptr, rust_vec_len, data_len),
-        174 => wire__crate__api__money__money_next_impl(ptr, rust_vec_len, data_len),
-        175 => wire__crate__api__money__money_outlook_impl(ptr, rust_vec_len, data_len),
-        176 => wire__crate__api__money__money_ping_days_impl(ptr, rust_vec_len, data_len),
-        177 => wire__crate__api__pulse__moves_this_week_impl(ptr, rust_vec_len, data_len),
-        178 => wire__crate__api__food__name_key_impl(ptr, rust_vec_len, data_len),
-        179 => wire__crate__api__food__need_impl(ptr, rust_vec_len, data_len),
-        180 => wire__crate__api__fridge__never_food_impl(ptr, rust_vec_len, data_len),
-        181 => wire__crate__api__seal__new_master_impl(ptr, rust_vec_len, data_len),
-        182 => wire__crate__api__gifts__next_birthday_impl(ptr, rust_vec_len, data_len),
-        183 => wire__crate__api__health__next_checkup_impl(ptr, rust_vec_len, data_len),
-        184 => wire__crate__api__trip__next_trip_impl(ptr, rust_vec_len, data_len),
-        185 => wire__crate__api__tag__night_row_due_impl(ptr, rust_vec_len, data_len),
-        186 => wire__crate__api__day__one_thing_impl(ptr, rust_vec_len, data_len),
-        187 => wire__crate__api__day__one_thing_skip_impl(ptr, rust_vec_len, data_len),
-        189 => wire__crate__api__motivation__open_slots_impl(ptr, rust_vec_len, data_len),
-        190 => wire__crate__api__late__open_yesterday_impl(ptr, rust_vec_len, data_len),
-        191 => wire__crate__api__outing__outing_arrive_impl(ptr, rust_vec_len, data_len),
-        192 => wire__crate__api__outing__outing_asks_for_page_impl(ptr, rust_vec_len, data_len),
-        193 => wire__crate__api__outing__outing_best_day_impl(ptr, rust_vec_len, data_len),
-        194 => wire__crate__api__outing__outing_cost_level_impl(ptr, rust_vec_len, data_len),
-        195 => wire__crate__api__outing__outing_drive_cents_impl(ptr, rust_vec_len, data_len),
-        196 => wire__crate__api__outing__outing_drive_limit_impl(ptr, rust_vec_len, data_len),
-        197 => wire__crate__api__outing__outing_euros_after_impl(ptr, rust_vec_len, data_len),
-        198 => wire__crate__api__outing__outing_mark_shown_impl(ptr, rust_vec_len, data_len),
-        199 => wire__crate__api__outing__outing_pack_impl(ptr, rust_vec_len, data_len),
-        200 => wire__crate__api__outing__outing_plan_impl(ptr, rust_vec_len, data_len),
-        201 => wire__crate__api__outing__outing_stay_impl(ptr, rust_vec_len, data_len),
-        202 => wire__crate__api__outing__outing_tipped_impl(ptr, rust_vec_len, data_len),
-        203 => wire__crate__api__outing__outing_total_cents_impl(ptr, rust_vec_len, data_len),
-        204 => wire__crate__api__outing__outing_way_impl(ptr, rust_vec_len, data_len),
-        205 => wire__crate__api__food__own_goal_impl(ptr, rust_vec_len, data_len),
-        206 => wire__crate__api__purchases__packs_of_impl(ptr, rust_vec_len, data_len),
-        207 => wire__crate__api__pair__pair_arrive_impl(ptr, rust_vec_len, data_len),
-        208 => wire__crate__api__pair__pair_id_parts_impl(ptr, rust_vec_len, data_len),
-        209 => wire__crate__api__pair__pair_item_body_impl(ptr, rust_vec_len, data_len),
-        210 => wire__crate__api__pair__pair_max_rows_impl(ptr, rust_vec_len, data_len),
-        211 => wire__crate__api__pair__pair_max_tries_impl(ptr, rust_vec_len, data_len),
-        212 => wire__crate__api__pair__pair_merge_impl(ptr, rust_vec_len, data_len),
-        213 => wire__crate__api__pair__pair_read_impl(ptr, rust_vec_len, data_len),
-        214 => wire__crate__api__pair__pair_reopen_impl(ptr, rust_vec_len, data_len),
-        215 => wire__crate__api__pair__pair_sealed_id_impl(ptr, rust_vec_len, data_len),
-        216 => wire__crate__api__pair__pair_table_impl(ptr, rust_vec_len, data_len),
-        217 => wire__crate__api__pair__pair_their_tick_impl(ptr, rust_vec_len, data_len),
-        218 => wire__crate__api__seal__parse_recovery_impl(ptr, rust_vec_len, data_len),
-        220 => wire__crate__api__food__photo_grams_impl(ptr, rust_vec_len, data_len),
-        221 => wire__crate__api__photo__photo_grid_impl(ptr, rust_vec_len, data_len),
-        222 => wire__crate__api__food__photo_range_impl(ptr, rust_vec_len, data_len),
-        224 => wire__crate__api__ideas__pick_ideas_impl(ptr, rust_vec_len, data_len),
-        225 => wire__crate__api__motivation__pieces_at_impl(ptr, rust_vec_len, data_len),
-        226 => wire__crate__api__motivation__pieces_for_impl(ptr, rust_vec_len, data_len),
-        230 => wire__crate__api__late__planned_at_impl(ptr, rust_vec_len, data_len),
-        231 => wire__crate__api__plants__plants_to_feel_impl(ptr, rust_vec_len, data_len),
-        232 => wire__crate__api__food__pot_kcal_impl(ptr, rust_vec_len, data_len),
-        233 => wire__crate__api__shop__price_at_impl(ptr, rust_vec_len, data_len),
-        234 => wire__crate__api__prices__price_changes_impl(ptr, rust_vec_len, data_len),
-        235 => wire__crate__api__proof__proof_near_impl(ptr, rust_vec_len, data_len),
-        236 => wire__crate__api__questionnaire__psych_pdf_fills_impl(ptr, rust_vec_len, data_len),
-        237 => {
+        57 => wire__crate__api__cabinet__cabinet_basic_impl(ptr, rust_vec_len, data_len),
+        58 => wire__crate__api__cabinet__cabinet_hidden_impl(ptr, rust_vec_len, data_len),
+        59 => wire__crate__api__cabinet__cabinet_keeps_impl(ptr, rust_vec_len, data_len),
+        60 => wire__crate__api__cabinet__cabinet_merge_impl(ptr, rust_vec_len, data_len),
+        61 => wire__crate__api__cabinet__cabinet_quiet_until_impl(ptr, rust_vec_len, data_len),
+        62 => wire__crate__api__cabinet__cabinet_shelf_impl(ptr, rust_vec_len, data_len),
+        63 => wire__crate__api__cabinet__cabinet_speaks_up_impl(ptr, rust_vec_len, data_len),
+        64 => wire__crate__api__cabinet__cabinet_word_impl(ptr, rust_vec_len, data_len),
+        65 => wire__crate__api__tasks__can_shift_impl(ptr, rust_vec_len, data_len),
+        66 => wire__crate__api__car__car_doubt_impl(ptr, rust_vec_len, data_len),
+        67 => wire__crate__api__car__car_inspection_impl(ptr, rust_vec_len, data_len),
+        68 => wire__crate__api__car__car_km_conflict_impl(ptr, rust_vec_len, data_len),
+        69 => wire__crate__api__car__car_ml_or_price_impl(ptr, rust_vec_len, data_len),
+        70 => wire__crate__api__car__car_month_impl(ptr, rust_vec_len, data_len),
+        71 => wire__crate__api__car__car_next_plaque_impl(ptr, rust_vec_len, data_len),
+        72 => wire__crate__api__car__car_ping_days_impl(ptr, rust_vec_len, data_len),
+        73 => wire__crate__api__car__car_service_impl(ptr, rust_vec_len, data_len),
+        74 => wire__crate__api__car__car_tires_impl(ptr, rust_vec_len, data_len),
+        75 => wire__crate__api__car__car_usage_impl(ptr, rust_vec_len, data_len),
+        76 => wire__crate__api__shop__cart_total_impl(ptr, rust_vec_len, data_len),
+        77 => wire__crate__api__household__chore_pick_impl(ptr, rust_vec_len, data_len),
+        78 => wire__crate__api__week__chore_today_impl(ptr, rust_vec_len, data_len),
+        79 => wire__crate__api__climb__climb_choose_impl(ptr, rust_vec_len, data_len),
+        81 => wire__crate__api__climb__climb_larger_impl(ptr, rust_vec_len, data_len),
+        82 => wire__crate__api__climb__climb_merge_impl(ptr, rust_vec_len, data_len),
+        83 => wire__crate__api__climb__climb_meters_impl(ptr, rust_vec_len, data_len),
+        84 => wire__crate__api__climb__climb_now_impl(ptr, rust_vec_len, data_len),
+        85 => wire__crate__api__climb__climb_span_impl(ptr, rust_vec_len, data_len),
+        86 => wire__crate__api__climb__climb_stops_impl(ptr, rust_vec_len, data_len),
+        87 => wire__crate__api__wardrobe__cloth_basket_impl(ptr, rust_vec_len, data_len),
+        88 => wire__crate__api__wardrobe__cloth_combine_impl(ptr, rust_vec_len, data_len),
+        89 => wire__crate__api__journey__cloth_count_impl(ptr, rust_vec_len, data_len),
+        90 => wire__crate__api__wardrobe__cloth_dress_impl(ptr, rust_vec_len, data_len),
+        91 => wire__crate__api__wardrobe__cloth_feel_impl(ptr, rust_vec_len, data_len),
+        92 => wire__crate__api__wardrobe__cloth_outfit_impl(ptr, rust_vec_len, data_len),
+        93 => wire__crate__api__wardrobe__cloth_outfits_impl(ptr, rust_vec_len, data_len),
+        94 => wire__crate__api__wardrobe__cloth_same_look_impl(ptr, rust_vec_len, data_len),
+        95 => wire__crate__api__wardrobe__cloth_shelves_impl(ptr, rust_vec_len, data_len),
+        96 => wire__crate__api__wardrobe__cloth_trip_impl(ptr, rust_vec_len, data_len),
+        97 => wire__crate__api__wardrobe__cloth_trip_swap_impl(ptr, rust_vec_len, data_len),
+        98 => wire__crate__api__comeback__comeback_impl(ptr, rust_vec_len, data_len),
+        99 => wire__crate__api__prices__compare_shops_impl(ptr, rust_vec_len, data_len),
+        100 => wire__crate__api__food__cook_steps_impl(ptr, rust_vec_len, data_len),
+        101 => wire__crate__api__outing__country_name_impl(ptr, rust_vec_len, data_len),
+        102 => wire__crate__api__motivation__cover_slots_impl(ptr, rust_vec_len, data_len),
+        103 => wire__crate__api__tag__day_at_impl(ptr, rust_vec_len, data_len),
+        104 => wire__crate__api__food__day_average_impl(ptr, rust_vec_len, data_len),
+        105 => wire__crate__api__food__day_macros_impl(ptr, rust_vec_len, data_len),
+        106 => wire__crate__api__watch__day_nap_impl(ptr, rust_vec_len, data_len),
+        107 => wire__crate__api__late__day_span_impl(ptr, rust_vec_len, data_len),
+        109 => wire__crate__api__food__day_sum_impl(ptr, rust_vec_len, data_len),
+        110 => wire__crate__api__weather__day_weather_impl(ptr, rust_vec_len, data_len),
+        111 => wire__crate__api__therapy__diary_offer_impl(ptr, rust_vec_len, data_len),
+        112 => wire__crate__api__shop__dish_cost_impl(ptr, rust_vec_len, data_len),
+        113 => wire__crate__api__food__dish_stats_impl(ptr, rust_vec_len, data_len),
+        114 => wire__crate__api__therapy__dose_day_bounds_impl(ptr, rust_vec_len, data_len),
+        115 => wire__crate__api__tasks__due_info_impl(ptr, rust_vec_len, data_len),
+        116 => wire__crate__api__health__due_on_impl(ptr, rust_vec_len, data_len),
+        117 => wire__crate__api__food__ean_impl(ptr, rust_vec_len, data_len),
+        118 => wire__crate__api__energy__energy_changed_impl(ptr, rust_vec_len, data_len),
+        119 => wire__crate__api__energy__energy_last_day_impl(ptr, rust_vec_len, data_len),
+        120 => wire__crate__api__energy__energy_month_impl(ptr, rust_vec_len, data_len),
+        121 => wire__crate__api__energy__energy_settle_impl(ptr, rust_vec_len, data_len),
+        122 => wire__crate__api__energy__energy_year_impl(ptr, rust_vec_len, data_len),
+        123 => wire__crate__api__tag__evening_check_due_impl(ptr, rust_vec_len, data_len),
+        124 => wire__crate__api__watch__evening_only_impl(ptr, rust_vec_len, data_len),
+        125 => wire__crate__api__tasks__fetch_back_impl(ptr, rust_vec_len, data_len),
+        126 => wire__crate__api__suggest__film_genre_ids_impl(ptr, rust_vec_len, data_len),
+        127 => wire__crate__api__suggest__film_genres_impl(ptr, rust_vec_len, data_len),
+        128 => wire__crate__api__suggest__film_mood_genres_impl(ptr, rust_vec_len, data_len),
+        129 => wire__crate__api__suggest__film_space_impl(ptr, rust_vec_len, data_len),
+        130 => wire__crate__api__plants__first_watered_impl(ptr, rust_vec_len, data_len),
+        131 => wire__crate__api__flyer__flyer_days_impl(ptr, rust_vec_len, data_len),
+        132 => wire__crate__api__flyer__flyer_fits_impl(ptr, rust_vec_len, data_len),
+        133 => wire__crate__api__flyer__flyer_merge_impl(ptr, rust_vec_len, data_len),
+        134 => wire__crate__api__flyer__flyer_offer_days_impl(ptr, rust_vec_len, data_len),
+        136 => wire__crate__api__flyer__flyer_take_impl(ptr, rust_vec_len, data_len),
+        137 => wire__crate__api__flyer__flyer_worth_impl(ptr, rust_vec_len, data_len),
+        138 => wire__crate__api__motivation__follow_slots_impl(ptr, rust_vec_len, data_len),
+        139 => wire__crate__api__food__food_by_key_impl(ptr, rust_vec_len, data_len),
+        140 => wire__crate__api__fridge__food_only_impl(ptr, rust_vec_len, data_len),
+        141 => wire__crate__api__food__food_row_impl(ptr, rust_vec_len, data_len),
+        142 => wire__crate__api__food__food_search_impl(ptr, rust_vec_len, data_len),
+        143 => wire__crate__api__stash__freeze_hint_impl(ptr, rust_vec_len, data_len),
+        144 => wire__crate__api__fridge__fridge_dishes_impl(ptr, rust_vec_len, data_len),
+        145 => wire__crate__api__fridge__fridge_names_impl(ptr, rust_vec_len, data_len),
+        146 => wire__crate__api__fridge__fridge_start_impl(ptr, rust_vec_len, data_len),
+        147 => wire__crate__api__car__fuel_on_impl(ptr, rust_vec_len, data_len),
+        148 => wire__crate__api__calendar__full_day_hint_impl(ptr, rust_vec_len, data_len),
+        149 => wire__crate__api__gifts__gift_cards_impl(ptr, rust_vec_len, data_len),
+        150 => wire__crate__api__gifts__gift_hint_impl(ptr, rust_vec_len, data_len),
+        151 => wire__crate__api__gifts__gift_price_impl(ptr, rust_vec_len, data_len),
+        152 => wire__crate__api__food__grams_impl(ptr, rust_vec_len, data_len),
+        153 => wire__crate__api__home__home_trial_impl(ptr, rust_vec_len, data_len),
+        154 => wire__crate__api__therapy__homework_span_impl(ptr, rust_vec_len, data_len),
+        155 => wire__crate__api__hut__hut_choose_impl(ptr, rust_vec_len, data_len),
+        156 => wire__crate__api__hut__hut_hands_impl(ptr, rust_vec_len, data_len),
+        157 => wire__crate__api__hut__hut_light_impl(ptr, rust_vec_len, data_len),
+        158 => wire__crate__api__hut__hut_merge_impl(ptr, rust_vec_len, data_len),
+        159 => wire__crate__api__hut__hut_now_impl(ptr, rust_vec_len, data_len),
+        160 => wire__crate__api__hut__hut_parts_impl(ptr, rust_vec_len, data_len),
+        161 => wire__crate__api__hut__hut_span_impl(ptr, rust_vec_len, data_len),
+        162 => wire__crate__api__day__idea_impl(ptr, rust_vec_len, data_len),
+        163 => wire__crate__api__ideas__idea_energy_impl(ptr, rust_vec_len, data_len),
+        164 => wire__crate__api__fridge__idea_fits_impl(ptr, rust_vec_len, data_len),
+        165 => wire__crate__api__late__in_last_24h_impl(ptr, rust_vec_len, data_len),
+        166 => wire__crate__api__food__ingredient_line_impl(ptr, rust_vec_len, data_len),
+        168 => wire__crate__api__journey__journey_row_impl(ptr, rust_vec_len, data_len),
+        169 => wire__crate__api__batch__keep_for_impl(ptr, rust_vec_len, data_len),
+        170 => wire__crate__api__batch__keep_kinds_impl(ptr, rust_vec_len, data_len),
+        171 => wire__crate__api__seal__key_check_impl(ptr, rust_vec_len, data_len),
+        172 => wire__crate__api__seal__key_id_impl(ptr, rust_vec_len, data_len),
+        173 => wire__crate__api__late__late_slots_impl(ptr, rust_vec_len, data_len),
+        174 => wire__crate__api__share_text__list_text_impl(ptr, rust_vec_len, data_len),
+        175 => wire__crate__api__week__load_from_impl(ptr, rust_vec_len, data_len),
+        176 => wire__crate__api__food__longest_ago_impl(ptr, rust_vec_len, data_len),
+        177 => wire__crate__api__food__macro_average_impl(ptr, rust_vec_len, data_len),
+        178 => wire__crate__api__food__match_ingredients_impl(ptr, rust_vec_len, data_len),
+        179 => wire__crate__api__food__may_lose_impl(ptr, rust_vec_len, data_len),
+        180 => wire__crate__api__outing__maybe_holiday_impl(ptr, rust_vec_len, data_len),
+        181 => wire__crate__api__food__meal_kcal_impl(ptr, rust_vec_len, data_len),
+        182 => wire__crate__api__food__meal_macros_impl(ptr, rust_vec_len, data_len),
+        183 => wire__crate__api__journey__med_pack_impl(ptr, rust_vec_len, data_len),
+        184 => wire__crate__api__pulse__merge_moves_impl(ptr, rust_vec_len, data_len),
+        185 => wire__crate__api__food__merge_shopping_impl(ptr, rust_vec_len, data_len),
+        186 => wire__crate__api__energy__meter_doubt_impl(ptr, rust_vec_len, data_len),
+        187 => wire__crate__api__energy__meter_stretches_impl(ptr, rust_vec_len, data_len),
+        188 => wire__crate__api__tag__millis_until_next_day_impl(ptr, rust_vec_len, data_len),
+        189 => wire__crate__api__money__money_ask_impl(ptr, rust_vec_len, data_len),
+        190 => wire__crate__api__money__money_cancel_impl(ptr, rust_vec_len, data_len),
+        191 => wire__crate__api__money__money_end_anchor_impl(ptr, rust_vec_len, data_len),
+        192 => wire__crate__api__money__money_next_impl(ptr, rust_vec_len, data_len),
+        193 => wire__crate__api__money__money_outlook_impl(ptr, rust_vec_len, data_len),
+        194 => wire__crate__api__money__money_ping_days_impl(ptr, rust_vec_len, data_len),
+        195 => wire__crate__api__pulse__moves_this_week_impl(ptr, rust_vec_len, data_len),
+        196 => wire__crate__api__food__name_key_impl(ptr, rust_vec_len, data_len),
+        197 => wire__crate__api__food__need_impl(ptr, rust_vec_len, data_len),
+        198 => wire__crate__api__fridge__never_food_impl(ptr, rust_vec_len, data_len),
+        199 => wire__crate__api__seal__new_master_impl(ptr, rust_vec_len, data_len),
+        200 => wire__crate__api__gifts__next_birthday_impl(ptr, rust_vec_len, data_len),
+        201 => wire__crate__api__health__next_checkup_impl(ptr, rust_vec_len, data_len),
+        202 => wire__crate__api__trip__next_trip_impl(ptr, rust_vec_len, data_len),
+        203 => wire__crate__api__tag__night_row_due_impl(ptr, rust_vec_len, data_len),
+        204 => wire__crate__api__day__one_thing_impl(ptr, rust_vec_len, data_len),
+        205 => wire__crate__api__day__one_thing_skip_impl(ptr, rust_vec_len, data_len),
+        207 => wire__crate__api__motivation__open_slots_impl(ptr, rust_vec_len, data_len),
+        208 => wire__crate__api__late__open_yesterday_impl(ptr, rust_vec_len, data_len),
+        209 => wire__crate__api__outing__outing_arrive_impl(ptr, rust_vec_len, data_len),
+        210 => wire__crate__api__outing__outing_asks_for_page_impl(ptr, rust_vec_len, data_len),
+        211 => wire__crate__api__outing__outing_best_day_impl(ptr, rust_vec_len, data_len),
+        212 => wire__crate__api__outing__outing_cost_level_impl(ptr, rust_vec_len, data_len),
+        213 => wire__crate__api__outing__outing_drive_cents_impl(ptr, rust_vec_len, data_len),
+        214 => wire__crate__api__outing__outing_drive_limit_impl(ptr, rust_vec_len, data_len),
+        215 => wire__crate__api__outing__outing_euros_after_impl(ptr, rust_vec_len, data_len),
+        216 => wire__crate__api__outing__outing_mark_shown_impl(ptr, rust_vec_len, data_len),
+        217 => wire__crate__api__outing__outing_pack_impl(ptr, rust_vec_len, data_len),
+        218 => wire__crate__api__outing__outing_plan_impl(ptr, rust_vec_len, data_len),
+        219 => wire__crate__api__outing__outing_stay_impl(ptr, rust_vec_len, data_len),
+        220 => wire__crate__api__outing__outing_tipped_impl(ptr, rust_vec_len, data_len),
+        221 => wire__crate__api__outing__outing_total_cents_impl(ptr, rust_vec_len, data_len),
+        222 => wire__crate__api__outing__outing_way_impl(ptr, rust_vec_len, data_len),
+        223 => wire__crate__api__food__own_goal_impl(ptr, rust_vec_len, data_len),
+        224 => wire__crate__api__purchases__packs_of_impl(ptr, rust_vec_len, data_len),
+        225 => wire__crate__api__pair__pair_arrive_impl(ptr, rust_vec_len, data_len),
+        226 => wire__crate__api__pair__pair_id_parts_impl(ptr, rust_vec_len, data_len),
+        227 => wire__crate__api__pair__pair_item_body_impl(ptr, rust_vec_len, data_len),
+        228 => wire__crate__api__pair__pair_max_rows_impl(ptr, rust_vec_len, data_len),
+        229 => wire__crate__api__pair__pair_max_tries_impl(ptr, rust_vec_len, data_len),
+        230 => wire__crate__api__pair__pair_merge_impl(ptr, rust_vec_len, data_len),
+        231 => wire__crate__api__pair__pair_read_impl(ptr, rust_vec_len, data_len),
+        232 => wire__crate__api__pair__pair_reopen_impl(ptr, rust_vec_len, data_len),
+        233 => wire__crate__api__pair__pair_sealed_id_impl(ptr, rust_vec_len, data_len),
+        234 => wire__crate__api__pair__pair_table_impl(ptr, rust_vec_len, data_len),
+        235 => wire__crate__api__pair__pair_their_tick_impl(ptr, rust_vec_len, data_len),
+        236 => wire__crate__api__seal__parse_recovery_impl(ptr, rust_vec_len, data_len),
+        238 => wire__crate__api__food__photo_grams_impl(ptr, rust_vec_len, data_len),
+        239 => wire__crate__api__photo__photo_grid_impl(ptr, rust_vec_len, data_len),
+        240 => wire__crate__api__food__photo_range_impl(ptr, rust_vec_len, data_len),
+        242 => wire__crate__api__ideas__pick_ideas_impl(ptr, rust_vec_len, data_len),
+        243 => wire__crate__api__motivation__pieces_at_impl(ptr, rust_vec_len, data_len),
+        244 => wire__crate__api__motivation__pieces_for_impl(ptr, rust_vec_len, data_len),
+        248 => wire__crate__api__late__planned_at_impl(ptr, rust_vec_len, data_len),
+        249 => wire__crate__api__plants__plants_to_feel_impl(ptr, rust_vec_len, data_len),
+        250 => wire__crate__api__food__pot_kcal_impl(ptr, rust_vec_len, data_len),
+        251 => wire__crate__api__shop__price_at_impl(ptr, rust_vec_len, data_len),
+        252 => wire__crate__api__prices__price_changes_impl(ptr, rust_vec_len, data_len),
+        253 => wire__crate__api__proof__proof_near_impl(ptr, rust_vec_len, data_len),
+        254 => wire__crate__api__questionnaire__psych_pdf_fills_impl(ptr, rust_vec_len, data_len),
+        255 => {
             wire__crate__api__questionnaire__psych_pdf_sleep_weeks_impl(ptr, rust_vec_len, data_len)
         }
-        239 => wire__crate__api__pulse__pulse_possible_impl(ptr, rust_vec_len, data_len),
-        240 => wire__crate__api__pulse__pulse_scale_impl(ptr, rust_vec_len, data_len),
-        242 => wire__crate__api__questionnaire__questionnaire_due_impl(ptr, rust_vec_len, data_len),
-        244 => {
+        257 => wire__crate__api__pulse__pulse_possible_impl(ptr, rust_vec_len, data_len),
+        258 => wire__crate__api__pulse__pulse_scale_impl(ptr, rust_vec_len, data_len),
+        260 => wire__crate__api__questionnaire__questionnaire_due_impl(ptr, rust_vec_len, data_len),
+        262 => {
             wire__crate__api__questionnaire__questionnaire_safety_impl(ptr, rust_vec_len, data_len)
         }
-        247 => wire__crate__api__rows__quiet_row_impl(ptr, rust_vec_len, data_len),
-        248 => wire__crate__api__therapy__rating_pick_impl(ptr, rust_vec_len, data_len),
-        249 => wire__crate__api__fridge__raw_meat_impl(ptr, rust_vec_len, data_len),
-        250 => wire__crate__api__share_text__read_list_impl(ptr, rust_vec_len, data_len),
-        252 => wire__crate__api__health__reading_impl(ptr, rust_vec_len, data_len),
-        253 => wire__crate__api__stash__ready_food_impl(ptr, rust_vec_len, data_len),
-        254 => wire__crate__api__gifts__rebook_gift_impl(ptr, rust_vec_len, data_len),
-        255 => wire__crate__api__receipt__receipt_bookings_impl(ptr, rust_vec_len, data_len),
-        256 => wire__crate__api__receipt__receipt_day_impl(ptr, rust_vec_len, data_len),
-        257 => wire__crate__api__receipt__receipt_diff_impl(ptr, rust_vec_len, data_len),
-        258 => wire__crate__api__receipt__receipt_match_impl(ptr, rust_vec_len, data_len),
-        260 => wire__crate__api__receipt__receipt_seen_impl(ptr, rust_vec_len, data_len),
-        261 => wire__crate__api__receipt__receipt_settle_impl(ptr, rust_vec_len, data_len),
-        262 => wire__crate__api__receipt__receipt_title_impl(ptr, rust_vec_len, data_len),
-        263 => wire__crate__api__food__recipe_from_answer_impl(ptr, rust_vec_len, data_len),
-        265 => wire__crate__api__seal__recovery_text_impl(ptr, rust_vec_len, data_len),
-        267 => wire__crate__api__makeover__room_euros_impl(ptr, rust_vec_len, data_len),
-        268 => wire__crate__api__makeover__room_minutes_impl(ptr, rust_vec_len, data_len),
-        269 => wire__crate__api__makeover__room_pick_impl(ptr, rust_vec_len, data_len),
-        270 => wire__crate__api__motivation__same_pieces_impl(ptr, rust_vec_len, data_len),
-        271 => wire__crate__api__car__same_spend_impl(ptr, rust_vec_len, data_len),
-        273 => wire__crate__api__savings__save_buy_today_impl(ptr, rust_vec_len, data_len),
-        274 => wire__crate__api__savings__save_daily_impl(ptr, rust_vec_len, data_len),
-        275 => wire__crate__api__savings__save_moves_impl(ptr, rust_vec_len, data_len),
-        276 => wire__crate__api__savings__save_per_day_impl(ptr, rust_vec_len, data_len),
-        277 => wire__crate__api__savings__save_pot_impl(ptr, rust_vec_len, data_len),
-        278 => wire__crate__api__savings__save_pots_impl(ptr, rust_vec_len, data_len),
-        279 => wire__crate__api__savings__save_stand_to_ask_impl(ptr, rust_vec_len, data_len),
-        280 => wire__crate__api__savings__save_when_impl(ptr, rust_vec_len, data_len),
-        282 => wire__crate__api__prices__second_shops_impl(ptr, rust_vec_len, data_len),
-        283 => wire__crate__api__tag__session_row_due_impl(ptr, rust_vec_len, data_len),
-        284 => wire__crate__api__shelf__shelf_progress_impl(ptr, rust_vec_len, data_len),
-        285 => wire__crate__api__tasks__shift_impl(ptr, rust_vec_len, data_len),
-        286 => wire__crate__api__prices__shop_chain_impl(ptr, rust_vec_len, data_len),
-        287 => wire__crate__api__receipt__shop_key_impl(ptr, rust_vec_len, data_len),
-        288 => wire__crate__api__prices__sights_impl(ptr, rust_vec_len, data_len),
-        291 => wire__crate__api__prices__sized_count_impl(ptr, rust_vec_len, data_len),
-        293 => wire__crate__api__therapy__skill_band_impl(ptr, rust_vec_len, data_len),
-        294 => wire__crate__api__sleep_plan__sleep_covers_impl(ptr, rust_vec_len, data_len),
-        295 => wire__crate__api__therapy__sleep_minutes_impl(ptr, rust_vec_len, data_len),
-        296 => wire__crate__api__sleep_plan__sleep_morning_impl(ptr, rust_vec_len, data_len),
-        297 => wire__crate__api__sleep_plan__sleep_praxis_impl(ptr, rust_vec_len, data_len),
-        298 => wire__crate__api__sleep_plan__sleep_start_impl(ptr, rust_vec_len, data_len),
-        299 => wire__crate__api__sleep_plan__sleep_until_impl(ptr, rust_vec_len, data_len),
-        300 => wire__crate__api__sleep_plan__sleep_week_impl(ptr, rust_vec_len, data_len),
-        303 => wire__crate__api__batch__step_key_impl(ptr, rust_vec_len, data_len),
-        304 => wire__crate__api__tasks__step_period_impl(ptr, rust_vec_len, data_len),
-        305 => wire__crate__api__batch__step_times_impl(ptr, rust_vec_len, data_len),
-        307 => wire__crate__api__food__suggest_impl(ptr, rust_vec_len, data_len),
-        308 => wire__crate__api__food__suggest_home_impl(ptr, rust_vec_len, data_len),
-        309 => wire__crate__api__tag__sunday_evening_impl(ptr, rust_vec_len, data_len),
-        310 => wire__crate__api__purchases__supply_impl(ptr, rust_vec_len, data_len),
-        311 => wire__crate__api__seal__table_tag_impl(ptr, rust_vec_len, data_len),
-        312 => wire__crate__api__pulse__take_moves_impl(ptr, rust_vec_len, data_len),
-        314 => wire__crate__api__health__timeline_impl(ptr, rust_vec_len, data_len),
-        315 => wire__crate__api__tag__today_local_impl(ptr, rust_vec_len, data_len),
-        316 => wire__crate__api__learn__todays_morsel_impl(ptr, rust_vec_len, data_len),
-        317 => wire__crate__api__trip__trip_extra_impl(ptr, rust_vec_len, data_len),
-        318 => wire__crate__api__trip__trip_ring_impl(ptr, rust_vec_len, data_len),
-        319 => wire__crate__api__trip__trip_steps_impl(ptr, rust_vec_len, data_len),
-        320 => wire__crate__api__evening__tv_minutes_left_impl(ptr, rust_vec_len, data_len),
-        321 => wire__crate__api__evening__tv_tonight_impl(ptr, rust_vec_len, data_len),
-        322 => wire__crate__api__prices__unit_price_impl(ptr, rust_vec_len, data_len),
-        323 => wire__crate__api__prices__usual_prices_impl(ptr, rust_vec_len, data_len),
-        324 => wire__crate__api__food__visible_text_impl(ptr, rust_vec_len, data_len),
-        325 => wire__crate__api__visit__visit_plan_impl(ptr, rust_vec_len, data_len),
-        326 => wire__crate__api__visit__visit_tasks_impl(ptr, rust_vec_len, data_len),
-        330 => wire__crate__api__wake__wake_in_time_impl(ptr, rust_vec_len, data_len),
-        332 => wire__crate__api__wake__wake_model_impl(ptr, rust_vec_len, data_len),
-        334 => wire__crate__api__wake__wake_overlaps_impl(ptr, rust_vec_len, data_len),
-        335 => wire__crate__api__wake__wake_series_fits_impl(ptr, rust_vec_len, data_len),
-        337 => wire__crate__api__wake__wake_spent_impl(ptr, rust_vec_len, data_len),
-        339 => wire__crate__api__shop__walked_impl(ptr, rust_vec_len, data_len),
-        340 => wire__crate__api__wall__wall_preview_impl(ptr, rust_vec_len, data_len),
-        341 => wire__crate__api__watch__watch_due_impl(ptr, rust_vec_len, data_len),
-        342 => wire__crate__api__watch__watch_sleep_impl(ptr, rust_vec_len, data_len),
-        343 => wire__crate__api__watch__watch_window_impl(ptr, rust_vec_len, data_len),
-        344 => wire__crate__api__weather__weather_scene_impl(ptr, rust_vec_len, data_len),
-        345 => wire__crate__api__week__week_others_impl(ptr, rust_vec_len, data_len),
-        346 => wire__crate__api__week__week_plan_impl(ptr, rust_vec_len, data_len),
-        348 => wire__crate__api__tag__week_row_due_impl(ptr, rust_vec_len, data_len),
+        265 => wire__crate__api__rows__quiet_row_impl(ptr, rust_vec_len, data_len),
+        266 => wire__crate__api__therapy__rating_pick_impl(ptr, rust_vec_len, data_len),
+        267 => wire__crate__api__fridge__raw_meat_impl(ptr, rust_vec_len, data_len),
+        268 => wire__crate__api__share_text__read_list_impl(ptr, rust_vec_len, data_len),
+        270 => wire__crate__api__health__reading_impl(ptr, rust_vec_len, data_len),
+        271 => wire__crate__api__stash__ready_food_impl(ptr, rust_vec_len, data_len),
+        272 => wire__crate__api__gifts__rebook_gift_impl(ptr, rust_vec_len, data_len),
+        273 => wire__crate__api__receipt__receipt_bookings_impl(ptr, rust_vec_len, data_len),
+        274 => wire__crate__api__receipt__receipt_day_impl(ptr, rust_vec_len, data_len),
+        275 => wire__crate__api__receipt__receipt_diff_impl(ptr, rust_vec_len, data_len),
+        276 => wire__crate__api__receipt__receipt_match_impl(ptr, rust_vec_len, data_len),
+        278 => wire__crate__api__receipt__receipt_seen_impl(ptr, rust_vec_len, data_len),
+        279 => wire__crate__api__receipt__receipt_settle_impl(ptr, rust_vec_len, data_len),
+        280 => wire__crate__api__receipt__receipt_title_impl(ptr, rust_vec_len, data_len),
+        281 => wire__crate__api__food__recipe_from_answer_impl(ptr, rust_vec_len, data_len),
+        283 => wire__crate__api__seal__recovery_text_impl(ptr, rust_vec_len, data_len),
+        285 => wire__crate__api__makeover__room_euros_impl(ptr, rust_vec_len, data_len),
+        286 => wire__crate__api__makeover__room_minutes_impl(ptr, rust_vec_len, data_len),
+        287 => wire__crate__api__makeover__room_pick_impl(ptr, rust_vec_len, data_len),
+        288 => wire__crate__api__motivation__same_pieces_impl(ptr, rust_vec_len, data_len),
+        289 => wire__crate__api__car__same_spend_impl(ptr, rust_vec_len, data_len),
+        291 => wire__crate__api__savings__save_buy_today_impl(ptr, rust_vec_len, data_len),
+        292 => wire__crate__api__savings__save_daily_impl(ptr, rust_vec_len, data_len),
+        293 => wire__crate__api__savings__save_moves_impl(ptr, rust_vec_len, data_len),
+        294 => wire__crate__api__savings__save_per_day_impl(ptr, rust_vec_len, data_len),
+        295 => wire__crate__api__savings__save_pot_impl(ptr, rust_vec_len, data_len),
+        296 => wire__crate__api__savings__save_pots_impl(ptr, rust_vec_len, data_len),
+        297 => wire__crate__api__savings__save_stand_to_ask_impl(ptr, rust_vec_len, data_len),
+        298 => wire__crate__api__savings__save_when_impl(ptr, rust_vec_len, data_len),
+        300 => wire__crate__api__prices__second_shops_impl(ptr, rust_vec_len, data_len),
+        301 => wire__crate__api__tag__session_row_due_impl(ptr, rust_vec_len, data_len),
+        302 => wire__crate__api__shelf__shelf_progress_impl(ptr, rust_vec_len, data_len),
+        303 => wire__crate__api__tasks__shift_impl(ptr, rust_vec_len, data_len),
+        304 => wire__crate__api__prices__shop_chain_impl(ptr, rust_vec_len, data_len),
+        305 => wire__crate__api__receipt__shop_key_impl(ptr, rust_vec_len, data_len),
+        306 => wire__crate__api__prices__sights_impl(ptr, rust_vec_len, data_len),
+        309 => wire__crate__api__prices__sized_count_impl(ptr, rust_vec_len, data_len),
+        311 => wire__crate__api__therapy__skill_band_impl(ptr, rust_vec_len, data_len),
+        312 => wire__crate__api__sky__sky_moon_impl(ptr, rust_vec_len, data_len),
+        313 => wire__crate__api__sky__sky_night_impl(ptr, rust_vec_len, data_len),
+        314 => wire__crate__api__sky__sky_row_impl(ptr, rust_vec_len, data_len),
+        315 => wire__crate__api__sky__sky_shower_impl(ptr, rust_vec_len, data_len),
+        316 => wire__crate__api__sky__sky_sun_eclipse_impl(ptr, rust_vec_len, data_len),
+        317 => wire__crate__api__sleep_plan__sleep_covers_impl(ptr, rust_vec_len, data_len),
+        318 => wire__crate__api__therapy__sleep_minutes_impl(ptr, rust_vec_len, data_len),
+        319 => wire__crate__api__sleep_plan__sleep_morning_impl(ptr, rust_vec_len, data_len),
+        320 => wire__crate__api__sleep_plan__sleep_praxis_impl(ptr, rust_vec_len, data_len),
+        321 => wire__crate__api__sleep_plan__sleep_start_impl(ptr, rust_vec_len, data_len),
+        322 => wire__crate__api__sleep_plan__sleep_until_impl(ptr, rust_vec_len, data_len),
+        323 => wire__crate__api__sleep_plan__sleep_week_impl(ptr, rust_vec_len, data_len),
+        326 => wire__crate__api__batch__step_key_impl(ptr, rust_vec_len, data_len),
+        327 => wire__crate__api__tasks__step_period_impl(ptr, rust_vec_len, data_len),
+        328 => wire__crate__api__batch__step_times_impl(ptr, rust_vec_len, data_len),
+        330 => wire__crate__api__food__suggest_impl(ptr, rust_vec_len, data_len),
+        331 => wire__crate__api__food__suggest_home_impl(ptr, rust_vec_len, data_len),
+        332 => wire__crate__api__tag__sunday_evening_impl(ptr, rust_vec_len, data_len),
+        333 => wire__crate__api__purchases__supply_impl(ptr, rust_vec_len, data_len),
+        334 => wire__crate__api__seal__table_tag_impl(ptr, rust_vec_len, data_len),
+        335 => wire__crate__api__pulse__take_moves_impl(ptr, rust_vec_len, data_len),
+        337 => wire__crate__api__health__timeline_impl(ptr, rust_vec_len, data_len),
+        338 => wire__crate__api__tag__today_local_impl(ptr, rust_vec_len, data_len),
+        339 => wire__crate__api__learn__todays_morsel_impl(ptr, rust_vec_len, data_len),
+        340 => wire__crate__api__trip__trip_extra_impl(ptr, rust_vec_len, data_len),
+        341 => wire__crate__api__trip__trip_ring_impl(ptr, rust_vec_len, data_len),
+        342 => wire__crate__api__trip__trip_steps_impl(ptr, rust_vec_len, data_len),
+        343 => wire__crate__api__evening__tv_minutes_left_impl(ptr, rust_vec_len, data_len),
+        344 => wire__crate__api__evening__tv_tonight_impl(ptr, rust_vec_len, data_len),
+        345 => wire__crate__api__prices__unit_price_impl(ptr, rust_vec_len, data_len),
+        346 => wire__crate__api__energy__unlikely_gas_impl(ptr, rust_vec_len, data_len),
+        347 => wire__crate__api__prices__usual_prices_impl(ptr, rust_vec_len, data_len),
+        348 => wire__crate__api__food__visible_text_impl(ptr, rust_vec_len, data_len),
+        349 => wire__crate__api__visit__visit_plan_impl(ptr, rust_vec_len, data_len),
+        350 => wire__crate__api__visit__visit_tasks_impl(ptr, rust_vec_len, data_len),
+        354 => wire__crate__api__wake__wake_in_time_impl(ptr, rust_vec_len, data_len),
+        356 => wire__crate__api__wake__wake_model_impl(ptr, rust_vec_len, data_len),
+        358 => wire__crate__api__wake__wake_overlaps_impl(ptr, rust_vec_len, data_len),
+        359 => wire__crate__api__wake__wake_series_fits_impl(ptr, rust_vec_len, data_len),
+        361 => wire__crate__api__wake__wake_spent_impl(ptr, rust_vec_len, data_len),
+        363 => wire__crate__api__shop__walked_impl(ptr, rust_vec_len, data_len),
+        364 => wire__crate__api__wall__wall_preview_impl(ptr, rust_vec_len, data_len),
+        365 => wire__crate__api__watch__watch_due_impl(ptr, rust_vec_len, data_len),
+        366 => wire__crate__api__watch__watch_sleep_impl(ptr, rust_vec_len, data_len),
+        367 => wire__crate__api__watch__watch_window_impl(ptr, rust_vec_len, data_len),
+        368 => wire__crate__api__weather__weather_scene_impl(ptr, rust_vec_len, data_len),
+        369 => wire__crate__api__week__week_others_impl(ptr, rust_vec_len, data_len),
+        370 => wire__crate__api__week__week_plan_impl(ptr, rust_vec_len, data_len),
+        372 => wire__crate__api__tag__week_row_due_impl(ptr, rust_vec_len, data_len),
         _ => unreachable!(),
     }
 }
@@ -26811,6 +28774,169 @@ impl flutter_rust_bridge::IntoIntoDart<crate::api::purchases::BuyFact>
     }
 }
 // Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::cabinet::CabinetBasic {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        match self {
+            Self::Plaster => 0.into_dart(),
+            Self::Thermometer => 1.into_dart(),
+            Self::GauzeBandage => 2.into_dart(),
+            Self::ElasticBandage => 3.into_dart(),
+            Self::DressingPack => 4.into_dart(),
+            Self::TriangularBandage => 5.into_dart(),
+            Self::ColdPack => 6.into_dart(),
+            Self::Scissors => 7.into_dart(),
+            Self::Tweezers => 8.into_dart(),
+            Self::SafetyPins => 9.into_dart(),
+            Self::Gloves => 10.into_dart(),
+            Self::Disinfectant => 11.into_dart(),
+            _ => unreachable!(),
+        }
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::cabinet::CabinetBasic
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::cabinet::CabinetBasic>
+    for crate::api::cabinet::CabinetBasic
+{
+    fn into_into_dart(self) -> crate::api::cabinet::CabinetBasic {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::cabinet::CabinetItem {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.id.into_into_dart().into_dart(),
+            self.name.into_into_dart().into_dart(),
+            self.kind.into_into_dart().into_dart(),
+            self.expires.into_into_dart().into_dart(),
+            self.missing.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::cabinet::CabinetItem
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::cabinet::CabinetItem>
+    for crate::api::cabinet::CabinetItem
+{
+    fn into_into_dart(self) -> crate::api::cabinet::CabinetItem {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::cabinet::CabinetKeeps {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.last_day.into_into_dart().into_dart(),
+            self.over.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::cabinet::CabinetKeeps
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::cabinet::CabinetKeeps>
+    for crate::api::cabinet::CabinetKeeps
+{
+    fn into_into_dart(self) -> crate::api::cabinet::CabinetKeeps {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::cabinet::CabinetKind {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        match self {
+            Self::Remedy => 0.into_dart(),
+            Self::Supply => 1.into_dart(),
+            _ => unreachable!(),
+        }
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::cabinet::CabinetKind
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::cabinet::CabinetKind>
+    for crate::api::cabinet::CabinetKind
+{
+    fn into_into_dart(self) -> crate::api::cabinet::CabinetKind {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::cabinet::CabinetPick {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.id.into_into_dart().into_dart(),
+            self.saved.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::cabinet::CabinetPick
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::cabinet::CabinetPick>
+    for crate::api::cabinet::CabinetPick
+{
+    fn into_into_dart(self) -> crate::api::cabinet::CabinetPick {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::cabinet::CabinetShelf {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.over.into_into_dart().into_dart(),
+            self.remedies.into_into_dart().into_dart(),
+            self.supplies.into_into_dart().into_dart(),
+            self.missing.into_into_dart().into_dart(),
+            self.open.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::cabinet::CabinetShelf
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::cabinet::CabinetShelf>
+    for crate::api::cabinet::CabinetShelf
+{
+    fn into_into_dart(self) -> crate::api::cabinet::CabinetShelf {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::cabinet::CabinetStamp {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.id.into_into_dart().into_dart(),
+            self.changed_ms.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::cabinet::CabinetStamp
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::cabinet::CabinetStamp>
+    for crate::api::cabinet::CabinetStamp
+{
+    fn into_into_dart(self) -> crate::api::cabinet::CabinetStamp {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
 impl flutter_rust_bridge::IntoDart for crate::api::money::CancelInfo {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         [
@@ -27411,6 +29537,27 @@ impl flutter_rust_bridge::IntoIntoDart<crate::api::wardrobe::ClothCandidate>
     }
 }
 // Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::wardrobe::ClothChoice {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.outfits.into_into_dart().into_dart(),
+            self.more.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::wardrobe::ClothChoice
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::wardrobe::ClothChoice>
+    for crate::api::wardrobe::ClothChoice
+{
+    fn into_into_dart(self) -> crate::api::wardrobe::ClothChoice {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
 impl flutter_rust_bridge::IntoDart for crate::api::journey::ClothCount {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         [
@@ -27525,6 +29672,44 @@ impl flutter_rust_bridge::IntoIntoDart<crate::api::wardrobe::ClothPart>
     for crate::api::wardrobe::ClothPart
 {
     fn into_into_dart(self) -> crate::api::wardrobe::ClothPart {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::wardrobe::ClothShelf {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.part.into_into_dart().into_dart(),
+            self.ids.into_into_dart().into_dart(),
+            self.fitting.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::wardrobe::ClothShelf
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::wardrobe::ClothShelf>
+    for crate::api::wardrobe::ClothShelf
+{
+    fn into_into_dart(self) -> crate::api::wardrobe::ClothShelf {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::sky::CloudHour {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.at_ms.into_into_dart().into_dart(),
+            self.cover.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::sky::CloudHour {}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::sky::CloudHour> for crate::api::sky::CloudHour {
+    fn into_into_dart(self) -> crate::api::sky::CloudHour {
         self
     }
 }
@@ -28499,6 +30684,237 @@ impl flutter_rust_bridge::IntoIntoDart<crate::api::stats::ElevatedFact>
     }
 }
 // Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::energy::EnergyAdvance {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.from.into_into_dart().into_dart(),
+            self.cents.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::energy::EnergyAdvance
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::energy::EnergyAdvance>
+    for crate::api::energy::EnergyAdvance
+{
+    fn into_into_dart(self) -> crate::api::energy::EnergyAdvance {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::energy::EnergyBill {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.start.into_into_dart().into_dart(),
+            self.end.into_into_dart().into_dart(),
+            self.free_month.into_into_dart().into_dart(),
+            self.advances.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::energy::EnergyBill
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::energy::EnergyBill>
+    for crate::api::energy::EnergyBill
+{
+    fn into_into_dart(self) -> crate::api::energy::EnergyBill {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::energy::EnergyChange {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.since.into_into_dart().into_dart(),
+            self.less.into_into_dart().into_dart(),
+            self.now.into_into_dart().into_dart(),
+            self.expected.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::energy::EnergyChange
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::energy::EnergyChange>
+    for crate::api::energy::EnergyChange
+{
+    fn into_into_dart(self) -> crate::api::energy::EnergyChange {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::energy::EnergyMonth {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.cents.into_into_dart().into_dart(),
+            self.quiet.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::energy::EnergyMonth
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::energy::EnergyMonth>
+    for crate::api::energy::EnergyMonth
+{
+    fn into_into_dart(self) -> crate::api::energy::EnergyMonth {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::energy::EnergyOutcome {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.settled.into_into_dart().into_dart(),
+            self.quiet.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::energy::EnergyOutcome
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::energy::EnergyOutcome>
+    for crate::api::energy::EnergyOutcome
+{
+    fn into_into_dart(self) -> crate::api::energy::EnergyOutcome {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::energy::EnergyQuiet {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.why.into_into_dart().into_dart(),
+            self.meter.into_into_dart().into_dart(),
+            self.day.into_into_dart().into_dart(),
+            self.until.into_into_dart().into_dart(),
+            self.cents.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::energy::EnergyQuiet
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::energy::EnergyQuiet>
+    for crate::api::energy::EnergyQuiet
+{
+    fn into_into_dart(self) -> crate::api::energy::EnergyQuiet {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::energy::EnergySettled {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.end.into_into_dart().into_dart(),
+            self.cost.into_into_dart().into_dart(),
+            self.paid.into_into_dart().into_dart(),
+            self.count.into_into_dart().into_dart(),
+            self.verdict.into_into_dart().into_dart(),
+            self.apart.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::energy::EnergySettled
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::energy::EnergySettled>
+    for crate::api::energy::EnergySettled
+{
+    fn into_into_dart(self) -> crate::api::energy::EnergySettled {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::energy::EnergyVerdict {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        match self {
+            Self::Fits => 0.into_dart(),
+            Self::Short => 1.into_dart(),
+            Self::Left => 2.into_dart(),
+            _ => unreachable!(),
+        }
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::energy::EnergyVerdict
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::energy::EnergyVerdict>
+    for crate::api::energy::EnergyVerdict
+{
+    fn into_into_dart(self) -> crate::api::energy::EnergyVerdict {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::energy::EnergyWhy {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        match self {
+            Self::NoReading => 0.into_dart(),
+            Self::Odd => 1.into_dart(),
+            Self::Early => 2.into_dart(),
+            Self::Old => 3.into_dart(),
+            Self::NoPrice => 4.into_dart(),
+            Self::LatePrice => 5.into_dart(),
+            Self::NoHeatValue => 6.into_dart(),
+            Self::Gap => 7.into_dart(),
+            Self::GuessedStart => 8.into_dart(),
+            Self::AskAdvance => 9.into_dart(),
+            Self::PeriodOver => 10.into_dart(),
+            Self::EndFirst => 11.into_dart(),
+            Self::Cancelled => 12.into_dart(),
+            _ => unreachable!(),
+        }
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::energy::EnergyWhy {}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::energy::EnergyWhy>
+    for crate::api::energy::EnergyWhy
+{
+    fn into_into_dart(self) -> crate::api::energy::EnergyWhy {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::energy::EnergyYear {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.high.into_into_dart().into_dart(),
+            self.low.into_into_dart().into_dart(),
+            self.quiet.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::energy::EnergyYear
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::energy::EnergyYear>
+    for crate::api::energy::EnergyYear
+{
+    fn into_into_dart(self) -> crate::api::energy::EnergyYear {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
 impl flutter_rust_bridge::IntoDart for crate::api::motivation::EventKind {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         match self {
@@ -28518,6 +30934,28 @@ impl flutter_rust_bridge::IntoIntoDart<crate::api::motivation::EventKind>
     for crate::api::motivation::EventKind
 {
     fn into_into_dart(self) -> crate::api::motivation::EventKind {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::sky::Facing {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        match self {
+            Self::N => 0.into_dart(),
+            Self::NE => 1.into_dart(),
+            Self::E => 2.into_dart(),
+            Self::SE => 3.into_dart(),
+            Self::S => 4.into_dart(),
+            Self::SW => 5.into_dart(),
+            Self::W => 6.into_dart(),
+            Self::NW => 7.into_dart(),
+            _ => unreachable!(),
+        }
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::sky::Facing {}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::sky::Facing> for crate::api::sky::Facing {
+    fn into_into_dart(self) -> crate::api::sky::Facing {
         self
     }
 }
@@ -30844,6 +33282,242 @@ impl flutter_rust_bridge::IntoIntoDart<crate::api::journey::MedStand>
     }
 }
 // Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::sky::Meteors {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        match self {
+            Self::Perseids => 0.into_dart(),
+            Self::Geminids => 1.into_dart(),
+            _ => unreachable!(),
+        }
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::sky::Meteors {}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::sky::Meteors> for crate::api::sky::Meteors {
+    fn into_into_dart(self) -> crate::api::sky::Meteors {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::energy::MeterDoubt {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        match self {
+            Self::Below => 0.into_dart(),
+            Self::Above => 1.into_dart(),
+            Self::TooMuch => 2.into_dart(),
+            _ => unreachable!(),
+        }
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::energy::MeterDoubt
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::energy::MeterDoubt>
+    for crate::api::energy::MeterDoubt
+{
+    fn into_into_dart(self) -> crate::api::energy::MeterDoubt {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::energy::MeterFact {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.kind.into_into_dart().into_dart(),
+            self.purpose.into_into_dart().into_dart(),
+            self.unit.into_into_dart().into_dart(),
+            self.stands.into_into_dart().into_dart(),
+            self.prices.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::energy::MeterFact {}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::energy::MeterFact>
+    for crate::api::energy::MeterFact
+{
+    fn into_into_dart(self) -> crate::api::energy::MeterFact {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::energy::MeterKind {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        match self {
+            Self::Power => 0.into_dart(),
+            Self::Gas => 1.into_dart(),
+            Self::Water => 2.into_dart(),
+            Self::Heat => 3.into_dart(),
+            _ => unreachable!(),
+        }
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::energy::MeterKind {}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::energy::MeterKind>
+    for crate::api::energy::MeterKind
+{
+    fn into_into_dart(self) -> crate::api::energy::MeterKind {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::energy::MeterPrice {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.from.into_into_dart().into_dart(),
+            self.high.into_into_dart().into_dart(),
+            self.low.into_into_dart().into_dart(),
+            self.base.into_into_dart().into_dart(),
+            self.heat_value.into_into_dart().into_dart(),
+            self.state.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::energy::MeterPrice
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::energy::MeterPrice>
+    for crate::api::energy::MeterPrice
+{
+    fn into_into_dart(self) -> crate::api::energy::MeterPrice {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::energy::MeterPurpose {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        match self {
+            Self::Daily => 0.into_dart(),
+            Self::Heating => 1.into_dart(),
+            Self::Both => 2.into_dart(),
+            Self::Unknown => 3.into_dart(),
+            _ => unreachable!(),
+        }
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::energy::MeterPurpose
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::energy::MeterPurpose>
+    for crate::api::energy::MeterPurpose
+{
+    fn into_into_dart(self) -> crate::api::energy::MeterPurpose {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::energy::MeterQuestion {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.doubt.into_into_dart().into_dart(),
+            self.stand.into_into_dart().into_dart(),
+            self.per_day.into_into_dart().into_dart(),
+            self.usual.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::energy::MeterQuestion
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::energy::MeterQuestion>
+    for crate::api::energy::MeterQuestion
+{
+    fn into_into_dart(self) -> crate::api::energy::MeterQuestion {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::energy::MeterStand {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.day.into_into_dart().into_dart(),
+            self.high.into_into_dart().into_dart(),
+            self.low.into_into_dart().into_dart(),
+            self.mark.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::energy::MeterStand
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::energy::MeterStand>
+    for crate::api::energy::MeterStand
+{
+    fn into_into_dart(self) -> crate::api::energy::MeterStand {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::energy::MeterStretch {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.from.into_into_dart().into_dart(),
+            self.to.into_into_dart().into_dart(),
+            self.high.into_into_dart().into_dart(),
+            self.low.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::energy::MeterStretch
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::energy::MeterStretch>
+    for crate::api::energy::MeterStretch
+{
+    fn into_into_dart(self) -> crate::api::energy::MeterStretch {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::energy::MeterStretches {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.parts.into_into_dart().into_dart(),
+            self.odd.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::energy::MeterStretches
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::energy::MeterStretches>
+    for crate::api::energy::MeterStretches
+{
+    fn into_into_dart(self) -> crate::api::energy::MeterStretches {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::energy::MeterUnit {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        match self {
+            Self::Kwh => 0.into_dart(),
+            Self::Mwh => 1.into_dart(),
+            Self::M3 => 2.into_dart(),
+            _ => unreachable!(),
+        }
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::energy::MeterUnit {}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::energy::MeterUnit>
+    for crate::api::energy::MeterUnit
+{
+    fn into_into_dart(self) -> crate::api::energy::MeterUnit {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
 impl flutter_rust_bridge::IntoDart for crate::api::stats::MilestoneHit {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         [
@@ -31099,6 +33773,65 @@ impl flutter_rust_bridge::IntoIntoDart<crate::api::stats::MoodWeek>
     for crate::api::stats::MoodWeek
 {
     fn into_into_dart(self) -> crate::api::stats::MoodWeek {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::sky::MoonEclipse {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.from_ms.into_into_dart().into_dart(),
+            self.deepest_ms.into_into_dart().into_dart(),
+            self.total.into_into_dart().into_dart(),
+            self.late.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::sky::MoonEclipse {}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::sky::MoonEclipse>
+    for crate::api::sky::MoonEclipse
+{
+    fn into_into_dart(self) -> crate::api::sky::MoonEclipse {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::sky::MoonNight {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.shape.into_into_dart().into_dart(),
+            self.waxing.into_into_dart().into_dart(),
+            self.seen.into_into_dart().into_dart(),
+            self.rise.into_into_dart().into_dart(),
+            self.gone.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::sky::MoonNight {}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::sky::MoonNight> for crate::api::sky::MoonNight {
+    fn into_into_dart(self) -> crate::api::sky::MoonNight {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::sky::MoonShape {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        match self {
+            Self::New => 0.into_dart(),
+            Self::Crescent => 1.into_dart(),
+            Self::Half => 2.into_dart(),
+            Self::Gibbous => 3.into_dart(),
+            Self::NearlyFull => 4.into_dart(),
+            Self::Full => 5.into_dart(),
+            _ => unreachable!(),
+        }
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::sky::MoonShape {}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::sky::MoonShape> for crate::api::sky::MoonShape {
+    fn into_into_dart(self) -> crate::api::sky::MoonShape {
         self
     }
 }
@@ -32946,6 +35679,28 @@ impl flutter_rust_bridge::IntoIntoDart<crate::api::food::ReadIngredient>
     }
 }
 // Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::energy::ReadingMark {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        match self {
+            Self::Read => 0.into_dart(),
+            Self::Guessed => 1.into_dart(),
+            Self::Fresh => 2.into_dart(),
+            _ => unreachable!(),
+        }
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::energy::ReadingMark
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::energy::ReadingMark>
+    for crate::api::energy::ReadingMark
+{
+    fn into_into_dart(self) -> crate::api::energy::ReadingMark {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
 impl flutter_rust_bridge::IntoDart for crate::api::food::ReadyDish {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         [
@@ -33304,7 +36059,9 @@ impl flutter_rust_bridge::IntoDart for crate::api::rows::RowKind {
             Self::Car => 17.into_dart(),
             Self::Booklet => 18.into_dart(),
             Self::Plant => 19.into_dart(),
-            Self::Idea => 20.into_dart(),
+            Self::Sky => 20.into_dart(),
+            Self::Cabinet => 21.into_dart(),
+            Self::Idea => 22.into_dart(),
             _ => unreachable!(),
         }
     }
@@ -34441,6 +37198,264 @@ impl flutter_rust_bridge::IntoIntoDart<crate::api::prices::Skipped>
     }
 }
 // Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::sky::SkyAsk {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.now_ms.into_into_dart().into_dart(),
+            self.time_zone.into_into_dart().into_dart(),
+            self.day_start_min.into_into_dart().into_dart(),
+            self.lat.into_into_dart().into_dart(),
+            self.lon.into_into_dart().into_dart(),
+            self.clouds.into_into_dart().into_dart(),
+            self.clouds_ms.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::sky::SkyAsk {}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::sky::SkyAsk> for crate::api::sky::SkyAsk {
+    fn into_into_dart(self) -> crate::api::sky::SkyAsk {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::sky::SkyClouds {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        match self {
+            Self::Clear => 0.into_dart(),
+            Self::Mixed => 1.into_dart(),
+            Self::Overcast => 2.into_dart(),
+            _ => unreachable!(),
+        }
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::sky::SkyClouds {}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::sky::SkyClouds> for crate::api::sky::SkyClouds {
+    fn into_into_dart(self) -> crate::api::sky::SkyClouds {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::sky::SkyEdge {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.at_ms.into_into_dart().into_dart(),
+            self.facing.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::sky::SkyEdge {}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::sky::SkyEdge> for crate::api::sky::SkyEdge {
+    fn into_into_dart(self) -> crate::api::sky::SkyEdge {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::sky::SkyFigure {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        match self {
+            Self::Plough => 0.into_dart(),
+            Self::Cassiopeia => 1.into_dart(),
+            Self::Orion => 2.into_dart(),
+            Self::Vega => 3.into_dart(),
+            Self::Arcturus => 4.into_dart(),
+            Self::Regulus => 5.into_dart(),
+            Self::Capella => 6.into_dart(),
+            Self::Sirius => 7.into_dart(),
+            Self::Pegasus => 8.into_dart(),
+            _ => unreachable!(),
+        }
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::sky::SkyFigure {}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::sky::SkyFigure> for crate::api::sky::SkyFigure {
+    fn into_into_dart(self) -> crate::api::sky::SkyFigure {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::sky::SkyHeight {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        match self {
+            Self::Low => 0.into_dart(),
+            Self::Half => 1.into_dart(),
+            Self::High => 2.into_dart(),
+            Self::Overhead => 3.into_dart(),
+            _ => unreachable!(),
+        }
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::sky::SkyHeight {}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::sky::SkyHeight> for crate::api::sky::SkyHeight {
+    fn into_into_dart(self) -> crate::api::sky::SkyHeight {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::sky::SkyMoon {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.shape.into_into_dart().into_dart(),
+            self.waxing.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::sky::SkyMoon {}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::sky::SkyMoon> for crate::api::sky::SkyMoon {
+    fn into_into_dart(self) -> crate::api::sky::SkyMoon {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::sky::SkyNear {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.planet.into_into_dart().into_dart(),
+            self.from_ms.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::sky::SkyNear {}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::sky::SkyNear> for crate::api::sky::SkyNear {
+    fn into_into_dart(self) -> crate::api::sky::SkyNear {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::sky::SkyNight {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.day.into_into_dart().into_dart(),
+            self.guessed.into_into_dart().into_dart(),
+            self.sunset.into_into_dart().into_dart(),
+            self.stars_ms.into_into_dart().into_dart(),
+            self.late_stars.into_into_dart().into_dart(),
+            self.moon.into_into_dart().into_dart(),
+            self.near_moon.into_into_dart().into_dart(),
+            self.planets.into_into_dart().into_dart(),
+            self.figures.into_into_dart().into_dart(),
+            self.shower.into_into_dart().into_dart(),
+            self.eclipse.into_into_dart().into_dart(),
+            self.clouds.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::sky::SkyNight {}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::sky::SkyNight> for crate::api::sky::SkyNight {
+    fn into_into_dart(self) -> crate::api::sky::SkyNight {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::sky::SkyPlanet {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.planet.into_into_dart().into_dart(),
+            self.seen.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::sky::SkyPlanet {}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::sky::SkyPlanet> for crate::api::sky::SkyPlanet {
+    fn into_into_dart(self) -> crate::api::sky::SkyPlanet {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::sky::SkyRow {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.kind.into_into_dart().into_dart(),
+            self.meteors.into_into_dart().into_dart(),
+            self.planet.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::sky::SkyRow {}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::sky::SkyRow> for crate::api::sky::SkyRow {
+    fn into_into_dart(self) -> crate::api::sky::SkyRow {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::sky::SkyRowKind {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        match self {
+            Self::Eclipse => 0.into_dart(),
+            Self::Shower => 1.into_dart(),
+            Self::Near => 2.into_dart(),
+            _ => unreachable!(),
+        }
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::sky::SkyRowKind {}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::sky::SkyRowKind>
+    for crate::api::sky::SkyRowKind
+{
+    fn into_into_dart(self) -> crate::api::sky::SkyRowKind {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::sky::SkySeen {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.facing.into_into_dart().into_dart(),
+            self.height.into_into_dart().into_dart(),
+            self.from_ms.into_into_dart().into_dart(),
+            self.until_ms.into_into_dart().into_dart(),
+            self.clears.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::sky::SkySeen {}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::sky::SkySeen> for crate::api::sky::SkySeen {
+    fn into_into_dart(self) -> crate::api::sky::SkySeen {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::sky::SkyShower {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.meteors.into_into_dart().into_dart(),
+            self.peak.into_into_dart().into_dart(),
+            self.bright_moon.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::sky::SkyShower {}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::sky::SkyShower> for crate::api::sky::SkyShower {
+    fn into_into_dart(self) -> crate::api::sky::SkyShower {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::sky::SkyStars {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.figure.into_into_dart().into_dart(),
+            self.facing.into_into_dart().into_dart(),
+            self.height.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::sky::SkyStars {}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::sky::SkyStars> for crate::api::sky::SkyStars {
+    fn into_into_dart(self) -> crate::api::sky::SkyStars {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
 impl flutter_rust_bridge::IntoDart for crate::api::sleep_plan::SleepBase {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         [
@@ -35002,6 +38017,26 @@ impl flutter_rust_bridge::IntoIntoDart<crate::api::therapy::Substance>
     for crate::api::therapy::Substance
 {
     fn into_into_dart(self) -> crate::api::therapy::Substance {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::sky::SunEclipse {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.day.into_into_dart().into_dart(),
+            self.from_ms.into_into_dart().into_dart(),
+            self.deepest_ms.into_into_dart().into_dart(),
+            self.low.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::sky::SunEclipse {}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::sky::SunEclipse>
+    for crate::api::sky::SunEclipse
+{
+    fn into_into_dart(self) -> crate::api::sky::SunEclipse {
         self
     }
 }
@@ -35935,6 +38970,25 @@ impl flutter_rust_bridge::IntoIntoDart<crate::api::wall::WallViewOut>
     for crate::api::wall::WallViewOut
 {
     fn into_into_dart(self) -> crate::api::wall::WallViewOut {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::sky::Wanderer {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        match self {
+            Self::Mercury => 0.into_dart(),
+            Self::Venus => 1.into_dart(),
+            Self::Mars => 2.into_dart(),
+            Self::Jupiter => 3.into_dart(),
+            Self::Saturn => 4.into_dart(),
+            _ => unreachable!(),
+        }
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::sky::Wanderer {}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::sky::Wanderer> for crate::api::sky::Wanderer {
+    fn into_into_dart(self) -> crate::api::sky::Wanderer {
         self
     }
 }
@@ -37167,6 +40221,94 @@ impl SseEncode for crate::api::purchases::BuyFact {
     }
 }
 
+impl SseEncode for crate::api::cabinet::CabinetBasic {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(
+            match self {
+                crate::api::cabinet::CabinetBasic::Plaster => 0,
+                crate::api::cabinet::CabinetBasic::Thermometer => 1,
+                crate::api::cabinet::CabinetBasic::GauzeBandage => 2,
+                crate::api::cabinet::CabinetBasic::ElasticBandage => 3,
+                crate::api::cabinet::CabinetBasic::DressingPack => 4,
+                crate::api::cabinet::CabinetBasic::TriangularBandage => 5,
+                crate::api::cabinet::CabinetBasic::ColdPack => 6,
+                crate::api::cabinet::CabinetBasic::Scissors => 7,
+                crate::api::cabinet::CabinetBasic::Tweezers => 8,
+                crate::api::cabinet::CabinetBasic::SafetyPins => 9,
+                crate::api::cabinet::CabinetBasic::Gloves => 10,
+                crate::api::cabinet::CabinetBasic::Disinfectant => 11,
+                _ => {
+                    unimplemented!("");
+                }
+            },
+            serializer,
+        );
+    }
+}
+
+impl SseEncode for crate::api::cabinet::CabinetItem {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <String>::sse_encode(self.id, serializer);
+        <String>::sse_encode(self.name, serializer);
+        <crate::api::cabinet::CabinetKind>::sse_encode(self.kind, serializer);
+        <Option<String>>::sse_encode(self.expires, serializer);
+        <bool>::sse_encode(self.missing, serializer);
+    }
+}
+
+impl SseEncode for crate::api::cabinet::CabinetKeeps {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <Option<String>>::sse_encode(self.last_day, serializer);
+        <bool>::sse_encode(self.over, serializer);
+    }
+}
+
+impl SseEncode for crate::api::cabinet::CabinetKind {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(
+            match self {
+                crate::api::cabinet::CabinetKind::Remedy => 0,
+                crate::api::cabinet::CabinetKind::Supply => 1,
+                _ => {
+                    unimplemented!("");
+                }
+            },
+            serializer,
+        );
+    }
+}
+
+impl SseEncode for crate::api::cabinet::CabinetPick {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <String>::sse_encode(self.id, serializer);
+        <bool>::sse_encode(self.saved, serializer);
+    }
+}
+
+impl SseEncode for crate::api::cabinet::CabinetShelf {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <Vec<String>>::sse_encode(self.over, serializer);
+        <Vec<String>>::sse_encode(self.remedies, serializer);
+        <Vec<String>>::sse_encode(self.supplies, serializer);
+        <Vec<String>>::sse_encode(self.missing, serializer);
+        <Vec<crate::api::cabinet::CabinetBasic>>::sse_encode(self.open, serializer);
+    }
+}
+
+impl SseEncode for crate::api::cabinet::CabinetStamp {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <String>::sse_encode(self.id, serializer);
+        <i64>::sse_encode(self.changed_ms, serializer);
+    }
+}
+
 impl SseEncode for crate::api::money::CancelInfo {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
@@ -37536,6 +40678,14 @@ impl SseEncode for crate::api::wardrobe::ClothCandidate {
     }
 }
 
+impl SseEncode for crate::api::wardrobe::ClothChoice {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <Vec<crate::api::wardrobe::Outfit>>::sse_encode(self.outfits, serializer);
+        <bool>::sse_encode(self.more, serializer);
+    }
+}
+
 impl SseEncode for crate::api::journey::ClothCount {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
@@ -37602,6 +40752,23 @@ impl SseEncode for crate::api::wardrobe::ClothPart {
             },
             serializer,
         );
+    }
+}
+
+impl SseEncode for crate::api::wardrobe::ClothShelf {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <crate::api::wardrobe::ClothPart>::sse_encode(self.part, serializer);
+        <Vec<String>>::sse_encode(self.ids, serializer);
+        <u32>::sse_encode(self.fitting, serializer);
+    }
+}
+
+impl SseEncode for crate::api::sky::CloudHour {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i64>::sse_encode(self.at_ms, serializer);
+        <u8>::sse_encode(self.cover, serializer);
     }
 }
 
@@ -38127,6 +41294,126 @@ impl SseEncode for crate::api::stats::ElevatedFact {
     }
 }
 
+impl SseEncode for crate::api::energy::EnergyAdvance {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <String>::sse_encode(self.from, serializer);
+        <i64>::sse_encode(self.cents, serializer);
+    }
+}
+
+impl SseEncode for crate::api::energy::EnergyBill {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <String>::sse_encode(self.start, serializer);
+        <Option<String>>::sse_encode(self.end, serializer);
+        <Option<u32>>::sse_encode(self.free_month, serializer);
+        <Vec<crate::api::energy::EnergyAdvance>>::sse_encode(self.advances, serializer);
+    }
+}
+
+impl SseEncode for crate::api::energy::EnergyChange {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <String>::sse_encode(self.since, serializer);
+        <bool>::sse_encode(self.less, serializer);
+        <i64>::sse_encode(self.now, serializer);
+        <i64>::sse_encode(self.expected, serializer);
+    }
+}
+
+impl SseEncode for crate::api::energy::EnergyMonth {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <Option<i64>>::sse_encode(self.cents, serializer);
+        <Option<crate::api::energy::EnergyQuiet>>::sse_encode(self.quiet, serializer);
+    }
+}
+
+impl SseEncode for crate::api::energy::EnergyOutcome {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <Option<crate::api::energy::EnergySettled>>::sse_encode(self.settled, serializer);
+        <Option<crate::api::energy::EnergyQuiet>>::sse_encode(self.quiet, serializer);
+    }
+}
+
+impl SseEncode for crate::api::energy::EnergyQuiet {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <crate::api::energy::EnergyWhy>::sse_encode(self.why, serializer);
+        <Option<u32>>::sse_encode(self.meter, serializer);
+        <Option<String>>::sse_encode(self.day, serializer);
+        <Option<String>>::sse_encode(self.until, serializer);
+        <Option<i64>>::sse_encode(self.cents, serializer);
+    }
+}
+
+impl SseEncode for crate::api::energy::EnergySettled {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <String>::sse_encode(self.end, serializer);
+        <i64>::sse_encode(self.cost, serializer);
+        <i64>::sse_encode(self.paid, serializer);
+        <u32>::sse_encode(self.count, serializer);
+        <crate::api::energy::EnergyVerdict>::sse_encode(self.verdict, serializer);
+        <i64>::sse_encode(self.apart, serializer);
+    }
+}
+
+impl SseEncode for crate::api::energy::EnergyVerdict {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(
+            match self {
+                crate::api::energy::EnergyVerdict::Fits => 0,
+                crate::api::energy::EnergyVerdict::Short => 1,
+                crate::api::energy::EnergyVerdict::Left => 2,
+                _ => {
+                    unimplemented!("");
+                }
+            },
+            serializer,
+        );
+    }
+}
+
+impl SseEncode for crate::api::energy::EnergyWhy {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(
+            match self {
+                crate::api::energy::EnergyWhy::NoReading => 0,
+                crate::api::energy::EnergyWhy::Odd => 1,
+                crate::api::energy::EnergyWhy::Early => 2,
+                crate::api::energy::EnergyWhy::Old => 3,
+                crate::api::energy::EnergyWhy::NoPrice => 4,
+                crate::api::energy::EnergyWhy::LatePrice => 5,
+                crate::api::energy::EnergyWhy::NoHeatValue => 6,
+                crate::api::energy::EnergyWhy::Gap => 7,
+                crate::api::energy::EnergyWhy::GuessedStart => 8,
+                crate::api::energy::EnergyWhy::AskAdvance => 9,
+                crate::api::energy::EnergyWhy::PeriodOver => 10,
+                crate::api::energy::EnergyWhy::EndFirst => 11,
+                crate::api::energy::EnergyWhy::Cancelled => 12,
+                _ => {
+                    unimplemented!("");
+                }
+            },
+            serializer,
+        );
+    }
+}
+
+impl SseEncode for crate::api::energy::EnergyYear {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <Option<i64>>::sse_encode(self.high, serializer);
+        <Option<i64>>::sse_encode(self.low, serializer);
+        <Option<crate::api::energy::EnergyQuiet>>::sse_encode(self.quiet, serializer);
+    }
+}
+
 impl SseEncode for crate::api::motivation::EventKind {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
@@ -38156,6 +41443,28 @@ impl SseEncode for f64 {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
         serializer.cursor.write_f64::<NativeEndian>(self).unwrap();
+    }
+}
+
+impl SseEncode for crate::api::sky::Facing {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(
+            match self {
+                crate::api::sky::Facing::N => 0,
+                crate::api::sky::Facing::NE => 1,
+                crate::api::sky::Facing::E => 2,
+                crate::api::sky::Facing::SE => 3,
+                crate::api::sky::Facing::S => 4,
+                crate::api::sky::Facing::SW => 5,
+                crate::api::sky::Facing::W => 6,
+                crate::api::sky::Facing::NW => 7,
+                _ => {
+                    unimplemented!("");
+                }
+            },
+            serializer,
+        );
     }
 }
 
@@ -39718,6 +43027,46 @@ impl SseEncode for Vec<crate::api::purchases::BuyFact> {
     }
 }
 
+impl SseEncode for Vec<crate::api::cabinet::CabinetBasic> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <crate::api::cabinet::CabinetBasic>::sse_encode(item, serializer);
+        }
+    }
+}
+
+impl SseEncode for Vec<crate::api::cabinet::CabinetItem> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <crate::api::cabinet::CabinetItem>::sse_encode(item, serializer);
+        }
+    }
+}
+
+impl SseEncode for Vec<crate::api::cabinet::CabinetPick> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <crate::api::cabinet::CabinetPick>::sse_encode(item, serializer);
+        }
+    }
+}
+
+impl SseEncode for Vec<crate::api::cabinet::CabinetStamp> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <crate::api::cabinet::CabinetStamp>::sse_encode(item, serializer);
+        }
+    }
+}
+
 impl SseEncode for Vec<crate::api::car::CarCost> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
@@ -39854,6 +43203,26 @@ impl SseEncode for Vec<crate::api::wardrobe::ClothPart> {
         <i32>::sse_encode(self.len() as _, serializer);
         for item in self {
             <crate::api::wardrobe::ClothPart>::sse_encode(item, serializer);
+        }
+    }
+}
+
+impl SseEncode for Vec<crate::api::wardrobe::ClothShelf> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <crate::api::wardrobe::ClothShelf>::sse_encode(item, serializer);
+        }
+    }
+}
+
+impl SseEncode for Vec<crate::api::sky::CloudHour> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <crate::api::sky::CloudHour>::sse_encode(item, serializer);
         }
     }
 }
@@ -40164,6 +43533,16 @@ impl SseEncode for Vec<crate::api::stats::ElevatedFact> {
         <i32>::sse_encode(self.len() as _, serializer);
         for item in self {
             <crate::api::stats::ElevatedFact>::sse_encode(item, serializer);
+        }
+    }
+}
+
+impl SseEncode for Vec<crate::api::energy::EnergyAdvance> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <crate::api::energy::EnergyAdvance>::sse_encode(item, serializer);
         }
     }
 }
@@ -40728,6 +44107,46 @@ impl SseEncode for Vec<crate::api::journey::MedStand> {
     }
 }
 
+impl SseEncode for Vec<crate::api::energy::MeterFact> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <crate::api::energy::MeterFact>::sse_encode(item, serializer);
+        }
+    }
+}
+
+impl SseEncode for Vec<crate::api::energy::MeterPrice> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <crate::api::energy::MeterPrice>::sse_encode(item, serializer);
+        }
+    }
+}
+
+impl SseEncode for Vec<crate::api::energy::MeterStand> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <crate::api::energy::MeterStand>::sse_encode(item, serializer);
+        }
+    }
+}
+
+impl SseEncode for Vec<crate::api::energy::MeterStretch> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <crate::api::energy::MeterStretch>::sse_encode(item, serializer);
+        }
+    }
+}
+
 impl SseEncode for Vec<crate::api::stats::MilestoneHit> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
@@ -40964,6 +44383,16 @@ impl SseEncode for Vec<Option<u8>> {
         <i32>::sse_encode(self.len() as _, serializer);
         for item in self {
             <Option<u8>>::sse_encode(item, serializer);
+        }
+    }
+}
+
+impl SseEncode for Vec<crate::api::wardrobe::Outfit> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <crate::api::wardrobe::Outfit>::sse_encode(item, serializer);
         }
     }
 }
@@ -41698,6 +45127,26 @@ impl SseEncode for Vec<crate::api::prices::Skipped> {
     }
 }
 
+impl SseEncode for Vec<crate::api::sky::SkyPlanet> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <crate::api::sky::SkyPlanet>::sse_encode(item, serializer);
+        }
+    }
+}
+
+impl SseEncode for Vec<crate::api::sky::SkyStars> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <crate::api::sky::SkyStars>::sse_encode(item, serializer);
+        }
+    }
+}
+
 impl SseEncode for Vec<crate::api::stats::SleepDay> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
@@ -42265,6 +45714,153 @@ impl SseEncode for crate::api::journey::MedStand {
     }
 }
 
+impl SseEncode for crate::api::sky::Meteors {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(
+            match self {
+                crate::api::sky::Meteors::Perseids => 0,
+                crate::api::sky::Meteors::Geminids => 1,
+                _ => {
+                    unimplemented!("");
+                }
+            },
+            serializer,
+        );
+    }
+}
+
+impl SseEncode for crate::api::energy::MeterDoubt {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(
+            match self {
+                crate::api::energy::MeterDoubt::Below => 0,
+                crate::api::energy::MeterDoubt::Above => 1,
+                crate::api::energy::MeterDoubt::TooMuch => 2,
+                _ => {
+                    unimplemented!("");
+                }
+            },
+            serializer,
+        );
+    }
+}
+
+impl SseEncode for crate::api::energy::MeterFact {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <crate::api::energy::MeterKind>::sse_encode(self.kind, serializer);
+        <crate::api::energy::MeterPurpose>::sse_encode(self.purpose, serializer);
+        <crate::api::energy::MeterUnit>::sse_encode(self.unit, serializer);
+        <Vec<crate::api::energy::MeterStand>>::sse_encode(self.stands, serializer);
+        <Vec<crate::api::energy::MeterPrice>>::sse_encode(self.prices, serializer);
+    }
+}
+
+impl SseEncode for crate::api::energy::MeterKind {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(
+            match self {
+                crate::api::energy::MeterKind::Power => 0,
+                crate::api::energy::MeterKind::Gas => 1,
+                crate::api::energy::MeterKind::Water => 2,
+                crate::api::energy::MeterKind::Heat => 3,
+                _ => {
+                    unimplemented!("");
+                }
+            },
+            serializer,
+        );
+    }
+}
+
+impl SseEncode for crate::api::energy::MeterPrice {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <String>::sse_encode(self.from, serializer);
+        <i64>::sse_encode(self.high, serializer);
+        <Option<i64>>::sse_encode(self.low, serializer);
+        <i64>::sse_encode(self.base, serializer);
+        <Option<i64>>::sse_encode(self.heat_value, serializer);
+        <Option<i64>>::sse_encode(self.state, serializer);
+    }
+}
+
+impl SseEncode for crate::api::energy::MeterPurpose {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(
+            match self {
+                crate::api::energy::MeterPurpose::Daily => 0,
+                crate::api::energy::MeterPurpose::Heating => 1,
+                crate::api::energy::MeterPurpose::Both => 2,
+                crate::api::energy::MeterPurpose::Unknown => 3,
+                _ => {
+                    unimplemented!("");
+                }
+            },
+            serializer,
+        );
+    }
+}
+
+impl SseEncode for crate::api::energy::MeterQuestion {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <crate::api::energy::MeterDoubt>::sse_encode(self.doubt, serializer);
+        <Option<crate::api::energy::MeterStand>>::sse_encode(self.stand, serializer);
+        <Option<i64>>::sse_encode(self.per_day, serializer);
+        <Option<i64>>::sse_encode(self.usual, serializer);
+    }
+}
+
+impl SseEncode for crate::api::energy::MeterStand {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <String>::sse_encode(self.day, serializer);
+        <i64>::sse_encode(self.high, serializer);
+        <Option<i64>>::sse_encode(self.low, serializer);
+        <crate::api::energy::ReadingMark>::sse_encode(self.mark, serializer);
+    }
+}
+
+impl SseEncode for crate::api::energy::MeterStretch {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <String>::sse_encode(self.from, serializer);
+        <String>::sse_encode(self.to, serializer);
+        <i64>::sse_encode(self.high, serializer);
+        <Option<i64>>::sse_encode(self.low, serializer);
+    }
+}
+
+impl SseEncode for crate::api::energy::MeterStretches {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <Vec<crate::api::energy::MeterStretch>>::sse_encode(self.parts, serializer);
+        <Vec<String>>::sse_encode(self.odd, serializer);
+    }
+}
+
+impl SseEncode for crate::api::energy::MeterUnit {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(
+            match self {
+                crate::api::energy::MeterUnit::Kwh => 0,
+                crate::api::energy::MeterUnit::Mwh => 1,
+                crate::api::energy::MeterUnit::M3 => 2,
+                _ => {
+                    unimplemented!("");
+                }
+            },
+            serializer,
+        );
+    }
+}
+
 impl SseEncode for crate::api::stats::MilestoneHit {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
@@ -42402,6 +45998,47 @@ impl SseEncode for crate::api::stats::MoodWeek {
         <Option<f32>>::sse_encode(self.mood, serializer);
         <Option<f32>>::sse_encode(self.drive, serializer);
         <u32>::sse_encode(self.days, serializer);
+    }
+}
+
+impl SseEncode for crate::api::sky::MoonEclipse {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <Option<i64>>::sse_encode(self.from_ms, serializer);
+        <i64>::sse_encode(self.deepest_ms, serializer);
+        <bool>::sse_encode(self.total, serializer);
+        <bool>::sse_encode(self.late, serializer);
+    }
+}
+
+impl SseEncode for crate::api::sky::MoonNight {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <crate::api::sky::MoonShape>::sse_encode(self.shape, serializer);
+        <bool>::sse_encode(self.waxing, serializer);
+        <Option<crate::api::sky::SkySeen>>::sse_encode(self.seen, serializer);
+        <Option<crate::api::sky::SkyEdge>>::sse_encode(self.rise, serializer);
+        <bool>::sse_encode(self.gone, serializer);
+    }
+}
+
+impl SseEncode for crate::api::sky::MoonShape {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(
+            match self {
+                crate::api::sky::MoonShape::New => 0,
+                crate::api::sky::MoonShape::Crescent => 1,
+                crate::api::sky::MoonShape::Half => 2,
+                crate::api::sky::MoonShape::Gibbous => 3,
+                crate::api::sky::MoonShape::NearlyFull => 4,
+                crate::api::sky::MoonShape::Full => 5,
+                _ => {
+                    unimplemented!("");
+                }
+            },
+            serializer,
+        );
     }
 }
 
@@ -42814,6 +46451,16 @@ impl SseEncode for Option<bool> {
     }
 }
 
+impl SseEncode for Option<crate::api::cabinet::CabinetBasic> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_some(), serializer);
+        if let Some(value) = self {
+            <crate::api::cabinet::CabinetBasic>::sse_encode(value, serializer);
+        }
+    }
+}
+
 impl SseEncode for Option<crate::api::money::CancelInfo> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
@@ -42960,6 +46607,36 @@ impl SseEncode for Option<crate::api::wardrobe::DressVerdict> {
         <bool>::sse_encode(self.is_some(), serializer);
         if let Some(value) = self {
             <crate::api::wardrobe::DressVerdict>::sse_encode(value, serializer);
+        }
+    }
+}
+
+impl SseEncode for Option<crate::api::energy::EnergyChange> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_some(), serializer);
+        if let Some(value) = self {
+            <crate::api::energy::EnergyChange>::sse_encode(value, serializer);
+        }
+    }
+}
+
+impl SseEncode for Option<crate::api::energy::EnergyQuiet> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_some(), serializer);
+        if let Some(value) = self {
+            <crate::api::energy::EnergyQuiet>::sse_encode(value, serializer);
+        }
+    }
+}
+
+impl SseEncode for Option<crate::api::energy::EnergySettled> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_some(), serializer);
+        if let Some(value) = self {
+            <crate::api::energy::EnergySettled>::sse_encode(value, serializer);
         }
     }
 }
@@ -43254,6 +46931,36 @@ impl SseEncode for Option<crate::api::journey::MedPack> {
     }
 }
 
+impl SseEncode for Option<crate::api::sky::Meteors> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_some(), serializer);
+        if let Some(value) = self {
+            <crate::api::sky::Meteors>::sse_encode(value, serializer);
+        }
+    }
+}
+
+impl SseEncode for Option<crate::api::energy::MeterQuestion> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_some(), serializer);
+        if let Some(value) = self {
+            <crate::api::energy::MeterQuestion>::sse_encode(value, serializer);
+        }
+    }
+}
+
+impl SseEncode for Option<crate::api::energy::MeterStand> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_some(), serializer);
+        if let Some(value) = self {
+            <crate::api::energy::MeterStand>::sse_encode(value, serializer);
+        }
+    }
+}
+
 impl SseEncode for Option<crate::api::money::MoneyDue> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
@@ -43280,6 +46987,16 @@ impl SseEncode for Option<crate::api::money::MoneyStand> {
         <bool>::sse_encode(self.is_some(), serializer);
         if let Some(value) = self {
             <crate::api::money::MoneyStand>::sse_encode(value, serializer);
+        }
+    }
+}
+
+impl SseEncode for Option<crate::api::sky::MoonEclipse> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_some(), serializer);
+        if let Some(value) = self {
+            <crate::api::sky::MoonEclipse>::sse_encode(value, serializer);
         }
     }
 }
@@ -43524,6 +47241,76 @@ impl SseEncode for Option<crate::api::walks::Sketch> {
     }
 }
 
+impl SseEncode for Option<crate::api::sky::SkyClouds> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_some(), serializer);
+        if let Some(value) = self {
+            <crate::api::sky::SkyClouds>::sse_encode(value, serializer);
+        }
+    }
+}
+
+impl SseEncode for Option<crate::api::sky::SkyEdge> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_some(), serializer);
+        if let Some(value) = self {
+            <crate::api::sky::SkyEdge>::sse_encode(value, serializer);
+        }
+    }
+}
+
+impl SseEncode for Option<crate::api::sky::SkyNear> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_some(), serializer);
+        if let Some(value) = self {
+            <crate::api::sky::SkyNear>::sse_encode(value, serializer);
+        }
+    }
+}
+
+impl SseEncode for Option<crate::api::sky::SkyNight> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_some(), serializer);
+        if let Some(value) = self {
+            <crate::api::sky::SkyNight>::sse_encode(value, serializer);
+        }
+    }
+}
+
+impl SseEncode for Option<crate::api::sky::SkyRow> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_some(), serializer);
+        if let Some(value) = self {
+            <crate::api::sky::SkyRow>::sse_encode(value, serializer);
+        }
+    }
+}
+
+impl SseEncode for Option<crate::api::sky::SkySeen> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_some(), serializer);
+        if let Some(value) = self {
+            <crate::api::sky::SkySeen>::sse_encode(value, serializer);
+        }
+    }
+}
+
+impl SseEncode for Option<crate::api::sky::SkyShower> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_some(), serializer);
+        if let Some(value) = self {
+            <crate::api::sky::SkyShower>::sse_encode(value, serializer);
+        }
+    }
+}
+
 impl SseEncode for Option<crate::api::sleep_plan::SleepBase> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
@@ -43590,6 +47377,16 @@ impl SseEncode for Option<crate::api::motivation::Stock> {
         <bool>::sse_encode(self.is_some(), serializer);
         if let Some(value) = self {
             <crate::api::motivation::Stock>::sse_encode(value, serializer);
+        }
+    }
+}
+
+impl SseEncode for Option<crate::api::sky::SunEclipse> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_some(), serializer);
+        if let Some(value) = self {
+            <crate::api::sky::SunEclipse>::sse_encode(value, serializer);
         }
     }
 }
@@ -43700,6 +47497,16 @@ impl SseEncode for Option<crate::api::prices::UsualPrice> {
         <bool>::sse_encode(self.is_some(), serializer);
         if let Some(value) = self {
             <crate::api::prices::UsualPrice>::sse_encode(value, serializer);
+        }
+    }
+}
+
+impl SseEncode for Option<crate::api::sky::Wanderer> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_some(), serializer);
+        if let Some(value) = self {
+            <crate::api::sky::Wanderer>::sse_encode(value, serializer);
         }
     }
 }
@@ -44545,6 +48352,23 @@ impl SseEncode for crate::api::food::ReadIngredient {
     }
 }
 
+impl SseEncode for crate::api::energy::ReadingMark {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(
+            match self {
+                crate::api::energy::ReadingMark::Read => 0,
+                crate::api::energy::ReadingMark::Guessed => 1,
+                crate::api::energy::ReadingMark::Fresh => 2,
+                _ => {
+                    unimplemented!("");
+                }
+            },
+            serializer,
+        );
+    }
+}
+
 impl SseEncode for crate::api::food::ReadyDish {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
@@ -44813,7 +48637,9 @@ impl SseEncode for crate::api::rows::RowKind {
                 crate::api::rows::RowKind::Car => 17,
                 crate::api::rows::RowKind::Booklet => 18,
                 crate::api::rows::RowKind::Plant => 19,
-                crate::api::rows::RowKind::Idea => 20,
+                crate::api::rows::RowKind::Sky => 20,
+                crate::api::rows::RowKind::Cabinet => 21,
+                crate::api::rows::RowKind::Idea => 22,
                 _ => {
                     unimplemented!("");
                 }
@@ -45505,6 +49331,182 @@ impl SseEncode for crate::api::prices::Skipped {
     }
 }
 
+impl SseEncode for crate::api::sky::SkyAsk {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i64>::sse_encode(self.now_ms, serializer);
+        <String>::sse_encode(self.time_zone, serializer);
+        <u32>::sse_encode(self.day_start_min, serializer);
+        <Option<f64>>::sse_encode(self.lat, serializer);
+        <Option<f64>>::sse_encode(self.lon, serializer);
+        <Vec<crate::api::sky::CloudHour>>::sse_encode(self.clouds, serializer);
+        <Option<i64>>::sse_encode(self.clouds_ms, serializer);
+    }
+}
+
+impl SseEncode for crate::api::sky::SkyClouds {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(
+            match self {
+                crate::api::sky::SkyClouds::Clear => 0,
+                crate::api::sky::SkyClouds::Mixed => 1,
+                crate::api::sky::SkyClouds::Overcast => 2,
+                _ => {
+                    unimplemented!("");
+                }
+            },
+            serializer,
+        );
+    }
+}
+
+impl SseEncode for crate::api::sky::SkyEdge {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i64>::sse_encode(self.at_ms, serializer);
+        <crate::api::sky::Facing>::sse_encode(self.facing, serializer);
+    }
+}
+
+impl SseEncode for crate::api::sky::SkyFigure {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(
+            match self {
+                crate::api::sky::SkyFigure::Plough => 0,
+                crate::api::sky::SkyFigure::Cassiopeia => 1,
+                crate::api::sky::SkyFigure::Orion => 2,
+                crate::api::sky::SkyFigure::Vega => 3,
+                crate::api::sky::SkyFigure::Arcturus => 4,
+                crate::api::sky::SkyFigure::Regulus => 5,
+                crate::api::sky::SkyFigure::Capella => 6,
+                crate::api::sky::SkyFigure::Sirius => 7,
+                crate::api::sky::SkyFigure::Pegasus => 8,
+                _ => {
+                    unimplemented!("");
+                }
+            },
+            serializer,
+        );
+    }
+}
+
+impl SseEncode for crate::api::sky::SkyHeight {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(
+            match self {
+                crate::api::sky::SkyHeight::Low => 0,
+                crate::api::sky::SkyHeight::Half => 1,
+                crate::api::sky::SkyHeight::High => 2,
+                crate::api::sky::SkyHeight::Overhead => 3,
+                _ => {
+                    unimplemented!("");
+                }
+            },
+            serializer,
+        );
+    }
+}
+
+impl SseEncode for crate::api::sky::SkyMoon {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <crate::api::sky::MoonShape>::sse_encode(self.shape, serializer);
+        <bool>::sse_encode(self.waxing, serializer);
+    }
+}
+
+impl SseEncode for crate::api::sky::SkyNear {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <crate::api::sky::Wanderer>::sse_encode(self.planet, serializer);
+        <Option<i64>>::sse_encode(self.from_ms, serializer);
+    }
+}
+
+impl SseEncode for crate::api::sky::SkyNight {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <String>::sse_encode(self.day, serializer);
+        <bool>::sse_encode(self.guessed, serializer);
+        <Option<crate::api::sky::SkyEdge>>::sse_encode(self.sunset, serializer);
+        <Option<i64>>::sse_encode(self.stars_ms, serializer);
+        <bool>::sse_encode(self.late_stars, serializer);
+        <crate::api::sky::MoonNight>::sse_encode(self.moon, serializer);
+        <Option<crate::api::sky::SkyNear>>::sse_encode(self.near_moon, serializer);
+        <Vec<crate::api::sky::SkyPlanet>>::sse_encode(self.planets, serializer);
+        <Vec<crate::api::sky::SkyStars>>::sse_encode(self.figures, serializer);
+        <Option<crate::api::sky::SkyShower>>::sse_encode(self.shower, serializer);
+        <Option<crate::api::sky::MoonEclipse>>::sse_encode(self.eclipse, serializer);
+        <Option<crate::api::sky::SkyClouds>>::sse_encode(self.clouds, serializer);
+    }
+}
+
+impl SseEncode for crate::api::sky::SkyPlanet {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <crate::api::sky::Wanderer>::sse_encode(self.planet, serializer);
+        <crate::api::sky::SkySeen>::sse_encode(self.seen, serializer);
+    }
+}
+
+impl SseEncode for crate::api::sky::SkyRow {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <crate::api::sky::SkyRowKind>::sse_encode(self.kind, serializer);
+        <Option<crate::api::sky::Meteors>>::sse_encode(self.meteors, serializer);
+        <Option<crate::api::sky::Wanderer>>::sse_encode(self.planet, serializer);
+    }
+}
+
+impl SseEncode for crate::api::sky::SkyRowKind {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(
+            match self {
+                crate::api::sky::SkyRowKind::Eclipse => 0,
+                crate::api::sky::SkyRowKind::Shower => 1,
+                crate::api::sky::SkyRowKind::Near => 2,
+                _ => {
+                    unimplemented!("");
+                }
+            },
+            serializer,
+        );
+    }
+}
+
+impl SseEncode for crate::api::sky::SkySeen {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <crate::api::sky::Facing>::sse_encode(self.facing, serializer);
+        <crate::api::sky::SkyHeight>::sse_encode(self.height, serializer);
+        <Option<i64>>::sse_encode(self.from_ms, serializer);
+        <Option<i64>>::sse_encode(self.until_ms, serializer);
+        <bool>::sse_encode(self.clears, serializer);
+    }
+}
+
+impl SseEncode for crate::api::sky::SkyShower {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <crate::api::sky::Meteors>::sse_encode(self.meteors, serializer);
+        <bool>::sse_encode(self.peak, serializer);
+        <bool>::sse_encode(self.bright_moon, serializer);
+    }
+}
+
+impl SseEncode for crate::api::sky::SkyStars {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <crate::api::sky::SkyFigure>::sse_encode(self.figure, serializer);
+        <crate::api::sky::Facing>::sse_encode(self.facing, serializer);
+        <crate::api::sky::SkyHeight>::sse_encode(self.height, serializer);
+    }
+}
+
 impl SseEncode for crate::api::sleep_plan::SleepBase {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
@@ -45839,6 +49841,16 @@ impl SseEncode for crate::api::therapy::Substance {
             },
             serializer,
         );
+    }
+}
+
+impl SseEncode for crate::api::sky::SunEclipse {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <String>::sse_encode(self.day, serializer);
+        <i64>::sse_encode(self.from_ms, serializer);
+        <i64>::sse_encode(self.deepest_ms, serializer);
+        <bool>::sse_encode(self.low, serializer);
     }
 }
 
@@ -46391,6 +50403,25 @@ impl SseEncode for crate::api::wall::WallViewOut {
         <Option<String>>::sse_encode(self.meal, serializer);
         <Option<i64>>::sse_encode(self.leave_ms, serializer);
         <Option<String>>::sse_encode(self.chore, serializer);
+    }
+}
+
+impl SseEncode for crate::api::sky::Wanderer {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(
+            match self {
+                crate::api::sky::Wanderer::Mercury => 0,
+                crate::api::sky::Wanderer::Venus => 1,
+                crate::api::sky::Wanderer::Mars => 2,
+                crate::api::sky::Wanderer::Jupiter => 3,
+                crate::api::sky::Wanderer::Saturn => 4,
+                _ => {
+                    unimplemented!("");
+                }
+            },
+            serializer,
+        );
     }
 }
 

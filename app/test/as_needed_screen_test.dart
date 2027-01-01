@@ -7,6 +7,7 @@ import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart' show
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:schritt/data/db.dart';
+import 'package:schritt/features/health/health.dart' show fullDate;
 import 'package:schritt/features/help/help_screen.dart';
 import 'package:schritt/features/history/history_screen.dart';
 import 'package:schritt/features/history/prep_screen.dart';
@@ -696,6 +697,12 @@ void main() {
         t.data!,
     ];
 
+    // im Vorjahr steht die Jahreszahl dabei
+    String dated(int back) {
+      final d = daysBefore(day, back);
+      return d.startsWith(day.substring(0, 4)) ? dayAndMonth(d) : fullDate(d);
+    }
+
     testWidgets('sieben Tage zurück, die neueste oben, ältere mit Tag', (tester) async {
       final id = await run(tester, med);
       await run(tester, () async {
@@ -711,8 +718,8 @@ void main() {
       expect(listed(tester), [
         '1\u00a0Stück, heute, 16:00\u00a0Uhr',
         '2\u00a0Stück, heute, 09:00\u00a0Uhr',
-        '3\u00a0Stück, am ${dayAndMonth(daysBefore(day, 3))}, 09:00\u00a0Uhr',
-        '4\u00a0Stück, am ${dayAndMonth(daysBefore(day, 7))}, 14:21\u00a0Uhr',
+        '3\u00a0Stück, am ${dated(3)}, 09:00\u00a0Uhr',
+        '4\u00a0Stück, am ${dated(7)}, 14:21\u00a0Uhr',
       ]);
     });
 
@@ -726,11 +733,7 @@ void main() {
       });
       await show(tester, page());
       await tap(tester, erase);
-      expect(listed(tester), [
-        '2\u00a0Stück, am ${dayAndMonth(daysBefore(day, 30))}'
-            '${daysBefore(day, 30).startsWith(day.substring(0, 4)) ? '' : ' ${daysBefore(day, 30).substring(0, 4)}'}'
-            ', 09:00\u00a0Uhr',
-      ]);
+      expect(listed(tester), ['2\u00a0Stück, am ${dated(30)}, 09:00\u00a0Uhr']);
       await tap(tester, find.textContaining('2\u00a0Stück, am '));
       await tap(tester, find.text('Löschen'));
       expect(await count(tester), 1);

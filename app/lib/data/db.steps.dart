@@ -47025,6 +47025,3481 @@ i1.GeneratedColumn<int> _column_618(String aliasedName) =>
       type: i1.DriftSqlType.int,
       $customConstraints: 'NOT NULL CHECK (fits IN (0, 1))',
     );
+
+final class Schema23 extends i0.VersionedSchema {
+  Schema23({required super.database}) : super(version: 23);
+  @override
+  late final List<i1.DatabaseSchemaEntity> entities = [
+    settings,
+    rooms,
+    tasks,
+    taskRules,
+    subtasks,
+    completions,
+    goals,
+    goalDays,
+    tokenEvents,
+    autoRescue,
+    meds,
+    doseChanges,
+    medSlots,
+    intakes,
+    medCounts,
+    areaSwitches,
+    calLinks,
+    hintsDismissed,
+    wakeTargets,
+    wakeRefs,
+    alarms,
+    wakeLog,
+    moods,
+    sleep,
+    naps,
+    consumption,
+    symptoms,
+    appetite,
+    weights,
+    sideEffects,
+    appointments,
+    appointmentNotes,
+    milestones,
+    anxietyLog,
+    activities,
+    activityLog,
+    diagnoses,
+    questionnaireAnswers,
+    sessionReviews,
+    taskNotes,
+    taskRatings,
+    situations,
+    tensionLog,
+    skills,
+    diaryFields,
+    diaryCards,
+    dishes,
+    groceries,
+    ingredients,
+    pots,
+    stashItems,
+    meals,
+    mealPlan,
+    shopping,
+    planItems,
+    taskAways,
+    barcodes,
+    sleepPrograms,
+    cars,
+    moneyItems,
+    balances,
+    expenses,
+    ways,
+    trips,
+    giftPeople,
+    gifts,
+    ideas,
+    ideaLog,
+    clothes,
+    clothesLog,
+    clothMatches,
+    clothesAsked,
+    plants,
+    plantLog,
+    checkups,
+    labReports,
+    labValues,
+    shots,
+    findings,
+    receipts,
+    receiptLines,
+    purchases,
+    groceryMarks,
+    receiptNames,
+    receiptDrafts,
+    shops,
+    shelfPrices,
+    shopTicks,
+    walks,
+    weekItems,
+    visits,
+    visitSteps,
+    signs,
+    signDays,
+    signNotes,
+    smallViews,
+    journeys,
+    bathSteps,
+    bathRounds,
+    topics,
+    morsels,
+    watched,
+    wishes,
+    monthPhotos,
+    monthSkips,
+    proofs,
+    places,
+    focusRuns,
+    filmMarks,
+    saveGoals,
+    saveSteps,
+    carLog,
+    climbDays,
+    climbPicks,
+    hutDays,
+    hutPicks,
+    cookDays,
+    cookRuns,
+    outings,
+    outingMarks,
+    makeovers,
+    makeoverIdeas,
+    pulseHours,
+    oxygenNights,
+    workouts,
+    fridgeRounds,
+    pairs,
+    pairItems,
+    flyers,
+    flyerOffers,
+    flyerNames,
+    cabinetItems,
+    energyDeals,
+    meters,
+    meterReadings,
+    meterRates,
+    syncState,
+    outbox,
+    intakesLive,
+    moodsLive,
+    sleepLive,
+    sleepProgramsLive,
+    signsLive,
+    pairItemsLocal,
+  ];
+  late final Shape181 settings = Shape181(
+    source: i0.VersionedTable(
+      entityName: 'settings',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_0,
+        _column_1,
+        _column_2,
+        _column_3,
+        _column_4,
+        _column_5,
+        _column_6,
+        _column_7,
+        _column_8,
+        _column_9,
+        _column_10,
+        _column_11,
+        _column_12,
+        _column_13,
+        _column_14,
+        _column_15,
+        _column_16,
+        _column_17,
+        _column_18,
+        _column_19,
+        _column_20,
+        _column_21,
+        _column_22,
+        _column_23,
+        _column_24,
+        _column_25,
+        _column_26,
+        _column_27,
+        _column_28,
+        _column_139,
+        _column_140,
+        _column_141,
+        _column_142,
+        _column_158,
+        _column_159,
+        _column_167,
+        _column_168,
+        _column_169,
+        _column_172,
+        _column_194,
+        _column_195,
+        _column_220,
+        _column_221,
+        _column_222,
+        _column_223,
+        _column_224,
+        _column_225,
+        _column_226,
+        _column_202,
+        _column_203,
+        _column_204,
+        _column_205,
+        _column_206,
+        _column_207,
+        _column_208,
+        _column_227,
+        _column_228,
+        _column_229,
+        _column_230,
+        _column_231,
+        _column_232,
+        _column_233,
+        _column_234,
+        _column_235,
+        _column_437,
+        _column_236,
+        _column_237,
+        _column_238,
+        _column_239,
+        _column_240,
+        _column_241,
+        _column_242,
+        _column_243,
+        _column_244,
+        _column_245,
+        _column_246,
+        _column_247,
+        _column_248,
+        _column_249,
+        _column_460,
+        _column_467,
+        _column_484,
+        _column_485,
+        _column_486,
+        _column_487,
+        _column_488,
+        _column_489,
+        _column_490,
+        _column_491,
+        _column_492,
+        _column_493,
+        _column_494,
+        _column_495,
+        _column_496,
+        _column_497,
+        _column_498,
+        _column_499,
+        _column_582,
+        _column_583,
+        _column_584,
+        _column_585,
+        _column_586,
+        _column_619,
+        _column_620,
+        _column_621,
+        _column_622,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape52 rooms = Shape52(
+    source: i0.VersionedTable(
+      entityName: 'rooms',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [_column_29, _column_64, _column_50, _column_43, _column_44],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape135 tasks = Shape135(
+    source: i0.VersionedTable(
+      entityName: 'tasks',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_29,
+        _column_30,
+        _column_31,
+        _column_32,
+        _column_33,
+        _column_34,
+        _column_35,
+        _column_36,
+        _column_37,
+        _column_38,
+        _column_39,
+        _column_40,
+        _column_41,
+        _column_143,
+        _column_170,
+        _column_124,
+        _column_196,
+        _column_451,
+        _column_452,
+        _column_42,
+        _column_43,
+        _column_44,
+        _column_45,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape2 taskRules = Shape2(
+    source: i0.VersionedTable(
+      entityName: 'task_rules',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(task_id, from_day)'],
+      columns: [
+        _column_46,
+        _column_47,
+        _column_34,
+        _column_48,
+        _column_49,
+        _column_37,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape3 subtasks = Shape3(
+    source: i0.VersionedTable(
+      entityName: 'subtasks',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_29,
+        _column_46,
+        _column_30,
+        _column_50,
+        _column_51,
+        _column_43,
+        _column_44,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape4 completions = Shape4(
+    source: i0.VersionedTable(
+      entityName: 'completions',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)', 'UNIQUE(task_id, local_day)'],
+      columns: [
+        _column_29,
+        _column_46,
+        _column_52,
+        _column_53,
+        _column_54,
+        _column_55,
+        _column_56,
+        _column_44,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape5 goals = Shape5(
+    source: i0.VersionedTable(
+      entityName: 'goals',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(from_day)'],
+      columns: [_column_47, _column_57],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape6 goalDays = Shape6(
+    source: i0.VersionedTable(
+      entityName: 'goal_days',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [_column_29, _column_58, _column_57, _column_43, _column_44],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape7 tokenEvents = Shape7(
+    source: i0.VersionedTable(
+      entityName: 'token_events',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_29,
+        _column_59,
+        _column_60,
+        _column_61,
+        _column_62,
+        _column_44,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape8 autoRescue = Shape8(
+    source: i0.VersionedTable(
+      entityName: 'auto_rescue',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(from_day)'],
+      columns: [_column_47, _column_63],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape66 meds = Shape66(
+    source: i0.VersionedTable(
+      entityName: 'meds',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_29,
+        _column_64,
+        _column_65,
+        _column_66,
+        _column_67,
+        _column_38,
+        _column_45,
+        _column_68,
+        _column_197,
+        _column_198,
+        _column_43,
+        _column_44,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape117 doseChanges = Shape117(
+    source: i0.VersionedTable(
+      entityName: 'dose_changes',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)', 'UNIQUE(med_id, day)'],
+      columns: [
+        _column_29,
+        _column_69,
+        _column_70,
+        _column_71,
+        _column_72,
+        _column_73,
+        _column_74,
+        _column_395,
+        _column_396,
+        _column_43,
+        _column_44,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape118 medSlots = Shape118(
+    source: i0.VersionedTable(
+      entityName: 'med_slots',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)', 'UNIQUE(med_id, from_day)'],
+      columns: [
+        _column_29,
+        _column_69,
+        _column_47,
+        _column_75,
+        _column_397,
+        _column_43,
+        _column_44,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape119 intakes = Shape119(
+    source: i0.VersionedTable(
+      entityName: 'intakes',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_29,
+        _column_69,
+        _column_52,
+        _column_76,
+        _column_77,
+        _column_78,
+        _column_398,
+        _column_43,
+        _column_44,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape13 medCounts = Shape13(
+    source: i0.VersionedTable(
+      entityName: 'med_counts',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_29,
+        _column_69,
+        _column_77,
+        _column_79,
+        _column_43,
+        _column_44,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape14 areaSwitches = Shape14(
+    source: i0.VersionedTable(
+      entityName: 'area_switches',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)', 'UNIQUE(area, from_day)'],
+      columns: [
+        _column_29,
+        _column_80,
+        _column_63,
+        _column_47,
+        _column_43,
+        _column_44,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape15 calLinks = Shape15(
+    source: i0.VersionedTable(
+      entityName: 'cal_links',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(task_id, local_day)'],
+      columns: [
+        _column_46,
+        _column_52,
+        _column_81,
+        _column_82,
+        _column_83,
+        _column_84,
+        _column_85,
+        _column_86,
+        _column_87,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape16 hintsDismissed = Shape16(
+    source: i0.VersionedTable(
+      entityName: 'hints_dismissed',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(day, what)'],
+      columns: [_column_70, _column_88],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape17 wakeTargets = Shape17(
+    source: i0.VersionedTable(
+      entityName: 'wake_targets',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [_column_29, _column_64, _column_89, _column_43, _column_44],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape18 wakeRefs = Shape18(
+    source: i0.VersionedTable(
+      entityName: 'wake_refs',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_29,
+        _column_90,
+        _column_91,
+        _column_92,
+        _column_93,
+        _column_62,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape134 alarms = Shape134(
+    source: i0.VersionedTable(
+      entityName: 'alarms',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_29,
+        _column_94,
+        _column_48,
+        _column_90,
+        _column_95,
+        _column_96,
+        _column_160,
+        _column_161,
+        _column_193,
+        _column_448,
+        _column_449,
+        _column_450,
+        _column_43,
+        _column_44,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape20 wakeLog = Shape20(
+    source: i0.VersionedTable(
+      entityName: 'wake_log',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [_column_29, _column_97, _column_98, _column_99, _column_100],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape21 moods = Shape21(
+    source: i0.VersionedTable(
+      entityName: 'moods',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_29,
+        _column_70,
+        _column_101,
+        _column_102,
+        _column_103,
+        _column_104,
+        _column_43,
+        _column_44,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape76 sleep = Shape76(
+    source: i0.VersionedTable(
+      entityName: 'sleep',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_29,
+        _column_70,
+        _column_105,
+        _column_106,
+        _column_107,
+        _column_108,
+        _column_109,
+        _column_110,
+        _column_111,
+        _column_112,
+        _column_171,
+        _column_250,
+        _column_43,
+        _column_44,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape140 naps = Shape140(
+    source: i0.VersionedTable(
+      entityName: 'naps',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_29,
+        _column_70,
+        _column_461,
+        _column_462,
+        _column_105,
+        _column_463,
+        _column_43,
+        _column_44,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape23 consumption = Shape23(
+    source: i0.VersionedTable(
+      entityName: 'consumption',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)', 'UNIQUE(day, kind)'],
+      columns: [
+        _column_29,
+        _column_70,
+        _column_59,
+        _column_113,
+        _column_43,
+        _column_44,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape24 symptoms = Shape24(
+    source: i0.VersionedTable(
+      entityName: 'symptoms',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)', 'UNIQUE(day, kind)'],
+      columns: [
+        _column_29,
+        _column_70,
+        _column_59,
+        _column_114,
+        _column_43,
+        _column_44,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape25 appetite = Shape25(
+    source: i0.VersionedTable(
+      entityName: 'appetite',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [_column_29, _column_58, _column_115, _column_43, _column_44],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape26 weights = Shape26(
+    source: i0.VersionedTable(
+      entityName: 'weights',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [_column_29, _column_58, _column_116, _column_43, _column_44],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape27 sideEffects = Shape27(
+    source: i0.VersionedTable(
+      entityName: 'side_effects',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_29,
+        _column_69,
+        _column_70,
+        _column_88,
+        _column_114,
+        _column_43,
+        _column_44,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape28 appointments = Shape28(
+    source: i0.VersionedTable(
+      entityName: 'appointments',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_29,
+        _column_30,
+        _column_117,
+        _column_118,
+        _column_43,
+        _column_44,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape29 appointmentNotes = Shape29(
+    source: i0.VersionedTable(
+      entityName: 'appointment_notes',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_29,
+        _column_119,
+        _column_120,
+        _column_62,
+        _column_43,
+        _column_44,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape30 milestones = Shape30(
+    source: i0.VersionedTable(
+      entityName: 'milestones',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(total)'],
+      columns: [_column_121, _column_122, _column_123],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape38 anxietyLog = Shape38(
+    source: i0.VersionedTable(
+      entityName: 'anxiety_log',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_29,
+        _column_118,
+        _column_70,
+        _column_114,
+        _column_124,
+        _column_125,
+        _column_126,
+        _column_129,
+        _column_43,
+        _column_44,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape32 activities = Shape32(
+    source: i0.VersionedTable(
+      entityName: 'activities',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [_column_29, _column_64, _column_43, _column_44],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape39 activityLog = Shape39(
+    source: i0.VersionedTable(
+      entityName: 'activity_log',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_29,
+        _column_127,
+        _column_70,
+        _column_98,
+        _column_128,
+        _column_129,
+        _column_144,
+        _column_145,
+        _column_43,
+        _column_44,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape34 diagnoses = Shape34(
+    source: i0.VersionedTable(
+      entityName: 'diagnoses',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_29,
+        _column_130,
+        _column_131,
+        _column_132,
+        _column_133,
+        _column_43,
+        _column_44,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape35 questionnaireAnswers = Shape35(
+    source: i0.VersionedTable(
+      entityName: 'questionnaire_answers',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_29,
+        _column_134,
+        _column_135,
+        _column_70,
+        _column_118,
+        _column_136,
+        _column_137,
+        _column_138,
+        _column_43,
+        _column_44,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape40 sessionReviews = Shape40(
+    source: i0.VersionedTable(
+      entityName: 'session_reviews',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_29,
+        _column_146,
+        _column_147,
+        _column_148,
+        _column_149,
+        _column_150,
+        _column_151,
+        _column_43,
+        _column_44,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape41 taskNotes = Shape41(
+    source: i0.VersionedTable(
+      entityName: 'task_notes',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)', 'UNIQUE(task_id, day)'],
+      columns: [
+        _column_29,
+        _column_46,
+        _column_70,
+        _column_152,
+        _column_43,
+        _column_44,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape42 taskRatings = Shape42(
+    source: i0.VersionedTable(
+      entityName: 'task_ratings',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)', 'UNIQUE(task_id, day)'],
+      columns: [
+        _column_29,
+        _column_46,
+        _column_70,
+        _column_144,
+        _column_145,
+        _column_43,
+        _column_44,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape43 situations = Shape43(
+    source: i0.VersionedTable(
+      entityName: 'situations',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_29,
+        _column_118,
+        _column_70,
+        _column_153,
+        _column_154,
+        _column_155,
+        _column_156,
+        _column_157,
+        _column_43,
+        _column_44,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape46 tensionLog = Shape46(
+    source: i0.VersionedTable(
+      entityName: 'tension_log',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_29,
+        _column_118,
+        _column_70,
+        _column_162,
+        _column_43,
+        _column_44,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape47 skills = Shape47(
+    source: i0.VersionedTable(
+      entityName: 'skills',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_29,
+        _column_64,
+        _column_163,
+        _column_50,
+        _column_43,
+        _column_44,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape48 diaryFields = Shape48(
+    source: i0.VersionedTable(
+      entityName: 'diary_fields',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_29,
+        _column_131,
+        _column_59,
+        _column_50,
+        _column_43,
+        _column_44,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape49 diaryCards = Shape49(
+    source: i0.VersionedTable(
+      entityName: 'diary_cards',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_29,
+        _column_58,
+        _column_164,
+        _column_165,
+        _column_166,
+        _column_43,
+        _column_44,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape151 dishes = Shape151(
+    source: i0.VersionedTable(
+      entityName: 'dishes',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_29,
+        _column_64,
+        _column_173,
+        _column_174,
+        _column_175,
+        _column_176,
+        _column_500,
+        _column_43,
+        _column_44,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape120 groceries = Shape120(
+    source: i0.VersionedTable(
+      entityName: 'groceries',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_29,
+        _column_64,
+        _column_59,
+        _column_209,
+        _column_399,
+        _column_400,
+        _column_401,
+        _column_210,
+        _column_211,
+        _column_212,
+        _column_251,
+        _column_252,
+        _column_43,
+        _column_44,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape71 ingredients = Shape71(
+    source: i0.VersionedTable(
+      entityName: 'ingredients',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_29,
+        _column_177,
+        _column_50,
+        _column_178,
+        _column_64,
+        _column_179,
+        _column_180,
+        _column_181,
+        _column_213,
+        _column_43,
+        _column_44,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape72 pots = Shape72(
+    source: i0.VersionedTable(
+      entityName: 'pots',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_29,
+        _column_70,
+        _column_182,
+        _column_64,
+        _column_183,
+        _column_184,
+        _column_214,
+        _column_43,
+        _column_44,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape78 stashItems = Shape78(
+    source: i0.VersionedTable(
+      entityName: 'stash_items',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_29,
+        _column_59,
+        _column_64,
+        _column_182,
+        _column_181,
+        _column_253,
+        _column_254,
+        _column_255,
+        _column_256,
+        _column_186,
+        _column_257,
+        _column_43,
+        _column_44,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape121 meals = Shape121(
+    source: i0.VersionedTable(
+      entityName: 'meals',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_29,
+        _column_70,
+        _column_185,
+        _column_64,
+        _column_182,
+        _column_186,
+        _column_187,
+        _column_188,
+        _column_189,
+        _column_215,
+        _column_216,
+        _column_402,
+        _column_403,
+        _column_404,
+        _column_405,
+        _column_406,
+        _column_407,
+        _column_258,
+        _column_259,
+        _column_43,
+        _column_44,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape61 mealPlan = Shape61(
+    source: i0.VersionedTable(
+      entityName: 'meal_plan',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)', 'UNIQUE(day, dish_id)'],
+      columns: [
+        _column_29,
+        _column_70,
+        _column_177,
+        _column_190,
+        _column_43,
+        _column_44,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape62 shopping = Shape62(
+    source: i0.VersionedTable(
+      entityName: 'shopping',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_29,
+        _column_191,
+        _column_179,
+        _column_180,
+        _column_192,
+        _column_120,
+        _column_43,
+        _column_44,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape67 planItems = Shape67(
+    source: i0.VersionedTable(
+      entityName: 'plan_items',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_29,
+        _column_199,
+        _column_59,
+        _column_119,
+        _column_200,
+        _column_50,
+        _column_43,
+        _column_44,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape68 taskAways = Shape68(
+    source: i0.VersionedTable(
+      entityName: 'task_aways',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_29,
+        _column_46,
+        _column_47,
+        _column_201,
+        _column_43,
+        _column_44,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape74 barcodes = Shape74(
+    source: i0.VersionedTable(
+      entityName: 'barcodes',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_29,
+        _column_217,
+        _column_191,
+        _column_218,
+        _column_219,
+        _column_43,
+        _column_44,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape80 sleepPrograms = Shape80(
+    source: i0.VersionedTable(
+      entityName: 'sleep_programs',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_29,
+        _column_38,
+        _column_260,
+        _column_261,
+        _column_262,
+        _column_263,
+        _column_264,
+        _column_265,
+        _column_43,
+        _column_44,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape152 cars = Shape152(
+    source: i0.VersionedTable(
+      entityName: 'cars',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_29,
+        _column_501,
+        _column_502,
+        _column_503,
+        _column_504,
+        _column_505,
+        _column_506,
+        _column_507,
+        _column_265,
+        _column_508,
+        _column_509,
+        _column_43,
+        _column_44,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape153 moneyItems = Shape153(
+    source: i0.VersionedTable(
+      entityName: 'money_items',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_29,
+        _column_30,
+        _column_266,
+        _column_267,
+        _column_268,
+        _column_269,
+        _column_270,
+        _column_271,
+        _column_272,
+        _column_273,
+        _column_274,
+        _column_275,
+        _column_276,
+        _column_510,
+        _column_43,
+        _column_44,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape82 balances = Shape82(
+    source: i0.VersionedTable(
+      entityName: 'balances',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_29,
+        _column_118,
+        _column_70,
+        _column_267,
+        _column_277,
+        _column_278,
+        _column_43,
+        _column_44,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape83 expenses = Shape83(
+    source: i0.VersionedTable(
+      entityName: 'expenses',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_29,
+        _column_118,
+        _column_70,
+        _column_267,
+        _column_279,
+        _column_43,
+        _column_44,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape148 ways = Shape148(
+    source: i0.VersionedTable(
+      entityName: 'ways',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_29,
+        _column_64,
+        _column_105,
+        _column_280,
+        _column_477,
+        _column_478,
+        _column_43,
+        _column_44,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape85 trips = Shape85(
+    source: i0.VersionedTable(
+      entityName: 'trips',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_29,
+        _column_30,
+        _column_118,
+        _column_281,
+        _column_282,
+        _column_283,
+        _column_284,
+        _column_285,
+        _column_286,
+        _column_280,
+        _column_43,
+        _column_44,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape86 giftPeople = Shape86(
+    source: i0.VersionedTable(
+      entityName: 'gift_people',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_29,
+        _column_64,
+        _column_287,
+        _column_288,
+        _column_206,
+        _column_289,
+        _column_290,
+        _column_291,
+        _column_43,
+        _column_44,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape87 gifts = Shape87(
+    source: i0.VersionedTable(
+      entityName: 'gifts',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_29,
+        _column_292,
+        _column_88,
+        _column_31,
+        _column_293,
+        _column_294,
+        _column_295,
+        _column_296,
+        _column_43,
+        _column_44,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape88 ideas = Shape88(
+    source: i0.VersionedTable(
+      entityName: 'ideas',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_29,
+        _column_30,
+        _column_59,
+        _column_297,
+        _column_298,
+        _column_299,
+        _column_300,
+        _column_301,
+        _column_302,
+        _column_43,
+        _column_44,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape89 ideaLog = Shape89(
+    source: i0.VersionedTable(
+      entityName: 'idea_log',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_29,
+        _column_303,
+        _column_70,
+        _column_189,
+        _column_304,
+        _column_43,
+        _column_44,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape141 clothes = Shape141(
+    source: i0.VersionedTable(
+      entityName: 'clothes',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_29,
+        _column_64,
+        _column_305,
+        _column_306,
+        _column_307,
+        _column_308,
+        _column_309,
+        _column_310,
+        _column_311,
+        _column_312,
+        _column_313,
+        _column_464,
+        _column_465,
+        _column_314,
+        _column_315,
+        _column_316,
+        _column_43,
+        _column_44,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape91 clothesLog = Shape91(
+    source: i0.VersionedTable(
+      entityName: 'clothes_log',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_29,
+        _column_317,
+        _column_70,
+        _column_118,
+        _column_88,
+        _column_43,
+        _column_44,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape142 clothMatches = Shape142(
+    source: i0.VersionedTable(
+      entityName: 'cloth_matches',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_29,
+        _column_408,
+        _column_409,
+        _column_466,
+        _column_410,
+        _column_43,
+        _column_44,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape123 clothesAsked = Shape123(
+    source: i0.VersionedTable(
+      entityName: 'clothes_asked',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [_column_411, _column_118, _column_43],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape124 plants = Shape124(
+    source: i0.VersionedTable(
+      entityName: 'plants',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_29,
+        _column_64,
+        _column_318,
+        _column_319,
+        _column_320,
+        _column_412,
+        _column_413,
+        _column_321,
+        _column_322,
+        _column_314,
+        _column_316,
+        _column_43,
+        _column_44,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape93 plantLog = Shape93(
+    source: i0.VersionedTable(
+      entityName: 'plant_log',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_29,
+        _column_323,
+        _column_70,
+        _column_118,
+        _column_88,
+        _column_31,
+        _column_314,
+        _column_43,
+        _column_44,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape94 checkups = Shape94(
+    source: i0.VersionedTable(
+      entityName: 'checkups',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_29,
+        _column_30,
+        _column_324,
+        _column_325,
+        _column_326,
+        _column_327,
+        _column_291,
+        _column_43,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape128 labReports = Shape128(
+    source: i0.VersionedTable(
+      entityName: 'lab_reports',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [_column_29, _column_70, _column_438, _column_31, _column_43],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape129 labValues = Shape129(
+    source: i0.VersionedTable(
+      entityName: 'lab_values',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_29,
+        _column_439,
+        _column_50,
+        _column_64,
+        _column_178,
+        _column_440,
+        _column_441,
+        _column_442,
+        _column_443,
+        _column_444,
+        _column_43,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape130 shots = Shape130(
+    source: i0.VersionedTable(
+      entityName: 'shots',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [_column_29, _column_64, _column_70, _column_43],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape131 findings = Shape131(
+    source: i0.VersionedTable(
+      entityName: 'findings',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_29,
+        _column_70,
+        _column_30,
+        _column_319,
+        _column_31,
+        _column_445,
+        _column_43,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape95 receipts = Shape95(
+    source: i0.VersionedTable(
+      entityName: 'receipts',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_29,
+        _column_328,
+        _column_329,
+        _column_70,
+        _column_33,
+        _column_330,
+        _column_331,
+        _column_332,
+        _column_43,
+        _column_44,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape174 receiptLines = Shape174(
+    source: i0.VersionedTable(
+      entityName: 'receipt_lines',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_29,
+        _column_333,
+        _column_50,
+        _column_178,
+        _column_59,
+        _column_181,
+        _column_334,
+        _column_214,
+        _column_267,
+        _column_446,
+        _column_587,
+        _column_335,
+        _column_43,
+        _column_44,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape97 purchases = Shape97(
+    source: i0.VersionedTable(
+      entityName: 'purchases',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_29,
+        _column_191,
+        _column_70,
+        _column_334,
+        _column_336,
+        _column_337,
+        _column_43,
+        _column_44,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape98 groceryMarks = Shape98(
+    source: i0.VersionedTable(
+      entityName: 'grocery_marks',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)', 'UNIQUE(grocery_id, day)'],
+      columns: [
+        _column_29,
+        _column_191,
+        _column_70,
+        _column_59,
+        _column_43,
+        _column_44,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape99 receiptNames = Shape99(
+    source: i0.VersionedTable(
+      entityName: 'receipt_names',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)', 'UNIQUE(shop_key, raw_key)'],
+      columns: [
+        _column_29,
+        _column_329,
+        _column_338,
+        _column_181,
+        _column_339,
+        _column_43,
+        _column_44,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape100 receiptDrafts = Shape100(
+    source: i0.VersionedTable(
+      entityName: 'receipt_drafts',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_29,
+        _column_62,
+        _column_332,
+        _column_340,
+        _column_341,
+        _column_342,
+        _column_43,
+        _column_44,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape101 shops = Shape101(
+    source: i0.VersionedTable(
+      entityName: 'shops',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_29,
+        _column_64,
+        _column_343,
+        _column_344,
+        _column_345,
+        _column_43,
+        _column_44,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape133 shelfPrices = Shape133(
+    source: i0.VersionedTable(
+      entityName: 'shelf_prices',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_29,
+        _column_191,
+        _column_447,
+        _column_267,
+        _column_70,
+        _column_43,
+        _column_44,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape144 shopTicks = Shape144(
+    source: i0.VersionedTable(
+      entityName: 'shop_ticks',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_29,
+        _column_447,
+        _column_468,
+        _column_469,
+        _column_118,
+        _column_43,
+        _column_44,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape154 walks = Shape154(
+    source: i0.VersionedTable(
+      entityName: 'walks',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_29,
+        _column_70,
+        _column_98,
+        _column_511,
+        _column_346,
+        _column_347,
+        _column_43,
+        _column_44,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape103 weekItems = Shape103(
+    source: i0.VersionedTable(
+      entityName: 'week_items',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)', 'UNIQUE(day, task_id)'],
+      columns: [_column_29, _column_70, _column_46, _column_43, _column_44],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape104 visits = Shape104(
+    source: i0.VersionedTable(
+      entityName: 'visits',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_29,
+        _column_348,
+        _column_118,
+        _column_349,
+        _column_350,
+        _column_182,
+        _column_351,
+        _column_352,
+        _column_353,
+        _column_354,
+        _column_43,
+        _column_44,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape105 visitSteps = Shape105(
+    source: i0.VersionedTable(
+      entityName: 'visit_steps',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_29,
+        _column_355,
+        _column_30,
+        _column_70,
+        _column_105,
+        _column_356,
+        _column_357,
+        _column_358,
+        _column_120,
+        _column_359,
+        _column_43,
+        _column_44,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape106 signs = Shape106(
+    source: i0.VersionedTable(
+      entityName: 'signs',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_29,
+        _column_59,
+        _column_360,
+        _column_361,
+        _column_362,
+        _column_47,
+        _column_43,
+        _column_44,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape107 signDays = Shape107(
+    source: i0.VersionedTable(
+      entityName: 'sign_days',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(sign_id, day)'],
+      columns: [_column_363, _column_70, _column_364, _column_43, _column_44],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape108 signNotes = Shape108(
+    source: i0.VersionedTable(
+      entityName: 'sign_notes',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_29,
+        _column_70,
+        _column_365,
+        _column_366,
+        _column_43,
+        _column_44,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape109 smallViews = Shape109(
+    source: i0.VersionedTable(
+      entityName: 'small_views',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_29,
+        _column_47,
+        _column_367,
+        _column_368,
+        _column_43,
+        _column_44,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape145 journeys = Shape145(
+    source: i0.VersionedTable(
+      entityName: 'journeys',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_29,
+        _column_319,
+        _column_38,
+        _column_369,
+        _column_370,
+        _column_371,
+        _column_372,
+        _column_373,
+        _column_374,
+        _column_375,
+        _column_376,
+        _column_377,
+        _column_378,
+        _column_470,
+        _column_43,
+        _column_44,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape111 bathSteps = Shape111(
+    source: i0.VersionedTable(
+      entityName: 'bath_steps',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_29,
+        _column_305,
+        _column_64,
+        _column_379,
+        _column_380,
+        _column_381,
+        _column_382,
+        _column_50,
+        _column_43,
+        _column_44,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape112 bathRounds = Shape112(
+    source: i0.VersionedTable(
+      entityName: 'bath_rounds',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_29,
+        _column_70,
+        _column_383,
+        _column_54,
+        _column_43,
+        _column_44,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape113 topics = Shape113(
+    source: i0.VersionedTable(
+      entityName: 'topics',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_29,
+        _column_64,
+        _column_384,
+        _column_385,
+        _column_43,
+        _column_44,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape114 morsels = Shape114(
+    source: i0.VersionedTable(
+      entityName: 'morsels',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_29,
+        _column_386,
+        _column_50,
+        _column_30,
+        _column_119,
+        _column_387,
+        _column_388,
+        _column_389,
+        _column_390,
+        _column_43,
+        _column_44,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape146 watched = Shape146(
+    source: i0.VersionedTable(
+      entityName: 'watched',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_29,
+        _column_70,
+        _column_30,
+        _column_471,
+        _column_472,
+        _column_43,
+        _column_44,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape149 wishes = Shape149(
+    source: i0.VersionedTable(
+      entityName: 'wishes',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_29,
+        _column_30,
+        _column_479,
+        _column_480,
+        _column_481,
+        _column_482,
+        _column_483,
+        _column_43,
+        _column_44,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape155 monthPhotos = Shape155(
+    source: i0.VersionedTable(
+      entityName: 'month_photos',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_29,
+        _column_70,
+        _column_391,
+        _column_392,
+        _column_512,
+        _column_43,
+        _column_44,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape116 monthSkips = Shape116(
+    source: i0.VersionedTable(
+      entityName: 'month_skips',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [_column_29, _column_393, _column_394, _column_43, _column_44],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape136 proofs = Shape136(
+    source: i0.VersionedTable(
+      entityName: 'proofs',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(task_id, local_day)'],
+      columns: [
+        _column_46,
+        _column_52,
+        _column_59,
+        _column_453,
+        _column_314,
+        _column_124,
+        _column_452,
+        _column_43,
+        _column_44,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape137 places = Shape137(
+    source: i0.VersionedTable(
+      entityName: 'places',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_29,
+        _column_64,
+        _column_454,
+        _column_455,
+        _column_43,
+        _column_44,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape147 focusRuns = Shape147(
+    source: i0.VersionedTable(
+      entityName: 'focus_runs',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_0,
+        _column_473,
+        _column_457,
+        _column_458,
+        _column_52,
+        _column_98,
+        _column_459,
+        _column_105,
+        _column_474,
+        _column_475,
+        _column_476,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape156 filmMarks = Shape156(
+    source: i0.VersionedTable(
+      entityName: 'film_marks',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_29,
+        _column_59,
+        _column_480,
+        _column_513,
+        _column_30,
+        _column_479,
+        _column_514,
+        _column_515,
+        _column_43,
+        _column_44,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape157 saveGoals = Shape157(
+    source: i0.VersionedTable(
+      entityName: 'save_goals',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_29,
+        _column_30,
+        _column_267,
+        _column_516,
+        _column_31,
+        _column_517,
+        _column_314,
+        _column_50,
+        _column_518,
+        _column_519,
+        _column_520,
+        _column_521,
+        _column_522,
+        _column_523,
+        _column_43,
+        _column_44,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape158 saveSteps = Shape158(
+    source: i0.VersionedTable(
+      entityName: 'save_steps',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_29,
+        _column_524,
+        _column_118,
+        _column_70,
+        _column_267,
+        _column_525,
+        _column_526,
+        _column_43,
+        _column_44,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape159 carLog = Shape159(
+    source: i0.VersionedTable(
+      entityName: 'car_log',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_29,
+        _column_527,
+        _column_59,
+        _column_70,
+        _column_528,
+        _column_529,
+        _column_530,
+        _column_531,
+        _column_293,
+        _column_532,
+        _column_279,
+        _column_523,
+        _column_43,
+        _column_44,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape160 climbDays = Shape160(
+    source: i0.VersionedTable(
+      entityName: 'climb_days',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(day)'],
+      columns: [_column_70, _column_533, _column_43],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape161 climbPicks = Shape161(
+    source: i0.VersionedTable(
+      entityName: 'climb_picks',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(seq)'],
+      columns: [_column_534, _column_535, _column_536, _column_70, _column_43],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape162 hutDays = Shape162(
+    source: i0.VersionedTable(
+      entityName: 'hut_days',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(day)'],
+      columns: [_column_70, _column_537, _column_43],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape163 hutPicks = Shape163(
+    source: i0.VersionedTable(
+      entityName: 'hut_picks',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(seq)'],
+      columns: [_column_534, _column_305, _column_538, _column_70, _column_43],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape164 cookDays = Shape164(
+    source: i0.VersionedTable(
+      entityName: 'cook_days',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_29,
+        _column_70,
+        _column_362,
+        _column_539,
+        _column_540,
+        _column_541,
+        _column_43,
+        _column_44,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape165 cookRuns = Shape165(
+    source: i0.VersionedTable(
+      entityName: 'cook_runs',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [_column_0, _column_542, _column_98, _column_543, _column_544],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape166 outings = Shape166(
+    source: i0.VersionedTable(
+      entityName: 'outings',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_29,
+        _column_70,
+        _column_545,
+        _column_30,
+        _column_481,
+        _column_546,
+        _column_547,
+        _column_548,
+        _column_549,
+        _column_550,
+        _column_551,
+        _column_552,
+        _column_553,
+        _column_554,
+        _column_555,
+        _column_556,
+        _column_470,
+        _column_557,
+        _column_523,
+        _column_522,
+        _column_558,
+        _column_354,
+        _column_559,
+        _column_43,
+        _column_44,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape167 outingMarks = Shape167(
+    source: i0.VersionedTable(
+      entityName: 'outing_marks',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(spot)'],
+      columns: [
+        _column_560,
+        _column_561,
+        _column_30,
+        _column_562,
+        _column_43,
+        _column_44,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape168 makeovers = Shape168(
+    source: i0.VersionedTable(
+      entityName: 'makeovers',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_29,
+        _column_59,
+        _column_563,
+        _column_564,
+        _column_565,
+        _column_566,
+        _column_567,
+        _column_568,
+        _column_314,
+        _column_569,
+        _column_70,
+        _column_570,
+        _column_43,
+        _column_44,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape169 makeoverIdeas = Shape169(
+    source: i0.VersionedTable(
+      entityName: 'makeover_ideas',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_29,
+        _column_571,
+        _column_50,
+        _column_30,
+        _column_572,
+        _column_573,
+        _column_574,
+        _column_575,
+        _column_576,
+        _column_577,
+        _column_520,
+        _column_358,
+        _column_43,
+        _column_44,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape170 pulseHours = Shape170(
+    source: i0.VersionedTable(
+      entityName: 'pulse_hours',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(hour)'],
+      columns: [_column_578, _column_579],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape171 oxygenNights = Shape171(
+    source: i0.VersionedTable(
+      entityName: 'oxygen_nights',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(day)'],
+      columns: [_column_70, _column_580],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape172 workouts = Shape172(
+    source: i0.VersionedTable(
+      entityName: 'workouts',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_29,
+        _column_70,
+        _column_461,
+        _column_462,
+        _column_59,
+        _column_581,
+        _column_44,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape175 fridgeRounds = Shape175(
+    source: i0.VersionedTable(
+      entityName: 'fridge_rounds',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [_column_29, _column_70, _column_588, _column_589, _column_43],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape176 pairs = Shape176(
+    source: i0.VersionedTable(
+      entityName: 'pairs',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_29,
+        _column_131,
+        _column_590,
+        _column_591,
+        _column_592,
+        _column_593,
+        _column_594,
+        _column_43,
+        _column_44,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape177 pairItems = Shape177(
+    source: i0.VersionedTable(
+      entityName: 'pair_items',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_29,
+        _column_595,
+        _column_596,
+        _column_597,
+        _column_598,
+        _column_599,
+        _column_600,
+        _column_601,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape178 flyers = Shape178(
+    source: i0.VersionedTable(
+      entityName: 'flyers',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_29,
+        _column_602,
+        _column_603,
+        _column_604,
+        _column_605,
+        _column_606,
+        _column_62,
+        _column_43,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape179 flyerOffers = Shape179(
+    source: i0.VersionedTable(
+      entityName: 'flyer_offers',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_29,
+        _column_607,
+        _column_178,
+        _column_608,
+        _column_64,
+        _column_609,
+        _column_293,
+        _column_610,
+        _column_611,
+        _column_612,
+        _column_613,
+        _column_614,
+        _column_180,
+        _column_615,
+        _column_604,
+        _column_605,
+        _column_616,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape180 flyerNames = Shape180(
+    source: i0.VersionedTable(
+      entityName: 'flyer_names',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)', 'UNIQUE(name_key, grocery_id)'],
+      columns: [
+        _column_29,
+        _column_617,
+        _column_191,
+        _column_618,
+        _column_43,
+        _column_44,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape182 cabinetItems = Shape182(
+    source: i0.VersionedTable(
+      entityName: 'cabinet_items',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_29,
+        _column_59,
+        _column_64,
+        _column_478,
+        _column_255,
+        _column_623,
+        _column_624,
+        _column_43,
+        _column_44,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape183 energyDeals = Shape183(
+    source: i0.VersionedTable(
+      entityName: 'energy_deals',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_29,
+        _column_513,
+        _column_625,
+        _column_270,
+        _column_626,
+        _column_627,
+        _column_43,
+        _column_44,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape184 meters = Shape184(
+    source: i0.VersionedTable(
+      entityName: 'meters',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_29,
+        _column_30,
+        _column_59,
+        _column_628,
+        _column_629,
+        _column_630,
+        _column_631,
+        _column_632,
+        _column_509,
+        _column_43,
+        _column_44,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape185 meterReadings = Shape185(
+    source: i0.VersionedTable(
+      entityName: 'meter_readings',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_29,
+        _column_633,
+        _column_70,
+        _column_634,
+        _column_635,
+        _column_636,
+        _column_43,
+        _column_44,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape186 meterRates = Shape186(
+    source: i0.VersionedTable(
+      entityName: 'meter_rates',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_29,
+        _column_633,
+        _column_47,
+        _column_634,
+        _column_635,
+        _column_637,
+        _column_638,
+        _column_639,
+        _column_43,
+        _column_44,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape125 syncState = Shape125(
+    source: i0.VersionedTable(
+      entityName: 'sync_state',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_0,
+        _column_414,
+        _column_415,
+        _column_416,
+        _column_417,
+        _column_418,
+        _column_419,
+        _column_420,
+        _column_421,
+        _column_422,
+        _column_423,
+        _column_424,
+        _column_425,
+        _column_426,
+        _column_427,
+        _column_428,
+        _column_429,
+        _column_430,
+        _column_431,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape126 outbox = Shape126(
+    source: i0.VersionedTable(
+      entityName: 'outbox',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['UNIQUE(tbl, row_key)'],
+      columns: [
+        _column_432,
+        _column_433,
+        _column_434,
+        _column_435,
+        _column_436,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  final i1.Index intakesLive = i1.Index(
+    'intakes_live',
+    'CREATE UNIQUE INDEX intakes_live ON intakes (med_id, local_day, slot_min) WHERE deleted_at IS NULL',
+  );
+  final i1.Index moodsLive = i1.Index(
+    'moods_live',
+    'CREATE UNIQUE INDEX moods_live ON moods (day) WHERE deleted_at IS NULL',
+  );
+  final i1.Index sleepLive = i1.Index(
+    'sleep_live',
+    'CREATE UNIQUE INDEX sleep_live ON sleep (day) WHERE deleted_at IS NULL',
+  );
+  final i1.Index sleepProgramsLive = i1.Index(
+    'sleep_programs_live',
+    'CREATE UNIQUE INDEX sleep_programs_live ON sleep_programs ((ended_day IS NULL)) WHERE ended_day IS NULL AND deleted_at IS NULL',
+  );
+  final i1.Index signsLive = i1.Index(
+    'signs_live',
+    'CREATE UNIQUE INDEX signs_live ON signs (kind) WHERE deleted_at IS NULL AND kind != \'own\'',
+  );
+  final i1.Index pairItemsLocal = i1.Index(
+    'pair_items_local',
+    'CREATE INDEX pair_items_local ON pair_items (local_id)',
+  );
+}
+
+class Shape181 extends i0.VersionedTable {
+  Shape181({required super.source, required super.alias}) : super.aliased();
+  i1.GeneratedColumn<int> get id =>
+      columnsByName['id']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<String> get timeZone =>
+      columnsByName['time_zone']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<int> get dayStartMin =>
+      columnsByName['day_start_min']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get dailyGoal =>
+      columnsByName['daily_goal']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<String> get reminderLevel =>
+      columnsByName['reminder_level']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<int> get quietFromMin =>
+      columnsByName['quiet_from_min']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get quietToMin =>
+      columnsByName['quiet_to_min']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get showStreak =>
+      columnsByName['show_streak']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get onboarded =>
+      columnsByName['onboarded']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<String> get themeMode =>
+      columnsByName['theme_mode']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<int> get remindersOn =>
+      columnsByName['reminders_on']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get notifyAsked =>
+      columnsByName['notify_asked']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get calendarOn =>
+      columnsByName['calendar_on']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<String> get readCalendarIds =>
+      columnsByName['read_calendar_ids']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get calKeywords =>
+      columnsByName['cal_keywords']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get targetCalendarId =>
+      columnsByName['target_calendar_id']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<int> get wakeOn =>
+      columnsByName['wake_on']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get moodOn =>
+      columnsByName['mood_on']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get sleepOn =>
+      columnsByName['sleep_on']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get apptsOn =>
+      columnsByName['appts_on']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get weekReviewOn =>
+      columnsByName['week_review_on']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get anxietyOn =>
+      columnsByName['anxiety_on']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get activitiesOn =>
+      columnsByName['activities_on']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get questionnairesOn =>
+      columnsByName['questionnaires_on']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<String> get questionnaires =>
+      columnsByName['questionnaires']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<int> get consumptionOn =>
+      columnsByName['consumption_on']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get symptomsOn =>
+      columnsByName['symptoms_on']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get bodyOn =>
+      columnsByName['body_on']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get sleepDiaryOn =>
+      columnsByName['sleep_diary_on']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get sessionOn =>
+      columnsByName['session_on']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get homeworkOn =>
+      columnsByName['homework_on']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get situationsOn =>
+      columnsByName['situations_on']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get ratingsOn =>
+      columnsByName['ratings_on']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get dbtOn =>
+      columnsByName['dbt_on']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get tensionAt =>
+      columnsByName['tension_at']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<String> get openedAt =>
+      columnsByName['opened_at']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<int> get watchOn =>
+      columnsByName['watch_on']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get householdOn =>
+      columnsByName['household_on']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get foodOn =>
+      columnsByName['food_on']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<String> get region =>
+      columnsByName['region']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get backDay =>
+      columnsByName['back_day']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<int> get tripsOn =>
+      columnsByName['trips_on']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get wardrobeOn =>
+      columnsByName['wardrobe_on']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get plantsOn =>
+      columnsByName['plants_on']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get healthOn =>
+      columnsByName['health_on']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get signsOn =>
+      columnsByName['signs_on']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get signsNeed =>
+      columnsByName['signs_need']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get signsRest =>
+      columnsByName['signs_rest']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get kcalOn =>
+      columnsByName['kcal_on']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get kcalAlertOn =>
+      columnsByName['kcal_alert_on']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get kcalGoal =>
+      columnsByName['kcal_goal']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get heightCm =>
+      columnsByName['height_cm']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get birthYear =>
+      columnsByName['birth_year']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<String> get formula =>
+      columnsByName['formula']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<double> get activity =>
+      columnsByName['activity']! as i1.GeneratedColumn<double>;
+  i1.GeneratedColumn<int> get sleepPlanOn =>
+      columnsByName['sleep_plan_on']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get moneyOn =>
+      columnsByName['money_on']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get moneyStartDay =>
+      columnsByName['money_start_day']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get giftsOn =>
+      columnsByName['gifts_on']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get ideasOn =>
+      columnsByName['ideas_on']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get lowOn =>
+      columnsByName['low_on']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get stashOn =>
+      columnsByName['stash_on']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get shopOn =>
+      columnsByName['shop_on']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get mapOn =>
+      columnsByName['map_on']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get receiptsOn =>
+      columnsByName['receipts_on']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get weekPlanOn =>
+      columnsByName['week_plan_on']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<String> get weekLoad =>
+      columnsByName['week_load']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<int> get weekFree =>
+      columnsByName['week_free']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get visitOn =>
+      columnsByName['visit_on']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get journeyOn =>
+      columnsByName['journey_on']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get bathOn =>
+      columnsByName['bath_on']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get bathMusic =>
+      columnsByName['bath_music']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<String> get bathTaskId =>
+      columnsByName['bath_task_id']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<int> get barberWeeks =>
+      columnsByName['barber_weeks']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<String> get barberDay =>
+      columnsByName['barber_day']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get barberAsked =>
+      columnsByName['barber_asked']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get barberQuiet =>
+      columnsByName['barber_quiet']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<int> get learnOn =>
+      columnsByName['learn_on']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get monthOn =>
+      columnsByName['month_on']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<String> get office =>
+      columnsByName['office']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<int> get tvOn =>
+      columnsByName['tv_on']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get filmAge =>
+      columnsByName['film_age']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<String> get filmNever =>
+      columnsByName['film_never']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<int> get savingsOn =>
+      columnsByName['savings_on']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get savingsKeepCents =>
+      columnsByName['savings_keep_cents']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get savingsMonthCents =>
+      columnsByName['savings_month_cents']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get carOn =>
+      columnsByName['car_on']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get climbOn =>
+      columnsByName['climb_on']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get hutOn =>
+      columnsByName['hut_on']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<String> get hutName =>
+      columnsByName['hut_name']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get dogName =>
+      columnsByName['dog_name']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<int> get batchOn =>
+      columnsByName['batch_on']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get outingsOn =>
+      columnsByName['outings_on']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get makeoverOn =>
+      columnsByName['makeover_on']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get pulseOn =>
+      columnsByName['pulse_on']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get pulseShown =>
+      columnsByName['pulse_shown']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get askOn =>
+      columnsByName['ask_on']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get fridgeOn =>
+      columnsByName['fridge_on']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<String> get foodNever =>
+      columnsByName['food_never']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<int> get pricesOn =>
+      columnsByName['prices_on']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get secondShopCents =>
+      columnsByName['second_shop_cents']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get togetherOn =>
+      columnsByName['together_on']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get cabinetOn =>
+      columnsByName['cabinet_on']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get skyOn =>
+      columnsByName['sky_on']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get energyOn =>
+      columnsByName['energy_on']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<String> get energyTask =>
+      columnsByName['energy_task']! as i1.GeneratedColumn<String>;
+}
+
+i1.GeneratedColumn<int> _column_619(String aliasedName) =>
+    i1.GeneratedColumn<int>(
+      'cabinet_on',
+      aliasedName,
+      false,
+      type: i1.DriftSqlType.int,
+      $customConstraints: 'NOT NULL DEFAULT 1 CHECK (cabinet_on IN (0, 1))',
+      defaultValue: const i1.CustomExpression('1'),
+    );
+i1.GeneratedColumn<int> _column_620(String aliasedName) =>
+    i1.GeneratedColumn<int>(
+      'sky_on',
+      aliasedName,
+      false,
+      type: i1.DriftSqlType.int,
+      $customConstraints: 'NOT NULL DEFAULT 1 CHECK (sky_on IN (0, 1))',
+      defaultValue: const i1.CustomExpression('1'),
+    );
+i1.GeneratedColumn<int> _column_621(String aliasedName) =>
+    i1.GeneratedColumn<int>(
+      'energy_on',
+      aliasedName,
+      false,
+      type: i1.DriftSqlType.int,
+      $customConstraints: 'NOT NULL DEFAULT 1 CHECK (energy_on IN (0, 1))',
+      defaultValue: const i1.CustomExpression('1'),
+    );
+i1.GeneratedColumn<String> _column_622(String aliasedName) =>
+    i1.GeneratedColumn<String>(
+      'energy_task',
+      aliasedName,
+      true,
+      type: i1.DriftSqlType.string,
+      $customConstraints: 'NULL',
+    );
+
+class Shape182 extends i0.VersionedTable {
+  Shape182({required super.source, required super.alias}) : super.aliased();
+  i1.GeneratedColumn<String> get id =>
+      columnsByName['id']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get kind =>
+      columnsByName['kind']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get name =>
+      columnsByName['name']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get place =>
+      columnsByName['place']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get placeName =>
+      columnsByName['place_name']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get expires =>
+      columnsByName['expires']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<int> get missing =>
+      columnsByName['missing']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<String> get updatedAt =>
+      columnsByName['updated_at']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get deletedAt =>
+      columnsByName['deleted_at']! as i1.GeneratedColumn<String>;
+}
+
+i1.GeneratedColumn<String> _column_623(String aliasedName) =>
+    i1.GeneratedColumn<String>(
+      'expires',
+      aliasedName,
+      true,
+      type: i1.DriftSqlType.string,
+      $customConstraints: 'NULL',
+    );
+i1.GeneratedColumn<int> _column_624(String aliasedName) =>
+    i1.GeneratedColumn<int>(
+      'missing',
+      aliasedName,
+      false,
+      type: i1.DriftSqlType.int,
+      $customConstraints: 'NOT NULL DEFAULT 0 CHECK (missing IN (0, 1))',
+      defaultValue: const i1.CustomExpression('0'),
+    );
+
+class Shape183 extends i0.VersionedTable {
+  Shape183({required super.source, required super.alias}) : super.aliased();
+  i1.GeneratedColumn<String> get id =>
+      columnsByName['id']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get itemId =>
+      columnsByName['item_id']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get startDay =>
+      columnsByName['start_day']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get endDay =>
+      columnsByName['end_day']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<int> get freeMonth =>
+      columnsByName['free_month']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<String> get advances =>
+      columnsByName['advances']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get updatedAt =>
+      columnsByName['updated_at']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get deletedAt =>
+      columnsByName['deleted_at']! as i1.GeneratedColumn<String>;
+}
+
+i1.GeneratedColumn<String> _column_625(String aliasedName) =>
+    i1.GeneratedColumn<String>(
+      'start_day',
+      aliasedName,
+      true,
+      type: i1.DriftSqlType.string,
+      $customConstraints: 'NULL',
+    );
+i1.GeneratedColumn<int> _column_626(String aliasedName) =>
+    i1.GeneratedColumn<int>(
+      'free_month',
+      aliasedName,
+      true,
+      type: i1.DriftSqlType.int,
+      $customConstraints: 'NULL',
+    );
+i1.GeneratedColumn<String> _column_627(String aliasedName) =>
+    i1.GeneratedColumn<String>(
+      'advances',
+      aliasedName,
+      false,
+      type: i1.DriftSqlType.string,
+      $customConstraints: 'NOT NULL DEFAULT \'[]\'',
+      defaultValue: const i1.CustomExpression('\'[]\''),
+    );
+
+class Shape184 extends i0.VersionedTable {
+  Shape184({required super.source, required super.alias}) : super.aliased();
+  i1.GeneratedColumn<String> get id =>
+      columnsByName['id']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get title =>
+      columnsByName['title']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get kind =>
+      columnsByName['kind']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get purpose =>
+      columnsByName['purpose']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get unit =>
+      columnsByName['unit']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<int> get two =>
+      columnsByName['two']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<String> get dealId =>
+      columnsByName['deal_id']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get fineDay =>
+      columnsByName['fine_day']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get goneDay =>
+      columnsByName['gone_day']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get updatedAt =>
+      columnsByName['updated_at']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get deletedAt =>
+      columnsByName['deleted_at']! as i1.GeneratedColumn<String>;
+}
+
+i1.GeneratedColumn<String> _column_628(String aliasedName) =>
+    i1.GeneratedColumn<String>(
+      'purpose',
+      aliasedName,
+      false,
+      type: i1.DriftSqlType.string,
+      $customConstraints: 'NOT NULL',
+    );
+i1.GeneratedColumn<String> _column_629(String aliasedName) =>
+    i1.GeneratedColumn<String>(
+      'unit',
+      aliasedName,
+      false,
+      type: i1.DriftSqlType.string,
+      $customConstraints: 'NOT NULL',
+    );
+i1.GeneratedColumn<int> _column_630(String aliasedName) =>
+    i1.GeneratedColumn<int>(
+      'two',
+      aliasedName,
+      false,
+      type: i1.DriftSqlType.int,
+      $customConstraints: 'NOT NULL DEFAULT 0 CHECK (two IN (0, 1))',
+      defaultValue: const i1.CustomExpression('0'),
+    );
+i1.GeneratedColumn<String> _column_631(String aliasedName) =>
+    i1.GeneratedColumn<String>(
+      'deal_id',
+      aliasedName,
+      true,
+      type: i1.DriftSqlType.string,
+      $customConstraints: 'NULL REFERENCES energy_deals(id)',
+    );
+i1.GeneratedColumn<String> _column_632(String aliasedName) =>
+    i1.GeneratedColumn<String>(
+      'fine_day',
+      aliasedName,
+      true,
+      type: i1.DriftSqlType.string,
+      $customConstraints: 'NULL',
+    );
+
+class Shape185 extends i0.VersionedTable {
+  Shape185({required super.source, required super.alias}) : super.aliased();
+  i1.GeneratedColumn<String> get id =>
+      columnsByName['id']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get meterId =>
+      columnsByName['meter_id']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get day =>
+      columnsByName['day']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<int> get high =>
+      columnsByName['high']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get low =>
+      columnsByName['low']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<String> get mark =>
+      columnsByName['mark']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get updatedAt =>
+      columnsByName['updated_at']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get deletedAt =>
+      columnsByName['deleted_at']! as i1.GeneratedColumn<String>;
+}
+
+i1.GeneratedColumn<String> _column_633(String aliasedName) =>
+    i1.GeneratedColumn<String>(
+      'meter_id',
+      aliasedName,
+      false,
+      type: i1.DriftSqlType.string,
+      $customConstraints: 'NOT NULL REFERENCES meters(id)',
+    );
+i1.GeneratedColumn<int> _column_634(String aliasedName) =>
+    i1.GeneratedColumn<int>(
+      'high',
+      aliasedName,
+      false,
+      type: i1.DriftSqlType.int,
+      $customConstraints: 'NOT NULL',
+    );
+i1.GeneratedColumn<int> _column_635(String aliasedName) =>
+    i1.GeneratedColumn<int>(
+      'low',
+      aliasedName,
+      true,
+      type: i1.DriftSqlType.int,
+      $customConstraints: 'NULL',
+    );
+i1.GeneratedColumn<String> _column_636(String aliasedName) =>
+    i1.GeneratedColumn<String>(
+      'mark',
+      aliasedName,
+      false,
+      type: i1.DriftSqlType.string,
+      $customConstraints: 'NOT NULL',
+    );
+
+class Shape186 extends i0.VersionedTable {
+  Shape186({required super.source, required super.alias}) : super.aliased();
+  i1.GeneratedColumn<String> get id =>
+      columnsByName['id']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get meterId =>
+      columnsByName['meter_id']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get fromDay =>
+      columnsByName['from_day']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<int> get high =>
+      columnsByName['high']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get low =>
+      columnsByName['low']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get base =>
+      columnsByName['base']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get heatValue =>
+      columnsByName['heat_value']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get state =>
+      columnsByName['state']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<String> get updatedAt =>
+      columnsByName['updated_at']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get deletedAt =>
+      columnsByName['deleted_at']! as i1.GeneratedColumn<String>;
+}
+
+i1.GeneratedColumn<int> _column_637(String aliasedName) =>
+    i1.GeneratedColumn<int>(
+      'base',
+      aliasedName,
+      false,
+      type: i1.DriftSqlType.int,
+      $customConstraints: 'NOT NULL DEFAULT 0',
+      defaultValue: const i1.CustomExpression('0'),
+    );
+i1.GeneratedColumn<int> _column_638(String aliasedName) =>
+    i1.GeneratedColumn<int>(
+      'heat_value',
+      aliasedName,
+      true,
+      type: i1.DriftSqlType.int,
+      $customConstraints: 'NULL',
+    );
+i1.GeneratedColumn<int> _column_639(String aliasedName) =>
+    i1.GeneratedColumn<int>(
+      'state',
+      aliasedName,
+      true,
+      type: i1.DriftSqlType.int,
+      $customConstraints: 'NULL',
+    );
 i0.MigrationStepWithVersion migrationSteps({
   required Future<void> Function(i1.Migrator m, Schema2 schema) from1To2,
   required Future<void> Function(i1.Migrator m, Schema3 schema) from2To3,
@@ -47047,6 +50522,7 @@ i0.MigrationStepWithVersion migrationSteps({
   required Future<void> Function(i1.Migrator m, Schema20 schema) from19To20,
   required Future<void> Function(i1.Migrator m, Schema21 schema) from20To21,
   required Future<void> Function(i1.Migrator m, Schema22 schema) from21To22,
+  required Future<void> Function(i1.Migrator m, Schema23 schema) from22To23,
 }) {
   return (currentVersion, database) async {
     switch (currentVersion) {
@@ -47155,6 +50631,11 @@ i0.MigrationStepWithVersion migrationSteps({
         final migrator = i1.Migrator(database, schema);
         await from21To22(migrator, schema);
         return 22;
+      case 22:
+        final schema = Schema23(database: database);
+        final migrator = i1.Migrator(database, schema);
+        await from22To23(migrator, schema);
+        return 23;
       default:
         throw ArgumentError.value('Unknown migration from $currentVersion');
     }
@@ -47183,6 +50664,7 @@ i1.OnUpgrade stepByStep({
   required Future<void> Function(i1.Migrator m, Schema20 schema) from19To20,
   required Future<void> Function(i1.Migrator m, Schema21 schema) from20To21,
   required Future<void> Function(i1.Migrator m, Schema22 schema) from21To22,
+  required Future<void> Function(i1.Migrator m, Schema23 schema) from22To23,
 }) => i0.VersionedSchema.stepByStepHelper(
   step: migrationSteps(
     from1To2: from1To2,
@@ -47206,5 +50688,6 @@ i1.OnUpgrade stepByStep({
     from19To20: from19To20,
     from20To21: from20To21,
     from21To22: from21To22,
+    from22To23: from22To23,
   ),
 );

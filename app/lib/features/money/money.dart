@@ -15,6 +15,8 @@ const moneyOff =
 const itemIdeas = [
   'Miete',
   'Strom',
+  'Gas',
+  'Wasser',
   'Handy',
   'Internet',
   'Versicherung',

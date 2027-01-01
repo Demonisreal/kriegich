@@ -37,7 +37,7 @@ final syncTables = [
     SyncPart.settings,
     local: {
       'onboarded', 'theme_mode', 'notify_asked', 'calendar_on', 'read_calendar_ids', 'target_calendar_id', //
-      'wake_on', 'health_on', 'watch_on', 'opened_at', 'map_on', 'pulse_on', 'pulse_shown',
+      'wake_on', 'health_on', 'watch_on', 'opened_at', 'map_on', 'pulse_on', 'pulse_shown', 'cabinet_on',
     },
     stamps: [],
   ),
@@ -77,7 +77,7 @@ final syncTables = [
   for (final name in [
     'money_items', 'balances', 'expenses', 'clothes', 'clothes_log', 'cloth_matches', 'clothes_asked', //
     'plants', 'plant_log', 'ways', 'trips', 'journeys', 'save_goals', 'save_steps', 'cars', 'car_log', //
-    'outings', 'makeovers', 'makeover_ideas',
+    'outings', 'makeovers', 'makeover_ideas', 'energy_deals', 'meters', 'meter_readings', 'meter_rates',
   ])
     SyncTable(name, SyncPart.belongings),
 ];
@@ -86,7 +86,8 @@ const deviceTables = {
   ...healthTables,
   'cal_links', 'hints_dismissed', 'wake_targets', 'wake_refs', 'alarms', 'wake_log', 'walks', //
   'receipt_drafts', 'month_photos', 'month_skips', 'focus_runs', 'cook_runs', 'sync_state', 'outbox', //
-  'pulse_hours', 'oxygen_nights', 'workouts', 'fridge_rounds', 'pair_items', 'flyers', 'flyer_offers',
+  'pulse_hours', 'oxygen_nights', 'workouts', 'fridge_rounds', 'pair_items', 'flyers', 'flyer_offers', //
+  'cabinet_items',
 };
 
 // ein Datensatz neben den Tabellen: so viele Einträge des schreibenden Handys fehlen auf dem Server

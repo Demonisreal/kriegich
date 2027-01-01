@@ -349,7 +349,7 @@ Future<List<String>?> readNews(int own) async {
 
 Future<void> dropNews() => _storage.delete(key: 'update_news');
 
-// was nach dem Einspielen fehlt; join: Bergtour, Hütte, Schlaf, Puls, Training oder Wege
+// was nach dem Einspielen fehlt; join: Bergtour, Hütte, Schlaf, Puls, Training, Wege oder Hausapotheke
 enum Left {
   health('health_left'),
   join('join_left');

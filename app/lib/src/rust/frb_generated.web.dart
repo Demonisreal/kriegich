@@ -10,11 +10,13 @@ import 'api/ask.dart';
 import 'api/batch.dart';
 import 'api/bath.dart';
 import 'api/booklet.dart';
+import 'api/cabinet.dart';
 import 'api/calendar.dart';
 import 'api/car.dart';
 import 'api/climb.dart';
 import 'api/comeback.dart';
 import 'api/day.dart';
+import 'api/energy.dart';
 import 'api/evening.dart';
 import 'api/flyer.dart';
 import 'api/food.dart';
@@ -49,6 +51,7 @@ import 'api/share_text.dart';
 import 'api/shelf.dart';
 import 'api/shop.dart';
 import 'api/signs.dart';
+import 'api/sky.dart';
 import 'api/sleep_plan.dart';
 import 'api/stash.dart';
 import 'api/stats.dart';
@@ -384,6 +387,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   bool dco_decode_box_autoadd_bool(dynamic raw);
 
   @protected
+  CabinetBasic dco_decode_box_autoadd_cabinet_basic(dynamic raw);
+
+  @protected
   CancelInfo dco_decode_box_autoadd_cancel_info(dynamic raw);
 
   @protected
@@ -442,6 +448,18 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   DressVerdict dco_decode_box_autoadd_dress_verdict(dynamic raw);
+
+  @protected
+  EnergyBill dco_decode_box_autoadd_energy_bill(dynamic raw);
+
+  @protected
+  EnergyChange dco_decode_box_autoadd_energy_change(dynamic raw);
+
+  @protected
+  EnergyQuiet dco_decode_box_autoadd_energy_quiet(dynamic raw);
+
+  @protected
+  EnergySettled dco_decode_box_autoadd_energy_settled(dynamic raw);
 
   @protected
   double dco_decode_box_autoadd_f_32(dynamic raw);
@@ -567,6 +585,18 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   MedPack dco_decode_box_autoadd_med_pack(dynamic raw);
 
   @protected
+  Meteors dco_decode_box_autoadd_meteors(dynamic raw);
+
+  @protected
+  MeterFact dco_decode_box_autoadd_meter_fact(dynamic raw);
+
+  @protected
+  MeterQuestion dco_decode_box_autoadd_meter_question(dynamic raw);
+
+  @protected
+  MeterStand dco_decode_box_autoadd_meter_stand(dynamic raw);
+
+  @protected
   MoneyDue dco_decode_box_autoadd_money_due(dynamic raw);
 
   @protected
@@ -580,6 +610,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   MoneyStand dco_decode_box_autoadd_money_stand(dynamic raw);
+
+  @protected
+  MoonEclipse dco_decode_box_autoadd_moon_eclipse(dynamic raw);
 
   @protected
   MotivationInput dco_decode_box_autoadd_motivation_input(dynamic raw);
@@ -705,6 +738,30 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   Sketch dco_decode_box_autoadd_sketch(dynamic raw);
 
   @protected
+  SkyAsk dco_decode_box_autoadd_sky_ask(dynamic raw);
+
+  @protected
+  SkyClouds dco_decode_box_autoadd_sky_clouds(dynamic raw);
+
+  @protected
+  SkyEdge dco_decode_box_autoadd_sky_edge(dynamic raw);
+
+  @protected
+  SkyNear dco_decode_box_autoadd_sky_near(dynamic raw);
+
+  @protected
+  SkyNight dco_decode_box_autoadd_sky_night(dynamic raw);
+
+  @protected
+  SkyRow dco_decode_box_autoadd_sky_row(dynamic raw);
+
+  @protected
+  SkySeen dco_decode_box_autoadd_sky_seen(dynamic raw);
+
+  @protected
+  SkyShower dco_decode_box_autoadd_sky_shower(dynamic raw);
+
+  @protected
   SleepBase dco_decode_box_autoadd_sleep_base(dynamic raw);
 
   @protected
@@ -727,6 +784,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   Stock dco_decode_box_autoadd_stock(dynamic raw);
+
+  @protected
+  SunEclipse dco_decode_box_autoadd_sun_eclipse(dynamic raw);
 
   @protected
   SupplyInput dco_decode_box_autoadd_supply_input(dynamic raw);
@@ -780,6 +840,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   WallFactsIn dco_decode_box_autoadd_wall_facts_in(dynamic raw);
 
   @protected
+  Wanderer dco_decode_box_autoadd_wanderer(dynamic raw);
+
+  @protected
   WeatherInput dco_decode_box_autoadd_weather_input(dynamic raw);
 
   @protected
@@ -796,6 +859,27 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   BuyFact dco_decode_buy_fact(dynamic raw);
+
+  @protected
+  CabinetBasic dco_decode_cabinet_basic(dynamic raw);
+
+  @protected
+  CabinetItem dco_decode_cabinet_item(dynamic raw);
+
+  @protected
+  CabinetKeeps dco_decode_cabinet_keeps(dynamic raw);
+
+  @protected
+  CabinetKind dco_decode_cabinet_kind(dynamic raw);
+
+  @protected
+  CabinetPick dco_decode_cabinet_pick(dynamic raw);
+
+  @protected
+  CabinetShelf dco_decode_cabinet_shelf(dynamic raw);
+
+  @protected
+  CabinetStamp dco_decode_cabinet_stamp(dynamic raw);
 
   @protected
   CancelInfo dco_decode_cancel_info(dynamic raw);
@@ -888,6 +972,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   ClothCandidate dco_decode_cloth_candidate(dynamic raw);
 
   @protected
+  ClothChoice dco_decode_cloth_choice(dynamic raw);
+
+  @protected
   ClothCount dco_decode_cloth_count(dynamic raw);
 
   @protected
@@ -901,6 +988,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   ClothPart dco_decode_cloth_part(dynamic raw);
+
+  @protected
+  ClothShelf dco_decode_cloth_shelf(dynamic raw);
+
+  @protected
+  CloudHour dco_decode_cloud_hour(dynamic raw);
 
   @protected
   Combine dco_decode_combine(dynamic raw);
@@ -1050,6 +1143,36 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   ElevatedFact dco_decode_elevated_fact(dynamic raw);
 
   @protected
+  EnergyAdvance dco_decode_energy_advance(dynamic raw);
+
+  @protected
+  EnergyBill dco_decode_energy_bill(dynamic raw);
+
+  @protected
+  EnergyChange dco_decode_energy_change(dynamic raw);
+
+  @protected
+  EnergyMonth dco_decode_energy_month(dynamic raw);
+
+  @protected
+  EnergyOutcome dco_decode_energy_outcome(dynamic raw);
+
+  @protected
+  EnergyQuiet dco_decode_energy_quiet(dynamic raw);
+
+  @protected
+  EnergySettled dco_decode_energy_settled(dynamic raw);
+
+  @protected
+  EnergyVerdict dco_decode_energy_verdict(dynamic raw);
+
+  @protected
+  EnergyWhy dco_decode_energy_why(dynamic raw);
+
+  @protected
+  EnergyYear dco_decode_energy_year(dynamic raw);
+
+  @protected
   EventKind dco_decode_event_kind(dynamic raw);
 
   @protected
@@ -1057,6 +1180,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   double dco_decode_f_64(dynamic raw);
+
+  @protected
+  Facing dco_decode_facing(dynamic raw);
 
   @protected
   Feel dco_decode_feel(dynamic raw);
@@ -1464,6 +1590,18 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   List<BuyFact> dco_decode_list_buy_fact(dynamic raw);
 
   @protected
+  List<CabinetBasic> dco_decode_list_cabinet_basic(dynamic raw);
+
+  @protected
+  List<CabinetItem> dco_decode_list_cabinet_item(dynamic raw);
+
+  @protected
+  List<CabinetPick> dco_decode_list_cabinet_pick(dynamic raw);
+
+  @protected
+  List<CabinetStamp> dco_decode_list_cabinet_stamp(dynamic raw);
+
+  @protected
   List<CarCost> dco_decode_list_car_cost(dynamic raw);
 
   @protected
@@ -1504,6 +1642,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   List<ClothPart> dco_decode_list_cloth_part(dynamic raw);
+
+  @protected
+  List<ClothShelf> dco_decode_list_cloth_shelf(dynamic raw);
+
+  @protected
+  List<CloudHour> dco_decode_list_cloud_hour(dynamic raw);
 
   @protected
   List<ConsumptionFact> dco_decode_list_consumption_fact(dynamic raw);
@@ -1597,6 +1741,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   List<ElevatedFact> dco_decode_list_elevated_fact(dynamic raw);
+
+  @protected
+  List<EnergyAdvance> dco_decode_list_energy_advance(dynamic raw);
 
   @protected
   List<FilmFound> dco_decode_list_film_found(dynamic raw);
@@ -1767,6 +1914,18 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   List<MedStand> dco_decode_list_med_stand(dynamic raw);
 
   @protected
+  List<MeterFact> dco_decode_list_meter_fact(dynamic raw);
+
+  @protected
+  List<MeterPrice> dco_decode_list_meter_price(dynamic raw);
+
+  @protected
+  List<MeterStand> dco_decode_list_meter_stand(dynamic raw);
+
+  @protected
+  List<MeterStretch> dco_decode_list_meter_stretch(dynamic raw);
+
+  @protected
   List<MilestoneHit> dco_decode_list_milestone_hit(dynamic raw);
 
   @protected
@@ -1837,6 +1996,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   List<int?> dco_decode_list_opt_box_autoadd_u_8(dynamic raw);
+
+  @protected
+  List<Outfit> dco_decode_list_outfit(dynamic raw);
 
   @protected
   List<OutingDay> dco_decode_list_outing_day(dynamic raw);
@@ -2067,6 +2229,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   List<Skipped> dco_decode_list_skipped(dynamic raw);
 
   @protected
+  List<SkyPlanet> dco_decode_list_sky_planet(dynamic raw);
+
+  @protected
+  List<SkyStars> dco_decode_list_sky_stars(dynamic raw);
+
+  @protected
   List<SleepDay> dco_decode_list_sleep_day(dynamic raw);
 
   @protected
@@ -2229,6 +2397,39 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   MedStand dco_decode_med_stand(dynamic raw);
 
   @protected
+  Meteors dco_decode_meteors(dynamic raw);
+
+  @protected
+  MeterDoubt dco_decode_meter_doubt(dynamic raw);
+
+  @protected
+  MeterFact dco_decode_meter_fact(dynamic raw);
+
+  @protected
+  MeterKind dco_decode_meter_kind(dynamic raw);
+
+  @protected
+  MeterPrice dco_decode_meter_price(dynamic raw);
+
+  @protected
+  MeterPurpose dco_decode_meter_purpose(dynamic raw);
+
+  @protected
+  MeterQuestion dco_decode_meter_question(dynamic raw);
+
+  @protected
+  MeterStand dco_decode_meter_stand(dynamic raw);
+
+  @protected
+  MeterStretch dco_decode_meter_stretch(dynamic raw);
+
+  @protected
+  MeterStretches dco_decode_meter_stretches(dynamic raw);
+
+  @protected
+  MeterUnit dco_decode_meter_unit(dynamic raw);
+
+  @protected
   MilestoneHit dco_decode_milestone_hit(dynamic raw);
 
   @protected
@@ -2266,6 +2467,15 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   MoodWeek dco_decode_mood_week(dynamic raw);
+
+  @protected
+  MoonEclipse dco_decode_moon_eclipse(dynamic raw);
+
+  @protected
+  MoonNight dco_decode_moon_night(dynamic raw);
+
+  @protected
+  MoonShape dco_decode_moon_shape(dynamic raw);
 
   @protected
   Morsel dco_decode_morsel(dynamic raw);
@@ -2385,6 +2595,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   bool? dco_decode_opt_box_autoadd_bool(dynamic raw);
 
   @protected
+  CabinetBasic? dco_decode_opt_box_autoadd_cabinet_basic(dynamic raw);
+
+  @protected
   CancelInfo? dco_decode_opt_box_autoadd_cancel_info(dynamic raw);
 
   @protected
@@ -2428,6 +2641,15 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   DressVerdict? dco_decode_opt_box_autoadd_dress_verdict(dynamic raw);
+
+  @protected
+  EnergyChange? dco_decode_opt_box_autoadd_energy_change(dynamic raw);
+
+  @protected
+  EnergyQuiet? dco_decode_opt_box_autoadd_energy_quiet(dynamic raw);
+
+  @protected
+  EnergySettled? dco_decode_opt_box_autoadd_energy_settled(dynamic raw);
 
   @protected
   double? dco_decode_opt_box_autoadd_f_32(dynamic raw);
@@ -2517,6 +2739,15 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   MedPack? dco_decode_opt_box_autoadd_med_pack(dynamic raw);
 
   @protected
+  Meteors? dco_decode_opt_box_autoadd_meteors(dynamic raw);
+
+  @protected
+  MeterQuestion? dco_decode_opt_box_autoadd_meter_question(dynamic raw);
+
+  @protected
+  MeterStand? dco_decode_opt_box_autoadd_meter_stand(dynamic raw);
+
+  @protected
   MoneyDue? dco_decode_opt_box_autoadd_money_due(dynamic raw);
 
   @protected
@@ -2524,6 +2755,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   MoneyStand? dco_decode_opt_box_autoadd_money_stand(dynamic raw);
+
+  @protected
+  MoonEclipse? dco_decode_opt_box_autoadd_moon_eclipse(dynamic raw);
 
   @protected
   NewWalk? dco_decode_opt_box_autoadd_new_walk(dynamic raw);
@@ -2598,6 +2832,27 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   Sketch? dco_decode_opt_box_autoadd_sketch(dynamic raw);
 
   @protected
+  SkyClouds? dco_decode_opt_box_autoadd_sky_clouds(dynamic raw);
+
+  @protected
+  SkyEdge? dco_decode_opt_box_autoadd_sky_edge(dynamic raw);
+
+  @protected
+  SkyNear? dco_decode_opt_box_autoadd_sky_near(dynamic raw);
+
+  @protected
+  SkyNight? dco_decode_opt_box_autoadd_sky_night(dynamic raw);
+
+  @protected
+  SkyRow? dco_decode_opt_box_autoadd_sky_row(dynamic raw);
+
+  @protected
+  SkySeen? dco_decode_opt_box_autoadd_sky_seen(dynamic raw);
+
+  @protected
+  SkyShower? dco_decode_opt_box_autoadd_sky_shower(dynamic raw);
+
+  @protected
   SleepBase? dco_decode_opt_box_autoadd_sleep_base(dynamic raw);
 
   @protected
@@ -2617,6 +2872,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   Stock? dco_decode_opt_box_autoadd_stock(dynamic raw);
+
+  @protected
+  SunEclipse? dco_decode_opt_box_autoadd_sun_eclipse(dynamic raw);
 
   @protected
   TallySpan? dco_decode_opt_box_autoadd_tally_span(dynamic raw);
@@ -2650,6 +2908,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   UsualPrice? dco_decode_opt_box_autoadd_usual_price(dynamic raw);
+
+  @protected
+  Wanderer? dco_decode_opt_box_autoadd_wanderer(dynamic raw);
 
   @protected
   WeekMoves? dco_decode_opt_box_autoadd_week_moves(dynamic raw);
@@ -2872,6 +3133,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   ReadIngredient dco_decode_read_ingredient(dynamic raw);
+
+  @protected
+  ReadingMark dco_decode_reading_mark(dynamic raw);
 
   @protected
   ReadyDish dco_decode_ready_dish(dynamic raw);
@@ -3108,6 +3372,48 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   Skipped dco_decode_skipped(dynamic raw);
 
   @protected
+  SkyAsk dco_decode_sky_ask(dynamic raw);
+
+  @protected
+  SkyClouds dco_decode_sky_clouds(dynamic raw);
+
+  @protected
+  SkyEdge dco_decode_sky_edge(dynamic raw);
+
+  @protected
+  SkyFigure dco_decode_sky_figure(dynamic raw);
+
+  @protected
+  SkyHeight dco_decode_sky_height(dynamic raw);
+
+  @protected
+  SkyMoon dco_decode_sky_moon(dynamic raw);
+
+  @protected
+  SkyNear dco_decode_sky_near(dynamic raw);
+
+  @protected
+  SkyNight dco_decode_sky_night(dynamic raw);
+
+  @protected
+  SkyPlanet dco_decode_sky_planet(dynamic raw);
+
+  @protected
+  SkyRow dco_decode_sky_row(dynamic raw);
+
+  @protected
+  SkyRowKind dco_decode_sky_row_kind(dynamic raw);
+
+  @protected
+  SkySeen dco_decode_sky_seen(dynamic raw);
+
+  @protected
+  SkyShower dco_decode_sky_shower(dynamic raw);
+
+  @protected
+  SkyStars dco_decode_sky_stars(dynamic raw);
+
+  @protected
   SleepBase dco_decode_sleep_base(dynamic raw);
 
   @protected
@@ -3181,6 +3487,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   Substance dco_decode_substance(dynamic raw);
+
+  @protected
+  SunEclipse dco_decode_sun_eclipse(dynamic raw);
 
   @protected
   SunTimes dco_decode_sun_times(dynamic raw);
@@ -3334,6 +3643,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   WallViewOut dco_decode_wall_view_out(dynamic raw);
+
+  @protected
+  Wanderer dco_decode_wanderer(dynamic raw);
 
   @protected
   Wanted dco_decode_wanted(dynamic raw);
@@ -3704,6 +4016,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   bool sse_decode_box_autoadd_bool(SseDeserializer deserializer);
 
   @protected
+  CabinetBasic sse_decode_box_autoadd_cabinet_basic(SseDeserializer deserializer);
+
+  @protected
   CancelInfo sse_decode_box_autoadd_cancel_info(SseDeserializer deserializer);
 
   @protected
@@ -3762,6 +4077,18 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   DressVerdict sse_decode_box_autoadd_dress_verdict(SseDeserializer deserializer);
+
+  @protected
+  EnergyBill sse_decode_box_autoadd_energy_bill(SseDeserializer deserializer);
+
+  @protected
+  EnergyChange sse_decode_box_autoadd_energy_change(SseDeserializer deserializer);
+
+  @protected
+  EnergyQuiet sse_decode_box_autoadd_energy_quiet(SseDeserializer deserializer);
+
+  @protected
+  EnergySettled sse_decode_box_autoadd_energy_settled(SseDeserializer deserializer);
 
   @protected
   double sse_decode_box_autoadd_f_32(SseDeserializer deserializer);
@@ -3887,6 +4214,18 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   MedPack sse_decode_box_autoadd_med_pack(SseDeserializer deserializer);
 
   @protected
+  Meteors sse_decode_box_autoadd_meteors(SseDeserializer deserializer);
+
+  @protected
+  MeterFact sse_decode_box_autoadd_meter_fact(SseDeserializer deserializer);
+
+  @protected
+  MeterQuestion sse_decode_box_autoadd_meter_question(SseDeserializer deserializer);
+
+  @protected
+  MeterStand sse_decode_box_autoadd_meter_stand(SseDeserializer deserializer);
+
+  @protected
   MoneyDue sse_decode_box_autoadd_money_due(SseDeserializer deserializer);
 
   @protected
@@ -3900,6 +4239,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   MoneyStand sse_decode_box_autoadd_money_stand(SseDeserializer deserializer);
+
+  @protected
+  MoonEclipse sse_decode_box_autoadd_moon_eclipse(SseDeserializer deserializer);
 
   @protected
   MotivationInput sse_decode_box_autoadd_motivation_input(SseDeserializer deserializer);
@@ -4025,6 +4367,30 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   Sketch sse_decode_box_autoadd_sketch(SseDeserializer deserializer);
 
   @protected
+  SkyAsk sse_decode_box_autoadd_sky_ask(SseDeserializer deserializer);
+
+  @protected
+  SkyClouds sse_decode_box_autoadd_sky_clouds(SseDeserializer deserializer);
+
+  @protected
+  SkyEdge sse_decode_box_autoadd_sky_edge(SseDeserializer deserializer);
+
+  @protected
+  SkyNear sse_decode_box_autoadd_sky_near(SseDeserializer deserializer);
+
+  @protected
+  SkyNight sse_decode_box_autoadd_sky_night(SseDeserializer deserializer);
+
+  @protected
+  SkyRow sse_decode_box_autoadd_sky_row(SseDeserializer deserializer);
+
+  @protected
+  SkySeen sse_decode_box_autoadd_sky_seen(SseDeserializer deserializer);
+
+  @protected
+  SkyShower sse_decode_box_autoadd_sky_shower(SseDeserializer deserializer);
+
+  @protected
   SleepBase sse_decode_box_autoadd_sleep_base(SseDeserializer deserializer);
 
   @protected
@@ -4047,6 +4413,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   Stock sse_decode_box_autoadd_stock(SseDeserializer deserializer);
+
+  @protected
+  SunEclipse sse_decode_box_autoadd_sun_eclipse(SseDeserializer deserializer);
 
   @protected
   SupplyInput sse_decode_box_autoadd_supply_input(SseDeserializer deserializer);
@@ -4100,6 +4469,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   WallFactsIn sse_decode_box_autoadd_wall_facts_in(SseDeserializer deserializer);
 
   @protected
+  Wanderer sse_decode_box_autoadd_wanderer(SseDeserializer deserializer);
+
+  @protected
   WeatherInput sse_decode_box_autoadd_weather_input(SseDeserializer deserializer);
 
   @protected
@@ -4116,6 +4488,27 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   BuyFact sse_decode_buy_fact(SseDeserializer deserializer);
+
+  @protected
+  CabinetBasic sse_decode_cabinet_basic(SseDeserializer deserializer);
+
+  @protected
+  CabinetItem sse_decode_cabinet_item(SseDeserializer deserializer);
+
+  @protected
+  CabinetKeeps sse_decode_cabinet_keeps(SseDeserializer deserializer);
+
+  @protected
+  CabinetKind sse_decode_cabinet_kind(SseDeserializer deserializer);
+
+  @protected
+  CabinetPick sse_decode_cabinet_pick(SseDeserializer deserializer);
+
+  @protected
+  CabinetShelf sse_decode_cabinet_shelf(SseDeserializer deserializer);
+
+  @protected
+  CabinetStamp sse_decode_cabinet_stamp(SseDeserializer deserializer);
 
   @protected
   CancelInfo sse_decode_cancel_info(SseDeserializer deserializer);
@@ -4208,6 +4601,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   ClothCandidate sse_decode_cloth_candidate(SseDeserializer deserializer);
 
   @protected
+  ClothChoice sse_decode_cloth_choice(SseDeserializer deserializer);
+
+  @protected
   ClothCount sse_decode_cloth_count(SseDeserializer deserializer);
 
   @protected
@@ -4221,6 +4617,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   ClothPart sse_decode_cloth_part(SseDeserializer deserializer);
+
+  @protected
+  ClothShelf sse_decode_cloth_shelf(SseDeserializer deserializer);
+
+  @protected
+  CloudHour sse_decode_cloud_hour(SseDeserializer deserializer);
 
   @protected
   Combine sse_decode_combine(SseDeserializer deserializer);
@@ -4370,6 +4772,36 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   ElevatedFact sse_decode_elevated_fact(SseDeserializer deserializer);
 
   @protected
+  EnergyAdvance sse_decode_energy_advance(SseDeserializer deserializer);
+
+  @protected
+  EnergyBill sse_decode_energy_bill(SseDeserializer deserializer);
+
+  @protected
+  EnergyChange sse_decode_energy_change(SseDeserializer deserializer);
+
+  @protected
+  EnergyMonth sse_decode_energy_month(SseDeserializer deserializer);
+
+  @protected
+  EnergyOutcome sse_decode_energy_outcome(SseDeserializer deserializer);
+
+  @protected
+  EnergyQuiet sse_decode_energy_quiet(SseDeserializer deserializer);
+
+  @protected
+  EnergySettled sse_decode_energy_settled(SseDeserializer deserializer);
+
+  @protected
+  EnergyVerdict sse_decode_energy_verdict(SseDeserializer deserializer);
+
+  @protected
+  EnergyWhy sse_decode_energy_why(SseDeserializer deserializer);
+
+  @protected
+  EnergyYear sse_decode_energy_year(SseDeserializer deserializer);
+
+  @protected
   EventKind sse_decode_event_kind(SseDeserializer deserializer);
 
   @protected
@@ -4377,6 +4809,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   double sse_decode_f_64(SseDeserializer deserializer);
+
+  @protected
+  Facing sse_decode_facing(SseDeserializer deserializer);
 
   @protected
   Feel sse_decode_feel(SseDeserializer deserializer);
@@ -4784,6 +5219,18 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   List<BuyFact> sse_decode_list_buy_fact(SseDeserializer deserializer);
 
   @protected
+  List<CabinetBasic> sse_decode_list_cabinet_basic(SseDeserializer deserializer);
+
+  @protected
+  List<CabinetItem> sse_decode_list_cabinet_item(SseDeserializer deserializer);
+
+  @protected
+  List<CabinetPick> sse_decode_list_cabinet_pick(SseDeserializer deserializer);
+
+  @protected
+  List<CabinetStamp> sse_decode_list_cabinet_stamp(SseDeserializer deserializer);
+
+  @protected
   List<CarCost> sse_decode_list_car_cost(SseDeserializer deserializer);
 
   @protected
@@ -4824,6 +5271,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   List<ClothPart> sse_decode_list_cloth_part(SseDeserializer deserializer);
+
+  @protected
+  List<ClothShelf> sse_decode_list_cloth_shelf(SseDeserializer deserializer);
+
+  @protected
+  List<CloudHour> sse_decode_list_cloud_hour(SseDeserializer deserializer);
 
   @protected
   List<ConsumptionFact> sse_decode_list_consumption_fact(SseDeserializer deserializer);
@@ -4917,6 +5370,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   List<ElevatedFact> sse_decode_list_elevated_fact(SseDeserializer deserializer);
+
+  @protected
+  List<EnergyAdvance> sse_decode_list_energy_advance(SseDeserializer deserializer);
 
   @protected
   List<FilmFound> sse_decode_list_film_found(SseDeserializer deserializer);
@@ -5087,6 +5543,18 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   List<MedStand> sse_decode_list_med_stand(SseDeserializer deserializer);
 
   @protected
+  List<MeterFact> sse_decode_list_meter_fact(SseDeserializer deserializer);
+
+  @protected
+  List<MeterPrice> sse_decode_list_meter_price(SseDeserializer deserializer);
+
+  @protected
+  List<MeterStand> sse_decode_list_meter_stand(SseDeserializer deserializer);
+
+  @protected
+  List<MeterStretch> sse_decode_list_meter_stretch(SseDeserializer deserializer);
+
+  @protected
   List<MilestoneHit> sse_decode_list_milestone_hit(SseDeserializer deserializer);
 
   @protected
@@ -5157,6 +5625,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   List<int?> sse_decode_list_opt_box_autoadd_u_8(SseDeserializer deserializer);
+
+  @protected
+  List<Outfit> sse_decode_list_outfit(SseDeserializer deserializer);
 
   @protected
   List<OutingDay> sse_decode_list_outing_day(SseDeserializer deserializer);
@@ -5387,6 +5858,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   List<Skipped> sse_decode_list_skipped(SseDeserializer deserializer);
 
   @protected
+  List<SkyPlanet> sse_decode_list_sky_planet(SseDeserializer deserializer);
+
+  @protected
+  List<SkyStars> sse_decode_list_sky_stars(SseDeserializer deserializer);
+
+  @protected
   List<SleepDay> sse_decode_list_sleep_day(SseDeserializer deserializer);
 
   @protected
@@ -5549,6 +6026,39 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   MedStand sse_decode_med_stand(SseDeserializer deserializer);
 
   @protected
+  Meteors sse_decode_meteors(SseDeserializer deserializer);
+
+  @protected
+  MeterDoubt sse_decode_meter_doubt(SseDeserializer deserializer);
+
+  @protected
+  MeterFact sse_decode_meter_fact(SseDeserializer deserializer);
+
+  @protected
+  MeterKind sse_decode_meter_kind(SseDeserializer deserializer);
+
+  @protected
+  MeterPrice sse_decode_meter_price(SseDeserializer deserializer);
+
+  @protected
+  MeterPurpose sse_decode_meter_purpose(SseDeserializer deserializer);
+
+  @protected
+  MeterQuestion sse_decode_meter_question(SseDeserializer deserializer);
+
+  @protected
+  MeterStand sse_decode_meter_stand(SseDeserializer deserializer);
+
+  @protected
+  MeterStretch sse_decode_meter_stretch(SseDeserializer deserializer);
+
+  @protected
+  MeterStretches sse_decode_meter_stretches(SseDeserializer deserializer);
+
+  @protected
+  MeterUnit sse_decode_meter_unit(SseDeserializer deserializer);
+
+  @protected
   MilestoneHit sse_decode_milestone_hit(SseDeserializer deserializer);
 
   @protected
@@ -5586,6 +6096,15 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   MoodWeek sse_decode_mood_week(SseDeserializer deserializer);
+
+  @protected
+  MoonEclipse sse_decode_moon_eclipse(SseDeserializer deserializer);
+
+  @protected
+  MoonNight sse_decode_moon_night(SseDeserializer deserializer);
+
+  @protected
+  MoonShape sse_decode_moon_shape(SseDeserializer deserializer);
 
   @protected
   Morsel sse_decode_morsel(SseDeserializer deserializer);
@@ -5705,6 +6224,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   bool? sse_decode_opt_box_autoadd_bool(SseDeserializer deserializer);
 
   @protected
+  CabinetBasic? sse_decode_opt_box_autoadd_cabinet_basic(SseDeserializer deserializer);
+
+  @protected
   CancelInfo? sse_decode_opt_box_autoadd_cancel_info(SseDeserializer deserializer);
 
   @protected
@@ -5748,6 +6270,15 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   DressVerdict? sse_decode_opt_box_autoadd_dress_verdict(SseDeserializer deserializer);
+
+  @protected
+  EnergyChange? sse_decode_opt_box_autoadd_energy_change(SseDeserializer deserializer);
+
+  @protected
+  EnergyQuiet? sse_decode_opt_box_autoadd_energy_quiet(SseDeserializer deserializer);
+
+  @protected
+  EnergySettled? sse_decode_opt_box_autoadd_energy_settled(SseDeserializer deserializer);
 
   @protected
   double? sse_decode_opt_box_autoadd_f_32(SseDeserializer deserializer);
@@ -5837,6 +6368,15 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   MedPack? sse_decode_opt_box_autoadd_med_pack(SseDeserializer deserializer);
 
   @protected
+  Meteors? sse_decode_opt_box_autoadd_meteors(SseDeserializer deserializer);
+
+  @protected
+  MeterQuestion? sse_decode_opt_box_autoadd_meter_question(SseDeserializer deserializer);
+
+  @protected
+  MeterStand? sse_decode_opt_box_autoadd_meter_stand(SseDeserializer deserializer);
+
+  @protected
   MoneyDue? sse_decode_opt_box_autoadd_money_due(SseDeserializer deserializer);
 
   @protected
@@ -5844,6 +6384,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   MoneyStand? sse_decode_opt_box_autoadd_money_stand(SseDeserializer deserializer);
+
+  @protected
+  MoonEclipse? sse_decode_opt_box_autoadd_moon_eclipse(SseDeserializer deserializer);
 
   @protected
   NewWalk? sse_decode_opt_box_autoadd_new_walk(SseDeserializer deserializer);
@@ -5918,6 +6461,27 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   Sketch? sse_decode_opt_box_autoadd_sketch(SseDeserializer deserializer);
 
   @protected
+  SkyClouds? sse_decode_opt_box_autoadd_sky_clouds(SseDeserializer deserializer);
+
+  @protected
+  SkyEdge? sse_decode_opt_box_autoadd_sky_edge(SseDeserializer deserializer);
+
+  @protected
+  SkyNear? sse_decode_opt_box_autoadd_sky_near(SseDeserializer deserializer);
+
+  @protected
+  SkyNight? sse_decode_opt_box_autoadd_sky_night(SseDeserializer deserializer);
+
+  @protected
+  SkyRow? sse_decode_opt_box_autoadd_sky_row(SseDeserializer deserializer);
+
+  @protected
+  SkySeen? sse_decode_opt_box_autoadd_sky_seen(SseDeserializer deserializer);
+
+  @protected
+  SkyShower? sse_decode_opt_box_autoadd_sky_shower(SseDeserializer deserializer);
+
+  @protected
   SleepBase? sse_decode_opt_box_autoadd_sleep_base(SseDeserializer deserializer);
 
   @protected
@@ -5937,6 +6501,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   Stock? sse_decode_opt_box_autoadd_stock(SseDeserializer deserializer);
+
+  @protected
+  SunEclipse? sse_decode_opt_box_autoadd_sun_eclipse(SseDeserializer deserializer);
 
   @protected
   TallySpan? sse_decode_opt_box_autoadd_tally_span(SseDeserializer deserializer);
@@ -5970,6 +6537,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   UsualPrice? sse_decode_opt_box_autoadd_usual_price(SseDeserializer deserializer);
+
+  @protected
+  Wanderer? sse_decode_opt_box_autoadd_wanderer(SseDeserializer deserializer);
 
   @protected
   WeekMoves? sse_decode_opt_box_autoadd_week_moves(SseDeserializer deserializer);
@@ -6192,6 +6762,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   ReadIngredient sse_decode_read_ingredient(SseDeserializer deserializer);
+
+  @protected
+  ReadingMark sse_decode_reading_mark(SseDeserializer deserializer);
 
   @protected
   ReadyDish sse_decode_ready_dish(SseDeserializer deserializer);
@@ -6428,6 +7001,48 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   Skipped sse_decode_skipped(SseDeserializer deserializer);
 
   @protected
+  SkyAsk sse_decode_sky_ask(SseDeserializer deserializer);
+
+  @protected
+  SkyClouds sse_decode_sky_clouds(SseDeserializer deserializer);
+
+  @protected
+  SkyEdge sse_decode_sky_edge(SseDeserializer deserializer);
+
+  @protected
+  SkyFigure sse_decode_sky_figure(SseDeserializer deserializer);
+
+  @protected
+  SkyHeight sse_decode_sky_height(SseDeserializer deserializer);
+
+  @protected
+  SkyMoon sse_decode_sky_moon(SseDeserializer deserializer);
+
+  @protected
+  SkyNear sse_decode_sky_near(SseDeserializer deserializer);
+
+  @protected
+  SkyNight sse_decode_sky_night(SseDeserializer deserializer);
+
+  @protected
+  SkyPlanet sse_decode_sky_planet(SseDeserializer deserializer);
+
+  @protected
+  SkyRow sse_decode_sky_row(SseDeserializer deserializer);
+
+  @protected
+  SkyRowKind sse_decode_sky_row_kind(SseDeserializer deserializer);
+
+  @protected
+  SkySeen sse_decode_sky_seen(SseDeserializer deserializer);
+
+  @protected
+  SkyShower sse_decode_sky_shower(SseDeserializer deserializer);
+
+  @protected
+  SkyStars sse_decode_sky_stars(SseDeserializer deserializer);
+
+  @protected
   SleepBase sse_decode_sleep_base(SseDeserializer deserializer);
 
   @protected
@@ -6501,6 +7116,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   Substance sse_decode_substance(SseDeserializer deserializer);
+
+  @protected
+  SunEclipse sse_decode_sun_eclipse(SseDeserializer deserializer);
 
   @protected
   SunTimes sse_decode_sun_times(SseDeserializer deserializer);
@@ -6654,6 +7272,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   WallViewOut sse_decode_wall_view_out(SseDeserializer deserializer);
+
+  @protected
+  Wanderer sse_decode_wanderer(SseDeserializer deserializer);
 
   @protected
   Wanted sse_decode_wanted(SseDeserializer deserializer);
@@ -7043,6 +7664,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_encode_box_autoadd_bool(bool self, SseSerializer serializer);
 
   @protected
+  void sse_encode_box_autoadd_cabinet_basic(CabinetBasic self, SseSerializer serializer);
+
+  @protected
   void sse_encode_box_autoadd_cancel_info(CancelInfo self, SseSerializer serializer);
 
   @protected
@@ -7101,6 +7725,18 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void sse_encode_box_autoadd_dress_verdict(DressVerdict self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_box_autoadd_energy_bill(EnergyBill self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_box_autoadd_energy_change(EnergyChange self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_box_autoadd_energy_quiet(EnergyQuiet self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_box_autoadd_energy_settled(EnergySettled self, SseSerializer serializer);
 
   @protected
   void sse_encode_box_autoadd_f_32(double self, SseSerializer serializer);
@@ -7226,6 +7862,18 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_encode_box_autoadd_med_pack(MedPack self, SseSerializer serializer);
 
   @protected
+  void sse_encode_box_autoadd_meteors(Meteors self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_box_autoadd_meter_fact(MeterFact self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_box_autoadd_meter_question(MeterQuestion self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_box_autoadd_meter_stand(MeterStand self, SseSerializer serializer);
+
+  @protected
   void sse_encode_box_autoadd_money_due(MoneyDue self, SseSerializer serializer);
 
   @protected
@@ -7239,6 +7887,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void sse_encode_box_autoadd_money_stand(MoneyStand self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_box_autoadd_moon_eclipse(MoonEclipse self, SseSerializer serializer);
 
   @protected
   void sse_encode_box_autoadd_motivation_input(MotivationInput self, SseSerializer serializer);
@@ -7367,6 +8018,30 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_encode_box_autoadd_sketch(Sketch self, SseSerializer serializer);
 
   @protected
+  void sse_encode_box_autoadd_sky_ask(SkyAsk self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_box_autoadd_sky_clouds(SkyClouds self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_box_autoadd_sky_edge(SkyEdge self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_box_autoadd_sky_near(SkyNear self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_box_autoadd_sky_night(SkyNight self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_box_autoadd_sky_row(SkyRow self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_box_autoadd_sky_seen(SkySeen self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_box_autoadd_sky_shower(SkyShower self, SseSerializer serializer);
+
+  @protected
   void sse_encode_box_autoadd_sleep_base(SleepBase self, SseSerializer serializer);
 
   @protected
@@ -7389,6 +8064,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void sse_encode_box_autoadd_stock(Stock self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_box_autoadd_sun_eclipse(SunEclipse self, SseSerializer serializer);
 
   @protected
   void sse_encode_box_autoadd_supply_input(SupplyInput self, SseSerializer serializer);
@@ -7442,6 +8120,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_encode_box_autoadd_wall_facts_in(WallFactsIn self, SseSerializer serializer);
 
   @protected
+  void sse_encode_box_autoadd_wanderer(Wanderer self, SseSerializer serializer);
+
+  @protected
   void sse_encode_box_autoadd_weather_input(WeatherInput self, SseSerializer serializer);
 
   @protected
@@ -7458,6 +8139,27 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void sse_encode_buy_fact(BuyFact self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_cabinet_basic(CabinetBasic self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_cabinet_item(CabinetItem self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_cabinet_keeps(CabinetKeeps self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_cabinet_kind(CabinetKind self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_cabinet_pick(CabinetPick self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_cabinet_shelf(CabinetShelf self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_cabinet_stamp(CabinetStamp self, SseSerializer serializer);
 
   @protected
   void sse_encode_cancel_info(CancelInfo self, SseSerializer serializer);
@@ -7550,6 +8252,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_encode_cloth_candidate(ClothCandidate self, SseSerializer serializer);
 
   @protected
+  void sse_encode_cloth_choice(ClothChoice self, SseSerializer serializer);
+
+  @protected
   void sse_encode_cloth_count(ClothCount self, SseSerializer serializer);
 
   @protected
@@ -7563,6 +8268,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void sse_encode_cloth_part(ClothPart self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_cloth_shelf(ClothShelf self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_cloud_hour(CloudHour self, SseSerializer serializer);
 
   @protected
   void sse_encode_combine(Combine self, SseSerializer serializer);
@@ -7712,6 +8423,36 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_encode_elevated_fact(ElevatedFact self, SseSerializer serializer);
 
   @protected
+  void sse_encode_energy_advance(EnergyAdvance self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_energy_bill(EnergyBill self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_energy_change(EnergyChange self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_energy_month(EnergyMonth self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_energy_outcome(EnergyOutcome self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_energy_quiet(EnergyQuiet self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_energy_settled(EnergySettled self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_energy_verdict(EnergyVerdict self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_energy_why(EnergyWhy self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_energy_year(EnergyYear self, SseSerializer serializer);
+
+  @protected
   void sse_encode_event_kind(EventKind self, SseSerializer serializer);
 
   @protected
@@ -7719,6 +8460,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void sse_encode_f_64(double self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_facing(Facing self, SseSerializer serializer);
 
   @protected
   void sse_encode_feel(Feel self, SseSerializer serializer);
@@ -8126,6 +8870,18 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_encode_list_buy_fact(List<BuyFact> self, SseSerializer serializer);
 
   @protected
+  void sse_encode_list_cabinet_basic(List<CabinetBasic> self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_list_cabinet_item(List<CabinetItem> self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_list_cabinet_pick(List<CabinetPick> self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_list_cabinet_stamp(List<CabinetStamp> self, SseSerializer serializer);
+
+  @protected
   void sse_encode_list_car_cost(List<CarCost> self, SseSerializer serializer);
 
   @protected
@@ -8166,6 +8922,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void sse_encode_list_cloth_part(List<ClothPart> self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_list_cloth_shelf(List<ClothShelf> self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_list_cloud_hour(List<CloudHour> self, SseSerializer serializer);
 
   @protected
   void sse_encode_list_consumption_fact(List<ConsumptionFact> self, SseSerializer serializer);
@@ -8259,6 +9021,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void sse_encode_list_elevated_fact(List<ElevatedFact> self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_list_energy_advance(List<EnergyAdvance> self, SseSerializer serializer);
 
   @protected
   void sse_encode_list_film_found(List<FilmFound> self, SseSerializer serializer);
@@ -8429,6 +9194,18 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_encode_list_med_stand(List<MedStand> self, SseSerializer serializer);
 
   @protected
+  void sse_encode_list_meter_fact(List<MeterFact> self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_list_meter_price(List<MeterPrice> self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_list_meter_stand(List<MeterStand> self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_list_meter_stretch(List<MeterStretch> self, SseSerializer serializer);
+
+  @protected
   void sse_encode_list_milestone_hit(List<MilestoneHit> self, SseSerializer serializer);
 
   @protected
@@ -8499,6 +9276,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void sse_encode_list_opt_box_autoadd_u_8(List<int?> self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_list_outfit(List<Outfit> self, SseSerializer serializer);
 
   @protected
   void sse_encode_list_outing_day(List<OutingDay> self, SseSerializer serializer);
@@ -8729,6 +9509,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_encode_list_skipped(List<Skipped> self, SseSerializer serializer);
 
   @protected
+  void sse_encode_list_sky_planet(List<SkyPlanet> self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_list_sky_stars(List<SkyStars> self, SseSerializer serializer);
+
+  @protected
   void sse_encode_list_sleep_day(List<SleepDay> self, SseSerializer serializer);
 
   @protected
@@ -8891,6 +9677,39 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_encode_med_stand(MedStand self, SseSerializer serializer);
 
   @protected
+  void sse_encode_meteors(Meteors self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_meter_doubt(MeterDoubt self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_meter_fact(MeterFact self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_meter_kind(MeterKind self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_meter_price(MeterPrice self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_meter_purpose(MeterPurpose self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_meter_question(MeterQuestion self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_meter_stand(MeterStand self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_meter_stretch(MeterStretch self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_meter_stretches(MeterStretches self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_meter_unit(MeterUnit self, SseSerializer serializer);
+
+  @protected
   void sse_encode_milestone_hit(MilestoneHit self, SseSerializer serializer);
 
   @protected
@@ -8928,6 +9747,15 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void sse_encode_mood_week(MoodWeek self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_moon_eclipse(MoonEclipse self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_moon_night(MoonNight self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_moon_shape(MoonShape self, SseSerializer serializer);
 
   @protected
   void sse_encode_morsel(Morsel self, SseSerializer serializer);
@@ -9047,6 +9875,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_encode_opt_box_autoadd_bool(bool? self, SseSerializer serializer);
 
   @protected
+  void sse_encode_opt_box_autoadd_cabinet_basic(CabinetBasic? self, SseSerializer serializer);
+
+  @protected
   void sse_encode_opt_box_autoadd_cancel_info(CancelInfo? self, SseSerializer serializer);
 
   @protected
@@ -9090,6 +9921,15 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void sse_encode_opt_box_autoadd_dress_verdict(DressVerdict? self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_opt_box_autoadd_energy_change(EnergyChange? self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_opt_box_autoadd_energy_quiet(EnergyQuiet? self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_opt_box_autoadd_energy_settled(EnergySettled? self, SseSerializer serializer);
 
   @protected
   void sse_encode_opt_box_autoadd_f_32(double? self, SseSerializer serializer);
@@ -9179,6 +10019,15 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_encode_opt_box_autoadd_med_pack(MedPack? self, SseSerializer serializer);
 
   @protected
+  void sse_encode_opt_box_autoadd_meteors(Meteors? self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_opt_box_autoadd_meter_question(MeterQuestion? self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_opt_box_autoadd_meter_stand(MeterStand? self, SseSerializer serializer);
+
+  @protected
   void sse_encode_opt_box_autoadd_money_due(MoneyDue? self, SseSerializer serializer);
 
   @protected
@@ -9186,6 +10035,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void sse_encode_opt_box_autoadd_money_stand(MoneyStand? self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_opt_box_autoadd_moon_eclipse(MoonEclipse? self, SseSerializer serializer);
 
   @protected
   void sse_encode_opt_box_autoadd_new_walk(NewWalk? self, SseSerializer serializer);
@@ -9263,6 +10115,27 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_encode_opt_box_autoadd_sketch(Sketch? self, SseSerializer serializer);
 
   @protected
+  void sse_encode_opt_box_autoadd_sky_clouds(SkyClouds? self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_opt_box_autoadd_sky_edge(SkyEdge? self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_opt_box_autoadd_sky_near(SkyNear? self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_opt_box_autoadd_sky_night(SkyNight? self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_opt_box_autoadd_sky_row(SkyRow? self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_opt_box_autoadd_sky_seen(SkySeen? self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_opt_box_autoadd_sky_shower(SkyShower? self, SseSerializer serializer);
+
+  @protected
   void sse_encode_opt_box_autoadd_sleep_base(SleepBase? self, SseSerializer serializer);
 
   @protected
@@ -9282,6 +10155,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void sse_encode_opt_box_autoadd_stock(Stock? self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_opt_box_autoadd_sun_eclipse(SunEclipse? self, SseSerializer serializer);
 
   @protected
   void sse_encode_opt_box_autoadd_tally_span(TallySpan? self, SseSerializer serializer);
@@ -9315,6 +10191,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void sse_encode_opt_box_autoadd_usual_price(UsualPrice? self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_opt_box_autoadd_wanderer(Wanderer? self, SseSerializer serializer);
 
   @protected
   void sse_encode_opt_box_autoadd_week_moves(WeekMoves? self, SseSerializer serializer);
@@ -9537,6 +10416,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void sse_encode_read_ingredient(ReadIngredient self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_reading_mark(ReadingMark self, SseSerializer serializer);
 
   @protected
   void sse_encode_ready_dish(ReadyDish self, SseSerializer serializer);
@@ -9773,6 +10655,48 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_encode_skipped(Skipped self, SseSerializer serializer);
 
   @protected
+  void sse_encode_sky_ask(SkyAsk self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_sky_clouds(SkyClouds self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_sky_edge(SkyEdge self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_sky_figure(SkyFigure self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_sky_height(SkyHeight self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_sky_moon(SkyMoon self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_sky_near(SkyNear self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_sky_night(SkyNight self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_sky_planet(SkyPlanet self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_sky_row(SkyRow self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_sky_row_kind(SkyRowKind self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_sky_seen(SkySeen self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_sky_shower(SkyShower self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_sky_stars(SkyStars self, SseSerializer serializer);
+
+  @protected
   void sse_encode_sleep_base(SleepBase self, SseSerializer serializer);
 
   @protected
@@ -9846,6 +10770,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void sse_encode_substance(Substance self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_sun_eclipse(SunEclipse self, SseSerializer serializer);
 
   @protected
   void sse_encode_sun_times(SunTimes self, SseSerializer serializer);
@@ -9999,6 +10926,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void sse_encode_wall_view_out(WallViewOut self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_wanderer(Wanderer self, SseSerializer serializer);
 
   @protected
   void sse_encode_wanted(Wanted self, SseSerializer serializer);

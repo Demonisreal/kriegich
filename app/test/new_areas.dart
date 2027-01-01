@@ -56,6 +56,31 @@ Future<void> fillFlyers(AppDb db) async {
   }
 }
 
+// ein abgelaufenes Mittel, ein Verband und etwas Weggeworfenes
+Future<void> fillCabinet(AppDb db) => db.customStatement(
+  'INSERT INTO cabinet_items (id, kind, name, place, place_name, expires, missing, updated_at, deleted_at) VALUES '
+  "('mittel', 'remedy', 'Beispielin', 'bath', '', '2036-11', 0, '$_at', NULL), "
+  "('pflaster', 'supply', 'Pflaster', 'other', 'Rucksack', NULL, 1, '$_at', NULL), "
+  "('weg', 'remedy', 'Musterol', NULL, '', '2035-01', 0, '$_at', '$_at')",
+);
+
+// ein Stromzähler mit zwei Ständen, einem Preis und der Abrechnung dazu
+Future<void> fillEnergy(AppDb db) async {
+  for (final sql in [
+    'INSERT INTO energy_deals (id, item_id, start_day, free_month, advances, updated_at) '
+        "VALUES ('abrechnung', 'abschlag', '2036-03-01', 2, '[{\"from\":\"2036-03-01\",\"cents\":7500}]', '$_at')",
+    'INSERT INTO meters (id, title, kind, purpose, unit, two, deal_id, fine_day, updated_at) '
+        "VALUES ('strom', 'Strom', 'power', 'daily', 'kwh', 1, 'abrechnung', '2036-12-01', '$_at')",
+    'INSERT INTO meter_readings (id, meter_id, day, high, low, mark, updated_at) VALUES '
+        "('erster', 'strom', '2036-03-01', 41200000, 9000000, 'guessed', '$_at'), "
+        "('zweiter', 'strom', '2036-12-01', 43000000, 9800000, 'read', '$_at')",
+    'INSERT INTO meter_rates (id, meter_id, from_day, high, low, base, updated_at) '
+        "VALUES ('preis', 'strom', '2036-03-01', 35400, 28100, 12000, '$_at')",
+  ]) {
+    await db.customStatement(sql);
+  }
+}
+
 String _setting(Map<String, Object> settings) {
   final columns = [
     for (final MapEntry(key: column, :value) in settings.entries) "$column = ${value is String ? "'$value'" : value}",

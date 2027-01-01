@@ -43,6 +43,9 @@ const headPages = [
   'wand',
   'kuehlschrank',
   'zuzweit',
+  'hausapotheke',
+  'energie',
+  'himmel',
 ];
 
 // UTC, sonst fehlt am Tag der Zeitumstellung eine Stunde und damit ein Tag

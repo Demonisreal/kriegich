@@ -151,7 +151,7 @@ void main() {
       ]) {
         expect(find.text(line), findsOneWidget, reason: line);
       }
-      expect(saying('Nicht dabei sind Fotos, Gesundheitsakte, Wege und Wecker.'), findsOneWidget);
+      expect(saying('Nicht dabei sind Fotos, Gesundheitsakte, Hausapotheke, Wege und Wecker.'), findsOneWidget);
       expect(find.text('Noch nicht gesichert'), findsNothing);
       expect(find.byType(FilledButton), findsOneWidget);
     });

@@ -27,6 +27,7 @@ class PhotoKit {
     BuildContext context,
     AppDb db, {
     required String title,
+    String? note,
     required String folder,
     int side = 1024,
   }) {
@@ -35,6 +36,7 @@ class PhotoKit {
       context,
       PhotoCameraScreen(
         title: title,
+        note: note,
         side: side,
         keep: (jpeg) => files.save(folder, jpeg),
         drop: (path) => files.drop([path]),

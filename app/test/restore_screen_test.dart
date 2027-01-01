@@ -433,7 +433,7 @@ void main() {
       await toSummary(tester);
       expect(
         find.text(
-          'Das ersetzt alles, was jetzt in Kriegich steht. '
+          'Das ersetzt alles, was jetzt in Kriegich steht. Die Hausapotheke wird zusammengeführt. '
           'Dein letzter Eintrag hier ist von heute, 08:12.',
         ),
         findsOneWidget,

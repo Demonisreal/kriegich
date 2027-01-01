@@ -8,6 +8,7 @@ import '../features/stash/stash.dart' show isCooked;
 import '../src/rust/api/food.dart' show nameKey;
 import '../src/rust/api/fridge.dart' show HomeFood, PhotoFood;
 import 'db.dart';
+import 'medical_words.dart';
 import 'money.dart' show Undo;
 import 'purchases.dart';
 import 'stash.dart';
@@ -144,7 +145,7 @@ extension FridgeDb on AppDb {
         ],
         never: neverFoods(prefs),
         hidden: [
-          for (final med in await select(meds).get()) med.name,
+          ...await ownMedNames(),
           for (final med in known) ...[med.name, ...med.brands],
         ],
       );

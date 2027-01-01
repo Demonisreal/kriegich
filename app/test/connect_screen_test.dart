@@ -178,7 +178,7 @@ void main() {
       await open(tester);
       await login(tester, SetUp(text));
       expect(find.text('Einträge sichern'), findsOneWidget);
-      expect(find.text('Nicht dabei sind Fotos, Gesundheitsakte, Wege und Wecker.'), findsOneWidget);
+      expect(find.text('Nicht dabei sind Fotos, Gesundheitsakte, Hausapotheke, Wege und Wecker.'), findsOneWidget);
       await tap(tester, 'Abgleich einschalten');
       expect(find.text(keyNeeded), findsOneWidget);
       for (final group in text.split('-')) {

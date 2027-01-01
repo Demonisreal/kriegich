@@ -13,6 +13,8 @@ import 'package:uuid/data.dart';
 import 'package:uuid/uuid.dart';
 
 import '../src/rust/api/bath.dart' show BathLength, BathPart;
+import '../src/rust/api/cabinet.dart' show CabinetKind;
+import '../src/rust/api/energy.dart' show MeterKind, MeterPurpose, MeterUnit, ReadingMark;
 import '../src/rust/api/flyer.dart' show FlyerPer, FlyerTrust, FlyerWeekday;
 import '../src/rust/api/food.dart' hide DishDay, FoodRow;
 import '../src/rust/api/gifts.dart' show GiftDay, GiftState;
@@ -40,12 +42,14 @@ import '../features/tasks/labels.dart' show clock;
 import '../features/today/today.dart' show daysBefore, nextDay, sinceDayStart;
 import '../sync/store.dart' show SyncStore;
 import 'bath_tables.dart';
+import 'cabinet_tables.dart';
 import 'car_tables.dart';
 import 'cipher.dart';
 import 'climb_tables.dart';
 import 'cook.dart' show CookDb;
 import 'cook_tables.dart';
 import 'db.steps.dart';
+import 'energy_tables.dart';
 import 'evening_tables.dart';
 import 'flyer_tables.dart';
 import 'fridge_tables.dart';
@@ -305,6 +309,11 @@ class Settings extends Table {
   IntColumn get secondShopCents => integer().withDefault(const Constant(500))();
   // „Zu zweit“
   BoolColumn get togetherOn => boolean().withDefault(const Constant(true))();
+  BoolColumn get cabinetOn => boolean().withDefault(const Constant(true))();
+  BoolColumn get skyOn => boolean().withDefault(const Constant(true))();
+  BoolColumn get energyOn => boolean().withDefault(const Constant(true))();
+  // die Aufgabe „Zähler ablesen“
+  TextColumn get energyTask => text().nullable()();
 
   @override
   Set<Column> get primaryKey => {id};
@@ -1545,6 +1554,11 @@ class WakeRuleError implements Exception {
     Flyers,
     FlyerOffers,
     FlyerNames,
+    CabinetItems,
+    EnergyDeals,
+    Meters,
+    MeterReadings,
+    MeterRates,
     SyncState,
     Outbox,
   ],
@@ -1595,10 +1609,10 @@ class AppDb extends _$AppDb {
 
   // jede Schemaänderung erhöht um genau 1
   @override
-  int get schemaVersion => 22;
+  int get schemaVersion => 23;
 
   // dieselbe Zahl ohne offene Datenbank, für das Einspielen
-  static const newest = 22;
+  static const newest = 23;
 
   @protected
   MigrationStepWithVersion get upgrades => migrationSteps(
@@ -1933,6 +1947,15 @@ class AppDb extends _$AppDb {
         await m.createTable(table);
       }
     },
+    from22To23: (m, schema) async {
+      final Schema23(:settings, :cabinetItems, :energyDeals, :meters, :meterReadings, :meterRates) = schema;
+      for (final column in [settings.cabinetOn, settings.skyOn, settings.energyOn, settings.energyTask]) {
+        await m.addColumn(settings, column);
+      }
+      for (final table in [cabinetItems, energyDeals, meters, meterReadings, meterRates]) {
+        await m.createTable(table);
+      }
+    },
   );
 
   @override
@@ -1948,7 +1971,7 @@ class AppDb extends _$AppDb {
     beforeOpen: (details) async {
       await customStatement('PRAGMA foreign_keys = ON');
       // nur Tests öffnen noch ältere Fassungen
-      if (details.versionNow < 22) return;
+      if (details.versionNow < 23) return;
       await SyncStore(this).installTriggers();
     },
   );
@@ -2093,6 +2116,11 @@ class AppDb extends _$AppDb {
       makeovers,
       makeoverIdeas,
       workouts,
+      cabinetItems,
+      energyDeals,
+      meters,
+      meterReadings,
+      meterRates,
     ]),
   );
 

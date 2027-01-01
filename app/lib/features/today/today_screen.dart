@@ -6,6 +6,7 @@ import 'package:flutter/rendering.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../calendar/calendar.dart';
+import '../../data/cabinet.dart';
 import '../../data/car.dart';
 import '../../data/cause.dart';
 import '../../data/db.dart';
@@ -54,6 +55,8 @@ import '../food/scan_kit.dart';
 import '../gifts/gift_row.dart';
 import '../gifts/gifts.dart' show GiftAsk, giftAsk;
 import '../gifts/gifts_screen.dart';
+import '../cabinet/cabinet.dart' show cabinetOver, quietCabinetRow;
+import '../cabinet/cabinet_screen.dart';
 import '../car/car_screen.dart';
 import '../car/due.dart';
 import '../health/checkup_row.dart';
@@ -100,6 +103,8 @@ import '../signs/my_plan_screen.dart' show openMyPlan, planIcon;
 import '../signs/notice_row.dart';
 import '../signs/signs.dart' show SignsHint, SignsHints, myPlan;
 import '../signs/small_view.dart' show SmallDay;
+import '../sky/sky.dart' show skyAsk, skyRowKey, skyRowText;
+import '../sky/sky_screen.dart';
 import '../start/locked_out_screen.dart' show CantOpenScreen, slowAfter;
 import '../stash/stash.dart' show eatReady, stashRowText;
 import '../tasks/editor_screen.dart';
@@ -236,6 +241,7 @@ class TodayScreenState extends State<TodayScreen> {
   CarAsk? _car;
   GiftAsk? _gift;
   CheckupAsk? _checkup;
+  var _cabinet = false;
   PlantAsk? _plant;
   // merkt sich das Ergebnis, sonst lädt jeder Aufruf alle Einträge
   late final _hints = SignsHints(db);
@@ -254,6 +260,7 @@ class TodayScreenState extends State<TodayScreen> {
   int _roundReads = 0;
   String? _month;
   OutingRow? _outing;
+  String? _sky;
   var _backup = false;
   // nur diese beiden zeichnen Heute neu, nicht jedes Prozent beim Laden
   ({bool newer, List<String>? news})? _update;
@@ -272,6 +279,7 @@ class TodayScreenState extends State<TodayScreen> {
     _life = AppLifecycleListener(onHide: _pause, onResume: _resume);
     widget.updates?.addListener(_onUpdate);
     widget.watch?.addListener(_onWatch);
+    widget.weather?.addListener(_onSky);
     _syncer?.addListener(_readPhase);
     _rounds = _runs?.changes.listen((_) => _readRound());
     _jams = widget.replanner.jams?.changes.listen((_) => _load());
@@ -307,6 +315,26 @@ class TodayScreenState extends State<TodayScreen> {
 
   // das Angebot kommt oder geht
   void _onWatch() => setState(() {});
+
+  String? _skyOf(Today today) {
+    if (!today.prefs.skyOn || today.dismissed.contains(skyRowKey) || (today.standing?.quietToday ?? false)) return null;
+    try {
+      return skyRowText(skyAsk(today.prefs, widget.weather, widget.now()));
+    } catch (e) {
+      logCause('Zeile zum Himmel nicht gerechnet', e);
+      return null;
+    }
+  }
+
+  // mit den Wolken kann die Zeile gehen
+  void _onSky() {
+    final today = _today;
+    if (today == null) return;
+    final sky = _skyOf(today);
+    if (sky == _sky) return;
+    _settle();
+    setState(() => _sky = sky);
+  }
 
   void _onUpdate() {
     final run = widget.updates;
@@ -385,6 +413,7 @@ class TodayScreenState extends State<TodayScreen> {
     _life.dispose();
     widget.updates?.removeListener(_onUpdate);
     widget.watch?.removeListener(_onWatch);
+    widget.weather?.removeListener(_onSky);
     _syncer?.removeListener(_readPhase);
     _rounds?.cancel();
     _jams?.cancel();
@@ -420,6 +449,7 @@ class TodayScreenState extends State<TodayScreen> {
     final car = await _ahead(() => db.nextCarAsk(now));
     final gift = today.prefs.giftsOn ? await _ahead(() => giftAsk(db)) : null;
     final checkup = await checkupAsk(db, today.day);
+    final cabinet = await _ahead(() => db.cabinetSpeaks(today.day)) ?? false;
     final plant = await _ahead(() => plantAsk(db, today.day));
     final hint = await _hints.load(today.day, comeback: today.comebackDue || today.backToday);
     final journeys = await _ahead(() => journeysDue(db, now: now, dismissed: today.dismissed));
@@ -442,11 +472,14 @@ class TodayScreenState extends State<TodayScreen> {
       _car = car;
       _gift = gift;
       _checkup = checkup;
+      _cabinet = cabinet;
       _plant = plant;
       _hint = hint;
       _journeys = journeys ?? const [];
       _month = month;
       _outing = outing;
+      // ohne Warten davor, sonst überholen neue Wolken den Stand
+      _sky = _skyOf(today);
       _backup = backup;
     });
     widget.live.value = today;
@@ -652,6 +685,16 @@ class TodayScreenState extends State<TodayScreen> {
       builder: (_) => HealthScreen(db: db, kit: _kit),
     ),
   );
+
+  Future<void> _openSky() => Navigator.push(
+    context,
+    MaterialPageRoute<void>(
+      builder: (_) => SkyScreen(db: db, weather: widget.weather, now: widget.now),
+    ),
+  );
+
+  Future<void> _openCabinet() =>
+      Navigator.push(context, MaterialPageRoute<void>(builder: (_) => CabinetScreen(db: db)));
 
   Future<void> _openPlants() => Navigator.push(
     context,
@@ -1571,6 +1614,16 @@ class TodayScreenState extends State<TodayScreen> {
             onLater: () => _rearrange('checkup', () => quietCheckupRow(context, db, ask)),
           ),
         ),
+      if (_cabinet)
+        (
+          RowKind.cabinet,
+          CheckupRow(
+            key: const ValueKey('hausapotheke'),
+            ask: const (id: 'hausapotheke', text: cabinetOver),
+            onShow: _openCabinet,
+            onLater: () => _rearrange('cabinet', () => quietCabinetRow(context, db)),
+          ),
+        ),
       if (_car case final ask?)
         (
           RowKind.car,
@@ -1591,6 +1644,16 @@ class TodayScreenState extends State<TodayScreen> {
         ),
       if (_plant case final ask?)
         (RowKind.plant, PlantRow(ask: ask, onShow: _openPlants, onDismiss: () => _dismiss(plantRowKey))),
+      if (_sky case final sky?)
+        (
+          RowKind.sky,
+          _Suggestion(
+            text: sky,
+            action: ('Ansehen', Icons.arrow_forward_rounded),
+            onAction: _openSky,
+            onDismiss: () => _dismiss(skyRowKey),
+          ),
+        ),
       // steht bei der leeren Liste, nicht hier oben
       if (idea != null)
         (
@@ -1858,8 +1921,8 @@ class TodayScreenState extends State<TodayScreen> {
                               'Deine Einträge sind wieder da. Die Gesundheitsakte ließ sich nicht ganz übernehmen. '
                                   'Die alte Datei bleibt auf dem Handy.',
                             Swap.joinLeft =>
-                              'Deine Einträge sind wieder da. Bergtour, Hütte, Schlaf, Puls, Training oder Wege '
-                                  'ließen sich nicht ganz übernehmen. Heb die Sicherung auf, die alte Datei bleibt auf dem Handy.',
+                              'Deine Einträge sind wieder da. Bergtour, Hütte, Schlaf, Puls, Training, Wege oder '
+                                  'Hausapotheke ließen sich nicht ganz übernehmen. Heb die Sicherung auf, die alte Datei bleibt auf dem Handy.',
                             Swap.unusable => 'Das Einspielen hat nicht geklappt. Deine Einträge sind unverändert.',
                           },
                           dismiss: 'Schließen',

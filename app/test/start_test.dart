@@ -252,8 +252,8 @@ void main() {
     expect(log, ['Neu anfangen gescheitert: SqliteException 1299']);
     expect(
       find.textContaining(
-        'endgültig. Danach kannst du eine gespeicherte Sicherung einspielen. Die Gesundheitsakte kommt nur zurück, '
-        'wenn sie darin steht.',
+        'endgültig. Danach kannst du eine gespeicherte Sicherung einspielen. Gesundheitsakte und Hausapotheke '
+        'kommen nur zurück, wenn sie darin stehen.',
       ),
       findsOneWidget,
     );

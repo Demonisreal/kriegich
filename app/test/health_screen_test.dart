@@ -538,7 +538,7 @@ void main() {
 
   testWidgets('die Seite „Sicherung“ sagt, dass die Akte mitkommt', (tester) async {
     await frame(tester, BackupScreen(db), size: const Size(360, 1400), scale: 2);
-    expect(find.text('Mit Gesundheitsakte und ihren Fotos.'), findsOneWidget);
+    expect(find.text('Mit Hausapotheke, Gesundheitsakte und den Fotos der Akte.'), findsOneWidget);
     expect(tester.takeException(), isNull);
     await takePicture(tester, 'akte_sicherung');
   });

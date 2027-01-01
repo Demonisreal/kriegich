@@ -7,7 +7,7 @@ import '../tasks/labels.dart' show clock, daysFrom;
 import '../today/today.dart' show dayAndMonth;
 
 const unreachable = 'Gerade kein Netz, oder dein Server ist nicht zu erreichen.';
-const notIncluded = 'Nicht dabei sind Fotos, Gesundheitsakte, Wege und Wecker.';
+const notIncluded = 'Nicht dabei sind Fotos, Gesundheitsakte, Hausapotheke, Wege und Wecker.';
 const elsewhere = 'Kriegich läuft jetzt auf einem anderen Handy.';
 const updateFirst = 'Bitte aktualisiere Kriegich zuerst.';
 const keyNow = 'Der Schlüssel ist gerade nicht lesbar.';

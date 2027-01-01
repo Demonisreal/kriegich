@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../data/cause.dart';
 import '../../data/db.dart';
+import '../../data/medical_words.dart';
 import '../../data/plate.dart';
 import '../../sync/account.dart';
 import '../../sync/api.dart';
@@ -24,7 +25,8 @@ const _maxParts = 40;
 const _sent = [
   'Das Foto geht verkleinert und ohne Ort und Zeit an deinen Server. Der fragt damit Claude, eine KI der Firma '
       'Anthropic.',
-  'Dazu kommen deine Töpfe der letzten 4 Tage mit Name, Portionen und Zutaten, höchstens 20. Sonst nichts.',
+  'Dazu kommen deine Töpfe der letzten 4 Tage mit Name, Portionen und Zutaten, höchstens 20, aber keine Medikamente. '
+      'Sonst nichts.',
   'Kriegich und dein Server heben das Foto nicht auf. Anthropic löscht es nach eigenen Angaben nach spätestens '
       '30 Tagen, in Ausnahmen später.',
   'Am besten ist nur das Essen im Bild.',
@@ -150,17 +152,23 @@ class _PlateLineState extends State<PlateLine> {
     unawaited(_lead());
     final MealResp seen;
     try {
+      final drugs = await widget.db.drugWords();
+      if (!mounted || !identical(asking, _asking)) return;
       seen = await widget.plates.account.meal(
         MealReq(
           image: base64Encode(photo),
           pots: [
             for (final (i, pot) in pots.indexed)
-              SentPot(
-                ref: i + 1,
-                name: pot.name,
-                servings: pot.servings,
-                ingredients: [for (final part in potParts(pot).take(_maxParts)) part.name],
-              ),
+              if (!drugs.inName(pot.name))
+                SentPot(
+                  ref: i + 1,
+                  name: pot.name,
+                  servings: pot.servings,
+                  ingredients: [
+                    for (final part in potParts(pot).take(_maxParts))
+                      if (!drugs.inName(part.name)) part.name,
+                  ],
+                ),
           ],
         ),
         stop: asking.future,

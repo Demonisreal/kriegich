@@ -269,7 +269,7 @@ void main() {
   });
 
   test('jede ausgelieferte Fassung lässt sich einspielen', () async {
-    for (final version in [1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21]) {
+    for (final version in [1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22]) {
       picked.parent.createSync();
       pick('sicherung-v$version.db');
       await restore();
@@ -290,7 +290,7 @@ void main() {
   });
 
   test('aus jeder ausgelieferten Fassung ist danach jede Zeile Wort für Wort da', () async {
-    for (final version in [1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21]) {
+    for (final version in [1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22]) {
       picked.parent.createSync();
       pick('sicherung-v$version.db');
       late final Map<String, List<Map<String, Object?>>> before;
@@ -570,6 +570,17 @@ void main() {
       expect(File('${file.parent.path}/photos/savings/v20-rad.jpg').existsSync(), isTrue);
     },
   );
+
+  test('die Testsicherung aus Fassung 22 hat Mikas Antwort und die Fotos, aber keine Angebote', () async {
+    pick('sicherung-v22.db');
+    await restore();
+    final got = rows(readyFile(file));
+    expect((got['flyer_names']!.single['name_key'], got['flyer_names']!.single['fits']), ('GOUDA', 1));
+    expect([...got['flyers']!, ...got['flyer_offers']!], isEmpty);
+    expect(got['pairs']!.single['label'], 'Kim');
+    expect((await finishSwap(file)).swap, Swap.done);
+    expect(File('${file.parent.path}/photos/savings/v20-rad.jpg').existsSync(), isTrue);
+  });
 
   test(
     'Nie-Liste und Verbindung überstehen die nächste Sicherung, Runde und gemeinsame Zeilen bleiben nur hier',
@@ -879,6 +890,87 @@ void main() {
         },
       );
       expect(got['workouts'], hasLength(5));
+    });
+
+    String pack(String id, String name, String at, {bool gone = false, int missing = 0, String? until}) =>
+        'INSERT INTO cabinet_items (id, kind, name, missing, expires, updated_at, deleted_at) VALUES '
+        "('$id', 'remedy', '$name', $missing, ${until == null ? 'NULL' : "'$until'"}, '2036-${at}T10:00:00.000Z', "
+        "${gone ? "'2036-${at}T10:00:00.000Z'" : 'NULL'})";
+
+    test('Hausapotheke: beide Hälften bleiben, je Packung gilt der neuere Stand, Weggeworfenes bleibt weg', () async {
+      final there = await AppDb.open(file, key);
+      for (final sql in [
+        pack('nur-dort', 'Dortin', '01-05'),
+        pack('hier-neuer', 'Alt dort', '01-03'),
+        pack('dort-neuer', 'Neu dort', '01-07', missing: 1),
+        pack('weg', 'Wegin', '01-03'),
+        pack('gleich', 'Aus der Datei', '01-04'),
+      ]) {
+        await there.customStatement(sql);
+      }
+      final made = await writeBackup(there, words, readKey: () async => key, dir: () async => dir);
+      await there.close();
+      picked.parent.createSync();
+      made.renameSync(picked.path);
+      file.deleteSync();
+      await phone([
+        pack('nur-hier', 'Hierin', '01-05'),
+        pack('hier-neuer', 'Neu hier', '01-09'),
+        pack('dort-neuer', 'Alt hier', '01-02'),
+        pack('weg', 'Wegin', '01-08', gone: true),
+        pack('gleich', 'Vom Handy', '01-04'),
+      ]);
+      const kept = {
+        ('nur-hier', 'Hierin', 0, false),
+        ('nur-dort', 'Dortin', 0, false),
+        ('hier-neuer', 'Neu hier', 0, false),
+        ('dort-neuer', 'Neu dort', 1, false),
+        ('weg', 'Wegin', 0, true),
+        ('gleich', 'Vom Handy', 0, false),
+      };
+      final got = await through();
+      expect({
+        for (final c in got['cabinet_items']!) (c['id'], c['name'], c['missing'], c['deleted_at'] != null),
+      }, kept);
+    });
+
+    test('Hausapotheke: ein unlesbarer Monat verdrängt keine heile Zeile und nimmt keine weg', () async {
+      final there = await AppDb.open(file, key);
+      for (final sql in [
+        pack('heil-hier', 'Kaputt dort', '01-09', until: '2037-13'),
+        pack('heil-dort', 'Aus der Datei', '01-02', until: '2037-06'),
+        pack('nur-dort', 'Dortin', '01-02', until: 'bald'),
+      ]) {
+        await there.customStatement(sql);
+      }
+      final made = await writeBackup(there, words, readKey: () async => key, dir: () async => dir);
+      await there.close();
+      picked.parent.createSync();
+      made.renameSync(picked.path);
+      file.deleteSync();
+      await phone([
+        pack('heil-hier', 'Vom Handy', '01-02', until: '2037-05'),
+        pack('heil-dort', 'Kaputt hier', '01-09', until: '2037-13'),
+        pack('nur-hier', 'Hierin', '01-02', until: '2037-00'),
+      ]);
+      final got = await through();
+      expect(
+        {for (final c in got['cabinet_items']!) (c['id'], c['name'], c['expires'])},
+        {
+          ('heil-hier', 'Vom Handy', '2037-05'), ('heil-dort', 'Aus der Datei', '2037-06'), //
+          ('nur-hier', 'Hierin', '2037-00'), ('nur-dort', 'Dortin', 'bald'),
+        },
+      );
+    });
+
+    test('Hausapotheke: eine ältere Datei ohne die Tabelle nimmt nichts weg', () async {
+      await phone([pack('hier', 'Hierin', '01-05'), pack('weg', 'Wegin', '01-08', gone: true)]);
+      backup(const []);
+      final got = await through();
+      expect(
+        {for (final c in got['cabinet_items']!) (c['id'], c['deleted_at'] != null)},
+        {('hier', false), ('weg', true)},
+      );
     });
 
     test('ein Abbruch an jeder Stelle lässt den alten Stand ganz', () async {

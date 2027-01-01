@@ -75,7 +75,7 @@ void main() {
 
   test('was von den Einstellungen auf dem Handy bleibt, löst nichts aus', () async {
     final local = syncTables.firstWhere((t) => t.name == 'settings').local;
-    expect(local, hasLength(13));
+    expect(local, hasLength(14));
     for (final column in local) {
       await db.customStatement('UPDATE settings SET "$column" = "$column"');
     }

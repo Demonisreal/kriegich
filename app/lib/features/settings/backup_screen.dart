@@ -35,7 +35,10 @@ class BackupScreen extends StatelessWidget {
           const SizedBox(height: 8),
           Text('Eine verschlüsselte Datei mit deinen Einträgen. Leg sie woanders ab als auf dem Handy.', style: note),
           const SizedBox(height: 12),
-          Text('Mit Gesundheitsakte und ihren Fotos.', style: Theme.of(context).textTheme.bodyLarge),
+          Text(
+            'Mit Hausapotheke, Gesundheitsakte und den Fotos der Akte.',
+            style: Theme.of(context).textTheme.bodyLarge,
+          ),
           if (restorer case final restorer?) ...[
             const SizedBox(height: 24),
             Align(

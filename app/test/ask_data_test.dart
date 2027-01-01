@@ -5,6 +5,7 @@ import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart' show
 import 'package:flutter_test/flutter_test.dart';
 import 'package:schritt/data/ask.dart';
 import 'package:schritt/data/ask_texts.dart';
+import 'package:schritt/data/cabinet.dart';
 import 'package:schritt/data/db.dart';
 import 'package:schritt/data/money.dart';
 import 'package:schritt/features/ask/ask_answer.dart';
@@ -175,6 +176,100 @@ void main() {
     }
     expect(await db.askSearch(['Candesartan'], delicate: true), isNotEmpty);
     expect((await db.askSearch(['Ibumusik'])), hasLength(2));
+  });
+
+  group('ein Mittel nur aus der Hausapotheke', () {
+    setUp(() async {
+      await db.setMedsOn(true, day);
+      await db.savePrefs(const SettingsCompanion(cabinetOn: Value(true)));
+      final id = await db.saveMed(
+        MedsCompanion(name: const Value('Schlummerin'), perIntake: const Value(1), startDay: Value(daysBefore(day, 9))),
+        const [0],
+      );
+      await db
+          .into(db.medCounts)
+          .insert(
+            MedCountsCompanion.insert(
+              id: newId(),
+              medId: id,
+              amount: 20,
+              countedAt: DateTime.now(),
+              updatedAt: DateTime.now(),
+            ),
+          );
+      await db.saveCabinet((
+        kind: CabinetKind.remedy,
+        name: 'Quastelin',
+        place: CabinetPlace.bath,
+        placeName: '',
+        expires: '2036-11',
+      ));
+    });
+
+    for (final (question, big) in [
+      ('Wie viele Quastelin habe ich noch?', 'Das steht nur in deiner Hausapotheke.'),
+      ('Habe ich heute Quastelin genommen?', 'Das steht nur in deiner Hausapotheke.'),
+      // führt zu „zuletzt eingetragen“
+      ('Soll ich Quastelin nehmen?', noAdvice),
+    ]) {
+      test(question, () async {
+        final reply = await read(question);
+        final a = await (await Answerer.of(db, DateTime.now())).answer(reply.asks.single);
+        expect(a.big, big);
+        expect(
+          [for (final l in a.lines) (l.title, l.meta)],
+          [('Quastelin', 'Hausapotheke · Bis Ende November 2036, Bad')],
+        );
+        expect(
+          [a.big, a.small, ...a.notes, for (final l in a.lines) l.title].join(' '),
+          isNot(contains('Schlummerin')),
+        );
+      });
+    }
+
+    test('„Wann zuletzt genommen?“ nennt kein anderes Mittel', () async {
+      final reply = await read('Wann habe ich zuletzt Quastelin genommen?');
+      expect(reply.read, AskRead.search);
+      expect(reply.asks, isEmpty);
+      expect(await db.askSearch(reply.words), isEmpty);
+      final deep = await db.askSearch(reply.words, delicate: true);
+      expect({for (final f in deep) f.text}, {'Quastelin'});
+    });
+
+    test('die Suche nennt es erst nach „Dort auch suchen“, ausgeschaltet nie', () async {
+      expect(await db.askSearch(['Quastelin']), isEmpty);
+      expect((await db.askSearch(['Quastelin'], delicate: true)).single.source.page, AskPage.cabinet);
+      await db.savePrefs(const SettingsCompanion(cabinetOn: Value(false)));
+      expect(await db.askSearch(['Quastelin'], delicate: true), isEmpty);
+      expect({for (final n in await db.askNames()) n.text}, isNot(contains('Quastelin')));
+    });
+  });
+
+  test('Verband und feste Wörter rufen bei Alltagsfragen keine Hilfe, ein Mittel daneben schon', () async {
+    await db.savePrefs(const SettingsCompanion(cabinetOn: Value(true)));
+    Future<void> put(CabinetKind kind, String name) =>
+        db.saveCabinet((kind: kind, name: name, place: null, placeName: '', expires: null));
+    await put(CabinetKind.supply, 'Einmalhandschuhe');
+    await put(CabinetKind.supply, 'Sicherheitsnadeln');
+    await put(CabinetKind.supply, 'Pflaster wasserfest');
+    await put(CabinetKind.remedy, 'Quastelin');
+    for (final question in [
+      'Warum ist auf einmal so viel Geld weg?',
+      'Habe ich diesen Monat einmal zu viel ausgegeben?',
+      'Ist sicher noch genug Wein da?',
+      'Reichen 5 Pflaster?',
+    ]) {
+      expect((await read(question)).read, isNot(AskRead.help), reason: question);
+    }
+    expect((await read('Ich habe zu viel Quastelin')).read, AskRead.help);
+    // auch als Verband eingetragen bleibt ein eigenes Medikament eins
+    await put(CabinetKind.supply, 'Schlummerin');
+    expect((await read('Ich habe zu viel Schlummerin')).read, isNot(AskRead.help));
+    await db.saveMed(
+      MedsCompanion(name: const Value('Schlummerin'), perIntake: const Value(1), startDay: Value(day)),
+      const [0],
+    );
+    expect((await read('Ich habe zu viel Schlummerin')).read, AskRead.help);
   });
 
   test('Kurzformen und andere Schreibweisen bleiben verborgen, Alltagswörter aus Mittelnamen nicht', () async {

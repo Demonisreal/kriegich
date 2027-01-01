@@ -29,7 +29,7 @@ void main() {
         row.read<String>('name'),
     ]..sort();
     expect([for (final t in syncTables) t.name, ...deviceTables]..sort(), there);
-    expect(syncTables, hasLength(107));
+    expect(syncTables, hasLength(111));
   });
 
   test('Akte, Wege, Wecker und Puls gehen nie mit', () {
@@ -40,6 +40,7 @@ void main() {
       'walks',
       'alarms',
       'wake_refs',
+      'cabinet_items',
       'month_photos',
       'outbox',
       'focus_runs',

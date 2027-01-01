@@ -441,8 +441,8 @@ class _ConnectScreenState extends State<ConnectScreen> with Secure {
       if (missing != null && !unopened) const Soft(_openOther),
       const Soft('Ab dann sichert dieses Handy deine Einträge, das alte nicht mehr.'),
       const Soft(
-        '$notIncluded Brauchst du die Fotos oder die Gesundheitsakte, spiel zuerst die Sicherungsdatei ein. Kalender '
-        'und Wecker stellst du auf einem neuen Handy neu ein.',
+        '$notIncluded Brauchst du die Fotos, die Gesundheitsakte oder die Hausapotheke, spiel zuerst die '
+        'Sicherungsdatei ein. Kalender und Wecker stellst du auf einem neuen Handy neu ein.',
       ),
       Acts([blackPill(context, 'Vom Server holen', Icons.cloud_download_rounded, _take)]),
     ]);
@@ -489,7 +489,7 @@ class _ConnectScreenState extends State<ConnectScreen> with Secure {
         const Soft('Der Stand vom Server bleibt mindestens 30 Tage als Reserve auf diesem Handy.'),
       ] else ...[
         _strong(lost),
-        const Soft('$_reserve Gesundheitsakte, Wege und Wecker auf diesem Handy bleiben, wie sie sind.'),
+        const Soft('$_reserve Gesundheitsakte, Hausapotheke, Wege und Wecker auf diesem Handy bleiben, wie sie sind.'),
       ],
       const Soft('Läuft Kriegich noch auf einem anderen Handy, sichert es danach nichts mehr.'),
       Acts([

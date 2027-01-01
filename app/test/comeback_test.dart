@@ -56,6 +56,8 @@ const noTrace = {
   'flyers', 'flyer_offers', 'flyer_names',
   // die Spur ist die Zeile in shopping oder tasks
   'pairs', 'pair_items',
+  // Vorräte, Zählerstände und Preise
+  'cabinet_items', 'energy_deals', 'meters', 'meter_readings', 'meter_rates',
 };
 
 void main() {

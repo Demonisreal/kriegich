@@ -7,11 +7,13 @@ import 'package:drift/isolate.dart' show DriftRemoteException;
 import 'package:flutter/foundation.dart' show mapEquals;
 import 'package:sqlite3/sqlite3.dart';
 
+import '../src/rust/api/cabinet.dart';
 import '../src/rust/api/climb.dart';
 import '../src/rust/api/hut.dart';
 import '../src/rust/api/pulse.dart';
 import '../src/rust/api/tag.dart' show dayAt;
 import 'backup.dart';
+import 'cabinet.dart' show realMonth;
 import 'cause.dart';
 import 'cipher.dart';
 import 'db.dart';
@@ -447,6 +449,7 @@ const _areas = [
   ['pulse_hours'],
   ['oxygen_nights'],
   ['workouts'],
+  ['cabinet_items'],
 ];
 
 // Schlüssel und Wert, bei gleichem Schlüssel gilt das Handy
@@ -477,7 +480,7 @@ Future<Mine> _mine(String home, String key, bool rescue) => Isolate.run(() {
   // dieselbe Regel wie bei der Akte in _weigh
   void skip(Object e) {
     if (!rescue && e is SqliteException && _passing.contains(e.resultCode)) {
-      throw const BackupRefused(BackupFault.failed, 'Bergtour und Puls');
+      throw const BackupRefused(BackupFault.failed, 'Bergtour, Puls und Hausapotheke');
     }
     left = true;
   }
@@ -687,6 +690,9 @@ Future<Map<String, int>> joinInto(String fresh, String key, Mine mine, {bool sen
     });
   }
   if (own['workouts'] case final moves?) join(() => {'workouts': _joinMoves(moves, there['workouts']!)});
+  if (own['cabinet_items'] case final packs?) {
+    join(() => {'cabinet_items': _joinCabinet(packs, there['cabinet_items']!)});
+  }
   final measured = {for (final t in _measured.keys) t: ?own[t]};
   return _putJoined(fresh, key, joined, there, measured, send: send, left: left);
 }
@@ -709,6 +715,8 @@ bool _isDay(Object? day) => day is String && realDay(day) != null;
 
 // mehr passt nicht durch die Brücke
 bool _isCount(Object? n) => n is int && n >= 0 && n <= 0xffffffff;
+
+bool _isMonth(Object? month) => month == null || month is String && realMonth(month) != null;
 
 bool _isTime(Object? at) => at is String && DateTime.tryParse(at) != null;
 
@@ -791,6 +799,23 @@ _Rows _joinMoves(_Rows mine, _Rows there) {
         {...row, 'deleted_at': m.off ? row['deleted_at'] ?? DateTime.now().toUtc().toIso8601String() : null},
     for (final MapEntry(key: id, value: row) in moves.odd.entries)
       if (!ids.contains(id)) row,
+  ];
+}
+
+// auch Weggeworfenes ist eine Zeile und kommt so nicht aus der Sicherung zurück
+_Rows _joinCabinet(_Rows mine, _Rows there) {
+  List<CabinetStamp> stamps(_Rows rows) => [
+    for (final c in rows)
+      CabinetStamp(id: c['id'] as String, changedMs: DateTime.parse(c['updated_at'] as String).millisecondsSinceEpoch),
+  ];
+  final packs = _split(mine, there, (c) => _isTime(c['updated_at']) && _isMonth(c['expires']));
+  final here = {for (final c in packs.mine) c['id']: c};
+  final saved = {for (final c in packs.there) c['id']: c};
+  final merged = cabinetMerge(phone: stamps(packs.mine), saved: stamps(packs.there));
+  return [
+    for (final CabinetPick(:id, saved: fromFile) in merged) (fromFile ? saved : here)[id]!,
+    for (final MapEntry(key: id, value: row) in packs.odd.entries)
+      if (!here.containsKey(id) && !saved.containsKey(id)) row,
   ];
 }
 
