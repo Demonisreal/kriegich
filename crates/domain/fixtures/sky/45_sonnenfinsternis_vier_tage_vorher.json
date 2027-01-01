@@ -1,0 +1,8 @@
+{
+  "fall": "Vier Tage vorher noch nicht",
+  "call": "sun_eclipse",
+  "args": {
+    "now": "2027-07-29T08:00:00+02:00"
+  },
+  "expect": null
+}

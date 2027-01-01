@@ -1,0 +1,20 @@
+{
+  "fall": "Merkur steht beim Mond, das gibt keine Zeile",
+  "call": "night",
+  "args": {
+    "now": "2030-04-04T18:00:00+02:00"
+  },
+  "expect": {
+    "planets": [
+      "Mercury",
+      "Saturn"
+    ],
+    "near": null,
+    "row": null,
+    "seen": {
+      "Saturn": {
+        "until": "04.04. 22:30"
+      }
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "fall": "Der Mond geht um 1:33 Winterzeit auf",
+  "call": "night",
+  "args": {
+    "now": "2027-03-27T20:00:00+01:00"
+  },
+  "expect": {
+    "day": "2027-03-27",
+    "stars": "27.03. 19:45",
+    "moon": [
+      "Gibbous",
+      false
+    ],
+    "moon_seen": null,
+    "moon_rise": [
+      "28.03. 01:30",
+      "SE"
+    ]
+  }
+}

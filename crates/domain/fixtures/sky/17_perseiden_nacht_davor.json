@@ -1,0 +1,15 @@
+{
+  "fall": "Nacht davor, keine Zeile",
+  "call": "night",
+  "args": {
+    "now": "2029-08-11T18:00:00+02:00"
+  },
+  "expect": {
+    "shower": [
+      "Perseids",
+      false,
+      false
+    ],
+    "row": null
+  }
+}

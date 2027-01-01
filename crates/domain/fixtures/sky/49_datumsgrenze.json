@@ -1,0 +1,16 @@
+{
+  "fall": "Ortszeit einen ganzen Tag vor der Sonnenzeit",
+  "call": "night",
+  "args": {
+    "now": "2027-01-15T16:00:00+14:00",
+    "tz": "Pacific/Kiritimati",
+    "place": [
+      1.9,
+      -157.4
+    ]
+  },
+  "expect": {
+    "day": "2027-01-15",
+    "stars": "15.01. 19:15"
+  }
+}

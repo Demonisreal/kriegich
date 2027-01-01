@@ -1,0 +1,28 @@
+{
+  "fall": "Halbmond zur Minute von USNO, Neumond und Vollmond zwölf Stunden danach",
+  "call": "shapes",
+  "args": [
+    "2027-01-08T08:24:00Z",
+    "2027-01-15T20:34:00Z",
+    "2027-01-23T00:17:00Z",
+    "2027-01-29T10:55:00Z"
+  ],
+  "expect": [
+    [
+      "New",
+      true
+    ],
+    [
+      "Half",
+      true
+    ],
+    [
+      "Full",
+      false
+    ],
+    [
+      "Half",
+      false
+    ]
+  ]
+}

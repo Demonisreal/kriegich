@@ -1,0 +1,27 @@
+{
+  "fall": "Bewölkt: keine Zeile, die Seite bleibt vollständig",
+  "call": "night",
+  "args": {
+    "now": "2027-05-12T18:00:00+02:00",
+    "clouds": [
+      "2027-05-12T15:00:00Z",
+      "2027-05-12T19:00:00Z",
+      [
+        90,
+        90,
+        90,
+        90,
+        90,
+        90
+      ]
+    ]
+  },
+  "expect": {
+    "clouds": "Overcast",
+    "near": [
+      "Jupiter",
+      "12.05. 21:45"
+    ],
+    "row": null
+  }
+}

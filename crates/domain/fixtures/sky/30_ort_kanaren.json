@@ -1,0 +1,15 @@
+{
+  "fall": "Handy eine Stunde neben Kassel, gerechnet wird weiter",
+  "call": "night",
+  "args": {
+    "now": "2027-01-15T14:00:00Z",
+    "tz": "Atlantic/Canary"
+  },
+  "expect": {
+    "sunset": [
+      "15.01. 15:45",
+      "SW"
+    ],
+    "stars": "15.01. 16:45"
+  }
+}

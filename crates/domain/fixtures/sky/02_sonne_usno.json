@@ -1,0 +1,103 @@
+{
+  "fall": "Untergang und Dämmerung in Kassel nach USNO",
+  "call": "crossings",
+  "args": [
+    {
+      "body": "sun",
+      "limit": -0.833,
+      "rising": false,
+      "at": "2027-01-15T16:43:00+01:00"
+    },
+    {
+      "body": "sun",
+      "limit": -6.0,
+      "rising": false,
+      "at": "2027-01-15T17:21:00+01:00"
+    },
+    {
+      "body": "sun",
+      "limit": -0.833,
+      "rising": false,
+      "at": "2027-03-28T19:48:00+02:00"
+    },
+    {
+      "body": "sun",
+      "limit": -6.0,
+      "rising": false,
+      "at": "2027-03-28T20:21:00+02:00"
+    },
+    {
+      "body": "sun",
+      "limit": -0.833,
+      "rising": false,
+      "at": "2027-06-21T21:42:00+02:00"
+    },
+    {
+      "body": "sun",
+      "limit": -6.0,
+      "rising": false,
+      "at": "2027-06-21T22:29:00+02:00"
+    },
+    {
+      "body": "sun",
+      "limit": -0.833,
+      "rising": false,
+      "at": "2027-08-12T20:50:00+02:00"
+    },
+    {
+      "body": "sun",
+      "limit": -6.0,
+      "rising": false,
+      "at": "2027-08-12T21:28:00+02:00"
+    },
+    {
+      "body": "sun",
+      "limit": -0.833,
+      "rising": false,
+      "at": "2027-10-31T16:58:00+01:00"
+    },
+    {
+      "body": "sun",
+      "limit": -6.0,
+      "rising": false,
+      "at": "2027-10-31T17:33:00+01:00"
+    },
+    {
+      "body": "sun",
+      "limit": -0.833,
+      "rising": false,
+      "at": "2027-12-14T16:14:00+01:00"
+    },
+    {
+      "body": "sun",
+      "limit": -6.0,
+      "rising": false,
+      "at": "2027-12-14T16:54:00+01:00"
+    },
+    {
+      "body": "sun",
+      "limit": -0.833,
+      "rising": false,
+      "at": "2028-07-06T21:39:00+02:00"
+    },
+    {
+      "body": "sun",
+      "limit": -6.0,
+      "rising": false,
+      "at": "2028-07-06T22:24:00+02:00"
+    },
+    {
+      "body": "sun",
+      "limit": -0.833,
+      "rising": false,
+      "at": "2028-12-31T16:24:00+01:00"
+    },
+    {
+      "body": "sun",
+      "limit": -6.0,
+      "rising": false,
+      "at": "2028-12-31T17:04:00+01:00"
+    }
+  ],
+  "expect": 16
+}

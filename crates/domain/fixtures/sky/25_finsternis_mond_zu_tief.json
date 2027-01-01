@@ -1,0 +1,10 @@
+{
+  "fall": "Unter 5 Grad ist sie vorbei, auch wenn sie weiterläuft",
+  "call": "night",
+  "args": {
+    "now": "2029-06-26T04:35:00+02:00"
+  },
+  "expect": {
+    "eclipse": null
+  }
+}

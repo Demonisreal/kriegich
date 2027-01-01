@@ -1,0 +1,40 @@
+{
+  "fall": "Sterne erst gegen 23 Uhr, der Mond kommt noch",
+  "call": "night",
+  "args": {
+    "now": "2027-06-21T20:00:00+02:00"
+  },
+  "expect": {
+    "sunset": [
+      "21.06. 21:45",
+      "NW"
+    ],
+    "stars": "21.06. 23:00",
+    "late_stars": true,
+    "moon_seen": null,
+    "moon_rise": [
+      "21.06. 23:30",
+      "SE"
+    ],
+    "planets": [
+      "Jupiter",
+      "Mars"
+    ],
+    "seen": {
+      "Jupiter": {
+        "facing": "W",
+        "height": "Half",
+        "from": "21.06. 22:30",
+        "until": "21.06. 23:30",
+        "clears": true
+      },
+      "Mars": {
+        "facing": "W",
+        "height": "Half",
+        "from": "21.06. 23:00",
+        "until": null,
+        "clears": true
+      }
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "fall": "Weit im Westen der Zeitzone, spät dunkel",
+  "call": "night",
+  "args": {
+    "now": "2027-06-21T20:00:00+02:00",
+    "tz": "Europe/Madrid",
+    "place": [
+      42.9,
+      -9.3
+    ]
+  },
+  "expect": {
+    "day": "2027-06-21",
+    "sunset": [
+      "21.06. 22:15",
+      "NW"
+    ],
+    "stars": "21.06. 23:15",
+    "late_stars": true
+  }
+}

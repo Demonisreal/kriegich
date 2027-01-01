@@ -1,0 +1,50 @@
+{
+  "fall": "Halbmond und Saturn, Jupiter geht später auf",
+  "call": "night",
+  "args": {
+    "now": "2027-01-15T16:00:00+01:00"
+  },
+  "expect": {
+    "day": "2027-01-15",
+    "guessed": false,
+    "sunset": [
+      "15.01. 16:45",
+      "SW"
+    ],
+    "stars": "15.01. 17:45",
+    "late_stars": false,
+    "moon": [
+      "Half",
+      true
+    ],
+    "moon_seen": {
+      "facing": "S",
+      "height": "High",
+      "from": "15.01. 17:15",
+      "until": null,
+      "clears": true
+    },
+    "moon_rise": null,
+    "planets": [
+      "Saturn",
+      "Jupiter",
+      "Mars"
+    ],
+    "shower": null,
+    "eclipse": null,
+    "clouds": null,
+    "row": null,
+    "seen": {
+      "Saturn": {
+        "until": "15.01. 22:30"
+      },
+      "Jupiter": {
+        "facing": "E",
+        "from": "15.01. 20:15"
+      },
+      "Mars": {
+        "from": "15.01. 21:30"
+      }
+    }
+  }
+}

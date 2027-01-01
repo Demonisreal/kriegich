@@ -1,0 +1,14 @@
+{
+  "fall": "Vor 12 Uhr noch keine Zeile",
+  "call": "night",
+  "args": {
+    "now": "2027-05-12T11:59:00+02:00"
+  },
+  "expect": {
+    "near": [
+      "Jupiter",
+      "12.05. 21:45"
+    ],
+    "row": null
+  }
+}

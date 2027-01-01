@@ -1,0 +1,19 @@
+{
+  "fall": "Mitternachtssonne",
+  "call": "night",
+  "args": {
+    "now": "2027-06-21T20:00:00+02:00",
+    "tz": "Europe/Oslo",
+    "place": [
+      69.6,
+      19.0
+    ]
+  },
+  "expect": {
+    "sunset": null,
+    "stars": null,
+    "late_stars": false,
+    "planets": [],
+    "figures": []
+  }
+}

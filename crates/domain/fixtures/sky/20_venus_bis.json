@@ -1,0 +1,18 @@
+{
+  "fall": "Venus steht hoch und geht am Abend unter",
+  "call": "night",
+  "args": {
+    "now": "2028-02-29T17:00:00+01:00"
+  },
+  "expect": {
+    "seen": {
+      "Venus": {
+        "facing": "SW",
+        "height": "Half",
+        "from": "29.02. 18:30",
+        "until": "29.02. 21:15",
+        "clears": true
+      }
+    }
+  }
+}

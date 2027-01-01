@@ -1,0 +1,14 @@
+{
+  "fall": "Um 4:00 gilt der nächste Abend",
+  "call": "night",
+  "args": {
+    "now": "2027-08-13T04:00:00+02:00"
+  },
+  "expect": {
+    "day": "2027-08-13",
+    "sunset": [
+      "13.08. 20:45",
+      "NW"
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "fall": "Hauptnacht ohne hellen Mond, Zeile",
+  "call": "night",
+  "args": {
+    "now": "2029-08-12T18:00:00+02:00"
+  },
+  "expect": {
+    "shower": [
+      "Perseids",
+      true,
+      false
+    ],
+    "row": "Shower(Perseids)"
+  }
+}

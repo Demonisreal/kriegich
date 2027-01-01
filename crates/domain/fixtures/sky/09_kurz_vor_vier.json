@@ -1,0 +1,10 @@
+{
+  "fall": "3:59 ist noch die alte Nacht",
+  "call": "night",
+  "args": {
+    "now": "2027-08-13T03:59:00+02:00"
+  },
+  "expect": {
+    "day": "2027-08-12"
+  }
+}

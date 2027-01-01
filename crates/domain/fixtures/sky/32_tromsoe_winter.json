@@ -1,0 +1,16 @@
+{
+  "fall": "Polarnacht, die Sonne geht gar nicht auf",
+  "call": "night",
+  "args": {
+    "now": "2027-12-21T12:00:00+01:00",
+    "tz": "Europe/Oslo",
+    "place": [
+      69.6,
+      19.0
+    ]
+  },
+  "expect": {
+    "sunset": null,
+    "stars": "21.12. 14:45"
+  }
+}

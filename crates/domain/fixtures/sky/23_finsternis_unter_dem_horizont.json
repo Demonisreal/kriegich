@@ -1,0 +1,10 @@
+{
+  "fall": "06.07.2028 bleibt der Mond unten",
+  "call": "night",
+  "args": {
+    "now": "2028-07-06T18:00:00+02:00"
+  },
+  "expect": {
+    "eclipse": null
+  }
+}

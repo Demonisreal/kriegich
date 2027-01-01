@@ -1,0 +1,13 @@
+{
+  "fall": "Um 21:15 ist sie noch nicht zu Ende",
+  "call": "sun_eclipse",
+  "args": {
+    "now": "2039-06-21T21:15:00+02:00"
+  },
+  "expect": [
+    "2039-06-21",
+    "19:30",
+    "20:30",
+    false
+  ]
+}

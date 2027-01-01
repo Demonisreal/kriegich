@@ -1,0 +1,22 @@
+{
+  "fall": "Hauptnacht mit hellem Mond, keine Zeile",
+  "call": "night",
+  "args": {
+    "now": "2027-08-12T18:00:00+02:00"
+  },
+  "expect": {
+    "shower": [
+      "Perseids",
+      true,
+      true
+    ],
+    "moon_seen": {
+      "facing": "S",
+      "height": "Low",
+      "from": "12.08. 21:30",
+      "until": null,
+      "clears": false
+    },
+    "row": null
+  }
+}

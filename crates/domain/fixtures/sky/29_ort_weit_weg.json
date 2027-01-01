@@ -1,0 +1,9 @@
+{
+  "fall": "Handy in New York, Ort noch Kassel",
+  "call": "night",
+  "args": {
+    "now": "2027-01-15T16:00:00-05:00",
+    "tz": "America/New_York"
+  },
+  "expect": null
+}

@@ -1,0 +1,49 @@
+{
+  "fall": "Monduntergänge, 0:16 am 15.01. gehört zur Nacht davor, 1:35 am 16.01. zum Abend",
+  "call": "crossings",
+  "args": [
+    {
+      "body": "moon",
+      "limit": -0.833,
+      "rising": false,
+      "at": "2027-01-15T00:16:00+01:00"
+    },
+    {
+      "body": "moon",
+      "limit": -0.833,
+      "rising": false,
+      "at": "2027-01-16T01:35:00+01:00"
+    },
+    {
+      "body": "moon",
+      "limit": -0.833,
+      "rising": false,
+      "at": "2027-05-13T02:43:00+02:00"
+    },
+    {
+      "body": "moon",
+      "limit": -0.833,
+      "rising": false,
+      "at": "2027-08-12T00:38:00+02:00"
+    },
+    {
+      "body": "moon",
+      "limit": -0.833,
+      "rising": false,
+      "at": "2027-08-13T01:34:00+02:00"
+    },
+    {
+      "body": "moon",
+      "limit": -0.833,
+      "rising": false,
+      "at": "2027-10-31T17:23:00+01:00"
+    },
+    {
+      "body": "moon",
+      "limit": -0.833,
+      "rising": false,
+      "at": "2029-06-26T05:13:00+02:00"
+    }
+  ],
+  "expect": 7
+}

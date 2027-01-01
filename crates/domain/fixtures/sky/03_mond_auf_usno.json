@@ -1,0 +1,55 @@
+{
+  "fall": "Mondaufgänge in Kassel nach USNO, jeder mit Datum",
+  "call": "crossings",
+  "args": [
+    {
+      "body": "moon",
+      "limit": -0.833,
+      "rising": true,
+      "at": "2027-01-15T10:49:00+01:00"
+    },
+    {
+      "body": "moon",
+      "limit": -0.833,
+      "rising": true,
+      "at": "2027-03-28T02:34:00+02:00"
+    },
+    {
+      "body": "moon",
+      "limit": -0.833,
+      "rising": true,
+      "at": "2027-06-21T23:32:00+02:00"
+    },
+    {
+      "body": "moon",
+      "limit": -0.833,
+      "rising": true,
+      "at": "2027-08-12T18:35:00+02:00"
+    },
+    {
+      "body": "moon",
+      "limit": -0.833,
+      "rising": true,
+      "at": "2027-10-31T09:54:00+01:00"
+    },
+    {
+      "body": "moon",
+      "limit": -0.833,
+      "rising": true,
+      "at": "2027-12-14T16:49:00+01:00"
+    },
+    {
+      "body": "moon",
+      "limit": -0.833,
+      "rising": true,
+      "at": "2028-07-06T21:40:00+02:00"
+    },
+    {
+      "body": "moon",
+      "limit": -0.833,
+      "rising": true,
+      "at": "2028-12-31T16:11:00+01:00"
+    }
+  ],
+  "expect": 8
+}

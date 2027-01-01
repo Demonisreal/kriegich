@@ -1,0 +1,16 @@
+{
+  "fall": "Total, der Mond muss erst über 5 Grad",
+  "call": "night",
+  "args": {
+    "now": "2028-12-31T15:00:00+01:00"
+  },
+  "expect": {
+    "eclipse": {
+      "from": "31.12. 17:00",
+      "deepest": "31.12. 17:45",
+      "total": true,
+      "late": false
+    },
+    "row": "Eclipse"
+  }
+}

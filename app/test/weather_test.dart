@@ -5,6 +5,7 @@ import 'dart:io';
 import 'package:flutter/services.dart';
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:schritt/src/rust/api/sky.dart' show CloudHour;
 import 'package:schritt/src/rust/api/weather.dart';
 import 'package:schritt/src/rust/frb_generated.dart';
 import 'package:schritt/weather/weather.dart';
@@ -80,7 +81,9 @@ void main() {
         'daily':
             'sunrise,sunset,temperature_2m_max,temperature_2m_min,precipitation_probability_max,'
             'weather_code,wind_gusts_10m_max',
+        'hourly': 'cloud_cover',
         'forecast_days': '7',
+        'forecast_hours': '48',
         'timeformat': 'unixtime',
         'timezone': 'auto',
       });
@@ -235,6 +238,63 @@ void main() {
       expect([for (final d in windy.days.cast<WideDay>()) (d.code, d.gusts)], [(61, 70.2), (null, null)]);
     });
 
+    test('Wolken je Stunde, ohne oder mit kaputtem Feld bleibt der Rest heil', () async {
+      Future<List<CloudHour>> read(Object? hourly) async {
+        answer(forecast({'hourly': ?hourly, 'timezone': zone}));
+        final sky = await meteo.sky(berlinMitte);
+        expect((sky.code, sky.sun.length, sky.forecast?.days.length), (61, 2, 2));
+        return sky.clouds;
+      }
+
+      const hours = [1797904800, 1797908400, 1797912000];
+      expect(
+        await read({
+          'time': hours,
+          'cloud_cover': [0, 55, 100],
+        }),
+        const [
+          CloudHour(atMs: 1797904800000, cover: 0),
+          CloudHour(atMs: 1797908400000, cover: 55),
+          CloudHour(atMs: 1797912000000, cover: 100),
+        ],
+      );
+      expect(
+        await read({
+          'time': hours,
+          'cloud_cover': [null, 101, 40],
+        }),
+        const [CloudHour(atMs: 1797912000000, cover: 40)],
+      );
+      // die Brücke macht aus -1 sonst 255, also bedeckt
+      expect(
+        await read({
+          'time': hours,
+          'cloud_cover': [-1, 40, 256],
+        }),
+        const [CloudHour(atMs: 1797908400000, cover: 40)],
+      );
+      expect(
+        await read({
+          'time': [-1, 1797908400, 9000000000000000],
+          'cloud_cover': [40, 40, 40],
+        }),
+        const [CloudHour(atMs: 1797908400000, cover: 40)],
+      );
+      for (final broken in <Object?>[
+        null,
+        'x',
+        {'time': hours},
+        {'time': hours, 'cloud_cover': 7},
+        {
+          'time': hours,
+          'cloud_cover': [1, 2],
+        },
+        {'time': List.filled(49, 1797904800), 'cloud_cover': List.filled(49, 1)},
+      ]) {
+        expect(await read(broken), isEmpty, reason: '$broken');
+      }
+    });
+
     test('kein Netz', () async {
       await server.close(force: true);
       await expectLater(meteo.sky(berlinMitte), throwsA(isA<SocketException>()));
@@ -281,7 +341,12 @@ void main() {
 
     test('neuer Ort fragt sofort und übersteht einen Neustart', () async {
       final w = start();
-      service.next = (code: 71, sun: const [SunTimes(riseS: 1797922855, setS: 1797953299)], forecast: null);
+      service.next = (
+        code: 71,
+        sun: const [SunTimes(riseS: 1797922855, setS: 1797953299)],
+        forecast: null,
+        clouds: const [],
+      );
       await w.setPlace(garmisch);
       expect(service.asked, [garmisch]);
       expect(photo(w), Photo.snow);
@@ -334,6 +399,7 @@ void main() {
             DayForecast(startS: 1797980400, max: 16, min: 9, rain: 49),
           ],
         ),
+        clouds: <CloudHour>[],
       );
       final w = start();
       expect(w.dayWeather('2026-12-22'), isNull);
@@ -368,6 +434,7 @@ void main() {
               WideDay(startS: start0 + i * day, max: 5.0 + i, min: 0, rain: i == 3 ? 80 : 10, code: i, gusts: 20.0 + i),
           ],
         ),
+        clouds: const [],
       );
       await w.setPlace(garmisch);
 
@@ -414,11 +481,43 @@ void main() {
       expect(service.asked, isEmpty);
       expect(w.dayWeather('2026-12-22')?.max, 7.9);
       expect(w.dayAhead('2026-12-22'), (max: 7.9, rain: true, code: null, gusts: null, setS: 1797953299));
+      expect(w.clouds?.hours, isEmpty);
+    });
+
+    test('Wolken überstehen einen Neustart, fehlen bei „Aus“ und gehen mit dem Ort', () async {
+      const cover = [CloudHour(atMs: 1797951600000, cover: 20), CloudHour(atMs: 1797955200000, cover: 90)];
+      final w = start();
+      expect(w.clouds, isNull);
+      service.next = (code: 61, sun: const [], forecast: null, clouds: cover);
+      await w.setPlace(garmisch);
+      expect(w.clouds?.hours, cover);
+
+      final again = start();
+      await again.refresh();
+      expect(again.clouds?.hours, cover);
+      expect(again.clouds?.fetchedAt, now.millisecondsSinceEpoch);
+
+      store['weather'] = store['weather']!.replaceFirst('[1797951600,20]', '[1797951600,-1]');
+      final odd = start();
+      await odd.refresh();
+      expect(odd.clouds?.hours, [cover.last]);
+
+      await again.setOn(false);
+      expect(again.clouds, isNull);
+      await again.setOn(true);
+      expect(again.clouds?.hours, cover);
+      await again.setPlace(null);
+      expect(again.clouds, isNull);
+      expect(store['weather'], isNot(contains('clouds')));
     });
 
     test('Tageswetter fehlt nach „Aus“, nach neuem Ort und mit unbekannter Zone, alter Stand bleibt lesbar', () async {
-      Sky sky(String zone) =>
-          (code: 61, sun: const [], forecast: (zone: zone, days: const [DayForecast(startS: 1797894000, max: 20)]));
+      Sky sky(String zone) => (
+        code: 61,
+        sun: const [],
+        forecast: (zone: zone, days: const [DayForecast(startS: 1797894000, max: 20)]),
+        clouds: const [],
+      );
       final w = start();
       service.next = sky(zone);
       await w.setPlace(garmisch);
@@ -450,11 +549,11 @@ void main() {
     test('verspätete Antwort zum alten Ort zählt nicht mehr', () async {
       final w = start();
       final late = service.hold = Completer();
-      service.next = (code: 95, sun: const [], forecast: null);
+      service.next = (code: 95, sun: const [], forecast: null, clouds: const []);
       final first = w.setPlace(berlinMitte);
       await pumpEventQueue();
       service.hold = null;
-      service.next = (code: 61, sun: const [], forecast: null);
+      service.next = (code: 61, sun: const [], forecast: null, clouds: const []);
       await w.setPlace(garmisch);
       expect(photo(w), Photo.rain);
 

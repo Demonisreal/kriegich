@@ -1,0 +1,15 @@
+{
+  "fall": "Läuft über den Tageswechsel weiter",
+  "call": "night",
+  "args": {
+    "now": "2029-06-26T04:10:00+02:00"
+  },
+  "expect": {
+    "day": "2029-06-26",
+    "eclipse": {
+      "from": null,
+      "total": false
+    },
+    "row": null
+  }
+}

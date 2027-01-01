@@ -1,0 +1,14 @@
+{
+  "fall": "Ab 22:31 ist die Zeile weg, die Seite nicht",
+  "call": "night",
+  "args": {
+    "now": "2027-05-12T22:31:00+02:00"
+  },
+  "expect": {
+    "near": [
+      "Jupiter",
+      null
+    ],
+    "row": null
+  }
+}

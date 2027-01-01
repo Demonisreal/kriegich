@@ -1,0 +1,18 @@
+{
+  "fall": "Mond dicht bei Jupiter, Zeile auf Heute",
+  "call": "night",
+  "args": {
+    "now": "2027-05-12T18:00:00+02:00"
+  },
+  "expect": {
+    "near": [
+      "Jupiter",
+      "12.05. 21:45"
+    ],
+    "row": "Near(Jupiter)",
+    "planets": [
+      "Jupiter",
+      "Mars"
+    ]
+  }
+}

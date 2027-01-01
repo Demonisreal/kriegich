@@ -1,0 +1,17 @@
+{
+  "fall": "In Berchtesgaden sind es erst unter 5 Grad mehr als 10 Prozent, dann aber gut 60",
+  "call": "sun_eclipse",
+  "args": {
+    "now": "2036-08-21T19:45:00+02:00",
+    "place": [
+      47.6,
+      13.0
+    ]
+  },
+  "expect": [
+    "2036-08-21",
+    "19:30",
+    "20:15",
+    true
+  ]
+}

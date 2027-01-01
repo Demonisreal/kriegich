@@ -5,6 +5,7 @@ import 'dart:typed_data' show BytesBuilder;
 import 'package:flutter/foundation.dart' show ChangeNotifier;
 
 import '../data/key.dart';
+import '../src/rust/api/sky.dart' show CloudHour;
 import '../src/rust/api/weather.dart';
 import '../src/rust/api/weather.dart' as rust show dayWeather;
 
@@ -14,7 +15,8 @@ typedef Place = ({String name, String region, String country, double lat, double
 // die Zone des Orts, start ungerechnet aus der Antwort
 typedef Forecast = ({String zone, List<DayForecast> days});
 
-typedef Sky = ({int code, List<SunTimes> sun, Forecast? forecast});
+// clouds braucht nur der Himmel heute Nacht, leer heißt: keine da
+typedef Sky = ({int code, List<SunTimes> sun, Forecast? forecast, List<CloudHour> clouds});
 
 // code und gusts braucht nur der Ausflug, Rust rechnet weiter mit den vier anderen
 class WideDay extends DayForecast {
@@ -31,6 +33,8 @@ typedef DayAhead = ({double? max, bool? rain, int? code, double? gusts, int? set
 // weiter sieht nur der Ausflug
 const _soon = 2;
 const _ahead = 7;
+// bis zum Ende des nächsten Abends
+const _cloudHours = 48;
 
 abstract class WeatherService {
   Future<Sky> sky(Place place);
@@ -60,7 +64,9 @@ class OpenMeteo implements WeatherService {
       'daily':
           'sunrise,sunset,temperature_2m_max,temperature_2m_min,precipitation_probability_max,'
           'weather_code,wind_gusts_10m_max',
+      'hourly': 'cloud_cover',
       'forecast_days': '$_ahead',
+      'forecast_hours': '$_cloudHours',
       'timeformat': 'unixtime',
       'timezone': 'auto',
     }),
@@ -106,6 +112,7 @@ Sky readSky(List<int> bytes) {
         for (final (i, r) in rise.indexed) [r, set[i]],
       ]),
       forecast: _forecast(reply['timezone'], reply['daily']),
+      clouds: _clouds(reply['hourly']),
     );
   }
   throw const FormatException('Wetter passt nicht');
@@ -136,6 +143,25 @@ Forecast? _forecast(Object? zone, Object? daily) {
     ],
   );
 }
+
+List<CloudHour> _clouds(Object? hourly) => switch (hourly) {
+  {'time': final List<Object?> hours, 'cloud_cover': final List<Object?> covers}
+      when hours.length == covers.length && hours.length <= _cloudHours =>
+    _cloudPairs([
+      for (final (i, at) in hours.indexed) [at, covers[i]],
+    ]),
+  _ => const [],
+};
+
+// bis 9999, mit einer unsinnigen Zeit rechnet Rust gar nicht erst
+const _lastHour = 253402300799;
+
+// eine Stunde ohne Wert fehlt, dann sagt Rust an dem Abend nichts zu den Wolken
+List<CloudHour> _cloudPairs(List<Object?> pairs) => [
+  for (final pair in pairs)
+    if (pair case [final int at, final num cover] when at >= 0 && at <= _lastHour && cover >= 0 && cover <= 100)
+      CloudHour(atMs: at * 1000, cover: cover.round()),
+];
 
 double? _number(Object? n) => n is num && n.isFinite ? n.toDouble() : null;
 
@@ -191,6 +217,7 @@ class Weather extends ChangeNotifier {
   int? _code;
   List<SunTimes> _sun = const [];
   Forecast? _days;
+  List<CloudHour> _cover = const [];
   int? _fetchedAt;
   int? _triedAt;
   int _asks = 0;
@@ -244,6 +271,12 @@ class Weather extends ChangeNotifier {
     return null;
   }
 
+  // ob sie noch gelten, entscheidet Rust
+  ({List<CloudHour> hours, int fetchedAt})? get clouds => switch (_fetchedAt) {
+    final at? when _on => (hours: _cover, fetchedAt: at),
+    _ => null,
+  };
+
   Future<void> _read() async {
     final raw = await readWeather();
     if (raw == null) return;
@@ -258,6 +291,7 @@ class Weather extends ChangeNotifier {
         _sun = _sunTimes(sun);
         _code = code;
         _fetchedAt = fetchedAt;
+        if (stand case {'clouds': final List<Object?> clouds}) _cover = _cloudPairs(clouds);
         if (stand case {'zone': final String zone, 'days': final List<Object?> days}) {
           _days = (
             zone: zone,
@@ -306,6 +340,10 @@ class Weather extends ChangeNotifier {
               ],
           ],
         },
+        if (_cover.isNotEmpty)
+          'clouds': [
+            for (final hour in _cover) [hour.atMs ~/ 1000, hour.cover],
+          ],
         'fetchedAt': ?_fetchedAt,
         'triedAt': ?_triedAt,
       }),
@@ -332,6 +370,7 @@ class Weather extends ChangeNotifier {
     _code = sky.code;
     _sun = sky.sun;
     _days = sky.forecast;
+    _cover = sky.clouds;
     _fetchedAt = now().millisecondsSinceEpoch;
     _save();
     notifyListeners();
@@ -354,6 +393,7 @@ class Weather extends ChangeNotifier {
     _code = null;
     _sun = const [];
     _days = null;
+    _cover = const [];
     _fetchedAt = null;
     _triedAt = null;
     _save();

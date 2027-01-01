@@ -1,0 +1,21 @@
+{
+  "fall": "Im Mai steht der Große Wagen fast über einem",
+  "call": "night",
+  "args": {
+    "now": "2027-05-15T18:00:00+02:00"
+  },
+  "expect": {
+    "figures": [
+      [
+        "Plough",
+        "NE",
+        "Overhead"
+      ],
+      [
+        "Vega",
+        "NE",
+        "Half"
+      ]
+    ]
+  }
+}

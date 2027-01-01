@@ -1,0 +1,16 @@
+{
+  "fall": "Beginnt vor 22:30, am dunkelsten nach 23 Uhr",
+  "call": "night",
+  "args": {
+    "now": "2029-12-20T18:00:00+01:00"
+  },
+  "expect": {
+    "eclipse": {
+      "from": "20.12. 22:00",
+      "deepest": "20.12. 23:45",
+      "total": true,
+      "late": true
+    },
+    "row": "Eclipse"
+  }
+}

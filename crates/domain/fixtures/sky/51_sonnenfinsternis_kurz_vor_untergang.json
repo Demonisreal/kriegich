@@ -1,0 +1,13 @@
+{
+  "fall": "Um 20 Uhr ist die Sonne zu zwei Dritteln bedeckt, die Karte steht noch da",
+  "call": "sun_eclipse",
+  "args": {
+    "now": "2036-08-21T20:00:00+02:00"
+  },
+  "expect": [
+    "2036-08-21",
+    "19:15",
+    "20:00",
+    true
+  ]
+}

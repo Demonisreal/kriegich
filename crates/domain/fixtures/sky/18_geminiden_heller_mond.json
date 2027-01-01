@@ -1,0 +1,27 @@
+{
+  "fall": "Fast voller Mond, Venus geht nach einer Viertelstunde",
+  "call": "night",
+  "args": {
+    "now": "2027-12-14T15:00:00+01:00"
+  },
+  "expect": {
+    "shower": [
+      "Geminids",
+      true,
+      true
+    ],
+    "planets": [
+      "Venus",
+      "Saturn"
+    ],
+    "row": null,
+    "seen": {
+      "Venus": {
+        "height": "Low",
+        "from": "14.12. 17:00",
+        "until": "14.12. 17:15",
+        "clears": false
+      }
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "fall": "2:30 vor der Umstellung zählt zum Vortag",
+  "call": "night",
+  "args": {
+    "now": "2027-10-31T02:30:00+02:00"
+  },
+  "expect": {
+    "day": "2027-10-30"
+  }
+}

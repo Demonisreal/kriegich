@@ -1,0 +1,8 @@
+{
+  "fall": "Um 13 Uhr ist die Karte weg",
+  "call": "sun_eclipse",
+  "args": {
+    "now": "2027-08-02T13:00:00+02:00"
+  },
+  "expect": null
+}
