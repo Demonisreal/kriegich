@@ -1,0 +1,14 @@
+{
+  "fall": "P2: endete er vor 364 Tagen, zählt er ganz",
+  "call": "usual",
+  "args": {
+    "today": "2026-10-01",
+    "meter": ["gas", "both", "m3"],
+    "readings": [
+      ["2024-10-01", 5000, null, "read"],
+      ["2025-10-02", 8000, null, "read"],
+      ["2026-10-01", 9200, null, "read"]
+    ]
+  },
+  "expect": [2100000, null]
+}

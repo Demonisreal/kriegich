@@ -1,0 +1,13 @@
+{
+  "fall": "21 m³ in einem halben Jahr",
+  "call": "usual",
+  "args": {
+    "today": "2026-07-01",
+    "meter": ["water", "daily", "m3"],
+    "readings": [
+      ["2026-01-01", 312, null, "read"],
+      ["2026-07-01", 333, null, "read"]
+    ]
+  },
+  "expect": [42348, null]
+}

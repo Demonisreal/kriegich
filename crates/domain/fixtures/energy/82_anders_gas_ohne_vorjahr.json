@@ -1,0 +1,16 @@
+{
+  "fall": "kein volles Heizjahr davor",
+  "call": "changed",
+  "args": {
+    "today": "2026-12-12",
+    "meter": ["gas", "both", "m3"],
+    "readings": [
+      ["2026-01-01", 8300, null, "read"],
+      ["2026-10-01", 9200, null, "read"],
+      ["2026-11-05", 9400, null, "read"],
+      ["2026-12-10", 9690, null, "read"]
+    ],
+    "fine": null
+  },
+  "expect": null
+}

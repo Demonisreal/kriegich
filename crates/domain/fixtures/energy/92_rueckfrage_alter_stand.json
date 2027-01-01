@@ -1,0 +1,15 @@
+{
+  "fall": "P1: 145 Tage nach dem letzten Stand, ohne volles Jahr, wird auch gefragt",
+  "call": "doubt",
+  "args": {
+    "meter": ["power", "daily", "kwh"],
+    "readings": [
+      ["2026-03-01", 43400, null, "read"],
+      ["2026-06-02", 43910, null, "read"]
+    ],
+    "new": ["2026-10-25", 49910, null, "read"]
+  },
+  "expect": {
+    "too_much": [41379, 4601]
+  }
+}

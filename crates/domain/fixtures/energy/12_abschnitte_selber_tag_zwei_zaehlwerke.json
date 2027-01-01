@@ -1,0 +1,18 @@
+{
+  "fall": "P1: bei HT und NT genauso",
+  "call": "stretches",
+  "args": {
+    "meter": ["power", "daily", "kwh"],
+    "readings": [
+      ["2026-03-01", 900, 400, "read"],
+      ["2026-06-02", 990, 410, "read"],
+      ["2026-06-02", 930, 480, "read"]
+    ]
+  },
+  "expect": {
+    "parts": [
+      ["2026-03-01", "2026-06-02", 30000, 80000]
+    ],
+    "odd": []
+  }
+}

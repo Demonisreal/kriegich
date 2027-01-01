@@ -1,0 +1,31 @@
+{
+  "fall": "P2: ohne echten Stand danach bleibt es still",
+  "call": "settle",
+  "args": {
+    "today": "2026-04-01",
+    "start": "2026-03-01",
+    "end": null,
+    "free_month": null,
+    "advances": [
+      ["2026-03-01", 7500]
+    ],
+    "item": [7500, 1, "2026-10-01", null],
+    "meters": [
+      [
+        ["power", "daily", "kwh"],
+        [
+          ["2025-03-01", 41200, null, "read"],
+          ["2026-02-10", 43280, null, "read"],
+          ["2026-03-01", 43350, null, "guessed"]
+        ],
+        [
+          ["2025-03-01", 34500, null, 15000, null, null]
+        ]
+      ]
+    ]
+  },
+  "expect": {
+    "meter": 0,
+    "quiet": "guessed_start"
+  }
+}

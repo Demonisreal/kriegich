@@ -1,0 +1,12 @@
+{
+  "fall": "geschätzt ist kein Stand",
+  "call": "usual",
+  "args": {
+    "today": "2026-03-02",
+    "meter": ["power", "daily", "kwh"],
+    "readings": [
+      ["2026-03-01", 43400, null, "guessed"]
+    ]
+  },
+  "expect": "no_reading"
+}

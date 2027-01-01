@@ -1,0 +1,15 @@
+{
+  "fall": "NT läuft rückwärts",
+  "call": "doubt",
+  "args": {
+    "meter": ["power", "daily", "kwh"],
+    "readings": [
+      ["2025-03-01", 100, 50, "read"],
+      ["2026-03-01", 1000, 450, "read"]
+    ],
+    "new": ["2026-06-02", 1200, 430, "read"]
+  },
+  "expect": {
+    "below": ["2026-03-01", 1000000, 450000]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "fall": "je Kubikmeter",
+  "call": "per_month",
+  "args": {
+    "today": "2026-07-01",
+    "meter": ["water", "daily", "m3"],
+    "readings": [
+      ["2026-01-01", 312, null, "read"],
+      ["2026-07-01", 333, null, "read"]
+    ],
+    "rates": [
+      ["2026-01-01", 480000, null, 6000, null, null]
+    ]
+  },
+  "expect": 2000
+}

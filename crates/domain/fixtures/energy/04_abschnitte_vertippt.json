@@ -1,0 +1,18 @@
+{
+  "fall": "49.310 passt nicht dazu",
+  "call": "stretches",
+  "args": {
+    "meter": ["power", "daily", "kwh"],
+    "readings": [
+      ["2026-03-01", 43400, null, "read"],
+      ["2026-06-02", 49310, null, "read"],
+      ["2026-09-14", 44480, null, "read"]
+    ]
+  },
+  "expect": {
+    "parts": [
+      ["2026-03-01", "2026-09-14", 1080000, null]
+    ],
+    "odd": ["2026-06-02"]
+  }
+}

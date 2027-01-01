@@ -1,0 +1,13 @@
+{
+  "fall": "beim neuen Zähler ist kleiner richtig",
+  "call": "doubt",
+  "args": {
+    "meter": ["power", "daily", "kwh"],
+    "readings": [
+      ["2025-03-01", 41200, null, "read"],
+      ["2026-03-01", 43400, null, "read"]
+    ],
+    "new": ["2026-06-02", 12, null, "fresh"]
+  },
+  "expect": null
+}

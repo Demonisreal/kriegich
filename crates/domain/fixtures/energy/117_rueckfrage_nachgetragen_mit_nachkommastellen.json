@@ -1,0 +1,13 @@
+{
+  "fall": "8.950,6 nachgetragen vor 8.950",
+  "call": "doubt",
+  "args": {
+    "meter": ["gas", "both", "m3"],
+    "readings": [
+      ["2026-03-01", 8700, null, "read"],
+      ["2026-08-01", 8950, null, "read"]
+    ],
+    "new": ["2026-06-01", 8950.6, null, "read"]
+  },
+  "expect": null
+}

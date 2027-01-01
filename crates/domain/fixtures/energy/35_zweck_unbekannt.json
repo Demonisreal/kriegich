@@ -1,0 +1,15 @@
+{
+  "fall": "braucht 330 Tage",
+  "call": "usual",
+  "args": {
+    "today": "2026-11-26",
+    "meter": ["heat", "unknown", "kwh"],
+    "readings": [
+      ["2026-01-01", 0, null, "read"],
+      ["2026-11-26", 9000, null, "read"]
+    ]
+  },
+  "expect": {
+    "early": "2026-11-27"
+  }
+}

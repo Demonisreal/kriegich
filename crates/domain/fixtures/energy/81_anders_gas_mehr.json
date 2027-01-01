@@ -1,0 +1,21 @@
+{
+  "fall": "die Jahreszeit ist schon abgezogen",
+  "call": "changed",
+  "args": {
+    "today": "2026-12-12",
+    "meter": ["gas", "both", "m3"],
+    "readings": [
+      ["2025-10-01", 8000, null, "read"],
+      ["2026-10-01", 9200, null, "read"],
+      ["2026-11-05", 9400, null, "read"],
+      ["2026-12-10", 9690, null, "read"]
+    ],
+    "fine": null
+  },
+  "expect": {
+    "since": "2026-10-01",
+    "less": false,
+    "now": 7000,
+    "expected": 4037
+  }
+}

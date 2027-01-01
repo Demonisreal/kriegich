@@ -1,0 +1,13 @@
+{
+  "fall": "ohne volles Jahr gehen 120 Tage",
+  "call": "usual",
+  "args": {
+    "today": "2026-09-30",
+    "meter": ["power", "daily", "kwh"],
+    "readings": [
+      ["2026-03-01", 43400, null, "read"],
+      ["2026-06-02", 43910, null, "read"]
+    ]
+  },
+  "expect": [1993433, null]
+}

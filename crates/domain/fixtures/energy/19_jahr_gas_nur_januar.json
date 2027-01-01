@@ -1,0 +1,15 @@
+{
+  "fall": "mal zwölf wären es 25.582 statt 12.540 kWh",
+  "call": "usual",
+  "args": {
+    "today": "2026-02-01",
+    "meter": ["gas", "heating", "m3"],
+    "readings": [
+      ["2026-01-01", 5000, null, "read"],
+      ["2026-02-01", 5204, null, "read"]
+    ]
+  },
+  "expect": {
+    "early": "2026-03-21"
+  }
+}

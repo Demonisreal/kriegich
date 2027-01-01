@@ -1,0 +1,23 @@
+{
+  "fall": "P2: elf Tage am Ende zählen noch nicht",
+  "call": "changed",
+  "args": {
+    "today": "2026-09-25",
+    "meter": ["power", "daily", "kwh"],
+    "readings": [
+      ["2025-03-01", 41200, null, "read"],
+      ["2026-03-01", 43400, null, "read"],
+      ["2026-06-02", 43910, null, "read"],
+      ["2026-08-01", 44310, null, "read"],
+      ["2026-09-14", 44620, null, "read"],
+      ["2026-09-25", 44630, null, "read"]
+    ],
+    "fine": null
+  },
+  "expect": {
+    "since": "2026-06-02",
+    "less": false,
+    "now": 6827,
+    "expected": 4783
+  }
+}

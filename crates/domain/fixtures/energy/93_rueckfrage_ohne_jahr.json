@@ -1,0 +1,12 @@
+{
+  "fall": "P1: mit einem einzigen Stand davor gibt es nichts zu vergleichen",
+  "call": "doubt",
+  "args": {
+    "meter": ["power", "daily", "kwh"],
+    "readings": [
+      ["2026-03-01", 43400, null, "read"]
+    ],
+    "new": ["2026-06-02", 49310, null, "read"]
+  },
+  "expect": null
+}

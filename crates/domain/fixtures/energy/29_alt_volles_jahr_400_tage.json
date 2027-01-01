@@ -1,0 +1,13 @@
+{
+  "fall": "P1: 400 Tage gehen noch",
+  "call": "usual",
+  "args": {
+    "today": "2027-04-05",
+    "meter": ["power", "daily", "kwh"],
+    "readings": [
+      ["2025-03-01", 41200, null, "read"],
+      ["2026-03-01", 43400, null, "read"]
+    ]
+  },
+  "expect": [2200000, null]
+}

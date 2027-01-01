@@ -1,0 +1,19 @@
+{
+  "fall": "durcheinander eingetragen",
+  "call": "stretches",
+  "args": {
+    "meter": ["power", "daily", "kwh"],
+    "readings": [
+      ["2026-09-14", 44480, null, "read"],
+      ["2026-03-01", 43400, null, "read"],
+      ["2026-06-02", 43910, null, "read"]
+    ]
+  },
+  "expect": {
+    "parts": [
+      ["2026-03-01", "2026-06-02", 510000, null],
+      ["2026-06-02", "2026-09-14", 570000, null]
+    ],
+    "odd": []
+  }
+}

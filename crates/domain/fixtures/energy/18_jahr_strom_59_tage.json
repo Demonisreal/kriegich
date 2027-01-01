@@ -1,0 +1,15 @@
+{
+  "fall": "ein Tag zu früh",
+  "call": "usual",
+  "args": {
+    "today": "2026-04-29",
+    "meter": ["power", "daily", "kwh"],
+    "readings": [
+      ["2026-03-01", 43400, null, "read"],
+      ["2026-04-29", 43700, null, "read"]
+    ]
+  },
+  "expect": {
+    "early": "2026-04-30"
+  }
+}

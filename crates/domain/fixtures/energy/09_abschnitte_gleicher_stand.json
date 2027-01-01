@@ -1,0 +1,17 @@
+{
+  "fall": "im Urlaub lief nichts",
+  "call": "stretches",
+  "args": {
+    "meter": ["power", "daily", "kwh"],
+    "readings": [
+      ["2026-03-01", 8950, null, "read"],
+      ["2026-06-02", 8950, null, "read"]
+    ]
+  },
+  "expect": {
+    "parts": [
+      ["2026-03-01", "2026-06-02", 0, null]
+    ],
+    "odd": []
+  }
+}

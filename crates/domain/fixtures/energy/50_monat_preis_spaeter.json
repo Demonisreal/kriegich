@@ -1,0 +1,18 @@
+{
+  "fall": "der Preis gilt erst ab April",
+  "call": "per_month",
+  "args": {
+    "today": "2026-03-01",
+    "meter": ["power", "daily", "kwh"],
+    "readings": [
+      ["2025-03-01", 41200, null, "read"],
+      ["2026-03-01", 43400, null, "read"]
+    ],
+    "rates": [
+      ["2026-04-01", 34500, null, 15000, null, null]
+    ]
+  },
+  "expect": {
+    "late_price": "2026-04-01"
+  }
+}

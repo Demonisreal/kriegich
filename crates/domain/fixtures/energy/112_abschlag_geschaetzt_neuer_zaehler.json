@@ -1,0 +1,33 @@
+{
+  "fall": "nach dem Tausch kommt kein Stand mehr, der zum geschätzten passt",
+  "call": "settle",
+  "args": {
+    "today": "2026-09-20",
+    "start": "2026-03-01",
+    "end": null,
+    "free_month": null,
+    "advances": [
+      ["2026-03-01", 7500]
+    ],
+    "item": [7500, 1, "2026-10-01", null],
+    "meters": [
+      [
+        ["power", "daily", "kwh"],
+        [
+          ["2025-03-01", 41200, null, "read"],
+          ["2026-03-01", 44000, null, "guessed"],
+          ["2026-06-02", 43910, null, "read"],
+          ["2026-06-02", 0, null, "fresh"],
+          ["2026-09-14", 570, null, "read"]
+        ],
+        [
+          ["2025-03-01", 34500, null, 15000, null, null]
+        ]
+      ]
+    ]
+  },
+  "expect": {
+    "meter": 0,
+    "quiet": { "gap": ["2026-03-01", "2026-06-02"] }
+  }
+}

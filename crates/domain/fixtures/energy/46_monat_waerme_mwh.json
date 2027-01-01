@@ -1,0 +1,16 @@
+{
+  "fall": "8,4 MWh",
+  "call": "per_month",
+  "args": {
+    "today": "2026-10-01",
+    "meter": ["heat", "both", "mwh"],
+    "readings": [
+      ["2025-10-01", 12.1, null, "read"],
+      ["2026-10-01", 20.5, null, "read"]
+    ],
+    "rates": [
+      ["2025-10-01", 13000, null, 30000, null, null]
+    ]
+  },
+  "expect": 11500
+}

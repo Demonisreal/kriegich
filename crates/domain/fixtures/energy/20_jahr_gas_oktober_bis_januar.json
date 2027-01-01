@@ -1,0 +1,13 @@
+{
+  "fall": "1.200 m³",
+  "call": "usual",
+  "args": {
+    "today": "2027-02-01",
+    "meter": ["gas", "heating", "m3"],
+    "readings": [
+      ["2026-10-01", 9200, null, "read"],
+      ["2027-02-01", 9836, null, "read"]
+    ]
+  },
+  "expect": [1200000, null]
+}

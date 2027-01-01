@@ -1,0 +1,36 @@
+{
+  "fall": "ab Oktober 39,50 ct, der Unterschied bleibt unter 10 %",
+  "call": "settle",
+  "args": {
+    "today": "2026-09-20",
+    "start": "2026-03-01",
+    "end": null,
+    "free_month": null,
+    "advances": [
+      ["2026-03-01", 7500]
+    ],
+    "item": [7500, 1, "2026-10-01", null],
+    "meters": [
+      [
+        ["power", "daily", "kwh"],
+        [
+          ["2025-03-01", 41200, null, "read"],
+          ["2026-03-01", 43400, null, "read"],
+          ["2026-06-02", 43910, null, "read"],
+          ["2026-09-14", 44480, null, "read"]
+        ],
+        [
+          ["2025-03-01", 34500, null, 15000, null, null],
+          ["2026-10-01", 39500, null, 15000, null, null]
+        ]
+      ]
+    ]
+  },
+  "expect": {
+    "end": "2027-02-28",
+    "cost": 96588,
+    "paid": 90000,
+    "count": 12,
+    "verdict": "fits"
+  }
+}

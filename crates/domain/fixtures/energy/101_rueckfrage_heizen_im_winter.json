@@ -1,0 +1,14 @@
+{
+  "fall": "im Januar ist viel normal",
+  "call": "doubt",
+  "args": {
+    "meter": ["gas", "heating", "m3"],
+    "readings": [
+      ["2025-10-01", 8000, null, "read"],
+      ["2026-10-01", 9200, null, "read"],
+      ["2027-01-01", 9632, null, "read"]
+    ],
+    "new": ["2027-02-01", 9836, null, "read"]
+  },
+  "expect": null
+}

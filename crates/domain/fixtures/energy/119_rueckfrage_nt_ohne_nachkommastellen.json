@@ -1,0 +1,13 @@
+{
+  "fall": "bei NT genauso",
+  "call": "doubt",
+  "args": {
+    "meter": ["power", "daily", "kwh"],
+    "readings": [
+      ["2026-03-01", 9000, 4000.7, "read"],
+      ["2026-06-01", 9100.4, 4100.8, "read"]
+    ],
+    "new": ["2026-08-01", 9150, 4100, "read"]
+  },
+  "expect": null
+}

@@ -1,0 +1,17 @@
+{
+  "fall": "bestätigt, bleibt weg",
+  "call": "changed",
+  "args": {
+    "today": "2026-09-20",
+    "meter": ["power", "daily", "kwh"],
+    "readings": [
+      ["2025-03-01", 41200, null, "read"],
+      ["2026-03-01", 43400, null, "read"],
+      ["2026-06-02", 43910, null, "read"],
+      ["2026-08-01", 44310, null, "read"],
+      ["2026-09-14", 44620, null, "read"]
+    ],
+    "fine": "2026-09-20"
+  },
+  "expect": null
+}

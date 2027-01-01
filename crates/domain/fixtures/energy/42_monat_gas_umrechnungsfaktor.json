@@ -1,0 +1,16 @@
+{
+  "fall": "ein Faktor statt Brennwert und Zustandszahl",
+  "call": "per_month",
+  "args": {
+    "today": "2026-10-01",
+    "meter": ["gas", "both", "m3"],
+    "readings": [
+      ["2025-10-01", 8000, null, "read"],
+      ["2026-10-01", 9200, null, "read"]
+    ],
+    "rates": [
+      ["2025-10-01", 11000, null, 18000, 10450, null]
+    ]
+  },
+  "expect": 13000
+}

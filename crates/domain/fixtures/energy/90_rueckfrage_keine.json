@@ -1,0 +1,13 @@
+{
+  "fall": "510 in 93 Tagen ist wie sonst",
+  "call": "doubt",
+  "args": {
+    "meter": ["power", "daily", "kwh"],
+    "readings": [
+      ["2025-03-01", 41200, null, "read"],
+      ["2026-03-01", 43400, null, "read"]
+    ],
+    "new": ["2026-06-02", 43910, null, "read"]
+  },
+  "expect": null
+}

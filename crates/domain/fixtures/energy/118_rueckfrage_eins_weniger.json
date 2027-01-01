@@ -1,0 +1,15 @@
+{
+  "fall": "ein ganzer Kubikmeter weniger fällt auf",
+  "call": "doubt",
+  "args": {
+    "meter": ["gas", "both", "m3"],
+    "readings": [
+      ["2026-03-01", 8700, null, "read"],
+      ["2026-06-01", 8950.6, null, "read"]
+    ],
+    "new": ["2026-08-01", 8949, null, "read"]
+  },
+  "expect": {
+    "below": ["2026-06-01", 8950600, null]
+  }
+}

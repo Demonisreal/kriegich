@@ -1,0 +1,18 @@
+{
+  "fall": "nach einem Jahr ist es das neue „sonst“",
+  "call": "changed",
+  "args": {
+    "today": "2026-03-10",
+    "meter": ["power", "daily", "kwh"],
+    "readings": [
+      ["2024-03-01", 39000, null, "read"],
+      ["2025-03-01", 41200, null, "read"],
+      ["2025-06-02", 41990, null, "read"],
+      ["2025-08-31", 42590, null, "read"],
+      ["2025-12-31", 43660, null, "read"],
+      ["2026-03-10", 44360, null, "read"]
+    ],
+    "fine": null
+  },
+  "expect": null
+}

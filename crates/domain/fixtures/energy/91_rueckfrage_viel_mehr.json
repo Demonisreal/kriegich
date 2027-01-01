@@ -1,0 +1,15 @@
+{
+  "fall": "P1: 93 Tage nach dem letzten Stand wird noch gefragt, 64 am Tag statt 6",
+  "call": "doubt",
+  "args": {
+    "meter": ["power", "daily", "kwh"],
+    "readings": [
+      ["2025-03-01", 41200, null, "read"],
+      ["2026-03-01", 43400, null, "read"]
+    ],
+    "new": ["2026-06-02", 49310, null, "read"]
+  },
+  "expect": {
+    "too_much": [63548, 6052]
+  }
+}

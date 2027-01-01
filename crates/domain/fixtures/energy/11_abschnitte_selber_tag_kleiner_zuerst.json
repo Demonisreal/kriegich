@@ -1,0 +1,18 @@
+{
+  "fall": "P1: auch wenn der spätere der höhere ist",
+  "call": "stretches",
+  "args": {
+    "meter": ["power", "daily", "kwh"],
+    "readings": [
+      ["2026-03-01", 43400, null, "read"],
+      ["2026-06-02", 43190, null, "read"],
+      ["2026-06-02", 43910, null, "read"]
+    ]
+  },
+  "expect": {
+    "parts": [
+      ["2026-03-01", "2026-06-02", 510000, null]
+    ],
+    "odd": []
+  }
+}

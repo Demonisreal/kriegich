@@ -1,0 +1,14 @@
+{
+  "fall": "ab 27. Dezember",
+  "call": "usual",
+  "args": {
+    "today": "2026-06-01",
+    "meter": ["gas", "heating", "m3"],
+    "readings": [
+      ["2026-06-01", 9200, null, "read"]
+    ]
+  },
+  "expect": {
+    "early": "2026-12-27"
+  }
+}

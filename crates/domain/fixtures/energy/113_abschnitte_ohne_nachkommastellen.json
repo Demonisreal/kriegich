@@ -1,0 +1,19 @@
+{
+  "fall": "die roten Stellen weggelassen, der Zähler stand still",
+  "call": "stretches",
+  "args": {
+    "meter": ["gas", "both", "m3"],
+    "readings": [
+      ["2026-03-01", 8700, null, "read"],
+      ["2026-06-01", 8950.6, null, "read"],
+      ["2026-08-01", 8950, null, "read"]
+    ]
+  },
+  "expect": {
+    "parts": [
+      ["2026-03-01", "2026-06-01", 250600, null],
+      ["2026-06-01", "2026-08-01", 0, null]
+    ],
+    "odd": []
+  }
+}

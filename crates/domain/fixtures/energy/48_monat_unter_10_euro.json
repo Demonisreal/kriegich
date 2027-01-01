@@ -1,0 +1,16 @@
+{
+  "fall": "unter 10 € auf den Euro",
+  "call": "per_month",
+  "args": {
+    "today": "2026-10-01",
+    "meter": ["gas", "daily", "m3"],
+    "readings": [
+      ["2025-10-01", 100, null, "read"],
+      ["2026-10-01", 140, null, "read"]
+    ],
+    "rates": [
+      ["2025-10-01", 11000, null, 3600, 11000, 9500]
+    ]
+  },
+  "expect": 700
+}

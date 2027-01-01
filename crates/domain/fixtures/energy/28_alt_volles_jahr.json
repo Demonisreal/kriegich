@@ -1,0 +1,13 @@
+{
+  "fall": "P1: nach einem vollen Jahr reicht der Stand vom 1. März noch im Dezember",
+  "call": "usual",
+  "args": {
+    "today": "2026-12-01",
+    "meter": ["power", "daily", "kwh"],
+    "readings": [
+      ["2025-03-01", 41200, null, "read"],
+      ["2026-03-01", 43400, null, "read"]
+    ]
+  },
+  "expect": [2200000, null]
+}
